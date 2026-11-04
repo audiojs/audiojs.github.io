@@ -1,5 +1,5 @@
 // Spectra: a sound's spectrogram as a grid of power, columns × rows, row 0 the lowest frequency, rows on a frequency
-// scale up to `hi`, by any of five methods; and the grid as a picture, decibels to colour through a colour map.
+// scale up to `hi`, by any of six methods; and the grid as a picture, decibels to colour through a colour map.
 import { RATE, fft, window, slope, at, of, colormap, theme, css, MONO } from '../kit.js'
 
 export const NYQUIST = RATE / 2
@@ -29,6 +29,13 @@ export function frames(x, W, H, { size = 2048, kind = 'hann', scale = 'log', hi 
   }
   return grid
 }
+// The frame centred at sample c through each window of ws: their spectra into X, an [re, im] each
+const through = (x, c, ws, X) => ws.forEach((w, j) => {
+  const [re, im] = X[j], n = w.length
+  re.fill(0); im.fill(0)
+  for (let i = 0; i < n; i++) re[i] = (x[c - n / 2 + i] || 0) * w[i]
+  fft(re, im)
+})
 // Reassigned (Kodera, Gendrin & de Villedary 1978; Auger & Flandrin 1995): three FFTs a frame, with the window h, its
 // derivative, and t·h; each cell's power moves to frequency k − N/2π·Im(X_dh X̄)/|X|², time t + Re(X_th X̄)/|X|²
 export function reassigned(x, W, H, { size = 2048, kind = 'hann', scale = 'log', hi = NYQUIST } = {}) {
@@ -36,7 +43,7 @@ export function reassigned(x, W, H, { size = 2048, kind = 'hann', scale = 'log',
   const X = [h, dh, th].map(() => [new Float64Array(size), new Float64Array(size)])
   for (let col = 0; col < W; col++) {
     const c = Math.round((col + .5) * step)
-    ;[h, dh, th].forEach((w, j) => { const [re, im] = X[j]; re.fill(0); im.fill(0); for (let i = 0; i < size; i++) re[i] = (x[c - size / 2 + i] || 0) * w[i]; fft(re, im) })
+    through(x, c, [h, dh, th], X)
     const [[re, im], [dre, dim], [tre, tim]] = X
     for (let k = 1; k < size / 2; k++) {
       const p = re[k] * re[k] + im[k] * im[k]
@@ -45,6 +52,27 @@ export function reassigned(x, W, H, { size = 2048, kind = 'hann', scale = 'log',
       const cc = Math.floor(t / step), r = Math.floor(at(scale, f, hi) * H)
       if (cc >= 0 && cc < W && r >= 0 && r < H) grid[cc * H + r] += p
     }
+  }
+  return grid
+}
+// Synchrosqueezed (Daubechies, Lu & Wu 2011; for frames, Thakur & Wu 2011, Oberlin, Meignen & Perrier 2014): two FFTs
+// a frame, with h and its derivative; each bin's complex value moves to its frequency as reassigned finds it, its time
+// staying the frame's, and sums there, so the move can be undone; a cell is the power of its sum. A bin is read as
+// though the frame were centred on n = 0, (−1)^k X_k: else a tone's bins alternate in sign and cancel
+export function synchrosqueezed(x, W, H, { size = 2048, kind = 'hann', scale = 'log', hi = NYQUIST } = {}) {
+  const grid = new Float32Array(W * H), h = window(kind, size), dh = slope(kind, size), sr = new Float64Array(H), si = new Float64Array(H)
+  const X = [h, dh].map(() => [new Float64Array(size), new Float64Array(size)])
+  for (let col = 0; col < W; col++) {
+    through(x, Math.round((col + .5) * x.length / W), [h, dh], X)
+    const [[re, im], [dre, dim]] = X
+    sr.fill(0); si.fill(0)
+    for (let k = 1; k < size / 2; k++) {
+      const p = re[k] * re[k] + im[k] * im[k]
+      if (p < 1e-12) continue
+      const f = (k - size / (2 * Math.PI) * (dim[k] * re[k] - dre[k] * im[k]) / p) * RATE / size, r = Math.floor(at(scale, f, hi) * H), s = k & 1 ? -1 : 1
+      if (r >= 0 && r < H) { sr[r] += s * re[k]; si[r] += s * im[k] }
+    }
+    for (let r = 0; r < H; r++) grid[col * H + r] = sr[r] * sr[r] + si[r] * si[r]
   }
   return grid
 }
@@ -107,7 +135,7 @@ export function wigner(x, W, H, { size = 2048, kind = 'hann', scale = 'log', hi 
   }
   return grid
 }
-export const methods = { frames, reassigned, byBand, tapered, wigner }
+export const methods = { frames, reassigned, synchrosqueezed, byBand, tapered, wigner }
 
 // ── Pictures ────────────────────────────────────────────────────
 

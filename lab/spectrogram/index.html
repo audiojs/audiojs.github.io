@@ -78,7 +78,7 @@
   <p>Each cell's energy moves to where its phase says it came from: its instantaneous frequency and its moment.<sup><a href="#r9">9</a>,<a href="#r10">10</a></sup> Tones become lines, clicks become edges, from the same frames. Synchrosqueezing moves in frequency only and can be undone.<sup><a href="#r11">11</a></sup></p>
   <figure id="reassign">
     <canvas></canvas>
-    <div class="controls"><span data-name="method"><button data-value="stft" aria-pressed="false">frames as they are</button><button data-value="reassigned" aria-pressed="true">reassigned</button></span></div>
+    <div class="controls"><span data-name="method"><button data-value="frames" aria-pressed="false">frames as they are</button><button data-value="reassigned" aria-pressed="true">reassigned</button><button data-value="synchrosqueezed" aria-pressed="false">synchrosqueezed</button></span></div>
   </figure>
 
   <h2 id="many-resolutions"><small>6</small>Many resolutions</h2>
@@ -108,7 +108,7 @@
     <canvas></canvas>
     <canvas></canvas>
     <div class="controls">
-      <span class="group">Method <span data-name="method"><button data-value="frames" aria-pressed="true">frames</button><button data-value="reassigned" aria-pressed="false">reassigned</button><button data-value="byBand" aria-pressed="false">by band</button><button data-value="tapered" aria-pressed="false">tapers</button><button data-value="wigner" aria-pressed="false">Wigner–Ville</button></span></span>
+      <span class="group">Method <span data-name="method"><button data-value="frames" aria-pressed="true">frames</button><button data-value="reassigned" aria-pressed="false">reassigned</button><button data-value="synchrosqueezed" aria-pressed="false">synchrosqueezed</button><button data-value="byBand" aria-pressed="false">by band</button><button data-value="tapered" aria-pressed="false">tapers</button><button data-value="wigner" aria-pressed="false">Wigner–Ville</button></span></span>
       <label>Frame <input type="range" name="size" min="8" max="14" step="1" value="11"><output id="frame"></output></label>
       <span class="group">Window <span data-name="kind"><button data-value="rect" aria-pressed="false">rectangular</button><button data-value="hann" aria-pressed="true">Hann</button><button data-value="bh" aria-pressed="false">Blackman–Harris</button></span></span>
       <label>Tapers <input type="range" name="k" min="1" max="8" step="1" value="4"><output for="k"></output></label>

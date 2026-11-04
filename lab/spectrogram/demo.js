@@ -1,6 +1,6 @@
 // Seeing sound: every figure computed here from the sound's samples, each column its own FFT; the methods in spectra.js.
 import { RATE, sounds, sound, panel, demo, css, window, of, MONO } from '../kit.js'
-import { NYQUIST, spectrum, frames, reassigned, byBand, tapered, wigner, methods, picture, frequencies } from './spectra.js'
+import { NYQUIST, spectrum, frames, byBand, tapered, wigner, methods, picture, frequencies } from './spectra.js'
 
 const $ = s => document.querySelector(s)
 const picker = $('#sound'), redraws = []
@@ -63,7 +63,7 @@ redraws.push(demo(lightFigure, ({ map, range }) => {
 const reassignFigure = $('#reassign')
 redraws.push(demo(reassignFigure, ({ method }) => {
   const { ctx, W, H, T } = canvasOf(reassignFigure), x = current()
-  picture(ctx, method === 'reassigned' ? reassigned(x, W, H) : frames(x, W, H), W, H, { T })
+  picture(ctx, methods[method](x, W, H), W, H, { T })
 }))
 
 // ── 6. Many resolutions ─────────────────────────────────────────
