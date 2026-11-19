@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Module icons</title>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css">
+  <link rel="stylesheet" href="/home/pictures/modules.css">
+  <link rel="stylesheet" href="/home/variants/modules-bare.css">
+  <style>
+    body { margin: 0; padding: var(--space-xl) var(--frame) var(--space-3xl); background: var(--dots), var(--leaf); color: var(--on-leaf); font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
+    main { max-width: var(--page); margin: 0 auto; }
+    h1 { margin: 0 0 var(--space-xs); font: var(--type-name); letter-spacing: var(--track-display); }
+    .about { max-width: 70ch; margin: 0 0 var(--space-2xl); font: var(--type-small); color: var(--on-leaf-2); }
+    .warn { color: var(--warn); }
+    h2 { margin: var(--space-3xl) 0 var(--space-md); font: var(--type-group); letter-spacing: var(--track-head); }
+    h3 { margin: 0 0 var(--space-sm); font: var(--type-label); letter-spacing: var(--track-head); }
+    h3 small { margin-left: var(--space-xs); font: var(--type-small); color: var(--on-leaf-3); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    /* the set at its size, every icon side by side, as a family is judged */
+    .set { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+    .set .pic { display: block; width: 32px; height: 32px; }
+    #modules .set .pic { width: 24px; height: 24px; }
+    /* the list, as the home sets it: the categories in two columns, a module its icon and its name on one line,
+       several across; a hairline at each cell's left edge, so the figures' left edges can be read against it */
+    .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl); align-items: start; }
+    .list section { padding: var(--space-md) 0 var(--space-lg); border-top: 1px solid var(--leaf-rule); }
+    .list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); column-gap: var(--space-ms); }
+    .list li { display: flex; align-items: center; gap: var(--space-ms); padding-block: var(--space-sm); min-width: 0; }
+    .edges .list li { box-shadow: inset 1px 0 var(--warn); }
+    .list .pic { flex: none; display: block; width: 32px; height: 32px; }
+    .list b { overflow: hidden; font: var(--type-ui); letter-spacing: var(--track-head); white-space: nowrap; text-overflow: ellipsis; }
+    /* the same icons at four times the size, their box drawn, so a fault in the drawing shows */
+    .big section { margin-bottom: var(--space-xl); }
+    .big ul { display: grid; grid-template-columns: repeat(auto-fill, 96px); gap: var(--space-lg) var(--space-md); }
+    .big .pic { display: block; width: 96px; height: 96px; box-shadow: 0 0 0 1px var(--leaf-rule); }
+    .big b { display: block; margin-top: var(--space-xs); font: 400 var(--text-sm)/var(--leading-snug) var(--font-mono); }
+    @media (max-width: 900px) { .list { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main data-pics="mod">
+    <h1>Module icons</h1>
+    <p class="about">Every module of the home's modules part, its icon at its size, the whole set side by side, both
+      ways: on its small square of the page's dark (32 px, the figure 24 px inside), as the home is written, and bare on
+      the dots (24 px), its other form on the part's key (home/variants/modules-bare.css, linked here too); then by
+      category as the home lists them, on their squares, an icon and a name (?edges: a hairline at each cell's left
+      edge); then the same icons bare at four times the size, their box drawn. The modules are read from the home page
+      itself; the icons from home/pictures/modules.js.</p>
+    <p class="about warn" id="warn" hidden></p>
+    <h2>On a dark square, as written</h2>
+    <ul class="set" id="set"></ul>
+    <h2>As the home lists them</h2>
+    <div class="list" id="list"></div>
+    <div id="modules" data-variant="bare"><div data-pics="mod">
+      <h2>Bare, its other form</h2>
+      <ul class="set" id="set-bare"></ul>
+      <h2>Four times the size, bare</h2>
+      <div class="big" id="big"></div>
+    </div></div>
+  </main>
+  <script type="module">
+    import set from '/home/pictures/modules.js'
+    const { pictures } = set
+    document.body.classList.toggle('edges', new URLSearchParams(location.search).has('edges'))
+    const home = new DOMParser().parseFromString(await (await fetch('/index.html')).text(), 'text/html')
+    const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
+    const pic = name => { const p = pictures[name]; return p ? `<svg class="pic" viewBox="${p.viewBox}" role="img" aria-label="${esc(name)}">${p.svg}</svg>` : '<svg class="pic" viewBox="4 4 24 24"></svg>' }
+    const cats = [...home.querySelectorAll('#modules .shelf')].map(s => ({
+      name: s.querySelector('.words h3 a').textContent,
+      mods: [...s.querySelectorAll('li[data-module]')].map(li => li.dataset.module)
+    }))
+    const ids = cats.flatMap(c => c.mods), missing = ids.filter(id => !pictures[id]), extra = Object.keys(pictures).filter(id => !ids.includes(id))
+    if (missing.length || extra.length) Object.assign(document.getElementById('warn'), { hidden: false, textContent: [missing.length && `Not drawn: ${missing.join(', ')}.`, extra.length && `Drawn, not on the home: ${extra.join(', ')}.`].filter(Boolean).join(' ') })
+    document.getElementById('set').innerHTML = document.getElementById('set-bare').innerHTML = ids.map(id => `<li title="${esc(id)}">${pic(id)}</li>`).join('')
+    document.getElementById('list').innerHTML = cats.map(c => `<section><h3>${esc(c.name)}<small>${c.mods.length}</small></h3><ul>${c.mods.map(id => `<li>${pic(id)}<b>${esc(id)}</b></li>`).join('')}</ul></section>`).join('')
+    document.getElementById('big').innerHTML = cats.map(c => `<section><h3>${esc(c.name)}<small>${c.mods.length}</small></h3><ul>${c.mods.map(id => `<li>${pic(id)}<b>${esc(id)}</b></li>`).join('')}</ul></section>`).join('')
+  </script>
+</body>
+</html>

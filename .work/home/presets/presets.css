@@ -1,0 +1,31 @@
+/* Under the playground one row of presets, the content's width, a rule over it as wide as the content and no wider,
+ * parting it from the playground's bar: five across, the first on the content's left edge, the last ending on its right,
+ * the page's gap between two; nothing scrolled sideways, nothing faded. A preset has no ground of its own: at its left
+ * its icon (home/pictures/recipes.js, line only, as the tools' are: in the softest of the dark's inks), beside it what
+ * it does, a label's, the icon's top on the name's, and under it, small and soft, the sound it does it to; its room for
+ * the hand and the keys' ring a step past its words at each side. The one whose sound is open marked: a lamp in the
+ * cyan after its name. A preset is a button: pressed, its sound opens in the playground and its edits are made on it
+ * (home/index.js); pointed at or focused, its icon and its name in the cyan, a ring round it for the keys. Narrower
+ * than 1100 px three across; on a phone one under another, a list rather than a row scrolled sideways: each its words
+ * whole, nothing hidden past the window's edge */
+.recipes { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md) var(--gap); margin: var(--space-xs) var(--gutter) 0; padding: var(--space-md) var(--frame-r) 0 var(--frame); list-style: none; }
+/* (the rule over it as strong as the squared paper's labelled lines over it, so it reads as one of them (the owner,
+ * 17 Nov): the playground's grid ink, white at .122 (audio's repl/skin.css --color-screen-grid), at the paper's twice
+ * (repl/view/render.js STRONG), 1 px: rgb(84, 84, 84) on the page's dark, where the dark's own hairline is 67) */
+.recipes::before { content: ''; position: absolute; inset: 0 var(--frame-r) auto var(--frame); border-top: 1px solid color-mix(in srgb, var(--color-screen-bright) 24.4%, var(--color-transparent)); pointer-events: none; }
+.recipes li { display: flex; min-width: 0; }
+.recipes .preset { display: grid; grid-template-columns: var(--space-lg) minmax(0, 1fr); column-gap: var(--space-ms); justify-items: start; align-content: start; width: calc(100% + 2 * var(--space-md)); margin: calc(-1 * var(--space-sm)) calc(-1 * var(--space-md)); padding: var(--space-sm) var(--space-md); border: 0; border-radius: 0; background: none; color: var(--ink); font: var(--type-body); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.recipes .preset:focus-visible { outline: 1.5px solid currentColor; outline-offset: -1.5px; }
+.recipes .icon { grid-row: span 2; width: var(--space-lg); height: var(--space-lg); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--ink-3); transition: color var(--dur-micro); }
+.recipes .name { position: relative; display: inline-flex; align-items: center; margin-top: 0; font: var(--type-label); letter-spacing: var(--track-head); transition: color var(--dur-micro); }
+/* the lamp takes no room of the name's, so a press never breaks a name that stood on one line onto two: it stands past
+ * the name's end, on its middle, in the room between two presets */
+.recipes .preset[aria-pressed="true"] .name::after { content: ''; position: absolute; left: calc(100% + var(--space-sm)); top: 50%; translate: 0 -50%; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--hot); }
+.recipes .line { margin-top: var(--space-xs); font: var(--type-small); color: var(--ink-3); text-wrap: balance; }
+.recipes .preset:is(:hover, :focus-visible) :is(.icon, .name) { color: var(--hot); }
+@media (max-width: 1100px) {
+  .recipes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .recipes { grid-template-columns: minmax(0, 1fr); }
+}

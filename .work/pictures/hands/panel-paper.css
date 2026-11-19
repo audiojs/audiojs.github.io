@@ -1,0 +1,35 @@
+/* panel.css as it stood 16 Nov 21:37, beside panel-paper.js: the paper hand */
+/* Pictures, "panel" (home/pictures/panel.js, its system at its head): each tool a tile of squared paper, its ground
+ * a step lighter than the page's dark (--paper), its corners the small radius, no shadow, no frame; its lines the
+ * playground's paper (audio's --color-screen-grid, white at .122 over its ground), a hairline, 1 px at any size, at
+ * every cell. On it white and two greys, stepped down to the paper; the cyan once at most, on what is set or found;
+ * red on the recorder's head alone. A shape's tone is its class (none: the white); .fn a line that is read (1.4
+ * units), .ln a line that is the subject (2.2), .hr a hairline in the tone it is drawn in (a wave's axis); .cut the
+ * paper's lines over what is filled, in its ground. Every rule under the block that names the set (data-pics).
+ * Nothing moves yet; what could has its own class: .flow (the sound into the converter), .drop (the sound drawn out
+ * of the film), .swap (the sound the video takes), .notes (the notes found or played), .level (the meter), .scan (the
+ * cut found), .found (the key found), .beat (a beat), .needle (the pitch heard), .cells (the spectrogram), .sweep
+ * (the response), .echo (the click heard back), .words, .hiss, .wobble, .step (the notes moved), .close (the phrases
+ * closed up), .taken (the voice taken out), .lane (the stems), .drag (the syllable lifted), .pen (the recorder's
+ * head) */
+[data-pics="panel"] .pic {
+  --paper: color-mix(in oklch, var(--on-dark) 12%, var(--dark));
+  --tone: var(--on-dark);
+  --g1: color-mix(in oklch, var(--on-dark) 58%, var(--paper));
+  --g2: color-mix(in oklch, var(--on-dark) 30%, var(--paper));
+  --rule: rgb(255 255 255 / .122);
+  border-radius: var(--radius-sm); background: var(--paper);
+}
+/* (a phone's tile: its lines a little fainter, so the paper, as many lines in less room, does not grey the figure) */
+@media (max-width: 720px) { [data-pics="panel"] .pic { --rule: rgb(255 255 255 / .085); } }
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g1 { --tone: var(--g1); }
+[data-pics="panel"] .pic .g2 { --tone: var(--g2); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic :is(.fn, .ln, .hr, .gd) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic .fn { stroke-width: 1.4; }
+[data-pics="panel"] .pic .ln { stroke-width: 2.2; }
+[data-pics="panel"] .pic :is(.hr, .gd) { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+[data-pics="panel"] .pic .gd { stroke: var(--rule); }
+[data-pics="panel"] .pic .gd.cut { stroke: var(--paper); }

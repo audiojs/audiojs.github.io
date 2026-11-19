@@ -1,0 +1,31 @@
+/* Pictures, "panel" (hands/panel.js): each tool an instrument's face, after the owner's two references of 16 Nov.
+ * The panel's face the dark, its corners the small radius the references' panels have; set in it a screen (.sc), the
+ * design system's low screen, a shade darker, ruled as squared paper, its lines a hairline a little lighter than the
+ * face (1 px at any size); on the paper flat shapes in the ink and three greys stepped down from
+ * it to the dark, the cyan once at most, on what is switched on or set, red on the recorder's key alone. A shape's
+ * tone is its class (none: the ink); a line (.ln) takes its width in units from its picture.
+ * Nothing moves yet; what could has its own class: .flow (the sound into the converter), .drop (the sound drawn out of
+ * the film), .swap (the track the video takes), .key (the key played), .notes (the notes found), .level (the meter),
+ * .scan (the cut found), .found (the key's wheel), .needle, .cells (the spectrogram), .sweep (the response),
+ * .echo (the click heard back), .words, .hiss, .wobble, .step (the semitone set), .close (the phrases closed up),
+ * .fader (the voice's), .lane (the stems), .drag (the syllable pulled), .beat, .head, .dial */
+[data-pics="panel"] .pic {
+  --tone: var(--on-dark);
+  --g1: color-mix(in oklch, var(--on-dark) 66%, var(--dark));
+  --g2: color-mix(in oklch, var(--on-dark) 40%, var(--dark));
+  --g3: color-mix(in oklch, var(--on-dark) 20%, var(--dark));
+  --rule: color-mix(in oklch, var(--on-dark) 14%, var(--dark));
+  border-radius: var(--radius-sm); background: var(--dark);
+}
+/* (a phone's tile: the paper a little fainter, so its lines, as many in less room, do not grey the panel) */
+@media (max-width: 720px) { [data-pics="panel"] .pic { --rule: color-mix(in oklch, var(--on-dark) 9%, var(--dark)); } }
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g1 { --tone: var(--g1); }
+[data-pics="panel"] .pic .g2 { --tone: var(--g2); }
+[data-pics="panel"] .pic .g3 { --tone: var(--g3); }
+[data-pics="panel"] .pic .dk { --tone: var(--dark); }
+[data-pics="panel"] .pic .sc { --tone: var(--color-screen-low, oklch(15.5% 0 0)); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic .ln { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic .gd { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }

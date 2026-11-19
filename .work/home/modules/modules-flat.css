@@ -1,0 +1,21 @@
+/* The modules without categories (home/variants.js, ?modules=flat): the umbrellas and the libraries are the units, a
+ * row each as in the written form, one list down each column, in the same order; no category's row (home/index.js
+ * keeps every fold open in this form), the rule between two modules running on where one category gave way to the
+ * next, none over the first in sight of a column. Over the columns the categories as filters, not containers (.tags):
+ * lowercase words in the label's style, how many packages small after each, the one chosen in the sheet's ink, the
+ * others quieter, on one line (scrolled sideways where it is longer); a press keeps that category's modules alone,
+ * the search narrowing with it (home/index.js). The row is three cells, its words on its middle, covering the dots
+ * under it as a row scrolled over them does */
+#modules[data-variant="flat"] .fold > summary { display: none; }
+#modules[data-variant="flat"] .category::before { display: none; }
+#modules[data-variant="flat"] .fold > .list { padding-bottom: 0; }
+#modules[data-variant="flat"] .half > .category:not([hidden]) ~ .category li[data-module]::before { display: block; }
+#modules[data-variant="flat"] .tags { display: flex; gap: var(--space-lg); align-items: center; height: calc(3 * var(--dot)); overflow-x: auto; scrollbar-width: none; background: var(--leaf); }
+#modules[data-variant="flat"] .tags::-webkit-scrollbar { display: none; }
+#modules[data-variant="flat"] .tags button { display: inline-flex; flex: none; align-items: baseline; gap: var(--space-xs); margin: 0; padding: 0; border: 0; background: none; color: var(--on-leaf-3); font: var(--type-label); letter-spacing: var(--track-head); text-transform: lowercase; white-space: nowrap; cursor: pointer; transition: color var(--dur-micro); }
+#modules[data-variant="flat"] .tags button small { font: var(--type-tiny); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+#modules[data-variant="flat"] .tags button:is(:hover, [aria-pressed="true"]) { color: var(--on-leaf); }
+#modules[data-variant="flat"] .tags button:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: 3px; }
+@media (max-width: 900px) {
+  #modules[data-variant="flat"] .half:has(> .category:not([hidden])) + .half li[data-module]::before { display: block; }
+}

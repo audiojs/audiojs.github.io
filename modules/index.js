@@ -1,8 +1,17 @@
 // The modules' pages. On the catalog: a tag in the rail shows the packages it holds; a search, the packages whose name,
 // description, keywords or tags hold every word typed; a unit with none left hidden, a fold opened where it
 // holds one; both ride in the address (?tag=, ?q=), so a list can be shared and back returns to it; / reaches the box.
-// On a dossier: its install command copies on a press, and its place in the rail is in sight.
+// On a dossier: its install command copies on a press, and its place in the rail is in sight; its Listen's still,
+// pressed, asks for the editor (embed.js), which nothing asks for before: the element, in the page from the first,
+// loads its frame as it is defined, in sight; the keys stay in its place. The editor not to be had, its script shows.
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+
+for (const still of $$('.listen .still')) still.onclick = () => {
+  const player = still.parentElement
+  import('/audio/playground/embed.js').catch(() => { player.dataset.failed = '' })
+  still.remove()
+  player.focus({ preventScroll: true })
+}
 
 document.addEventListener('click', async e => {
   const copy = e.target.closest('.copy')

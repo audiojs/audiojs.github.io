@@ -1,0 +1,136 @@
+/* The tools' pictures' workshop: a working table on the site's light sheet. A row a tool, under its shelf: its name
+ * at the left, its drawings beside it, oldest first, a wall of them in columns filled down. A cell is a
+ * drawing (in a shadow root of its own, with its time's stylesheet) over what it is: its hand, when it stood, its id */
+html { background: var(--leaf); }
+body { --w: 288px; margin: 0; color: var(--on-leaf); background: var(--leaf); font: var(--type-body); }
+body[data-size="165"] { --w: 165px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--leaf-hot); outline-offset: 2px; }
+
+.top, main, .sources { box-sizing: border-box; margin-inline: auto; padding-inline: var(--frame); }
+.top { padding-block: var(--space-2xl) var(--space-lg); }
+.top h1 { margin: 0 0 var(--space-sm); font: var(--type-block); letter-spacing: var(--track-head); }
+.top p { max-width: 72ch; margin: 0; color: var(--on-leaf-2); }
+.top .warn { margin-top: var(--space-sm); color: var(--warn); font-weight: 600; }
+
+/* the bar: the size, the hands shown, the picks; kept at the window's top where there is room for it */
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); box-sizing: border-box; padding: var(--space-sm) var(--frame); background: var(--leaf); border-block: 1px solid var(--leaf-rule); font: var(--type-small); }
+.bar .group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+.bar .name { margin-right: var(--space-xs); color: var(--on-leaf-3); }
+.bar button { padding: var(--space-xs) var(--space-sm); border: 1px solid var(--leaf-rule); border-radius: var(--radius-sm); background: none; font-weight: 600; cursor: pointer; }
+.bar button[aria-pressed="false"] { color: var(--on-leaf-3); font-weight: 400; }
+.bar button[aria-pressed="true"] { border-color: var(--on-leaf); }
+.bar button:hover { border-color: var(--on-leaf); }
+.bar .picks { margin-left: auto; }
+.bar .count { margin-right: var(--space-xs); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar .said { color: var(--on-leaf-3); }
+
+/* a shelf, its tools */
+main { padding-bottom: var(--space-2xl); }
+main h2 { margin: var(--space-2xl) 0 0; font: var(--type-group); }
+.loading { color: var(--on-leaf-3); }
+.tool { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--leaf-rule); margin-top: var(--space-md); }
+main h2 + .tool { margin-top: var(--space-ms); }
+.tool > header h3 { margin: 0; font: var(--type-label); }
+.tool > header code { display: block; margin-top: var(--space-xs); font: var(--type-code); color: var(--on-leaf-3); }
+.tool > header p { margin: var(--space-sm) 0 0; font: var(--type-small); color: var(--on-leaf-3); }
+.tool > header p b { color: var(--on-leaf); font-weight: 600; }
+
+/* the drawings: a wall, columns a drawing wide filled down, oldest first, each drawing whole in its column (nothing
+ * scrolled sideways); room about them for the panels' cast */
+.strip { columns: var(--w); column-gap: var(--space-xl); margin: calc(-1 * var(--space-sm)); padding: var(--space-sm) var(--space-sm) 0; }
+.cell { display: grid; gap: var(--space-ms); width: var(--w); margin: 0 0 var(--space-2xl); padding: 0; break-inside: avoid; border: 0; background: none; text-align: left; cursor: pointer; border-radius: var(--radius-sm); }
+.cell[hidden] { display: none; }
+.cell:focus-visible { outline-offset: var(--space-xs); }
+.cell .art { display: block; }
+.cell .cap { display: grid; gap: 2px; font: var(--type-small); color: var(--on-leaf-2); }
+.cell .cap b { color: var(--on-leaf); font-weight: 600; }
+.cell .cap code { font: var(--type-code); font-size: var(--text-xs); color: var(--on-leaf-3); }
+.cell .cap .tag { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 600; color: var(--leaf-hot); }
+.cell .cap .tag::before { content: ''; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--leaf-hot); }
+.cell:not([aria-pressed="true"]) .cap .tag { display: none; }
+/* the one picked: a ring in the cyan about it, and the word */
+.cell[aria-pressed="true"] { outline: 2px solid var(--leaf-hot); outline-offset: var(--space-xs); }
+.cell:hover .cap b { color: var(--leaf-hot); }
+
+/* the view: the rows or the sheet; what belongs to the other is out of sight */
+body:not([data-view="sheet"]) .on-sheet, body[data-view="sheet"] .on-rows { display: none; }
+
+/* The sheet: one hand laid out as the tools could stand on the home, on the home's sheet (the dots, the column of
+ * 1312 px at most, its gap). A track is half a column of the home's four; a picture takes as many as its size says
+ * (s one, m two, l three, xl four) and is drawn at the hand's one scale: --u px a unit, the largest that lets each
+ * size's widest (60, 142, 222, 300 units) fit its tracks. Packed densely on rows of 4 px; the tool's name small over
+ * its top left, as the posters tag theirs. Six tracks narrower, four on a phone */
+.sheet { container: sheet / inline-size; --gap: clamp(var(--space-lg), 3.6vw, var(--space-2xl)); box-sizing: border-box; max-width: var(--page); margin-inline: auto; padding: var(--space-2xl) var(--frame) var(--space-3xl); background: var(--dots), var(--leaf); }
+.sheet .bag {
+  --tracks: 8; --t: calc((100cqw - (var(--tracks) - 1) * var(--gap)) / var(--tracks));
+  --u: min(var(--t) / 60, (2 * var(--t) + var(--gap)) / 142, (3 * var(--t) + 2 * var(--gap)) / 222, (4 * var(--t) + 3 * var(--gap)) / 300);
+  container-type: inline-size; display: grid; grid-template-columns: repeat(var(--tracks), minmax(0, 1fr)); grid-auto-rows: var(--space-xs); grid-auto-flow: row dense; column-gap: var(--gap);
+}
+@container sheet (max-width: 999px) { .sheet .bag { --tracks: 6; } }
+@container sheet (max-width: 559px) { .sheet .bag { --tracks: 4; } }
+.sheet .piece { align-self: start; min-width: 0; margin: 0; padding-bottom: var(--space-xl); }
+.sheet .s { grid-column: span 1; }
+.sheet .m { grid-column: span 2; }
+.sheet .l { grid-column: span 3; }
+.sheet .xl { grid-column: span 4; }
+.sheet figcaption { margin-bottom: var(--space-sm); font: var(--type-tiny); color: var(--on-leaf); }
+.sheet .art { display: block; width: calc(var(--vw) * var(--u)); max-width: 100%; }
+.sheet .fill .art { width: 100%; }
+
+/* The sheet of a hand drawn as tiles of one squared paper (its lattice in its module: a cell, a track so many cells
+ * across and down, a gap so many cells): on the page's dark the window's width, its column the home's, its tracks the
+ * home's (eight, six narrower, four on a phone), each as many cells wide as the lattice says, so every tile's paper
+ * and the gaps between lie on one lattice (--p: a cell, in px). A tile spans its tracks both ways, packed densely in
+ * the order given; the tool's name inside it, at its foot, in the page's words */
+.sheet.dark { max-width: none; padding-inline: max(var(--frame), (100% - var(--page)) / 2 + var(--frame)); background: var(--dark); }
+.sheet .bag.lattice {
+  --cells: calc(var(--tracks) * var(--tw) + (var(--tracks) - 1) * var(--tg)); --p: calc(100cqw / var(--cells));
+  column-gap: calc(var(--tg) * var(--p)); row-gap: calc(var(--tg) * var(--p)); grid-auto-rows: calc(var(--th) * var(--p));
+}
+.sheet .tile { position: relative; min-width: 0; margin: 0; grid-column: span var(--sx); grid-row: span var(--sy); }
+.sheet .tile .art { display: block; width: 100%; }
+.sheet .tile figcaption { position: absolute; inset: auto calc(2 * var(--p)) calc(2 * var(--p)); margin: 0; font: var(--type-tiny); color: var(--on-dark-2); pointer-events: none; }
+/* (a hand that keeps room for the name under a tile, as the home lays it: a sheet each shelf, its name at the left on
+ * the page's first of four columns, its sheet in the other three, six tracks, eight where it holds 1200 px, four on a
+ * phone; the name under the tile in the label's style, its --tn cells) */
+.sheet .shelved .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); padding-block: var(--space-xl); border-top: 1px solid var(--dark-rule); }
+.sheet .shelved .shelf:first-child { border-top: 0; padding-top: 0; }
+.sheet .shelved h3 { margin: 0; font: var(--type-group); letter-spacing: var(--track-head); color: var(--on-dark); }
+.sheet .shelved .tray { grid-column: 2 / -1; container-type: inline-size; min-width: 0; }
+.sheet .bag.lattice.named { --tracks: 6; }
+@container (min-width: 1200px) { .sheet .bag.lattice.named { --tracks: 8; } }
+@container (max-width: 599px) { .sheet .bag.lattice.named { --tracks: 4; } }
+.sheet .named .tile { padding-bottom: 0; }
+.sheet .named .tile figcaption { position: static; margin-top: var(--space-sm); font: var(--type-label); letter-spacing: var(--track-head); color: var(--on-dark); }
+@container (max-width: 899px) { .sheet .named .tile figcaption { margin-top: var(--space-xs); font: var(--type-ui); } }
+@container (max-width: 599px) { .sheet .named .tile figcaption { font: var(--type-tiny); } }
+@media (max-width: 720px) { .sheet .shelved .shelf { display: block; } .sheet .shelved h3 { margin-bottom: var(--space-md); } }
+/* (on a phone a long name takes two lines: a cell from the foot, so both stay clear of the drawing) */
+@container sheet (max-width: 559px) { .sheet .tile figcaption { bottom: var(--p); } }
+
+.sources { padding-block: var(--space-xl) var(--space-3xl); border-top: 1px solid var(--leaf-rule); font: var(--type-small); color: var(--on-leaf-2); }
+.sources h2 { margin: 0 0 var(--space-md); font: var(--type-label); color: var(--on-leaf); }
+.sources dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-xs) var(--space-lg); margin: 0 0 var(--space-lg); }
+.sources dt { font: var(--type-code); color: var(--on-leaf); }
+.sources dd { margin: 0; }
+.sources p { max-width: 80ch; margin: 0; }
+
+@media (max-width: 720px) {
+  .bar { position: static; }
+  .tool { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+  .bar .picks { margin-left: 0; }
+  .sources dl { grid-template-columns: minmax(0, 1fr); }
+  .sources dd { margin-bottom: var(--space-sm); }
+}
+
+/* (a hand of devices, one size, as the home lays them on its sheet: a shelf a row, its name in the first of four
+ * columns, its tools in the other three, as many across as hold 216 px each, a step of the scale between, each name
+ * under its device) */
+.sheet .shelved.devices .shelf { border-top-color: var(--leaf-rule); }
+.sheet .shelved.devices h3 { color: var(--on-leaf); }
+.sheet .bag.devices { display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: var(--space-xl) var(--space-lg); grid-auto-rows: auto; }
+.sheet .device { margin: 0; min-width: 0; }
+.sheet .device .art { display: block; width: 100%; }
+.sheet .device figcaption { margin-top: var(--space-ms); font: var(--type-ui); letter-spacing: var(--track-head); color: var(--on-leaf); }
+@media (max-width: 720px) { .sheet .bag.devices { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sheet .device figcaption { font: var(--type-ui); } }

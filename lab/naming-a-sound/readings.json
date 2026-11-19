@@ -1,0 +1,4004 @@
+{
+ "made": "2026-11-13",
+ "by": "node lab/naming-a-sound/readings.mjs",
+ "machine": {
+  "cpu": "Apple M4 Max",
+  "cores": 14,
+  "os": "darwin 25.5.0",
+  "node": "v25.9.0",
+  "load": [
+   4.01,
+   5.64,
+   7.06
+  ],
+  "loadAfter": [
+   4.52,
+   5.65,
+   7.03
+  ],
+  "model": "Mac16,5"
+ },
+ "packages": {
+  "@audio/neural-denoise": "0.7.0",
+  "@audio/neural-tag": "0.1.0",
+  "onnxruntime-node": "1.30.0"
+ },
+ "model": {
+  "file": "yamnet.fp16.onnx",
+  "sha256": "0a1f3b050ebfdfa651e78fb12714c3c1fe750ceebd58529818a1ddddec515688"
+ },
+ "sounds": [
+  {
+   "key": "blackbird",
+   "name": "A blackbird",
+   "use": "site",
+   "credit": "Diana Tudor, xeno-canto XC1059970, CC BY 4.0, an excerpt",
+   "sha256": "7f3b58edfbbdda736e049e7b108c2b2cf4c92b0ad017c66e2af302b16edc9313",
+   "seconds": 18.8,
+   "rate": 44100,
+   "peak": -4,
+   "rms": -24,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     9.4
+    ],
+    [
+     9.4,
+     18.8
+    ]
+   ],
+   "kind": "birdsong",
+   "word": {
+    "by": "second",
+    "class": "Bird vocalization, bird call, bird song",
+    "score": 0.726
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      9.4
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      9.4
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Animal",
+     "score": 0.801,
+     "named": "animal"
+    },
+    {
+     "name": "Wild animals",
+     "score": 0.799,
+     "named": null
+    },
+    {
+     "name": "Bird",
+     "score": 0.799,
+     "named": "birds"
+    },
+    {
+     "name": "Bird vocalization, bird call, bird song",
+     "score": 0.726,
+     "named": "birdsong"
+    },
+    {
+     "name": "Chirp, tweet",
+     "score": 0.638,
+     "named": "birdsong"
+    },
+    {
+     "name": "Environmental noise",
+     "score": 0.154,
+     "named": null
+    },
+    {
+     "name": "Noise",
+     "score": 0.085,
+     "named": "noise"
+    },
+    {
+     "name": "Outside, rural or natural",
+     "score": 0.057,
+     "named": null
+    },
+    {
+     "name": "Domestic animals, pets",
+     "score": 0.024,
+     "named": null
+    },
+    {
+     "name": "Owl",
+     "score": 0.011,
+     "named": "owl"
+    },
+    {
+     "name": "Insect",
+     "score": 0.009,
+     "named": "insects"
+    },
+    {
+     "name": "Squawk",
+     "score": 0.008,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 265,
+    "tag": 93,
+    "word": 358
+   }
+  },
+  {
+   "key": "tone",
+   "name": "A 440 Hz tone",
+   "use": "made here",
+   "credit": "synthesized in sounds.js",
+   "seconds": 2,
+   "rate": 44100,
+   "peak": -10.5,
+   "rms": -13.5,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     2
+    ]
+   ],
+   "kind": "telephone",
+   "word": {
+    "by": "second",
+    "class": "Telephone",
+    "score": 0.994
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      2
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Telephone",
+     "score": 0.994,
+     "named": "telephone"
+    },
+    {
+     "name": "Dial tone",
+     "score": 0.972,
+     "named": "dial tone"
+    },
+    {
+     "name": "Alarm",
+     "score": 0.97,
+     "named": "alarm"
+    },
+    {
+     "name": "Busy signal",
+     "score": 0.963,
+     "named": "busy signal"
+    },
+    {
+     "name": "Sidetone",
+     "score": 0.032,
+     "named": null
+    },
+    {
+     "name": "Sine wave",
+     "score": 0.01,
+     "named": "sine tone"
+    },
+    {
+     "name": "Conversation",
+     "score": 0.006,
+     "named": null
+    },
+    {
+     "name": "Telephone dialing, DTMF",
+     "score": 0.005,
+     "named": null
+    },
+    {
+     "name": "Sound effect",
+     "score": 0.004,
+     "named": null
+    },
+    {
+     "name": "Noise",
+     "score": 0.002,
+     "named": "noise"
+    },
+    {
+     "name": "Speech",
+     "score": 0.002,
+     "named": "speech"
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.001,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 22,
+    "tag": 6,
+    "word": 28
+   }
+  },
+  {
+   "key": "noise",
+   "name": "White noise",
+   "use": "made here",
+   "credit": "synthesized in sounds.js",
+   "seconds": 3,
+   "rate": 44100,
+   "peak": -14,
+   "rms": -18.8,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     3
+    ]
+   ],
+   "kind": "waterfall",
+   "word": {
+    "by": "second",
+    "class": "Waterfall",
+    "score": 0.579
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      3
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Waterfall",
+     "score": 0.579,
+     "named": "waterfall"
+    },
+    {
+     "name": "Water",
+     "score": 0.334,
+     "named": "water"
+    },
+    {
+     "name": "White noise",
+     "score": 0.26,
+     "named": "white noise"
+    },
+    {
+     "name": "Noise",
+     "score": 0.168,
+     "named": "noise"
+    },
+    {
+     "name": "Static",
+     "score": 0.149,
+     "named": "static"
+    },
+    {
+     "name": "Pink noise",
+     "score": 0.119,
+     "named": "pink noise"
+    },
+    {
+     "name": "Spray",
+     "score": 0.104,
+     "named": null
+    },
+    {
+     "name": "Rain",
+     "score": 0.096,
+     "named": "rain"
+    },
+    {
+     "name": "Stream",
+     "score": 0.085,
+     "named": "stream"
+    },
+    {
+     "name": "Liquid",
+     "score": 0.075,
+     "named": null
+    },
+    {
+     "name": "Rain on surface",
+     "score": 0.073,
+     "named": "rain"
+    },
+    {
+     "name": "Gurgling",
+     "score": 0.063,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 35,
+    "tag": 7,
+    "word": 43
+   }
+  },
+  {
+   "key": "silence",
+   "name": "Silence",
+   "use": "made here",
+   "credit": "synthesized in sounds.js",
+   "seconds": 2,
+   "rate": 44100,
+   "peak": null,
+   "rms": null,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     2
+    ]
+   ],
+   "kind": "silence",
+   "word": {
+    "by": "level"
+   },
+   "segments": [],
+   "tags": [
+    {
+     "name": "Silence",
+     "score": 1,
+     "named": null
+    },
+    {
+     "name": "Speech",
+     "score": 0,
+     "named": "speech"
+    },
+    {
+     "name": "Child speech, kid speaking",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Conversation",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Narration, monologue",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Babbling",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Speech synthesizer",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Shout",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Bellow",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Whoop",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Yell",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Children shouting",
+     "score": 0,
+     "named": null
+    }
+   ],
+   "ms": {
+    "word": 1
+   }
+  },
+  {
+   "key": "band",
+   "name": "A band (plucked chords)",
+   "use": "made here",
+   "credit": "synthesized in sounds.js",
+   "seconds": 5,
+   "rate": 44100,
+   "peak": -10.2,
+   "rms": -25.6,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     5
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      5
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.878,
+     "named": "music"
+    },
+    {
+     "name": "Electric piano",
+     "score": 0.127,
+     "named": "electric piano"
+    },
+    {
+     "name": "Keyboard (musical)",
+     "score": 0.108,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.094,
+     "named": null
+    },
+    {
+     "name": "Piano",
+     "score": 0.08,
+     "named": "piano"
+    },
+    {
+     "name": "Synthesizer",
+     "score": 0.067,
+     "named": "synthesizer"
+    },
+    {
+     "name": "Sampler",
+     "score": 0.013,
+     "named": null
+    },
+    {
+     "name": "Sound effect",
+     "score": 0.01,
+     "named": null
+    },
+    {
+     "name": "House music",
+     "score": 0.008,
+     "named": null
+    },
+    {
+     "name": "Percussion",
+     "score": 0.007,
+     "named": null
+    },
+    {
+     "name": "Electronic music",
+     "score": 0.007,
+     "named": null
+    },
+    {
+     "name": "Soundtrack music",
+     "score": 0.006,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 63,
+    "word": 63
+   }
+  },
+  {
+   "key": "vowels",
+   "name": "A synthetic voice, no words",
+   "use": "made here",
+   "credit": "synthesized in sounds.js",
+   "seconds": 2.2,
+   "rate": 44100,
+   "peak": -3.5,
+   "rms": -14.6,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     2.2
+    ]
+   ],
+   "kind": "speech",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 1,
+    "music": 0,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "speech",
+      0,
+      2.2
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Speech",
+     "score": 0.201,
+     "named": "speech"
+    },
+    {
+     "name": "Mantra",
+     "score": 0.149,
+     "named": null
+    },
+    {
+     "name": "Chant",
+     "score": 0.136,
+     "named": null
+    },
+    {
+     "name": "Effects unit",
+     "score": 0.054,
+     "named": null
+    },
+    {
+     "name": "Synthesizer",
+     "score": 0.033,
+     "named": "synthesizer"
+    },
+    {
+     "name": "Distortion",
+     "score": 0.031,
+     "named": null
+    },
+    {
+     "name": "Music",
+     "score": 0.028,
+     "named": "music"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.027,
+     "named": null
+    },
+    {
+     "name": "Noise",
+     "score": 0.024,
+     "named": "noise"
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.024,
+     "named": null
+    },
+    {
+     "name": "Keyboard (musical)",
+     "score": 0.023,
+     "named": null
+    },
+    {
+     "name": "Plucked string instrument",
+     "score": 0.02,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 24,
+    "word": 24
+   }
+  },
+  {
+   "key": "chime",
+   "name": "Chime",
+   "use": "made here",
+   "credit": "synthesized in sounds.js",
+   "seconds": 2.6,
+   "rate": 44100,
+   "peak": -2.1,
+   "rms": -13.8,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     2.6
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0.615,
+    "noise": 0.385
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      1.6
+     ],
+     [
+      "noise",
+      1.6,
+      2.6
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.389,
+     "named": "music"
+    },
+    {
+     "name": "Doorbell",
+     "score": 0.219,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.203,
+     "named": null
+    },
+    {
+     "name": "Ding-dong",
+     "score": 0.145,
+     "named": null
+    },
+    {
+     "name": "Singing bowl",
+     "score": 0.123,
+     "named": "singing bowl"
+    },
+    {
+     "name": "Bell",
+     "score": 0.121,
+     "named": "bell"
+    },
+    {
+     "name": "Ding",
+     "score": 0.096,
+     "named": null
+    },
+    {
+     "name": "Gong",
+     "score": 0.035,
+     "named": "gong"
+    },
+    {
+     "name": "Percussion",
+     "score": 0.029,
+     "named": null
+    },
+    {
+     "name": "Chime",
+     "score": 0.021,
+     "named": null
+    },
+    {
+     "name": "Clang",
+     "score": 0.021,
+     "named": null
+    },
+    {
+     "name": "Tubular bells",
+     "score": 0.018,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 29,
+    "word": 30
+   }
+  },
+  {
+   "key": "drums",
+   "name": "Drums",
+   "use": "made here",
+   "credit": "synthesized in sounds.js",
+   "seconds": 2,
+   "rate": 44100,
+   "peak": -0.2,
+   "rms": -12.2,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     2
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      2
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.999,
+     "named": "music"
+    },
+    {
+     "name": "Drum machine",
+     "score": 0.916,
+     "named": "drum machine"
+    },
+    {
+     "name": "Drum kit",
+     "score": 0.88,
+     "named": "drums"
+    },
+    {
+     "name": "Percussion",
+     "score": 0.855,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.667,
+     "named": null
+    },
+    {
+     "name": "Drum",
+     "score": 0.185,
+     "named": "drums"
+    },
+    {
+     "name": "Bass drum",
+     "score": 0.05,
+     "named": null
+    },
+    {
+     "name": "Synthesizer",
+     "score": 0.029,
+     "named": "synthesizer"
+    },
+    {
+     "name": "Sampler",
+     "score": 0.025,
+     "named": null
+    },
+    {
+     "name": "Keyboard (musical)",
+     "score": 0.017,
+     "named": null
+    },
+    {
+     "name": "Snare drum",
+     "score": 0.009,
+     "named": null
+    },
+    {
+     "name": "Rimshot",
+     "score": 0.006,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 22,
+    "word": 22
+   }
+  },
+  {
+   "key": "speech",
+   "name": "Speech (a NASA podcast)",
+   "use": "site",
+   "credit": "NASA, Houston We Have a Podcast 434, public domain",
+   "sha256": "447517577efab2f899343b33c66dc7fc0087ef56b324db38243b146a70041870",
+   "seconds": 120.03,
+   "rate": 44100,
+   "peak": -2,
+   "rms": -16.3,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     22.01,
+     32.01
+    ],
+    [
+     44.01,
+     54.01
+    ],
+    [
+     66.02,
+     76.02
+    ],
+    [
+     88.03,
+     98.03
+    ],
+    [
+     110.03,
+     120.03
+    ]
+   ],
+   "kind": "speech",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0.833,
+    "music": 0.167,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "speech",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "speech",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "speech",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "speech",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "speech",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Speech",
+     "score": 0.846,
+     "named": "speech"
+    },
+    {
+     "name": "Music",
+     "score": 0.153,
+     "named": "music"
+    },
+    {
+     "name": "Narration, monologue",
+     "score": 0.018,
+     "named": null
+    },
+    {
+     "name": "Video game music",
+     "score": 0.009,
+     "named": null
+    },
+    {
+     "name": "Speech synthesizer",
+     "score": 0.008,
+     "named": null
+    },
+    {
+     "name": "Conversation",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Soundtrack music",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Electronic music",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Synthesizer",
+     "score": 0.002,
+     "named": "synthesizer"
+    },
+    {
+     "name": "Theme music",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Background music",
+     "score": 0.002,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 773,
+    "word": 773
+   }
+  },
+  {
+   "key": "fixture",
+   "name": "The playground's test sound",
+   "use": "measured, not published",
+   "credit": "audiojs/audio test/fixture.wav",
+   "sha256": "68c2b5fb0dd9b80f02b0b99cd0643b031c8bad8ed92fbdaf02b2625af3ad041d",
+   "seconds": 2,
+   "rate": 44100,
+   "peak": -10.5,
+   "rms": -14.4,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     2
+    ]
+   ],
+   "kind": "telephone",
+   "word": {
+    "by": "second",
+    "class": "Telephone",
+    "score": 0.984
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      2
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Telephone",
+     "score": 0.984,
+     "named": "telephone"
+    },
+    {
+     "name": "Busy signal",
+     "score": 0.979,
+     "named": "busy signal"
+    },
+    {
+     "name": "Alarm",
+     "score": 0.905,
+     "named": "alarm"
+    },
+    {
+     "name": "Dial tone",
+     "score": 0.886,
+     "named": "dial tone"
+    },
+    {
+     "name": "Sine wave",
+     "score": 0.039,
+     "named": "sine tone"
+    },
+    {
+     "name": "Sidetone",
+     "score": 0.029,
+     "named": null
+    },
+    {
+     "name": "Sound effect",
+     "score": 0.004,
+     "named": null
+    },
+    {
+     "name": "Conversation",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Noise",
+     "score": 0.003,
+     "named": "noise"
+    },
+    {
+     "name": "Telephone dialing, DTMF",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Speech",
+     "score": 0.002,
+     "named": "speech"
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.001,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 22,
+    "tag": 6,
+    "word": 28
+   }
+  },
+  {
+   "key": "violin",
+   "name": "A violin",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "40b0690bcceda001e59178e766ca6f1286eb740adcf365e85d488297489419af",
+   "seconds": 6.99,
+   "rate": 44100,
+   "peak": -8.3,
+   "rms": -21.5,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     6.99
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0.828,
+    "noise": 0.172
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      3.2
+     ],
+     [
+      "noise",
+      3.2,
+      4.4
+     ],
+     [
+      "music",
+      4.4,
+      6.99
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.882,
+     "named": "music"
+    },
+    {
+     "name": "Bowed string instrument",
+     "score": 0.685,
+     "named": null
+    },
+    {
+     "name": "Violin, fiddle",
+     "score": 0.684,
+     "named": "violin"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.575,
+     "named": null
+    },
+    {
+     "name": "Classical music",
+     "score": 0.015,
+     "named": null
+    },
+    {
+     "name": "Cello",
+     "score": 0.008,
+     "named": "cello"
+    },
+    {
+     "name": "Pizzicato",
+     "score": 0.007,
+     "named": null
+    },
+    {
+     "name": "Lullaby",
+     "score": 0.004,
+     "named": null
+    },
+    {
+     "name": "Wind instrument, woodwind instrument",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Chant",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "String section",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Inside, large room or hall",
+     "score": 0.002,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 89,
+    "word": 89
+   }
+  },
+  {
+   "key": "clarinet",
+   "name": "A clarinet",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "3fcb49148bb4c5c2b57e31585276a19b0c2d238649186d1e8b463bbd60b386aa",
+   "seconds": 6.63,
+   "rate": 44100,
+   "peak": -6,
+   "rms": -17.5,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     6.63
+    ]
+   ],
+   "kind": "clarinet",
+   "word": {
+    "by": "second",
+    "class": "Clarinet",
+    "score": 0.695
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      6.63
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.749,
+     "named": "music"
+    },
+    {
+     "name": "Wind instrument, woodwind instrument",
+     "score": 0.714,
+     "named": null
+    },
+    {
+     "name": "Clarinet",
+     "score": 0.695,
+     "named": "clarinet"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.465,
+     "named": null
+    },
+    {
+     "name": "Flute",
+     "score": 0.071,
+     "named": "flute"
+    },
+    {
+     "name": "Ding",
+     "score": 0.044,
+     "named": null
+    },
+    {
+     "name": "Clang",
+     "score": 0.033,
+     "named": null
+    },
+    {
+     "name": "Doorbell",
+     "score": 0.028,
+     "named": null
+    },
+    {
+     "name": "Alarm",
+     "score": 0.026,
+     "named": "alarm"
+    },
+    {
+     "name": "Siren",
+     "score": 0.017,
+     "named": "siren"
+    },
+    {
+     "name": "Classical music",
+     "score": 0.016,
+     "named": null
+    },
+    {
+     "name": "Cowbell",
+     "score": 0.016,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 83,
+    "tag": 15,
+    "word": 99
+   }
+  },
+  {
+   "key": "bassoon",
+   "name": "A bassoon",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "c271020c97851d44c89718d78ca0c730ba42d2a08774a9d64e2ec09541abb9a9",
+   "seconds": 6.35,
+   "rate": 44100,
+   "peak": -4.9,
+   "rms": -18.2,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     6.35
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      6.35
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.917,
+     "named": "music"
+    },
+    {
+     "name": "Brass instrument",
+     "score": 0.582,
+     "named": null
+    },
+    {
+     "name": "French horn",
+     "score": 0.42,
+     "named": "french horn"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.294,
+     "named": null
+    },
+    {
+     "name": "Trombone",
+     "score": 0.213,
+     "named": "trombone"
+    },
+    {
+     "name": "Wind instrument, woodwind instrument",
+     "score": 0.033,
+     "named": null
+    },
+    {
+     "name": "Trumpet",
+     "score": 0.022,
+     "named": "trumpet"
+    },
+    {
+     "name": "Saxophone",
+     "score": 0.017,
+     "named": "saxophone"
+    },
+    {
+     "name": "Didgeridoo",
+     "score": 0.014,
+     "named": "didgeridoo"
+    },
+    {
+     "name": "Classical music",
+     "score": 0.013,
+     "named": null
+    },
+    {
+     "name": "Inside, large room or hall",
+     "score": 0.008,
+     "named": null
+    },
+    {
+     "name": "Orchestra",
+     "score": 0.007,
+     "named": "orchestra"
+    }
+   ],
+   "ms": {
+    "segments": 79,
+    "word": 79
+   }
+  },
+  {
+   "key": "harp",
+   "name": "A harp",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "5fe962baaeb4a152f3c38e8ade9cee28b2717b0c27a757efa3d20f72dda4407a",
+   "seconds": 5.75,
+   "rate": 44100,
+   "peak": -4.9,
+   "rms": -19.6,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     5.75
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      5.75
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.949,
+     "named": "music"
+    },
+    {
+     "name": "Harp",
+     "score": 0.61,
+     "named": "harp"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.35,
+     "named": null
+    },
+    {
+     "name": "Pizzicato",
+     "score": 0.145,
+     "named": null
+    },
+    {
+     "name": "Violin, fiddle",
+     "score": 0.042,
+     "named": "violin"
+    },
+    {
+     "name": "Bowed string instrument",
+     "score": 0.035,
+     "named": null
+    },
+    {
+     "name": "Plucked string instrument",
+     "score": 0.024,
+     "named": null
+    },
+    {
+     "name": "Guitar",
+     "score": 0.016,
+     "named": "guitar"
+    },
+    {
+     "name": "Acoustic guitar",
+     "score": 0.013,
+     "named": "acoustic guitar"
+    },
+    {
+     "name": "Percussion",
+     "score": 0.008,
+     "named": null
+    },
+    {
+     "name": "Mallet percussion",
+     "score": 0.007,
+     "named": null
+    },
+    {
+     "name": "Singing bowl",
+     "score": 0.007,
+     "named": "singing bowl"
+    }
+   ],
+   "ms": {
+    "segments": 73,
+    "word": 73
+   }
+  },
+  {
+   "key": "glockenspiel",
+   "name": "A glockenspiel",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "42ccfb65f66871d2a3d2935e3476a4c557ed948646c42ceb872a17c24449a9a9",
+   "seconds": 8.43,
+   "rate": 44100,
+   "peak": -5.5,
+   "rms": -24.8,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     8.43
+    ]
+   ],
+   "kind": "",
+   "word": {
+    "by": "second"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      8.43
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.389,
+     "named": "music"
+    },
+    {
+     "name": "Mallet percussion",
+     "score": 0.36,
+     "named": null
+    },
+    {
+     "name": "Glockenspiel",
+     "score": 0.357,
+     "named": "glockenspiel"
+    },
+    {
+     "name": "Percussion",
+     "score": 0.303,
+     "named": null
+    },
+    {
+     "name": "Marimba, xylophone",
+     "score": 0.245,
+     "named": "marimba"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.186,
+     "named": null
+    },
+    {
+     "name": "Ding",
+     "score": 0.09,
+     "named": null
+    },
+    {
+     "name": "Sine wave",
+     "score": 0.056,
+     "named": "sine tone"
+    },
+    {
+     "name": "Jingle, tinkle",
+     "score": 0.02,
+     "named": null
+    },
+    {
+     "name": "Chime",
+     "score": 0.018,
+     "named": null
+    },
+    {
+     "name": "Beep, bleep",
+     "score": 0.018,
+     "named": "beep"
+    },
+    {
+     "name": "Glass",
+     "score": 0.014,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 107,
+    "tag": 19,
+    "word": 126
+   }
+  },
+  {
+   "key": "celesta",
+   "name": "A celesta",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "2a583687034b28939a4bcbcfa501d60f803b932922fa1e9bbb4d9c4883c08192",
+   "seconds": 6.92,
+   "rate": 44100,
+   "peak": -3.8,
+   "rms": -18.2,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     6.92
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      6.92
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.859,
+     "named": "music"
+    },
+    {
+     "name": "Mallet percussion",
+     "score": 0.408,
+     "named": null
+    },
+    {
+     "name": "Vibraphone",
+     "score": 0.358,
+     "named": "vibraphone"
+    },
+    {
+     "name": "Percussion",
+     "score": 0.338,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.308,
+     "named": null
+    },
+    {
+     "name": "Marimba, xylophone",
+     "score": 0.235,
+     "named": "marimba"
+    },
+    {
+     "name": "Glockenspiel",
+     "score": 0.086,
+     "named": "glockenspiel"
+    },
+    {
+     "name": "Electronic tuner",
+     "score": 0.026,
+     "named": null
+    },
+    {
+     "name": "Singing bowl",
+     "score": 0.025,
+     "named": "singing bowl"
+    },
+    {
+     "name": "Plucked string instrument",
+     "score": 0.023,
+     "named": null
+    },
+    {
+     "name": "Piano",
+     "score": 0.021,
+     "named": "piano"
+    },
+    {
+     "name": "Guitar",
+     "score": 0.021,
+     "named": "guitar"
+    }
+   ],
+   "ms": {
+    "segments": 87,
+    "word": 87
+   }
+  },
+  {
+   "key": "accordion",
+   "name": "An accordion",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "6edcc5d70495392399ea7c2b996142b15c1e3dd9718b21f78f070b7d0e66acb6",
+   "seconds": 7.76,
+   "rate": 44100,
+   "peak": -13.1,
+   "rms": -26.9,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     7.76
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "second",
+    "class": "Music",
+    "score": 0.916
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      7.76
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.916,
+     "named": "music"
+    },
+    {
+     "name": "Accordion",
+     "score": 0.327,
+     "named": "accordion"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.175,
+     "named": null
+    },
+    {
+     "name": "Harmonica",
+     "score": 0.053,
+     "named": "harmonica"
+    },
+    {
+     "name": "Video game music",
+     "score": 0.052,
+     "named": null
+    },
+    {
+     "name": "Vehicle horn, car horn, honking",
+     "score": 0.036,
+     "named": null
+    },
+    {
+     "name": "Traditional music",
+     "score": 0.024,
+     "named": null
+    },
+    {
+     "name": "Wind instrument, woodwind instrument",
+     "score": 0.018,
+     "named": null
+    },
+    {
+     "name": "Soundtrack music",
+     "score": 0.016,
+     "named": null
+    },
+    {
+     "name": "Theme music",
+     "score": 0.013,
+     "named": null
+    },
+    {
+     "name": "Keyboard (musical)",
+     "score": 0.012,
+     "named": null
+    },
+    {
+     "name": "Background music",
+     "score": 0.012,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 99,
+    "tag": 18,
+    "word": 117
+   }
+  },
+  {
+   "key": "guitar_sarasate",
+   "name": "A guitar (Sarasate)",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "7d6c4ab12546bcdbbde6dcc3afe4a6d4f5e4a4ce7b06121573a751cceea6367f",
+   "seconds": 6.65,
+   "rate": 44100,
+   "peak": -13.9,
+   "rms": -27.7,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     6.65
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      6.65
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.992,
+     "named": "music"
+    },
+    {
+     "name": "Plucked string instrument",
+     "score": 0.242,
+     "named": null
+    },
+    {
+     "name": "Guitar",
+     "score": 0.234,
+     "named": "guitar"
+    },
+    {
+     "name": "Acoustic guitar",
+     "score": 0.231,
+     "named": "acoustic guitar"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.212,
+     "named": null
+    },
+    {
+     "name": "Strum",
+     "score": 0.09,
+     "named": null
+    },
+    {
+     "name": "Ukulele",
+     "score": 0.022,
+     "named": "ukulele"
+    },
+    {
+     "name": "Mandolin",
+     "score": 0.014,
+     "named": "mandolin"
+    },
+    {
+     "name": "Flamenco",
+     "score": 0.01,
+     "named": null
+    },
+    {
+     "name": "Music of Latin America",
+     "score": 0.007,
+     "named": null
+    },
+    {
+     "name": "Electric guitar",
+     "score": 0.003,
+     "named": "electric guitar"
+    },
+    {
+     "name": "Pizzicato",
+     "score": 0.002,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 85,
+    "word": 85
+   }
+  },
+  {
+   "key": "piano_schubert",
+   "name": "A piano (Schubert)",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "4f6b3f5fa8f327901b38bef90257c34b23c8e3a70e777823d6b2b7890426c095",
+   "seconds": 6.02,
+   "rate": 44100,
+   "peak": -7.9,
+   "rms": -23.7,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     6.02
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      6.02
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.986,
+     "named": "music"
+    },
+    {
+     "name": "Piano",
+     "score": 0.419,
+     "named": "piano"
+    },
+    {
+     "name": "Keyboard (musical)",
+     "score": 0.41,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.266,
+     "named": null
+    },
+    {
+     "name": "Electric piano",
+     "score": 0.188,
+     "named": "electric piano"
+    },
+    {
+     "name": "Guitar",
+     "score": 0.05,
+     "named": "guitar"
+    },
+    {
+     "name": "Plucked string instrument",
+     "score": 0.046,
+     "named": null
+    },
+    {
+     "name": "Acoustic guitar",
+     "score": 0.044,
+     "named": "acoustic guitar"
+    },
+    {
+     "name": "Harpsichord",
+     "score": 0.039,
+     "named": "harpsichord"
+    },
+    {
+     "name": "Strum",
+     "score": 0.025,
+     "named": null
+    },
+    {
+     "name": "Classical music",
+     "score": 0.008,
+     "named": null
+    },
+    {
+     "name": "Tender music",
+     "score": 0.004,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 76,
+    "word": 76
+   }
+  },
+  {
+   "key": "wind_ensemble_stravinsky",
+   "name": "A wind ensemble (Stravinsky)",
+   "use": "measured, not published",
+   "credit": "EBU SQAM (Tech 3253), as in the declipping survey of Záviška et al. 2021",
+   "sha256": "13810355ee3e45d9bedeebf6c0a63d91264a8510a80b5b9c8029f292a4d68b61",
+   "seconds": 5.66,
+   "rate": 44100,
+   "peak": -5.5,
+   "rms": -22.2,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     5.66
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      5.66
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.915,
+     "named": "music"
+    },
+    {
+     "name": "Orchestra",
+     "score": 0.326,
+     "named": "orchestra"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.131,
+     "named": null
+    },
+    {
+     "name": "Classical music",
+     "score": 0.069,
+     "named": null
+    },
+    {
+     "name": "Brass instrument",
+     "score": 0.056,
+     "named": null
+    },
+    {
+     "name": "Trombone",
+     "score": 0.035,
+     "named": "trombone"
+    },
+    {
+     "name": "Trumpet",
+     "score": 0.028,
+     "named": "trumpet"
+    },
+    {
+     "name": "Television",
+     "score": 0.025,
+     "named": null
+    },
+    {
+     "name": "Jazz",
+     "score": 0.019,
+     "named": null
+    },
+    {
+     "name": "Inside, large room or hall",
+     "score": 0.014,
+     "named": null
+    },
+    {
+     "name": "Steelpan",
+     "score": 0.007,
+     "named": "steelpan"
+    },
+    {
+     "name": "Bowed string instrument",
+     "score": 0.006,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 71,
+    "word": 71
+   }
+  },
+  {
+   "key": "trumpet",
+   "name": "A solo trumpet",
+   "use": "measured, not published",
+   "credit": "Mihai Sorohan, freesound 77711, CC BY 3.0",
+   "sha256": "beb954ae2c9c16919b5ca6973d6d5196cdcb196b46a3c2a201dd8861e7e324de",
+   "seconds": 5.33,
+   "rate": 44100,
+   "peak": -3.4,
+   "rms": -22.4,
+   "channels": 2,
+   "heard": [
+    [
+     0,
+     5.33
+    ]
+   ],
+   "kind": "trumpet",
+   "word": {
+    "by": "second",
+    "class": "Trumpet",
+    "score": 0.579
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      5.33
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.585,
+     "named": "music"
+    },
+    {
+     "name": "Trumpet",
+     "score": 0.579,
+     "named": "trumpet"
+    },
+    {
+     "name": "Brass instrument",
+     "score": 0.53,
+     "named": null
+    },
+    {
+     "name": "Silence",
+     "score": 0.364,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.311,
+     "named": null
+    },
+    {
+     "name": "Trombone",
+     "score": 0.009,
+     "named": "trombone"
+    },
+    {
+     "name": "Echo",
+     "score": 0.009,
+     "named": null
+    },
+    {
+     "name": "Vehicle horn, car horn, honking",
+     "score": 0.007,
+     "named": null
+    },
+    {
+     "name": "Wind instrument, woodwind instrument",
+     "score": 0.004,
+     "named": null
+    },
+    {
+     "name": "Jazz",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Classical music",
+     "score": 0.002,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 80,
+    "tag": 14,
+    "word": 94
+   }
+  },
+  {
+   "key": "brahms",
+   "name": "A string orchestra (Brahms)",
+   "use": "measured, not published",
+   "credit": "US Army Strings, Musopen, public domain",
+   "sha256": "8e93ff0182a93168b15346c497b164cb49d2a97bf1e987a1149ea579e914532e",
+   "seconds": 45.84,
+   "rate": 44100,
+   "peak": -2.3,
+   "rms": -22.8,
+   "channels": 2,
+   "heard": [
+    [
+     0,
+     9.17
+    ],
+    [
+     9.17,
+     18.34
+    ],
+    [
+     18.34,
+     27.51
+    ],
+    [
+     27.51,
+     36.68
+    ],
+    [
+     36.68,
+     45.84
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0.859,
+    "noise": 0.141
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      9.17
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      9.17
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      9.17
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      9.17
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      2.7
+     ],
+     [
+      "noise",
+      2.7,
+      9.17
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.84,
+     "named": "music"
+    },
+    {
+     "name": "Bowed string instrument",
+     "score": 0.108,
+     "named": null
+    },
+    {
+     "name": "Violin, fiddle",
+     "score": 0.086,
+     "named": "violin"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.085,
+     "named": null
+    },
+    {
+     "name": "Orchestra",
+     "score": 0.062,
+     "named": "orchestra"
+    },
+    {
+     "name": "Silence",
+     "score": 0.049,
+     "named": null
+    },
+    {
+     "name": "String section",
+     "score": 0.037,
+     "named": null
+    },
+    {
+     "name": "Stream",
+     "score": 0.03,
+     "named": "stream"
+    },
+    {
+     "name": "Water",
+     "score": 0.03,
+     "named": "water"
+    },
+    {
+     "name": "Classical music",
+     "score": 0.023,
+     "named": null
+    },
+    {
+     "name": "Cello",
+     "score": 0.021,
+     "named": "cello"
+    },
+    {
+     "name": "Accordion",
+     "score": 0.013,
+     "named": "accordion"
+    }
+   ],
+   "ms": {
+    "segments": 587,
+    "word": 588
+   }
+  },
+  {
+   "key": "nutcracker",
+   "name": "Celesta and strings (Tchaikovsky)",
+   "use": "measured, not published",
+   "credit": "Kevin MacLeod, CC BY 3.0",
+   "sha256": "f062221a56a227cdb7c067cf2e6ac0e250a50012f7693ca0c8e31f05f83e49b1",
+   "seconds": 119.88,
+   "rate": 44100,
+   "peak": -5.9,
+   "rms": -24,
+   "channels": 2,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     21.98,
+     31.98
+    ],
+    [
+     43.95,
+     53.95
+    ],
+    [
+     65.93,
+     75.93
+    ],
+    [
+     87.9,
+     97.9
+    ],
+    [
+     109.88,
+     119.88
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.876,
+     "named": "music"
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.128,
+     "named": null
+    },
+    {
+     "name": "Mallet percussion",
+     "score": 0.106,
+     "named": null
+    },
+    {
+     "name": "Percussion",
+     "score": 0.089,
+     "named": null
+    },
+    {
+     "name": "Vibraphone",
+     "score": 0.077,
+     "named": "vibraphone"
+    },
+    {
+     "name": "Marimba, xylophone",
+     "score": 0.069,
+     "named": "marimba"
+    },
+    {
+     "name": "Glockenspiel",
+     "score": 0.05,
+     "named": "glockenspiel"
+    },
+    {
+     "name": "Keyboard (musical)",
+     "score": 0.033,
+     "named": null
+    },
+    {
+     "name": "Organ",
+     "score": 0.03,
+     "named": "organ"
+    },
+    {
+     "name": "Silence",
+     "score": 0.026,
+     "named": null
+    },
+    {
+     "name": "Orchestra",
+     "score": 0.023,
+     "named": "orchestra"
+    },
+    {
+     "name": "Electronic organ",
+     "score": 0.019,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 789,
+    "word": 790
+   }
+  },
+  {
+   "key": "jazz",
+   "name": "A jazz band",
+   "use": "measured, not published",
+   "credit": "Kevin MacLeod, Vibe Ace, CC BY 3.0",
+   "sha256": "73d6443ef90a7c022f164e5aa90e56c2291585930b39b1656d0765abbc1f1779",
+   "seconds": 61.46,
+   "rate": 44100,
+   "peak": -3,
+   "rms": -19.3,
+   "channels": 2,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     10.29,
+     20.29
+    ],
+    [
+     20.58,
+     30.58
+    ],
+    [
+     30.88,
+     40.88
+    ],
+    [
+     41.17,
+     51.17
+    ],
+    [
+     51.46,
+     61.46
+    ]
+   ],
+   "kind": "music",
+   "word": {
+    "by": "first"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 1,
+    "noise": 0
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "music",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Music",
+     "score": 0.96,
+     "named": "music"
+    },
+    {
+     "name": "Percussion",
+     "score": 0.101,
+     "named": null
+    },
+    {
+     "name": "Mallet percussion",
+     "score": 0.089,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0.079,
+     "named": null
+    },
+    {
+     "name": "Marimba, xylophone",
+     "score": 0.069,
+     "named": "marimba"
+    },
+    {
+     "name": "Vibraphone",
+     "score": 0.048,
+     "named": "vibraphone"
+    },
+    {
+     "name": "Glockenspiel",
+     "score": 0.041,
+     "named": "glockenspiel"
+    },
+    {
+     "name": "Keyboard (musical)",
+     "score": 0.028,
+     "named": null
+    },
+    {
+     "name": "Synthesizer",
+     "score": 0.018,
+     "named": "synthesizer"
+    },
+    {
+     "name": "Silence",
+     "score": 0.016,
+     "named": null
+    },
+    {
+     "name": "Organ",
+     "score": 0.013,
+     "named": "organ"
+    },
+    {
+     "name": "Piano",
+     "score": 0.011,
+     "named": "piano"
+    }
+   ],
+   "ms": {
+    "segments": 792,
+    "word": 792
+   }
+  },
+  {
+   "key": "river",
+   "name": "A river bank",
+   "use": "measured, not published",
+   "credit": "DEMAND NRIVER, channel 1 (Thiemann, Ito and Vincent 2013)",
+   "sha256": "0f28ecf3407c2e72c48aa7bbb25140ca77b6a78e50588b40e62c3131670feec7",
+   "seconds": 300,
+   "rate": 48000,
+   "peak": -16.4,
+   "rms": -43.3,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     58,
+     68
+    ],
+    [
+     116,
+     126
+    ],
+    [
+     174,
+     184
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     290,
+     300
+    ]
+   ],
+   "kind": "",
+   "word": {
+    "by": "second"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Silence",
+     "score": 0.496,
+     "named": null
+    },
+    {
+     "name": "Wind",
+     "score": 0.168,
+     "named": "wind"
+    },
+    {
+     "name": "Rustle",
+     "score": 0.136,
+     "named": null
+    },
+    {
+     "name": "Rustling leaves",
+     "score": 0.077,
+     "named": null
+    },
+    {
+     "name": "Outside, rural or natural",
+     "score": 0.075,
+     "named": null
+    },
+    {
+     "name": "White noise",
+     "score": 0.048,
+     "named": "white noise"
+    },
+    {
+     "name": "Animal",
+     "score": 0.038,
+     "named": "animal"
+    },
+    {
+     "name": "Wind noise (microphone)",
+     "score": 0.032,
+     "named": "wind noise"
+    },
+    {
+     "name": "Vehicle",
+     "score": 0.032,
+     "named": "vehicle"
+    },
+    {
+     "name": "Snake",
+     "score": 0.025,
+     "named": null
+    },
+    {
+     "name": "Wild animals",
+     "score": 0.022,
+     "named": null
+    },
+    {
+     "name": "Noise",
+     "score": 0.021,
+     "named": "noise"
+    }
+   ],
+   "ms": {
+    "segments": 699,
+    "tag": 138,
+    "word": 838
+   }
+  },
+  {
+   "key": "park",
+   "name": "A park",
+   "use": "measured, not published",
+   "credit": "DEMAND NPARK, channel 1 (Thiemann, Ito and Vincent 2013)",
+   "sha256": "5f6922316eb0af5f618262b8c61c94af929ba54fbb337af4b426c9c46b51c604",
+   "seconds": 300,
+   "rate": 48000,
+   "peak": -29.7,
+   "rms": -55.6,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     58,
+     68
+    ],
+    [
+     116,
+     126
+    ],
+    [
+     174,
+     184
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     290,
+     300
+    ]
+   ],
+   "kind": "",
+   "word": {
+    "by": "second"
+   },
+   "shares": {
+    "speech": 0.167,
+    "music": 0.113,
+    "noise": 0.72
+   },
+   "segments": [
+    [
+     [
+      "music",
+      0,
+      6.8
+     ],
+     [
+      "noise",
+      6.8,
+      10
+     ]
+    ],
+    [
+     [
+      "speech",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Silence",
+     "score": 0.908,
+     "named": null
+    },
+    {
+     "name": "Outside, rural or natural",
+     "score": 0.014,
+     "named": null
+    },
+    {
+     "name": "Walk, footsteps",
+     "score": 0.01,
+     "named": "footsteps"
+    },
+    {
+     "name": "Speech",
+     "score": 0.008,
+     "named": "speech"
+    },
+    {
+     "name": "Animal",
+     "score": 0.006,
+     "named": "animal"
+    },
+    {
+     "name": "Wild animals",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Environmental noise",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Bird",
+     "score": 0.002,
+     "named": "birds"
+    },
+    {
+     "name": "Livestock, farm animals, working animals",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Noise",
+     "score": 0.002,
+     "named": "noise"
+    },
+    {
+     "name": "Fowl",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.001,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 703,
+    "tag": 140,
+    "word": 844
+   }
+  },
+  {
+   "key": "field",
+   "name": "A field",
+   "use": "measured, not published",
+   "credit": "DEMAND NFIELD, channel 1 (Thiemann, Ito and Vincent 2013)",
+   "sha256": "c2b877bd096bd97dffd2fa68fdcd68945dc305883bed6f3abe53fed6489f87ee",
+   "seconds": 300,
+   "rate": 48000,
+   "peak": -27.7,
+   "rms": -47,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     58,
+     68
+    ],
+    [
+     116,
+     126
+    ],
+    [
+     174,
+     184
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     290,
+     300
+    ]
+   ],
+   "kind": "",
+   "word": {
+    "by": "second"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Silence",
+     "score": 0.997,
+     "named": null
+    },
+    {
+     "name": "Outside, rural or natural",
+     "score": 0.001,
+     "named": null
+    },
+    {
+     "name": "Animal",
+     "score": 0.001,
+     "named": "animal"
+    },
+    {
+     "name": "Bird",
+     "score": 0,
+     "named": "birds"
+    },
+    {
+     "name": "Wild animals",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Fowl",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Livestock, farm animals, working animals",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Speech",
+     "score": 0,
+     "named": "speech"
+    },
+    {
+     "name": "Outside, urban or manmade",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Wind",
+     "score": 0,
+     "named": "wind"
+    },
+    {
+     "name": "Environmental noise",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Noise",
+     "score": 0,
+     "named": "noise"
+    }
+   ],
+   "ms": {
+    "segments": 699,
+    "tag": 137,
+    "word": 836
+   }
+  },
+  {
+   "key": "washing",
+   "name": "A washing machine",
+   "use": "measured, not published",
+   "credit": "DEMAND DWASHING, channel 1 (Thiemann, Ito and Vincent 2013)",
+   "sha256": "ff033b73096b456e83fa0fbf21625a80fcbb24af6c3c1bfe9aa94587ca64f394",
+   "seconds": 300,
+   "rate": 48000,
+   "peak": -27.7,
+   "rms": -36.7,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     58,
+     68
+    ],
+    [
+     116,
+     126
+    ],
+    [
+     174,
+     184
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     290,
+     300
+    ]
+   ],
+   "kind": "",
+   "word": {
+    "by": "second"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Silence",
+     "score": 0.982,
+     "named": null
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.003,
+     "named": null
+    },
+    {
+     "name": "Breathing",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Rustle",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Snort",
+     "score": 0.001,
+     "named": null
+    },
+    {
+     "name": "Writing",
+     "score": 0.001,
+     "named": null
+    },
+    {
+     "name": "Wind",
+     "score": 0.001,
+     "named": "wind"
+    },
+    {
+     "name": "White noise",
+     "score": 0.001,
+     "named": "white noise"
+    },
+    {
+     "name": "Snake",
+     "score": 0.001,
+     "named": null
+    },
+    {
+     "name": "Animal",
+     "score": 0.001,
+     "named": "animal"
+    },
+    {
+     "name": "Snoring",
+     "score": 0.001,
+     "named": "snoring"
+    },
+    {
+     "name": "Tick",
+     "score": 0.001,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 702,
+    "tag": 143,
+    "word": 845
+   }
+  },
+  {
+   "key": "hallway",
+   "name": "A hallway",
+   "use": "measured, not published",
+   "credit": "DEMAND OHALLWAY, channel 1 (Thiemann, Ito and Vincent 2013)",
+   "sha256": "0e9019324877d2b50f69005b7c89d19ad3d9352fcc52bc6a83d20535158dcca1",
+   "seconds": 300,
+   "rate": 48000,
+   "peak": -24.6,
+   "rms": -49.8,
+   "channels": 1,
+   "heard": [
+    [
+     0,
+     10
+    ],
+    [
+     58,
+     68
+    ],
+    [
+     116,
+     126
+    ],
+    [
+     174,
+     184
+    ],
+    [
+     232,
+     242
+    ],
+    [
+     290,
+     300
+    ]
+   ],
+   "kind": "",
+   "word": {
+    "by": "second"
+   },
+   "shares": {
+    "speech": 0,
+    "music": 0,
+    "noise": 1
+   },
+   "segments": [
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ],
+    [
+     [
+      "noise",
+      0,
+      10
+     ]
+    ]
+   ],
+   "tags": [
+    {
+     "name": "Silence",
+     "score": 0.99,
+     "named": null
+    },
+    {
+     "name": "Inside, small room",
+     "score": 0.002,
+     "named": null
+    },
+    {
+     "name": "Door",
+     "score": 0,
+     "named": "door"
+    },
+    {
+     "name": "Inside, large room or hall",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Musical instrument",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Percussion",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Drum",
+     "score": 0,
+     "named": "drums"
+    },
+    {
+     "name": "Speech",
+     "score": 0,
+     "named": "speech"
+    },
+    {
+     "name": "Tap",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Sliding door",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Drawer open or close",
+     "score": 0,
+     "named": null
+    },
+    {
+     "name": "Television",
+     "score": 0,
+     "named": null
+    }
+   ],
+   "ms": {
+    "segments": 698,
+    "tag": 138,
+    "word": 836
+   }
+  }
+ ],
+ "first": {
+  "sound": "blackbird",
+  "import": 8,
+  "segments": 265,
+  "tag": 93,
+  "word": 358
+ },
+ "patches": {
+  "sound": "blackbird",
+  "hop": 0.48,
+  "span": 0.975,
+  "classes": [
+   "Animal",
+   "Wild animals",
+   "Bird",
+   "Bird vocalization, bird call, bird song",
+   "Chirp, tweet",
+   "Environmental noise",
+   "Noise",
+   "Outside, rural or natural"
+  ],
+  "scores": [
+   [
+    0.097,
+    0.099,
+    0.124,
+    0.205,
+    0.12,
+    0.732,
+    0.54,
+    0.131
+   ],
+   [
+    0.963,
+    0.975,
+    0.984,
+    0.884,
+    0.835,
+    0,
+    0,
+    0.029
+   ],
+   [
+    0.999,
+    0.998,
+    0.999,
+    0.95,
+    0.902,
+    0,
+    0,
+    0.004
+   ],
+   [
+    0.983,
+    0.982,
+    0.986,
+    0.924,
+    0.866,
+    0,
+    0.001,
+    0.009
+   ],
+   [
+    0.978,
+    0.978,
+    0.979,
+    0.777,
+    0.738,
+    0,
+    0,
+    0.038
+   ],
+   [
+    0.998,
+    0.997,
+    0.997,
+    0.883,
+    0.809,
+    0,
+    0,
+    0.003
+   ],
+   [
+    0.986,
+    0.993,
+    0.996,
+    0.985,
+    0.911,
+    0,
+    0,
+    0.014
+   ],
+   [
+    0.542,
+    0.481,
+    0.516,
+    0.531,
+    0.397,
+    0.085,
+    0.014,
+    0.113
+   ],
+   [
+    0.118,
+    0.092,
+    0.114,
+    0.158,
+    0.08,
+    0.72,
+    0.252,
+    0.142
+   ],
+   [
+    0.298,
+    0.233,
+    0.171,
+    0.248,
+    0.116,
+    0.58,
+    0.176,
+    0.185
+   ],
+   [
+    0.187,
+    0.127,
+    0.123,
+    0.189,
+    0.055,
+    0.944,
+    0.666,
+    0.117
+   ],
+   [
+    0.241,
+    0.194,
+    0.205,
+    0.361,
+    0.11,
+    0.957,
+    0.772,
+    0.09
+   ],
+   [
+    0.781,
+    0.848,
+    0.847,
+    0.807,
+    0.777,
+    0.016,
+    0.043,
+    0.072
+   ],
+   [
+    0.995,
+    0.995,
+    0.996,
+    0.812,
+    0.789,
+    0,
+    0,
+    0.009
+   ],
+   [
+    1,
+    1,
+    1,
+    0.879,
+    0.854,
+    0,
+    0,
+    0.001
+   ],
+   [
+    0.996,
+    0.997,
+    0.997,
+    0.934,
+    0.894,
+    0,
+    0,
+    0.001
+   ],
+   [
+    0.902,
+    0.929,
+    0.926,
+    0.901,
+    0.807,
+    0.007,
+    0.002,
+    0.042
+   ],
+   [
+    0.648,
+    0.724,
+    0.789,
+    0.862,
+    0.664,
+    0.451,
+    0.243,
+    0.097
+   ],
+   [
+    0.92,
+    0.918,
+    0.909,
+    0.873,
+    0.782,
+    0.022,
+    0.013,
+    0.061
+   ],
+   [
+    0.824,
+    0.833,
+    0.853,
+    0.79,
+    0.627,
+    0.182,
+    0.081,
+    0.081
+   ],
+   [
+    0.786,
+    0.817,
+    0.815,
+    0.783,
+    0.696,
+    0.082,
+    0.019,
+    0.123
+   ],
+   [
+    0.919,
+    0.939,
+    0.936,
+    0.87,
+    0.8,
+    0.009,
+    0.005,
+    0.064
+   ],
+   [
+    0.818,
+    0.788,
+    0.731,
+    0.728,
+    0.649,
+    0.048,
+    0.022,
+    0.098
+   ],
+   [
+    0.66,
+    0.651,
+    0.585,
+    0.557,
+    0.333,
+    0.416,
+    0.176,
+    0.139
+   ],
+   [
+    0.701,
+    0.737,
+    0.718,
+    0.779,
+    0.56,
+    0.467,
+    0.18,
+    0.134
+   ],
+   [
+    0.966,
+    0.967,
+    0.965,
+    0.887,
+    0.832,
+    0,
+    0.001,
+    0.019
+   ],
+   [
+    0.987,
+    0.987,
+    0.988,
+    0.933,
+    0.877,
+    0,
+    0,
+    0.014
+   ],
+   [
+    0.932,
+    0.867,
+    0.877,
+    0.539,
+    0.456,
+    0,
+    0,
+    0.009
+   ],
+   [
+    0.979,
+    0.986,
+    0.985,
+    0.92,
+    0.873,
+    0,
+    0,
+    0.015
+   ],
+   [
+    0.961,
+    0.985,
+    0.988,
+    0.961,
+    0.905,
+    0.001,
+    0.001,
+    0.027
+   ],
+   [
+    0.907,
+    0.956,
+    0.957,
+    0.924,
+    0.854,
+    0.004,
+    0.001,
+    0.052
+   ],
+   [
+    0.935,
+    0.93,
+    0.931,
+    0.867,
+    0.808,
+    0.005,
+    0.007,
+    0.025
+   ],
+   [
+    0.956,
+    0.936,
+    0.947,
+    0.739,
+    0.735,
+    0.001,
+    0.001,
+    0.022
+   ],
+   [
+    0.865,
+    0.869,
+    0.882,
+    0.294,
+    0.254,
+    0,
+    0,
+    0.006
+   ],
+   [
+    0.951,
+    0.949,
+    0.953,
+    0.62,
+    0.636,
+    0,
+    0,
+    0.01
+   ],
+   [
+    0.985,
+    0.987,
+    0.986,
+    0.881,
+    0.853,
+    0,
+    0,
+    0.015
+   ],
+   [
+    0.807,
+    0.803,
+    0.778,
+    0.463,
+    0.313,
+    0.003,
+    0.002,
+    0.046
+   ],
+   [
+    0.836,
+    0.786,
+    0.78,
+    0.816,
+    0.698,
+    0.039,
+    0.01,
+    0.107
+   ],
+   [
+    0.84,
+    0.841,
+    0.84,
+    0.79,
+    0.602,
+    0.223,
+    0.087,
+    0.064
+   ]
+  ]
+ },
+ "programme": {
+  "parts": [
+   {
+    "key": "speech",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "key": "band",
+    "start": 8,
+    "end": 13
+   },
+   {
+    "key": "blackbird",
+    "start": 13,
+    "end": 21
+   },
+   {
+    "key": "tone",
+    "start": 21,
+    "end": 23
+   },
+   {
+    "key": "noise",
+    "start": 23,
+    "end": 26
+   }
+  ],
+  "segments": [
+   [
+    "speech",
+    0,
+    8.1
+   ],
+   [
+    "music",
+    8.1,
+    12.9
+   ],
+   [
+    "noise",
+    12.9,
+    26
+   ]
+  ],
+  "kind": "",
+  "shares": {
+   "speech": 0.312,
+   "music": 0.185,
+   "noise": 0.504
+  },
+  "tags": [
+   {
+    "name": "Speech",
+    "score": 0.292
+   },
+   {
+    "name": "Animal",
+    "score": 0.199
+   },
+   {
+    "name": "Bird",
+    "score": 0.198
+   },
+   {
+    "name": "Wild animals",
+    "score": 0.194
+   },
+   {
+    "name": "Bird vocalization, bird call, bird song",
+    "score": 0.19
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+/* panel.css as it stood 16 Nov 22:35, beside panel-device.js: the first devices, 288 × 200 */
+/* Pictures, "panel" (home/pictures/panel.js, its system at its head): each tool a device, a black panel (the page's
+ * dark), its corners the small radius, its cast set where it stands (home/index.css). On it white and two greys
+ * stepped down to the dark; the cyan once at most, on what is lit, set or found; red on the recorder alone. A shape's
+ * tone is its class (none: the white); .fn a line that is read (1 unit), .ln a line that is the subject (1.5), .wv a
+ * sound's strokes (1), .hl a hairline in its tone (an axis), .gd the grid's hairline, fainter; .sh a shaded row; .dash
+ * a line dashed. A readout is real text, Geist Mono at one size, in the first grey (.w: white, a lit key's, the found
+ * one's); it is the drawing's, out of the page's words and their floor, and out of sight where the device is too
+ * small to hold it at 8 px (a tile under 243 px wide: a phone's two across), its key's outline staying. Every rule
+ * under the block that names the set (data-pics).
+ * Nothing moves yet; what could has its own class: .flow (the sound into the converter), .drop (the sound drawn out of
+ * the film), .swap (the track the video takes), .notes (the notes found or played), .level (the meter), .scan (the
+ * cut found), .found (the key found), .beat (a beat), .needle (the pitch heard), .cells (the spectrogram), .sweep (the
+ * response), .echo (the chirp heard back), .words, .hiss, .wobble, .step (the notes moved), .close (the phrases closed
+ * up), .taken (the voice taken out), .lane (the stems), .drag (the syllable lifted), .pen (the recorder's head), .keys
+ * (a device's keys) */
+[data-pics="panel"] .pic {
+  --tone: var(--on-dark);
+  --g1: color-mix(in oklch, var(--on-dark) 56%, var(--dark));
+  --g2: color-mix(in oklch, var(--on-dark) 30%, var(--dark));
+  --rule: rgb(255 255 255 / .075);
+  border-radius: var(--radius-sm); background: var(--dark);
+}
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g1 { --tone: var(--g1); }
+[data-pics="panel"] .pic .g2 { --tone: var(--g2); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic :is(.fn, .ln, .wv, .hl, .gd) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic .fn { stroke-width: 1; }
+[data-pics="panel"] .pic .wv { stroke-width: .9; }
+[data-pics="panel"] .pic .wv { stroke-linecap: butt; }
+[data-pics="panel"] .pic .ln { stroke-width: 1.5; }
+[data-pics="panel"] .pic :is(.hl, .gd) { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+[data-pics="panel"] .pic .gd { stroke: var(--rule); }
+[data-pics="panel"] .pic .sh { fill: rgb(255 255 255 / .035); }
+[data-pics="panel"] .pic .dash { stroke-dasharray: 3 3; }
+[data-pics="panel"] .pic text { font: 400 9.5px/1 var(--font-mono); fill: var(--g1); }
+[data-pics="panel"] .pic text.w { fill: var(--tone); }
+@container (max-width: 242px) { [data-pics="panel"] .pic text { display: none; } }

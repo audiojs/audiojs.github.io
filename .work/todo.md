@@ -3,7 +3,25 @@
 * [ ] Normalize intonation
 * [ ] Questions - normalize intonation of questions
 * [ ] Rhythmization
-* [ ] Claude code skill
+
+## Snippets/apps
+
+* [ ] ZZFX via JZ to VST
+* [ ] VST studio: JZ code via contract to VST; auto-UI;
+* [ ] Srutibox
+* [ ] Physical simulators
+* [ ] Vocal simulators
+* [ ] Running oscillators demo - montreal guy from twitter with calculator, from instagram (a few I think), from facebook
+* [ ] Logic 13 keyboard online (repl tool?)
+
+* [ ] Smart recorder (app): everything that apple recorder does, but with speech recognition, enhancement, no recording bugs, forking, multiple takes (better edit flow), categories (auto?)
+
+
+## Content
+
+* [ ] Comparison: logic, isotope, plugins, pricing
+* [ ] https://openaudio.webprofusion.com/ - plugins collection
+* [ ] In the wild website section?
 
 ## Now (ordered)
 

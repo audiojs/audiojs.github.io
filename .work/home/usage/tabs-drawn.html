@@ -1,0 +1,137 @@
+<!-- usage's markup with its tabs' drawings and the way chosen in three columns, copied from index.html before the
+     drawings went and the way's parts became rows (the owner, 17 Nov) -->
+    <section class="part" id="start" aria-labelledby="start-title">
+      <div class="begin wrap">
+      <h2 class="vh" id="start-title">Usage</h2>
+      <!-- the ways, and their code's panels in one of three forms on a key of their own (home/variants.js, the owner,
+           17 Nov: "that could also be an outline for code section ... maybe gray but a bit lighter and without an
+           outline"): dark as written; grey; outline -->
+      <div class="uses" id="code" data-variants="dark grey outline">
+        <div class="tabs" data-pics="way">
+          <input type="radio" name="use" id="use-js" checked><label for="use-js"><h3><span class="slash">/</span>audio</h3><p>Work with audio files</p><span class="with" aria-hidden="true"><img src="/home/runtimes/browser.svg" alt="" title="Browsers" width="16" height="16"><img src="/home/runtimes/node.png" alt="" title="Node" width="16" height="16"><img src="/home/runtimes/deno.svg" alt="" title="Deno" width="16" height="16"><img src="/home/runtimes/bun.svg" alt="" title="Bun" width="16" height="16"></span><span class="art" data-pics="use" aria-hidden="true"><svg class="pic" data-pic="audio" viewBox="0 0 160 80" preserveAspectRatio="xMinYMax meet"><path class="br" d="M1 19.51V60.49M3 9.63V70.37M5 15.13V64.87M7 19.38V60.62M9 23.81V56.19M11 20.47V59.53M13 23.39V56.61M15 27.21V52.79M17 28.6V51.4M19 29.96V50.04M21 33.7V46.3M23 31.89V48.11M25 32.78V47.22M27 34.37V45.63M29 15.8V64.2M31 20.75V59.25M33 22.86V57.14M35 27.39V52.61M37 24.21V55.79M39 28.57V51.43M41 29.75V50.25M43 31.55V48.45M45 35.71V44.29M47 34.77V45.23M49 34.92V45.08M51 20.94V59.06M53 7.66V72.34M55 19.29V60.71M57 11.18V68.82M59 23.07V56.93M61 23.05V56.95M63 22.68V57.32M65 26.19V53.81M67 27.33V52.67M69 27.49V52.51M71 31.63V48.37M73 29.54V50.46M75 29V51M77 33.34V46.66M79 33.97V46.03M81 20.11V59.89M83 18.33V61.67M85 23.77V56.23M87 30.7V49.3M89 29.9V50.1M91 30.15V49.85M93 32.11V47.89M95 35.6V44.4M97 16.88V63.12M99 6V74M101 10.85V69.15M103 19.74V60.26M105 23.77V56.23M107 24.67V55.33M109 29.91V50.09M111 25.6V54.4M113 31.11V48.89M115 32.02V47.98M117 31.84V48.16M119 32.98V47.02M121 34.16V45.84M123 35.59V44.41M125 34.48V45.52M127 35.15V44.85M129 28.77V51.23M131 24.62V55.38M133 31.07V48.93M135 27.22V52.78M137 31.44V48.56M139 33.33V46.67M141 33.68V46.32M143 35.11V44.89M145 35.82V44.18M147 37.43V42.57M149 36.55V43.45M151 37.67V42.33M153 38.15V41.85M155 37.81V42.19M157 38V42M159 38.85V41.15"/></svg></span></label>
+          <input type="radio" name="use" id="use-sh"><label for="use-sh"><h3><span class="slash">/</span>cli</h3><p>Audio in the terminal</p><span class="with" aria-hidden="true"><svg data-pic="terminal" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M10 13l4 3-4 3M17 19h5"/></svg></span><span class="art" data-pics="use" aria-hidden="true"><svg class="pic" data-pic="cli" viewBox="0 0 160 80" preserveAspectRatio="xMinYMax meet"><path class="hl" d="M2 5l5 5l-5 5M14 10h16M38 10h32M78 10h16M102 10h24"/><path class="hl" d="M6 26l3 3.5l6 -7M6 41l3 3.5l6 -7"/><path class="hl sf" d="M22 26h28M58 26h20M86 26h12M106 26h32M22 41h12M42 41h12M62 41h16M86 41h12M106 41h8"/><path class="hl" d="M6 56h12"/><path class="hl" d="M2 66l5 5l-5 5"/><rect class="fl cy" x="14" y="65" width="6" height="12"/></svg></span></label>
+          <input type="radio" name="use" id="use-pkg"><label for="use-pkg"><h3><span class="slash">/</span>modules</h3><p>Low-level audio packages</p><span class="with" aria-hidden="true"><svg data-pic="blocks" viewBox="0 0 32 32"><rect x="4.5" y="17" width="10.5" height="10.5" rx="1.5"/><rect x="17" y="17" width="10.5" height="10.5" rx="1.5"/><rect x="10.75" y="4.5" width="10.5" height="10.5" rx="1.5"/></svg></span><span class="art" data-pics="use" aria-hidden="true"><svg class="pic" data-pic="modules" viewBox="0 0 160 80" preserveAspectRatio="xMinYMax meet"><path class="hl" d="M1 40H6"/><path class="hl sf" d="M14 24V56M22 24V56M30 24V56M6 32H38M6 40H38M6 48H38"/><rect class="hl" x="6" y="24" width="32" height="32" rx="2"/><path class="hl" d="M38 40H55M51 36l4 4l-4 4"/><rect class="hl" x="59" y="22" width="36" height="36" rx="2"/><path class="hl sf" d="M64 31H90"/><path class="hl" d="M64 31L64.65 31L65.3 31L65.95 31L66.6 31L67.25 31L67.9 31L68.55 31L69.2 31L69.85 31L70.5 31L71.15 31L71.8 31L72.45 31L73.1 31.01L73.75 31.01L74.4 31.03L75.05 31.05L75.7 31.1L76.35 31.2L77 31.38L77.65 31.7L78.3 32.25L78.95 33.08L79.6 34.2L80.25 35.56L80.9 37.1L81.55 38.73L82.2 40.42L82.85 42.14L83.5 43.87L84.15 45.62L84.8 47.36L85.45 49.11L86.1 50.86L86.75 52L87.4 52L88.05 52L88.7 52L89.35 52L90 52"/><path class="hl" d="M95 40H112M108 36l4 4l-4 4"/><rect class="hl" x="116" y="22" width="14" height="36" rx="2"/><rect class="fl cy" x="120" y="36" width="6" height="18"/><path class="hl" d="M130 40H159M155 36l4 4l-4 4"/></svg></span></label>
+          <input type="radio" name="use" id="use-html"><label for="use-html"><h3><span class="slash">/</span>repl</h3><p>Playground, editor</p><span class="with" aria-hidden="true"><svg data-pic="web" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 11.5h24"/><path d="M8.5 19.5h2l1.5-3.5 2.5 7 2.5-9 2.5 7 1.5-1.5h3"/></svg></span><span class="art" data-pics="use" aria-hidden="true"><svg class="pic" data-pic="repl" viewBox="0 0 160 80" preserveAspectRatio="xMinYMax meet"><rect class="hl dkf" x="1" y="1" width="158" height="78" rx="4"/><path class="hl sf" d="M1 19H159"/><path class="hl" d="M10 10h32M56 10h12M84 10h32"/><path class="hl sf" d="M50 6v8M78 6v8M126 6v8M132 10h16"/><path class="br" d="M9 31.79V68.21M11 30.64V69.36M13 32.92V67.08M15 39.42V60.58M17 36.57V63.43M19 38.21V61.79M21 40.93V59.07M23 39.95V60.05M25 43.41V56.59M27 43.98V56.02M29 45.36V54.64M31 43.9V56.1M33 45.36V54.64M35 30.67V69.33M37 33.12V66.88M39 41.62V58.38M41 40.07V59.93M43 40.63V59.37M45 44.88V55.12M47 44.29V55.71M49 46.78V53.22M51 45.92V54.08M53 47.81V52.19M55 31.72V68.28M57 30V70M59 34.15V65.85M61 35.66V64.34M63 36.03V63.97M65 40.78V59.22M67 38.64V61.36M69 38.2V61.8M71 42.96V57.04M73 43.7V56.3M75 42.46V57.54M77 43.08V56.92M79 44.5V55.5M81 40.41V59.59M83 37.35V62.65M85 37.89V62.11M87 40.63V59.37M89 44.95V55.05M91 44.83V55.17M93 44.37V55.63M95 30.66V69.34M97 30.96V69.04"/><path class="br sf" d="M99 34.58V65.42M101 35.64V64.36M103 40.71V59.29M105 36.97V63.03M107 42.08V57.92M109 43.02V56.98M111 42.97V57.03M113 44.05V55.95M115 45.13V54.87M117 46.38V53.62M119 45.54V54.46M121 46.15V53.85M123 44.76V55.24M125 38.32V61.68M127 43.15V56.85M129 40.37V59.63M131 43.68V56.32M133 45.16V54.84M135 45.51V54.49M137 46.58V53.42M139 47.14V52.86M141 48.27V51.73M143 47.72V52.28M145 48.49V51.51M147 48.83V51.17M149 48.63V51.37M151 48.77V51.23"/><path class="hl cy" d="M98 26V74"/></svg></span></label>
+          <input type="radio" name="use" id="use-mcp"><label for="use-mcp"><h3><span class="slash">/</span>mcp</h3><p>Audio tools for agents</p><span class="with" aria-hidden="true"><svg data-pic="agent" viewBox="0 0 32 32"><path d="M16 4.5c.9 6.4 4.2 9.7 10.5 10.5-6.3.8-9.6 4.1-10.5 10.5-.9-6.4-4.2-9.7-10.5-10.5 6.3-.8 9.6-4.1 10.5-10.5z"/><path d="M25.5 4.5v4M23.5 6.5h4"/></svg></span><span class="art" data-pics="use" aria-hidden="true"><svg class="pic" data-pic="mcp" viewBox="0 0 160 80" preserveAspectRatio="xMinYMax meet"><path class="hl" d="M24 24Q26.88 39.12 42 42Q26.88 44.88 24 60Q21.12 44.88 6 42Q21.12 39.12 24 24Z"/><path class="hl sf" d="M46 14v8M42 18h8"/><path class="hl cy" d="M54 34H102M98 30l4 4l-4 4"/><path class="hl sf" d="M102 48H54M58 44l-4 4l4 4"/><rect class="hl" x="110" y="18" width="48" height="46" rx="3"/><path class="br" d="M117 40.5V41.5M119 29.34V52.66M121 27V55M123 31.87V50.13M125 35.61V46.39M127 37.32V44.68M129 38.51V43.49M131 39.8V42.2M133 27.54V54.46M135 33.07V48.93M137 37.02V44.98M139 38.1V43.9M141 33.75V48.25M143 34.06V47.94M145 37.25V44.75M147 37.54V44.46M149 39.15V42.85M151 39.78V42.22"/></svg></span></label>
+          <input type="radio" name="use" id="use-app"><label for="use-app"><h3><span class="slash">/</span>app</h3><p>Mac app, not released</p><span class="with" aria-hidden="true"><svg data-pic="laptop" viewBox="0 0 32 32"><rect x="7" y="7.5" width="18" height="12.5" rx="1.5"/><path d="M3.5 24.5h25"/></svg></span><span class="art" data-pics="use" aria-hidden="true"><svg class="pic" data-pic="app" viewBox="0 0 160 80" preserveAspectRatio="xMinYMax meet"><rect class="hl sf" x="1" y="1" width="158" height="78" rx="4"/><path class="hl sf" d="M1 11H159M9 6h4M21 6h12M41 6h12M61 6h8M132 6h16"/><rect class="hl dkf" x="30" y="18" width="100" height="44" rx="3"/><circle class="fl sf" cx="37" cy="24.5" r="1.75"/><circle class="fl sf" cx="43" cy="24.5" r="1.75"/><circle class="fl sf" cx="49" cy="24.5" r="1.75"/><path class="hl sf" d="M30 31H130"/><path class="br" d="M38 37.4V54.6M40 37.59V54.41M42 40.11V51.89M44 40.08V51.92M46 42.48V49.52M48 43.08V48.92M50 43.96V48.04M52 43.56V48.44M54 38.32V53.68M56 40.06V51.94M58 41.87V50.13M60 44.23V47.77M62 44.16V47.84M64 44.48V47.52M66 38.47V53.53M68 37.48V54.52M70 41.21V50.79M72 39.96V52.04M74 42.77V49.23M76 43.06V48.94M78 43.26V48.74M80 44.01V47.99M82 40.82V51.18M84 42.05V49.95M86 43.95V48.05M88 43.98V48.02M90 35V57M92 40.14V51.86M94 41.48V50.52M96 41.32V50.68M98 42.27V49.73M100 43.43V48.57M102 44.61V47.39M104 44.59V47.41M106 40.62V51.38M108 41.51V50.49M110 43.82V48.18M112 44V48M114 44.06V47.94M116 44.64V47.36M118 45.2V46.8M120 45.46V46.54M122 45.5V46.5"/><rect class="hl sf" x="48" y="66" width="64" height="10" rx="3"/><rect class="hl sf" x="53" y="68" width="6" height="6" rx="1.5"/><rect class="hl sf" x="65" y="68" width="6" height="6" rx="1.5"/><rect class="hl" x="77" y="68" width="6" height="6" rx="1.5"/><rect class="hl sf" x="89" y="68" width="6" height="6" rx="1.5"/><rect class="hl sf" x="101" y="68" width="6" height="6" rx="1.5"/><circle class="fl cy" cx="80" cy="78.5" r="1.25"/></svg></span></label>
+        </div>
+        <div class="demos">
+          <div class="demo" data-use="js">
+            <nav class="toc" aria-label="/audio, its parts"><ul><li><a href="#js-start">Start</a></li><li><a href="#js-about">Overview</a></li><li><a href="#js-examples">Examples</a></li></ul></nav>
+            <div class="main" id="js-start">
+              <button class="install first" type="button" data-says="sh" aria-label="Copy npm i audio"><span class="prompt" aria-hidden="true">$</span> npm i audio</button>
+              <pre class="first" data-says="js"><code>import audio from 'audio'
+await audio('voice.wav').trim().normalize('podcast').save('clean.mp3')</code></pre>
+              <p class="say" id="js-about">A sound is a chain of edits. Nothing is rendered until it is played, saved or measured. On top of its packages it adds paging (no 2 GB limit), streaming (it plays and encodes while it decodes) and non-destructive edits (infinite undo).</p>
+              <ol class="cases" id="js-examples">
+                <li><p>Clean a take, and prove it meets Apple's podcast spec.</p><pre><code>let voice = audio('voice.wav')
+  .trim().normalize('podcast')
+await voice.save('clean.mp3')
+let { pass, rules } =
+  await voice.check('podcast')</code></pre></li>
+                <li><p>Master a song to a reference track: its tone, width and loudness.</p><pre><code>audio('mix.wav')
+  .master(await audio('ref.wav'))
+  .save('master.wav')</code></pre></li>
+                <li><p>Tighten the pauses of a talking-head video; the same cuts go to the video editor.</p><pre><code>let talk = audio('talk.mp4')
+  .shrink(0.3)
+await talk.save('talk.m4a')
+await talk.save('talk.edl')</code></pre></li>
+                <li><p>The page's Audio element in Node, Bun and Deno: one import, the same events and promises.</p><pre><code>import 'audio/polyfill'
+let song = new Audio('song.mp3')
+await song.play()
+song.currentTime = 30</code></pre></li>
+              </ol>
+            </div>
+            <ul class="refs"><li><a class="out" href="/modules/audio/">docs<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/audio/#api">API<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/audio/#audio-anywhere">polyfill<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="https://www.npmjs.com/package/audio">npm<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="https://github.com/audiojs/audio">source<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+          </div>
+          <div class="demo" data-use="sh">
+            <nav class="toc" aria-label="/cli, its parts"><ul><li><a href="#sh-start">Start</a></li><li><a href="#sh-about">Overview</a></li><li><a href="#sh-examples">Examples</a></li></ul></nav>
+            <div class="main" id="sh-start">
+              <pre class="first" data-says="sh"><code>npx audio voice.wav trim normalize podcast save clean.mp3</code></pre>
+              <p class="say" id="sh-about">A source, its edits in order, a sink. With no sink, a file opens in the terminal's player.</p>
+              <ol class="cases" id="sh-examples">
+                <li><p>Check a file against a delivery spec. A fail exits 1, so the line guards a build.</p><pre><code>$ audio clean.mp3 check podcast
+  ✓ Loudness -16.44 LUFS  -17 to -15
+  ✓ True peak -1.18 dBTP  ≤ -1
+  pass</code></pre></li>
+                <li><p>Play a hook on a loop; play with effects applied live.</p><pre><code>$ audio song.mp3 30s..45s play loop
+$ audio song.mp3 normalize \
+    broadcast highpass 80hz play</code></pre></li>
+                <li><p>Split an album at its cue sheet, each track tagged.</p><pre><code>$ audio album.wav split \
+    --cue album.cue \
+    save '{i} - {title}.mp3'</code></pre></li>
+              </ol>
+            </div>
+            <ul class="refs"><li><a class="out" href="/modules/audio/#cli-1">commands<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/audio/#batch">batch<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/audio/#check-in-ci">check in CI<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+          </div>
+          <div class="demo" data-use="pkg">
+            <nav class="toc" aria-label="/modules, its parts"><ul><li><a href="#pkg-start">Start</a></li><li><a href="#pkg-about">Overview</a></li><li><a href="#pkg-examples">Examples</a></li></ul></nav>
+            <div class="main" id="pkg-start">
+              <pre class="first" data-says="js"><code>import decode from '@audio/decode'
+let { channelData, sampleRate } = await decode(buf)</code></pre>
+              <p class="say" id="pkg-about">A family is a package under <code>@audio</code> on npm, most with each of its parts a package too (<code>@audio/stretch-wsola</code>); a library keeps its own name (<code>web-audio-api</code>). The modules list them by what they are for. audio loads them; each works without it.</p>
+              <ol class="cases" id="pkg-examples">
+                <li><p>A file's loudness in LUFS, by ITU-R BS.1770-4, with two packages.</p><pre><code>import decode from '@audio/decode'
+import { lufs } from '@audio/loudness'
+let { channelData, sampleRate } =
+  await decode(buf)
+lufs(channelData, { fs: sampleRate })</code></pre></li>
+                <li><p>One algorithm, one package: a voice half again as long, its pitch kept.</p><pre><code>import wsola
+  from '@audio/stretch-wsola'
+wsola(data, { factor: 1.5 })</code></pre></li>
+                <li><p>The page's Web Audio API in Node: a tone through the speakers.</p><pre><code>import 'web-audio-api/polyfill'
+const ctx = new AudioContext()
+await ctx.resume()
+const osc = ctx.createOscillator()
+osc.connect(ctx.destination)
+osc.start()</code></pre></li>
+              </ol>
+            </div>
+            <ul class="refs"><li><a class="out" href="/modules/">the modules<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/decode/">@audio/decode<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/loudness/">@audio/loudness<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/stretch/">@audio/stretch<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/web-audio-api/">web-audio-api<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+          </div>
+          <div class="demo" data-use="html">
+            <nav class="toc" aria-label="/repl, its parts"><ul><li><a href="#html-start">Start</a></li><li><a href="#html-about">Overview</a></li><li><a href="#html-examples">Examples</a></li></ul></nav>
+            <div class="main" id="html-start">
+              <pre class="first chain" data-says="editor"><code><span>voice.wav</span> <span>trim</span> <span>normalize</span> <span class="field">Edit…</span></code></pre>
+              <p class="say" id="html-about">Every edit made in the editor is a line of audio code, and the code can be edited by hand. The editor at the top of this page is one HTML element.</p>
+              <ol class="cases" id="html-examples">
+                <li><p>The editor in any page: the element's text is its script. It plays, takes edits, and opens in the full editor.</p><pre><code>&lt;script type="module" src="https://audio.js.org/embed.js"&gt;&lt;/script&gt;
+
+&lt;audio-repl panel="code" display="wave" height="320"&gt;
+&lt;pre&gt;&lt;code&gt;audio('chime.wav').trim().normalize(-1)&lt;/code&gt;&lt;/pre&gt;
+&lt;/audio-repl&gt;</code></pre></li>
+              </ol>
+            </div>
+            <ul class="refs"><li><a class="out" href="/audio/playground/">open the editor<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/audio/#embed">embed<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="https://github.com/audiojs/audio/blob/HEAD/repl/README.md">every option<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+          </div>
+          <div class="demo" data-use="mcp">
+            <nav class="toc" aria-label="/mcp, its parts"><ul><li><a href="#mcp-start">Start</a></li><li><a href="#mcp-about">Overview</a></li><li><a href="#mcp-examples">Examples</a></li></ul></nav>
+            <div class="main" id="mcp-start">
+              <pre class="first" data-says="mcp"><code>npx add-mcp "npx -y audio --mcp"</code></pre>
+              <p class="say" id="mcp-about">An agent measures, edits and plays sound with the same calls a script makes: Claude Code, Codex, Cursor, Gemini CLI, Zed and others.</p>
+              <ol class="cases" id="mcp-examples">
+                <li><p>Ask for the result, not the steps.</p><pre><code>&gt; make ~/Desktop/interview.m4a
+  podcast-ready and tell me the
+  loudness before and after</code></pre></li>
+                <li><p>The same as an agent skill.</p><pre><code>$ npx skills add audiojs/audio</code></pre></li>
+                <li><p>Your own agent inside the editor: it measures, looks at, edits and plays the sound that is open there.</p><pre><code>$ npx audio --bridge
+audio bridge on http://127.0.0.1:7777</code></pre></li>
+              </ol>
+            </div>
+            <ul class="refs"><li><a class="out" href="/modules/audio/#mcp">MCP<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/audio/#skill">skill<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/modules/audio/#the-repl-and-agents">agents in the editor<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+          </div>
+          <div class="demo" data-use="app">
+            <nav class="toc" aria-label="/app, its parts"><ul><li><a href="#app-start">Start</a></li><li><a href="#app-about">Overview</a></li><li><a href="#app-examples">Examples</a></li></ul></nav>
+            <div class="main" id="app-start">
+              <pre class="first" data-says="sh"><code>npm run app</code></pre>
+              <p class="say" id="app-about">A window of its own, sounds opened from Finder and the Dock, the menu bar's menus, the microphone. Not released yet: it builds from a checkout of audio's repository, on a Mac with Apple silicon and Node.js.</p>
+              <ol class="cases" id="app-examples">
+                <li><p>Once built, Applications holds a link to it: it opens as any app does.</p><pre><code>$ open -a Audio</code></pre></li>
+              </ol>
+            </div>
+            <ul class="refs"><li><a class="out" href="https://github.com/audiojs/audio/tree/HEAD/desktop">source<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>

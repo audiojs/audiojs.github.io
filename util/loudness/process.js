@@ -5,6 +5,39 @@ const lib = load('https://esm.sh/@audio/loudness@1.2.0')
 const dyn = load('https://esm.sh/@audio/dynamics@0.2.5')
 const TARGETS = [['Spotify', -14], ['YouTube', -14], ['Apple Music', -16], ['Podcasts', -16], ['EBU R128', -23]]
 const db = (x, d = 1) => (x > 0 ? '+' : '') + x.toFixed(d)
+// (a limit as a spec states it: -17, -22.8)
+const lim = v => String(+v.toFixed(1))
+
+// Delivery specs, held as the audio library's check() holds a take to them (audio@2.15.1, fn/check.js): the same
+// limits, the same judging (a rule passes when its value, rounded to 0.01 as printed, lies within its bounds), the
+// same names. Loudness by ITU-R BS.1770-4, as the library measures it.
+// Apple Podcasts, https://podcasters.apple.com/support/893-audio-requirements: "around -16 dB LKFS, with a +/- 1 dB
+//   tolerance, and that the true-peak value doesn't exceed -1 dB FS".
+// Spotify, https://support.spotify.com/us/artists/article/loudness-normalization/: it plays at -14 LUFS, turning a
+//   louder master down and a quieter one up only as far as 1 dB of true-peak headroom allows, so loudness is no rule
+//   there; true peak below -1 dBTP, below -2 dBTP for a master louder than -14 LUFS.
+// EBU R 128-2023, https://tech.ebu.ch/docs/r/r128.pdf: -23.0 LUFS, ±0.2 LU in quality control, true peak at most -1 dBTP.
+const printed = v => Math.round(v * 100) / 100
+const rule = (name, value, unit, min, max) => ({ name, value, unit, min, max, pass: printed(value) >= (min ?? -Infinity) && printed(value) <= (max ?? Infinity) })
+// Spotify's playback gain, as the library reckons it: down to -14 for a louder master, up only while its true peak stays under -1
+const spotifyGain = (L, tp) => printed(L) > -14 ? -14 - L : Math.max(0, Math.min(-14 - L, -1 - tp))
+const SPECS = [
+  { name: 'Apple Podcasts', rules: (L, tp) => [rule('Loudness', L, 'LUFS', -17, -15), rule('True peak', tp, 'dBTP', null, -1)] },
+  { name: 'Spotify', rules: (L, tp) => [rule('True peak', tp, 'dBTP', null, printed(L) > -14 ? -2 : -1)], plays: (L, tp) => { const g = spotifyGain(L, tp); return Math.abs(printed(g)) < .01 ? 'plays as is' : 'plays ' + Math.abs(g).toFixed(1) + ' dB ' + (g < 0 ? 'quieter' : 'louder') } },
+  { name: 'EBU R 128', rules: (L, tp) => [rule('Loudness', L, 'LUFS', -23.2, -22.8), rule('True peak', tp, 'dBTP', null, -1)] },
+]
+// A take held to a spec: whether it passes, and its words: each rule that fails, its value and what the spec wants;
+// where none fails, what was measured (and how Spotify will play it)
+const wanted = r => r.min != null && r.max != null ? lim(r.min) + ' to ' + lim(r.max) : lim(r.max) + ' or lower'
+function held(spec, L, tp) {
+  const rules = spec.rules(L, tp), failed = rules.filter(r => !r.pass), pass = !failed.length
+  const says = pass ? [spec.plays?.(L, tp), 'loudness ' + db(L) + ' LUFS', 'true peak ' + db(tp) + ' dBTP'].filter(Boolean).join(', ') : failed.map(r => r.name.toLowerCase() + ' ' + db(r.value) + ' ' + r.unit + ', wants ' + wanted(r)).join('; ')
+  return { pass, says, failed: failed.map(r => r.name) }
+}
+const verdicts = (L, tp, was) => SPECS.map((s, i) => {
+  const c = held(s, L, tp), w = was?.[i]
+  return { k: s.name, v: c.pass ? 'Passing' : 'Not passing', cls: c.pass ? 'ok' : 'warn', note: c.says[0].toUpperCase() + c.says.slice(1) + (w && w.pass !== c.pass ? '. Before: ' + (w.pass ? 'passing' : 'not passing, ' + w.says) : '') + '.', held: c }
+})
 
 export default async function process(a, o, ui) {
   const { lufs, truepeak, lra } = await lib
@@ -14,9 +47,10 @@ export default async function process(a, o, ui) {
 { k: 'Integrated loudness', v: db(L) + '<small>LUFS</small>' },
 { k: 'True peak', v: db(tp) + '<small>dBTP</small>', cls: tp > -1 ? 'warn' : '' },
 { k: 'Loudness range', v: range.toFixed(1) + '<small>LU</small>' },
-{ k: 'Platform playback', cls: 'list wide', v: TARGETS.map(([n, t]) => n + ' ' + db(t - L) + ' dB').join(', '), note: 'Gain each platform will apply on playback (negative = turned down). Mastering above the target buys nothing.' },
+{ k: 'Platform playback', cls: 'list wide', v: TARGETS.map(([n, t]) => n + ' ' + db(n === 'Spotify' ? spotifyGain(L, tp) : t - L) + ' dB').join(', '), note: 'Gain each platform will apply on playback (negative = turned down; Spotify turns a quiet track up only as far as 1 dB of true-peak headroom allows). Mastering above the target buys nothing.' },
   ]
-  if (!o.target) return { report }
+  const before = verdicts(L, tp)
+  if (!o.target) return { report: [...report, ...before.map(({ held, ...r }) => r)] }
   const target = +o.target, gain = target - L, g = Math.pow(10, gain / 20)
   ui.status('Normalizing to ' + target + ' LUFS…')
   const { limiter } = await dyn
@@ -24,5 +58,7 @@ export default async function process(a, o, ui) {
   const limited = channelData.map(ch => limiter(ch, { ceiling: +o.ceiling, fs }))
   const after = lufs(limited, { fs }), tp2 = truepeak(limited, { fs })
   report.push({ k: 'Applied gain', v: db(gain) + '<small>dB</small>' }, { k: 'Result loudness', v: db(after) + '<small>LUFS</small>', cls: 'ok' }, { k: 'Result true peak', v: db(tp2) + '<small>dBTP</small>', cls: 'ok', note: Math.abs(after - target) > 0.5 ? 'The true-peak limiter pulled the level below target: the material is too dense for this target at this ceiling.' : 'Within 0.5 LU of target after limiting.' })
+  // the result held to the same specs, each saying how the take fared before where it fared otherwise
+  report.push(...verdicts(after, tp2, before.map(b => b.held)).map(({ held, ...r }) => r))
   return { report, audio: { channelData: limited, sampleRate: fs }, suffix: '-' + Math.abs(target) + 'lufs' }
 }

@@ -1,0 +1,66 @@
+/* The set "figure" of 12 Nov, "a manual's figure in outline" (outline.js). Assembled, not recovered whole: what stood
+ * was home/index.css's .dev rules after the redraw agent's draft was merged into them, and no copy of that file of
+ * that day survives. So: the base rules the draft was merged into (as the set "literal" kept them, literal.css), less
+ * those the draft's own notes say were removed, then the draft itself (tools-pictures.css, its last Write, 11 Nov
+ * 23:57, with the sed after it), as written. */
+.dev { --bright: var(--on-leaf); }
+.dev .b { fill: var(--bright); }
+.dev .m { fill: oklch(0% 0 0 / .42); }
+.dev .d { fill: oklch(0% 0 0 / .13); }
+.dev .s { fill: none; stroke: var(--bright); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dev .s.mid { stroke-width: 2.8; }
+.dev .s.fine { stroke: oklch(0% 0 0 / .6); stroke-width: 1.2; }
+.dev .sd { fill: none; stroke: oklch(0% 0 0 / .3); }
+.dev .hot { fill: var(--leaf-hot); }
+.dev .hs { fill: none; stroke: var(--leaf-hot); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dev .rec { fill: var(--warn); }
+.dev text { fill: var(--bright); font: 600 10px var(--font-display); }
+.dev .needle { transform-origin: 128px 104px; rotate: 10.8deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .utils a:is(:hover, :focus-visible) .needle { animation: tune 2.8s var(--ease-out) infinite; }
+  .utils a:is(:hover, :focus-visible) [style*="--y"] { animation: lift 2.8s ease-in-out infinite; }
+}
+@keyframes tune { 0%, 100% { rotate: 10.8deg; } 28% { rotate: -6deg; } 46% { rotate: 2.4deg; } 60%, 88% { rotate: 0deg; } }
+@keyframes fade { 0%, 15%, 100% { opacity: 1; } 45%, 75% { opacity: .22; } }
+@keyframes show { 0%, 15%, 100% { opacity: 0; } 45%, 75% { opacity: 1; } }
+@keyframes word { 0%, 24% { fill: var(--leaf-hot); } 25%, 100% { fill: var(--bright); } }
+@keyframes lift { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 var(--y); } }
+
+/* the redraw's draft, tools-pictures.css */
+.dev .name { font-size: 26px; letter-spacing: -.03em; }
+.dev .name tspan { font-size: 15px; letter-spacing: 0; }
+.dev .mono { font: 500 7.5px var(--font-mono); letter-spacing: .02em; fill: oklch(0% 0 0 / .6); }
+.dev .mono.hot { fill: var(--leaf-hot); }
+.dev .word { font-size: 11px; letter-spacing: -.01em; }
+.dev .ghost { stroke-dasharray: 1.6 2.4; }
+.dev .hs.mid { stroke-width: 2.8; }
+.dev .rod { transform-origin: 36px 92px; rotate: 16deg; }
+.dev .alt { opacity: 0; }
+.dev .noisy { clip-path: inset(0 50% 0 0); }
+.dev .clean { clip-path: inset(0 0 0 50%); }
+.dev .dial { transform-origin: 118px 68px; }
+@media (prefers-reduced-motion: no-preference) {
+  .utils a:is(:hover, :focus-visible) .rod { animation: swing .5s ease-in-out infinite alternate; }
+  .utils a:is(:hover, :focus-visible) .now { animation: fade 2.8s ease-in-out infinite; }
+  .utils a:is(:hover, :focus-visible) .alt { animation: show 2.8s ease-in-out infinite; }
+  .utils a:is(:hover, :focus-visible) .tape { animation: tape 3.2s linear infinite; }
+  .utils a:is(:hover, :focus-visible) .pen { animation: pen 3.2s linear infinite; }
+  .utils a:is(:hover, :focus-visible) .noisy { animation: noisy 3.2s ease-in-out infinite; }
+  .utils a:is(:hover, :focus-visible) .clean { animation: clean 3.2s ease-in-out infinite; }
+  .utils a:is(:hover, :focus-visible) .gate { animation: gate 3.2s ease-in-out infinite; }
+  .utils a:is(:hover, :focus-visible) .dial { animation: turn 2.4s ease-in-out infinite; }
+  .utils a:is(:hover, :focus-visible) .dev .on { animation: unlit 2.4s linear infinite; }
+  .utils a:is(:hover, :focus-visible) .dev .next { animation: lit 2.4s linear infinite; }
+  .utils a:is(:hover, :focus-visible) .subs .word { animation: word 2s linear calc(var(--k) * .5s - 2s) infinite; }
+  .utils a:is(:hover, :focus-visible) .stem { animation: stem 3.2s ease-out calc(var(--k) * .2s) infinite backwards; }
+}
+@keyframes swing { from { rotate: 16deg; } to { rotate: -16deg; } }
+@keyframes tape { 0% { clip-path: inset(0 100% 0 0); } 80%, 100% { clip-path: inset(0); } }
+@keyframes pen { 0% { translate: -102.5px 0; } 80%, 100% { translate: 0 0; } }
+@keyframes noisy { 0%, 12%, 100% { clip-path: inset(0 50% 0 0); } 50%, 78% { clip-path: inset(0 96% 0 0); } }
+@keyframes clean { 0%, 12%, 100% { clip-path: inset(0 0 0 50%); } 50%, 78% { clip-path: inset(0 0 0 4%); } }
+@keyframes gate { 0%, 12%, 100% { translate: 0 0; } 50%, 78% { translate: -85.6px 0; } }
+@keyframes turn { 0%, 30%, 80%, 100% { rotate: 0deg; } 38%, 72% { rotate: 30deg; } }
+@keyframes unlit { 0%, 34%, 78%, 100% { fill: var(--leaf-hot); } 36%, 76% { fill: oklch(0% 0 0 / .6); } }
+@keyframes lit { 0%, 34%, 78%, 100% { fill: oklch(0% 0 0 / .6); } 36%, 76% { fill: var(--leaf-hot); } }
+@keyframes stem { 0% { clip-path: inset(0 100% 0 0); } 40%, 82% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }

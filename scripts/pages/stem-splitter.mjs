@@ -90,11 +90,11 @@ async function split(a, { model, targets }, ui, alive = () => true) {
 // The page: drop a file, read what the split costs here, start it, hear and save the stems. A real function, so the
 // build parses it; its source becomes the page's module script, run with the worker's URL and the build's constants.
 async function stemSplitter(worker, { UTIL, SEPARATE, MODELS, STEMS }) {
-  const { decodeFile, chLabel } = await import(UTIL)
+  const { decodeFile, chLabel, ticks } = await import(UTIL)
   const form = $('opts'), select = form.elements.model, hint = $('hint')
   const panel = $('panel'), name = $('name'), meta = $('meta'), reset = $('reset')
   const plan = $('plan'), planText = $('planText'), start = $('start')
-  const progress = $('progress'), status = $('status'), bar = $('bar'), cancel = $('cancel')
+  const progress = $('progress'), status = $('status'), bar = $('bar'), meter = ticks(bar), cancel = $('cancel')
   const report = $('report'), mixer = $('mixer'), play = $('play'), time = $('time'), seek = $('seek'), rows = $('stems')
   const fmt = $('fmt'), saveMix = $('saveMix'), mixNote = $('mixNote')
   const LABEL = { vocals: 'Vocals', drums: 'Drums', bass: 'Bass', other: 'Other' }
@@ -161,7 +161,7 @@ async function stemSplitter(worker, { UTIL, SEPARATE, MODELS, STEMS }) {
   function say(msg, p) {
     progress.hidden = false; status.textContent = msg; status.classList.remove('err')
     bar.hidden = p == null
-    if (p != null) { bar.firstElementChild.style.width = (p * 100).toFixed(1) + '%'; bar.setAttribute('aria-valuenow', Math.round(p * 100)) }
+    if (p != null) meter.set(p)
   }
   function fail(msg) { progress.hidden = false; status.textContent = msg; status.classList.add('err'); bar.hidden = true; cancel.hidden = true }
 
@@ -370,7 +370,7 @@ export default {
       <div class="row" id="progress" hidden>
         <div class="status" id="status" role="status"></div>
         <button class="btn ghost" id="cancel" type="button" hidden>Cancel</button>
-        <div class="bar" id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <div class="bar" id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"></div>
       </div>
       <div class="row report" id="report" hidden></div>
       <div id="mixer" hidden>

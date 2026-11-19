@@ -1,0 +1,12 @@
+/* The tools' caret devices as a swipe (#tools; written as a stream where the tool works as the sound runs,
+ * home/pictures/panel.css): all still, the caret passing over the field. Pointed at, it begins at once at its own
+ * beginning, by a cut: the result out of sight and the caret at the field's left edge (--half, the caret's reach); then
+ * the caret passes to the right edge at an even pace, the result written behind it, and holds there; at the loop's end
+ * (--loop) it cuts back to its beginning. The motion is panel.css's (panel-pass, panel-sweep), the one the tools that
+ * take the whole sound use in both forms (.swept); here every caret device takes it. One drawing for both: only what
+ * moves differs (panel.js, THE PASS) */
+@media (prefers-reduced-motion: no-preference) {
+  #tools[data-variant="swipe"] [data-pics="panel"] a:is(:hover, :focus-visible) .pic .flow { animation: none; }
+  #tools[data-variant="swipe"] [data-pics="panel"] a:is(:hover, :focus-visible) .pic .res { animation: panel-pass var(--loop) linear infinite; }
+  #tools[data-variant="swipe"] [data-pics="panel"] a:is(:hover, :focus-visible) .pic .playhead { animation: panel-sweep var(--loop) linear infinite; }
+}

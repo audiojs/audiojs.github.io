@@ -1,0 +1,37 @@
+/* Pictures, "panel" as tiles (hands/panel-tile.js): each tool a tile of squared paper on the page's dark, a step
+ * lighter than it (--tile), its corners the small radius, no shadow; the paper's lines a hairline a little lighter than
+ * the tile, 1 px at any size, across the whole tile. On the paper white and two greys stepped down from it to the
+ * tile; the cyan once at most, on what is switched on or set; red on the recorder's key alone. A shape's tone is its
+ * class (none: the white); its form: a fill, a bar (.br, a waveform's; .bd a beat's, bolder), a pill (.pl, a note's; .th a band's, thinner;
+ * .wd a bass note's, wider), a line (.ln, its width in units from its picture), an outline (.ol, a tag's, a frame's);
+ * .bg cuts the tile's own colour out.
+ * Nothing moves yet; what could has its own class: .flow (the sound into the converter), .drop (the sound drawn out of
+ * the film), .swap (the track the video takes), .key (the key played), .notes (the notes found), .level (the meter),
+ * .scan (the cut found), .found (the key found), .needle, .bands (the spectrogram), .sweep (the response), .echo (the
+ * click heard back), .words, .hiss, .wobble, .step (the semitone set), .close (the phrases closed up), .fader (the
+ * voice's), .lane (the stems), .drag (the syllable pulled), .beat, .head, .dial */
+[data-pics="panel"] .pic {
+  --tile: color-mix(in oklch, var(--on-dark) 6%, var(--dark));
+  --tone: var(--on-dark);
+  --g1: color-mix(in oklch, var(--on-dark) 62%, var(--tile));
+  --g2: color-mix(in oklch, var(--on-dark) 36%, var(--tile));
+  --rule: color-mix(in oklch, var(--on-dark) 12%, var(--tile));
+  border-radius: var(--radius-sm); background: var(--tile);
+}
+/* (a phone's tile: the paper a little fainter, so its lines, as many in less room, do not grey the tile) */
+@media (max-width: 720px) { [data-pics="panel"] .pic { --rule: color-mix(in oklch, var(--on-dark) 9%, var(--tile)); } }
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g1 { --tone: var(--g1); }
+[data-pics="panel"] .pic .g2 { --tone: var(--g2); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic .bg { --tone: var(--tile); }
+[data-pics="panel"] .pic :is(.br, .pl, .ln, .ol) { fill: none; stroke: var(--tone); }
+[data-pics="panel"] .pic .ol { stroke-width: 1.2; }
+[data-pics="panel"] .pic .br { stroke-width: 1.4; }
+[data-pics="panel"] .pic .br.bd { stroke-width: 3; }
+[data-pics="panel"] .pic .pl { stroke-width: 4.4; stroke-linecap: round; }
+[data-pics="panel"] .pic .pl.th { stroke-width: 2; }
+[data-pics="panel"] .pic .pl.wd { stroke-width: 5; }
+[data-pics="panel"] .pic .ln { stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic .gd { fill: none; stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }

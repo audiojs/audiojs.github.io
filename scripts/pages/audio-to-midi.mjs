@@ -1,7 +1,7 @@
 // Audio to MIDI: polyphonic transcription with Spotify's Basic Pitch (Bittner et al., ICASSP 2022; npm
 // @spotify/basic-pitch, Apache-2.0) on TensorFlow.js, or the monophonic melody tracker of @audio/mir-transcribe
 // (Klapuri 2006 multi-F0 frames). @audio/beat finds the tempo, @audio/mir-key reads the key from chroma the way the
-// Key and BPM finder does. Notes are written as a Standard MIDI File (@audio/midi), MusicXML 4.0 and ABC
+// Key finder does. Notes are written as a Standard MIDI File (@audio/midi), MusicXML 4.0 and ABC
 // (@audio/musicxml), drawn as a piano roll, and rendered back to audio with @audio/midi-render.
 import { drop, src } from '../page-helpers.mjs'
 
@@ -289,7 +289,7 @@ files: [
   seo: `
     <h2>Polyphonic audio to MIDI transcription, on your device</h2>
     <p>Most audio to MIDI converters upload your file to a server. This page runs Spotify’s Basic Pitch in the browser: a neural network of 16,782 parameters from Spotify’s Audio Intelligence Lab, trained on recordings of piano, guitar, voice, synthesizers and other instruments.<sup><a href="#r1">1</a></sup> Every 11.6 ms it reads a constant-Q spectrum with three bins per semitone, stacks each bin with its harmonics, and marks for each of the 88 piano keys where a note starts and where a note sounds. A peak in the onset map starts a note and the note map holds it until it fades; strong stretches of the note map with no onset become notes too.<sup><a href="#r1">1</a>,<a href="#r2">2</a></sup> The model weighs 0.9 MB and runs on your graphics chip with TensorFlow.js.</p>
-    <p>Tempo comes from <code>@audio/beat</code> and the key from chroma frames with <code>@audio/mir-key</code>, as in the <a href="/util/key-bpm/">Key and BPM finder</a>. <code>@audio/midi</code> writes the Standard MIDI File, <code>@audio/musicxml</code> the MusicXML 4.0<sup><a href="#r5">5</a></sup> and ABC 2.1<sup><a href="#r6">6</a></sup> scores, and <code>@audio/midi-render</code> plays the result back with a General MIDI synth so you can check it by ear before opening it anywhere else.</p>
+    <p>Tempo comes from <code>@audio/beat</code> and the key from chroma frames with <code>@audio/mir-key</code>, as in the <a href="/util/key-bpm/">Key finder</a>. <code>@audio/midi</code> writes the Standard MIDI File, <code>@audio/musicxml</code> the MusicXML 4.0<sup><a href="#r5">5</a></sup> and ABC 2.1<sup><a href="#r6">6</a></sup> scores, and <code>@audio/midi-render</code> plays the result back with a General MIDI synth so you can check it by ear before opening it anywhere else.</p>
     <h3>Song to MIDI: what comes out</h3>
     <p>One MIDI track with every pitched note Basic Pitch heard, voice included, from A0 to C8. It does not tell instruments apart and has no drum output. Its authors note it works best on one instrument at a time:<sup><a href="#r2">2</a></sup> a solo piano, guitar or voice comes out cleaner than a full mix, which gives a draft to edit. To transcribe only the tune of a song, isolate the vocal with the <a href="/util/vocal-remover/">vocal remover</a> first.</p>
     <p>Even a clean recording yields some extra notes. On this page’s test chords, C major then F major, one second each, it finds all six notes within 25 ms of their onsets, plus seven more: four overtones written as quieter notes an octave or more above, and A4, C5 and the F5 overtone struck again at 1.65 s. Spotify’s Python release writes the same thirteen notes from the same file.</p>

@@ -1,0 +1,9 @@
+/* The modules' icons bare on the dots, the form set aside on 18 Nov (the owner: "Let's use dark bg icons"): the icons
+ * stand on dark squares now. To see it again: this file back in home/variants/ and "bare" among #modules' data-variants. */
+/* The modules' icons bare (home/variants.js, ?modules=bare), the form they had before (the owner, 17 Nov: no
+ * rectangle round them, as the page's other line icons have none): no square, the figure 24 px on the sheet's dots, a
+ * quarter cell over and under it on the name's two-cell line, in the sheet's inks (the ink, its soft one, the sheet's
+ * cyan), what it cuts with its ground cut with the sheet's */
+#modules[data-variant="bare"] .eco { --pic: 24px; }
+#modules[data-variant="bare"] li[data-module] > a { padding-block: var(--space-xs); }
+#modules[data-variant="bare"] [data-pics="mod"] .pic { --ground: var(--leaf); --tone: var(--on-leaf); --soft: color-mix(in oklch, var(--on-leaf-3) 55%, var(--ground)); --cyan: var(--leaf-hot); padding: 0; border-radius: 0; background: none; }

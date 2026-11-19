@@ -2,6 +2,72 @@
 
 Sound is the first element and medium of communication.
 
+## Mission (framed 2026-11-11, from the home page round)
+
+Owner's words: "platform independent efficient audio layer". End state: "audio layer solved for JS, with canonical clean fastest versions of all algorithms, good field coverage, compilation targets (native, wasm, js), integration with many systems; companies and researchers find it useful, people use quick tools for audio."
+
+On the home now (Why, last part): "A platform-independent, efficient audio layer for JavaScript.", then a roadmap of five stages in the order they build on each other, no dates (none are set): Modules (shipped), Tools: CLI, repl, MCP, utils (shipped), Apps: Audio for Mac, a demo on every module's page, a VS Code plugin (now), Plugins: processors to try and download, a VST creator (JS compiled to VST), DAWs, native speed with JZ (next; downloads and the VST creator confirmed as roadmap by the owner 2026-11-11), On top: audio-lab (nodes to connect, as Reaktor, Kontakt), pitch (prosody editor with TTS/STT), audio enhancer, mel (music expression language) (later). The stages and which one is "now" are an agent's reading of the owner's list: correct them in index.html.
+
+Framings to choose from (each true today, none claims "fastest"):
+
+1. Layer: "The audio layer for JavaScript: every algorithm once, the same on every runtime."
+2. Use: "Audio that works anywhere JavaScript runs: quick tools for people, packages for developers, plugins for producers."
+3. Standard: "A canonical open implementation of audio: read it, run it, compile it."
+
+What must be true before the home may say more:
+
+* "fastest", "faster than ffmpeg/sox": not true today (the home's comparison says native tools are faster on raw throughput). Needs a public benchmark page (same files, same machine, decode/encode/resample/loudness against ffmpeg, sox, librosa), then plain JS work, then JZ. Until then the word is "efficient".
+  * The public bench exists in part: `@audio/test` (`npm run bench`, `results/benchmarks.json`, shown in the report at `/test/`): 158 workloads, 15 engines, two warmups and seven timed runs each, every output checked before it is scored (`docs/BENCHMARKS.md`). What it does not settle yet: its clips are 0.1 s, 1 s and 10 s and each timed call of a native tool includes its process launch, WAV packing and file I/O, so it measures whole-call cost, not throughput (it flatters a library called in-process); compressed codecs (MP3, AAC, Opus, Vorbis) are not timed, only WAV and FLAC round trips; the host is a developer's machine. To carry the claim: a long profile (minutes of stereo, launch cost negligible), codec decode and encode workloads, a dedicated runner. Then the home's speed column can read from it; today it reads `docs/comparison.md`'s 2026-07 timings.
+* "canonical": needs each package to name its reference and its differential test (the dossiers' standing: calibrated / pending).
+* "integration with many systems": today CLI, MCP, WAM, experimental macOS VST3.
+
+Goals, as layers (owner's list, ordered by what depends on what):
+
+1. Core units: the `@audio` modules, one job each (ecosystem).
+2. Platform polyfills: web-audio-api, web-codecs, audio element.
+3. Compilation targets: JS, WASM, native (JZ), VST designer (JS compiled to VST), DAW integrations.
+4. Tools: quick, one job, in the browser. Each a useful editor, not an SEO page: where it fits, a config of the repl (the embed's `ui`: controls, ops, edits, axis). Fits: convert, trim/desilence, pitch-tempo, denoise, loudness. Does not: metronome, tuner, latency, transcribe.
+5. Apps: playground/repl, desktop player or editor, VS Code plugin; then audio-lab, pitch, enhancer, mel.
+6. Each module's page: a meaningful demo of what it does.
+7. Proof: comparisons with other apps and libraries.
+
+IA (who comes, what they want, where it lives):
+
+| Who | Wants | Section |
+|---|---|---|
+| Anyone with a sound | do one thing now | Tools (today "utils") |
+| Producers, engineers | try a processor on their audio, download it, compare with alternatives | Plugins (today inside "modules") |
+| Learners, researchers | how it works, tried live | Lab |
+| Developers, companies | packages, polyfills, CLI, MCP, compile targets, benchmarks | Platform (today "modules") |
+| Anyone, longer work | a workspace | Apps: playground now; Mac app, audio-lab, pitch later |
+
+Naming, recommended:
+
+Applied on the site 2026-11-11 (owner: "Do the naming you suggested"): the menu reads platform, tools, lab, playground; the home's parts Tools and Platform; the catalogue's `platform` tag and category are `polyfills`, clear of the section's name. The catalogue's own page is still titled Modules, under Platform. Addresses unchanged.
+
+* "Tools" over "utils": what people search for; "util" is also a modules category (platform, dsp, util, ui). Keep `/util/` addresses (indexed; GitHub Pages cannot redirect).
+* "Plugins" for the processors as products: preview in the browser on your own audio, parameters, download (when compile is real), alternatives. The dossier stays the developer's view of the same package. Do not promise downloads before compile works off macOS.
+* "Lab" stays for now. Collision ahead: audio-lab the product. When that ships, the section becomes "Research".
+* "Platform" over "ecosystem"/"other": it names the layer under the rest.
+
+Decided 2026-11-11 (owner), applied on the site:
+
+* The one colour is cyan, sound's ("opposed to the recording red"): `--hot` on the dark (the lab's `#5cbacc`, which the lab and the home's lab pictures now take from it), `--leaf-hot` on the sheet (deeper, 3:1). Red (`--warn`, the design system's record red) stays only where a thing fails (the comparison's bars) or records (the recorder's head). Not decided by the owner: that failing stays red. It is one token to turn cyan.
+* VST belongs to the roadmap (Plugins: "A VST creator"). The hero's second line no longer lists VST plugins: compile is experimental and macOS only.
+* The tools block is the figure look: pictures drawn on the sheet, no device screens. Its variants (paper, list, the dark screens) are removed. The pictures were drawn twice: first five of them more literally, which the owner found not good enough ("We need better utils illustrations"); then all eight as one set, each the tool as an instrument or as its signal, a manual's figure: a metronome at 120 BPM, a needle meter by A4, a phrase under its notes with the last dragged up, a microphone and its take, one signal noisy then clean past a gate, a WAV into a selector of five formats, the words and their times under bursts of speech, a song through a prism to its four stems.
+* The comparison's features are a stack of horizontal bars a tool, one a group of the suite's features (owner: "multiple bars stacked, not one bar"); every sign, stack and figure has a tooltip over it (owner: "Tooltips should be at the top": popoff's new `side` option, the playground's copy at `/audio/assets/popoff.js`).
+* The playground on the home is the window's whole width where the scrollbar has a width of its own too (owner: "widget must be full width, not with the gap"): the home keeps no gutter at the left, its sheet a border as wide as the scrollbar.
+* On the playground's scale a value takes no line across, only the line down the scale's middle (owner: "axis labels should not remove a horizontal line - only vertical one").
+
+Tried 2026-11-12 (owner's notes of that day), for the owner to choose from; nothing of it is decided:
+
+* The playground's axes (owner: "The height of time axis must be the same as one grid cell height", "consider it just volume labels, each of the height of one cell", "grid should come from the edge of the page"): the time row is one of the grid's squares tall; the grid runs on past the lanes' end to the frame's right edge; a value stands at the right in the square under its line and takes only the upright lines it stands across. Seen alike in Chromium, Firefox and WebKit at 390, 800 and 1440 px.
+* The playground's controls on the home, three forms (`ui.edits`, the opening's keys): `list` (as it was: the kind, the edits made, those suggested, under the bar); `line` (one row under the bar: the edits made as chips, then a search of edits whose placeholder is the suggested ones; the kind by the name after a thin rule; the waveform/spectrogram switch at the top right); `chain` (nothing under the bar: the edits a chain after the name, the suggested faint after a plus; undo, redo and save at the top right; the kind by the level). In all three the name has no icon, and the wave icon is five bars on a rhombus.
+* Each part of the sheet in three layouts (owner: "all our content now has horizontal layout ... too much"), a key each on a notch at the sheet's right edge (`home/variants.js`, `home/variants/`): contents rows, tiles, columns; lab rows, cards, feature (the first article large, the rest headlines); platform rows, index (a book's index in four columns), weights (a treemap, a tile as wide as its packages' count); comparison rows, cards, chart (the table on its side, a group one lane across every tool); FAQ rows, pairs (two columns), notes (a 3 × 3 grid). The agents that drew them would take columns, feature, weights, chart, pairs.
+* The tools' pictures in five sets on the same switch (owner: "Tools needs other illustrations", "an illustration switch (all prev variants included)"): scope (each tool what it does to a signal, on squared paper; the one written into the page, provisionally), sign (pictograms of a few solid shapes), figure (the manual's figures of 2026-11-11), literal (the first redraw of that day), lines (the set in git before the redesign). The dark device screens of an earlier day are not among them: never committed, and not recoverable from the session's log.
+
+The home's hero as a product: drop a file, record, or open an example; press recommended edits; hear it; save. Recommended edits can follow what the recording is (detector below): voice gets denoise, loudness to -16 LUFS, de-ess; music gets other ones. That replaces a presets widget.
+
 ## How can audiojs serve and to whom?
 
 * AI: MCP server
@@ -83,6 +149,36 @@ IDEA: make openly available JS packages have classified analogs compiled with JZ
 * **Threats**: IRCAM node-web-audio-api (Rust, v2.0 2026-05, ~6× our web-audio-api downloads); sapphi-red/web-noise-suppressor (free ML AudioWorklets); soundtouchjs (active but WSOLA-only — beat with algorithm breadth, PSOLA/pvoc/paulstretch).
 * **De-slop**: real + monetized for speech (Cleanvoice, Auphonic); AI-music **watermark** stripping = adversarial dead end (SynthID engineered to survive processing) — stays out of scope, artefact suppression stays in.
 * **Determinism as feature**: agent pipelines (CI, regression tests) require bit-exact same-input→same-output rendering — foreground it.
+
+## Recording kind detector (researched 2026-11-11)
+
+Aim: name what a recording is in a few words under its name ("speech, female voice", "acoustic guitar", "drums", "birdsong"), offline, in JS. Tagging, not separation. Candidate lab article: the methods compared on the same files.
+
+* **No model (DSP rules)**: speech vs music is solved since Scheirer & Slaney 1997 (13 features: 4 Hz modulation energy, spectral flux variance, low-energy frames, rolloff, centroid, ZCR; 5.8% error per frame, 1.4% over 2.4 s). Noise by flatness and ZCR, percussive by harmonic/percussive ratio, voice gender by median F0 (about 125 Hz male, 200 Hz female, NCVS; ranges overlap near 150 to 180 Hz). Cannot name instruments; confuses singing with speech and speech over music with music; gender fails for children and low female voices. Use as fallback and sanity check.
+* **Small neural taggers (AudioSet, 527 labels incl. Male/Female speech, Female singing, Acoustic guitar, Piano, Synthesizer, Drum kit, Bird vocalization)**:
+  * CED-tiny: 5.5M params, ONNX 6.7 MB, mAP 48.1, 16 kHz; weights Apache-2.0 on Hugging Face, repo GPL-3.0 (mismatch: ask the authors before bundling). CED-mini 10.9 MB, mAP 49.0.
+  * YAMNet: 3.7M params, tflite 4.1 MB, 521 labels (the gendered speech and singing classes were dropped), balanced mAP 0.306, Apache-2.0. Runs today in MediaPipe Audio Classifier (web, WASM).
+  * EfficientAT mn04/mn10: 0.98M/4.88M params, mAP 43.2/47.1, repo MIT, weights licence unstated, no ONNX found.
+  * AST: 86.6M params, 60 to 90 MB ONNX (transformers.js), mAP 0.459, BSD-3. PANNs CNN14: about 80M, mAP 0.431. Too large for a hero.
+* **AudioFM** (Google Research and DeepMind, [arXiv 2610.34183](https://arxiv.org/abs/2610.34183), 25 Oct 2026; the model the owner meant; an earlier pass here wrongly said no such model exists): a self-supervised encoder, ViT-Base, 86M parameters (94M with its pretraining predictor), 16 kHz mono, 128-band log-mel, 1,024 frames (about 10 s), pretrained on AudioSet's 1.68M clips without labels. It gives embeddings, no labels and no text: every task needs a head trained on top. Fine-tuned: AudioSet-2M mAP 50.2 (ties the best published), FSD50K 71.4, ESC-50 98.2. Linear probe on frozen features: AudioSet-20K mAP 31.2 to 35.0. The paper states no weights, code, licence, export or small variant. So it cannot name a recording in a browser today: nothing to download, and about 330 MB of float32 if there were. Its use here: the reference a small tagger is measured against in the article, and a teacher to distil from if weights appear. Read by an agent from the abstract and the HTML full text; the appendix and figures 3 to 5 were not read.
+* **Zero-shot with free text labels**: LAION-CLAP, audio ONNX 34 MB (q8) plus text encoder 127 MB, Apache-2.0, in transformers.js. Flexible labels, heavy download.
+* **Cannot ship in an MIT project**: Essentia's models (CC BY-NC-SA), MERT (CC BY-NC).
+* **API only**: Gemini audio understanding.
+* **Decided 2026-11-11 (owner)**: needed, and likely the subject of a lab article (the methods compared on the same files: DSP rules, YAMNet, CED-tiny; AudioFM as the published ceiling). The playground has the place for it: under the bar's rule, left of the edits (`ui.kind`, today only what an embedding page says of its own sound).
+* **First version**: CED-tiny on onnxruntime-web (WASM, WebGPU) behind `@audio/neural`, AudioSet labels collapsed to a short vocabulary, scores averaged over windows; DSP rules when the model is not loaded. Open: the licence mismatch; its speed in WASM (no published browser figure); windowing for long files.
+* **What exists to build on (scouted in the checkouts 2026-11-11 by an agent; paths as it reported them, not run)**:
+  * A speech/music/noise classifier already ships: inaSpeechSegmenter's `smn` CNN in `@audio/neural-denoise` (`guard.js`: MIT, 782k weights, `guard.bin` 1.56 MB bundled, plain JS and a WASM kernel, no ONNX Runtime; 16 kHz, 24 mel bands, 0.68 s patches every 100 ms; trained on French radio and TV). The package exports only `guard(x, sampleRate)`, a gain per sample (0 where music). Its per-patch `[speech, music, noise]` probabilities (`analyzer`, `offline`) are in the file and not in the package's `exports`: naming a kind from them needs one new export and a release of that package.
+  * No AudioSet tagger, model or label map anywhere; `mir` lists genre, mood and tags as deferred. No 16 kHz 64- or 128-band log-mel front end as a ready function (pieces: `fn/spectrum.js` `melSpectrum`, `auditory-mel` `melBank`, `@audio/stft`).
+  * The runtime is there: `@audio/neural-runtime` over onnxruntime-web 1.30 (WASM by default, WebGPU offered), models fetched from `huggingface.co/audiojs/<name>` at a pinned commit with a SHA-256, kept in the Cache API; the playground's worker already loads such models (DeepFilterNet3 8 MB, Vocos 27 MB).
+  * For rules: centroid, flatness, rolloff, flux, ZCR, pYIN voicing, onset rate and `@audio/vad` are ready; 4 Hz modulation energy and a harmonic/percussive ratio are not.
+  * The playground has the path a derived fact takes (`worker.js` `facts`, asked once an output through `engine.js`, set in `editor/readouts.js` `describe()`); `kind` would follow it. It shows only in an embed's edits list today; the whole editor has no place for it yet. The suggested edits are the page's `ops` alone: none follow the sound.
+* **Built 2026-11-12, not released** (uncommitted in `~/projects/@audio/neural` and `~/projects/audio`; nothing published or hosted):
+  * Step 1: `@audio/neural-denoise` 0.7.0 exports `segments(x, sampleRate)` → `[{ kind, start, end }]`, the classifier's own reading. Measured on its labelled test sets (`scripts/accuracy.mjs kinds test`): 98.2% or more of speech's active frames named speech, all of a song's music; a voice singing alone 57% music, 38% speech; of DEMAND's noises 14% taken for speech, 8% for music. So the playground says its speech and its music and never its noise.
+  * Step 2: `@audio/neural-tag` 0.1.0, new: YAMNet as ONNX (fp16, 7.5 MB, SHA-256 `0a1f3b05…`), its log-mel features in JS; against the Keras model on 49 patches max score difference 3.6e-3, the top class the same in all. The file waits in `~/.cache/audiojs/neural/hosting/yamnet/` for `audiojs/yamnet` on Hugging Face (`READY-yamnet.md` there: the upload, then `REVISION` in `tag.js`).
+  * The playground (`repl/kind.js`, `worker.js` `kind`): silence under −70 dBFS; else the first listener's word (speech, music, speech and music); where it has none, the tagger's, through a vocabulary of about 140 of its classes (`called`): a particular class of mean score 0.5 or more, else a general one. Read off real files 2026-11-12: a blackbird birdsong (0.73), a clarinet, a trumpet, a violin, a harp by name (0.58 to 0.69); a guitar and a piano music alone (their own 0.23, 0.42); a bassoon scored as brass 0.58 and a celesta as vibraphone 0.36, so no instrument family is said; a glockenspiel nothing (0.36); the playground's test fixture (`test/fixture.wav`, 2 s) "telephone" (Telephone 0.98, Busy signal 0.98, Dial tone 0.89); a quiet river bank nothing (its Silence 0.60 is not said). The bar 0.5 is set on those few files, not on a labelled set: uncalibrated beyond them.
+  * Seen working end to end on the home with a worker built from the local packages (not the installed ones): blackbird, speech, a song, a programme, a narration, a clarinet, a trumpet, silence. Left to the owner: host the model, publish both packages, raise audio's dependencies; until then the playground deployed says nothing of a dropped file (installed `@audio/neural-denoise` 0.6.1 has no `segments`).
+  * Open: suggested edits that follow the kind; a place for the kind in the whole editor; the lab article.
+* Sources: [Scheirer & Slaney](https://www.cs.princeton.edu/courses/archive/spring13/cos598C/ScheiS97-mussp.pdf), [NCVS F0](https://ncvs.org/tutorials/factors-influencing-fundamental-frequency/), [CED](https://github.com/RicherMans/CED), [ced-tiny](https://huggingface.co/mispeech/ced-tiny), [YAMNet](https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/README.md), [MediaPipe audio classifier](https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier), [EfficientAT](https://github.com/fschmid56/EfficientAT), [AST](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593), [PANNs](https://arxiv.org/abs/1912.10211), [CLAP](https://huggingface.co/laion/clap-htsat-unfused), [Essentia models](https://essentia.upf.edu/models.html), [AudioSet](https://research.google.com/audioset/). Figures as read from these pages by a research agent; not measured here.
 
 ---
 

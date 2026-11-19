@@ -1,0 +1,12 @@
+/* Usage's code outlined (#code; written on the dark, home/index.css): the owner, 17 Nov, "that could also be an
+ * outline for code section". Every code panel of usage, the least use, the cards, the command: no ground of its own,
+ * the sheet's (--leaf), which clears the dots under it as words clear them (code is words: a dot among its letters
+ * would read as one), and half a cell more round it (--code-ring, --code-clear), so its edges stand halfway between
+ * two dots, as a block of words' rectangle does, and no dot touches its line or its corners; round it a hairline of
+ * the sheet's rule on the dot rows and columns its box stands on, its ink on the box's first pixel (--code-line,
+ * inset); no edge, no cast. Its inks the sheet's: its text the sheet's ink
+ * (14.25 to 1 on it), what recedes the third ink (5.99), what is audiojs's the sheet's cyan darkened in its own hue and
+ * chroma (relative colour, oklch: its lightness .1 less; as it is it holds 3.09 to 1 on the sheet, so 4.63). The
+ * command pressed turns to that cyan, its words the lit white on it (5.87) */
+#code[data-variant="outline"] { --code-ground: var(--leaf); --code-ink: var(--on-leaf); --code-hot: oklch(from var(--leaf-hot) calc(l - .1) c h); --code-quiet: var(--on-leaf-3); --code-scheme: light; --code-edge: var(--color-transparent); --code-line: var(--leaf-rule); --code-ring: var(--leaf); --code-clear: calc(var(--dot) / 2); --code-press: var(--code-hot); --code-press-ink: var(--lit); }
+#code[data-variant="outline"] :where(pre, .main > .install) { --cast: 0; }

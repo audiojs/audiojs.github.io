@@ -1,0 +1,5 @@
+/* The frame 24 px thick (home/variants.js, ?border=24; bar.css --edge): the left bar, the top bar and the right side,
+ * the scrollbar's track and a band of the dark past it, each a step of the space scale, a cell and a half of the
+ * dots', where a scrollbar takes room (none where it takes none). The owner, 18 Nov: "I think we can enlarge the side
+ * border a bit" */
+#border[data-variant="24"] { --edge-want: var(--space-lg); }

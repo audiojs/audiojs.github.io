@@ -1,0 +1,63 @@
+/* Pictures, "scope": each tool what it does to a signal, an oscilloscope's figure on squared paper (scripts/pictures/scope.mjs).
+ * The paper's lines hairlines, a cell's faint, every fourth darker, so the trace reads first; the trace the sheet's ink;
+ * where it was, faint; what the tool makes the cyan; what records red; a reading in a cell, in the mono, the paper's
+ * lines kept off it by a rim of the sheet */
+.utils[data-pics="scope"] .pic { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.utils[data-pics="scope"] .pic :is(.g, .G) { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.utils[data-pics="scope"] .pic .g { stroke: oklch(0% 0 0 / .07); }
+.utils[data-pics="scope"] .pic .G { stroke: oklch(0% 0 0 / .15); }
+.utils[data-pics="scope"] .pic .t { stroke: var(--on-leaf); stroke-width: 1.1; }
+.utils[data-pics="scope"] .pic .t:is(.z, .n) { stroke-width: .6; }
+.utils[data-pics="scope"] .pic .t:is(.k, .fan) { stroke-width: .8; }
+.utils[data-pics="scope"] .pic .p { stroke-width: 1.5; }
+.utils[data-pics="scope"] .pic .f { stroke: oklch(0% 0 0 / .3); stroke-width: .9; }
+.utils[data-pics="scope"] .pic .d { stroke-dasharray: 1.8 1.6; }
+.utils[data-pics="scope"] .pic .h { stroke: var(--leaf-hot); stroke-width: 1.2; }
+.utils[data-pics="scope"] .pic .m { stroke: oklch(0% 0 0 / .3); stroke-width: .7; stroke-dasharray: 1 1.8; }
+.utils[data-pics="scope"] .pic .rec { stroke: var(--warn); stroke-width: 1.1; }
+.utils[data-pics="scope"] .pic .red { fill: var(--warn); }
+.utils[data-pics="scope"] .pic .cur { stroke: var(--leaf-hot); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0; }
+.utils[data-pics="scope"] .pic text { paint-order: stroke; stroke: var(--leaf); stroke-width: 2.6; stroke-linejoin: round; }
+.utils[data-pics="scope"] .pic .r { fill: var(--on-leaf); font: 500 6.8px var(--font-mono); letter-spacing: .02em; }
+.utils[data-pics="scope"] .pic .r tspan { fill: var(--on-leaf-3); }
+.utils[data-pics="scope"] .pic .r .hr, .utils[data-pics="scope"] .pic .r.hr { fill: var(--leaf-hot); }
+.utils[data-pics="scope"] .pic .r.red { fill: var(--warn); }
+.utils[data-pics="scope"] .pic .w { fill: var(--on-leaf); font: 600 7.6px var(--font-display); letter-spacing: -.01em; }
+/* the parts as they stand: the take written up to its head; the noise as far as the middle, clean after it */
+.utils[data-pics="scope"] .pic .take { clip-path: inset(0 35% 0 0); }
+.utils[data-pics="scope"] .pic .noisy { clip-path: inset(0 50% 0 0); }
+.utils[data-pics="scope"] .pic .clean { clip-path: inset(0 0 0 50%); }
+.utils[data-pics="scope"] .pic .fan { transform-origin: 0 38px; }
+
+/* What runs: the clicks light in turn at 120, the bar's two firsts together; the tone played drifts across the
+ * reference; the lifted syllable goes back down and up again; the head writes the take on; the noise clears to the
+ * left and comes back; the wave flows through, WAV in, MP3 out; the words light as they are said; the stems close into
+ * the mix and part again */
+@media (prefers-reduced-motion: no-preference) {
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .c { animation: scope-tick 2s linear var(--t) infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .drift { animation: scope-drift 1.6s linear infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .lift { animation: scope-lift 2.8s ease-in-out infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .st { animation: scope-st 2.8s ease-in-out infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .take { animation: scope-take 4s linear -2.6s infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .pen { animation: scope-head 4s linear -2.6s infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .noisy { animation: scope-noisy 3.6s ease-in-out infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .clean { animation: scope-clean 3.6s ease-in-out infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .flow { animation: scope-flow 2s linear infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .cur { animation: scope-cur 3.6s linear infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .w { animation: scope-said 3.6s linear var(--t) infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .lane { animation: scope-close 3.2s ease-in-out infinite; }
+  .utils[data-pics="scope"] a:is(:hover, :focus-visible) .pic .fan { animation: scope-fan 3.2s ease-in-out infinite; }
+}
+@keyframes scope-tick { 0%, 6% { stroke: var(--leaf-hot); stroke-width: 1.6; } 14%, 100% { stroke: var(--on-leaf); stroke-width: 1.1; } }
+@keyframes scope-drift { to { translate: -25.4px 0; } }
+@keyframes scope-lift { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 18.6px; } }
+@keyframes scope-st { 0%, 15%, 100% { opacity: 1; } 35%, 85% { opacity: 0; } }
+@keyframes scope-take { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes scope-head { from { translate: -120.9px 0; } to { translate: 65.1px 0; } }
+@keyframes scope-noisy { 0%, 15%, 100% { clip-path: inset(0 50% 0 0); } 45%, 75% { clip-path: inset(0 100% 0 0); } }
+@keyframes scope-clean { 0%, 15%, 100% { clip-path: inset(0 0 0 50%); } 45%, 75% { clip-path: inset(0 0 0 0); } }
+@keyframes scope-flow { to { translate: 37.2px 0; } }
+@keyframes scope-cur { 0% { translate: 0 0; opacity: 1; } 80% { translate: 186px 0; opacity: 1; } 81%, 100% { opacity: 0; } }
+@keyframes scope-said { 0%, 18% { fill: var(--leaf-hot); } 19%, 100% { fill: var(--on-leaf); } }
+@keyframes scope-close { 0%, 10%, 100% { translate: 0 0; } 36%, 42% { translate: 0 var(--d); } 72% { translate: 0 0; } }
+@keyframes scope-fan { 0%, 10%, 100% { scale: 1 1; } 36%, 42% { scale: 1 .04; } 72% { scale: 1 1; } }

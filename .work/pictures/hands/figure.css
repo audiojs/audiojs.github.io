@@ -1,0 +1,9 @@
+/* The figures (figure-1103.js, figure-commit.js): home/index.css's .fig rules as they stood on 3 Nov and at the
+ * commit 8eb5abd (the same both times): line and dot in the soft ink, what matters in the ink, brought up to the ink
+ * under the pointer. The pointer's selector was `.featured li a:hover .fig`; here the cell's link */
+.fig { fill: none; stroke: var(--color-soft-ink); stroke-width: 1.5; stroke-linecap: round; transition: stroke var(--dur-short); }
+.fig :is(.lit, .fill) { stroke: var(--color-ink); }
+.fig .fill { fill: var(--color-ink); stroke: none; }
+.fig .faint { stroke: var(--color-rule); }
+.fig text { fill: var(--color-muted); stroke: none; font: 400 9.5px var(--font-mono); letter-spacing: .04em; }
+a:is(:hover, :focus-visible) .fig { stroke: var(--color-ink); }

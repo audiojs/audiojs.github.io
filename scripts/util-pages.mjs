@@ -1,11 +1,11 @@
-// Renders util/<slug>/index.html for every utility, util/index.html, sitemap.xml and robots.txt.
+// Renders util/<slug>/index.html for every utility, util/index.html, the home's tools part (#tools) and its pictures, sitemap.xml and robots.txt.
 // Run: node scripts/util-pages.mjs
 // Pages live inline below and as one module each in scripts/pages/ (export default { slug, … }, same shape).
 import { writeFileSync, readFileSync, mkdirSync, readdirSync, existsSync } from 'fs'
 import { ROOT, sha, hash, drop, pkg, esc, src, faq } from './page-helpers.mjs'
 import { bar, chrome } from './bar.mjs'
 import { icon } from './util-icons.mjs'
-import { preview } from './util-previews.mjs'
+import { preview, draw, SET, DRAWN } from './util-previews.mjs'
 
 const SITE = 'https://audio.js.org'
 // util/libs.js — the shell's package URLs: a vendored bundle while a package is unpublished, esm.sh once it is (see page-helpers src)
@@ -151,8 +151,8 @@ export default async function process(a, o, ui) {
   {
     slug: 'loudness', name: 'Loudness meter and normalizer', short: 'LUFS, true peak, loudness range; normalize for Spotify, YouTube, podcasts',
     title: 'LUFS meter: measure loudness and normalize for Spotify, YouTube, podcasts',
-    description: 'Measure integrated loudness (LUFS), true peak (dBTP) and loudness range per ITU-R BS.1770-4 / EBU R128, in your browser. Normalize to -14, -16 or -23 LUFS with a true-peak limiter and save the file. No upload.',
-    lead: 'Drop a track. Get LUFS, true peak and loudness range, then normalize to a platform target.',
+    description: 'Measure integrated loudness (LUFS), true peak (dBTP) and loudness range per ITU-R BS.1770-4 / EBU R128 in your browser, and see whether a file passes Apple Podcasts, Spotify and EBU R 128. Normalize to -14, -16 or -23 LUFS with a true-peak limiter and save the file. No upload.',
+    lead: 'Drop a track. Get LUFS, true peak and loudness range, see whether it passes Apple Podcasts, Spotify and EBU R 128, then normalize to a platform target.',
     powered: ['@audio/loudness', '@audio/dynamics'], repo: 'https://github.com/audiojs/loudness',
     body: drop('Drop an audio or video file here') + `
     <form class="opts" id="opts">
@@ -165,6 +165,39 @@ const lib = import('https://esm.sh/@audio/loudness@1.2.0')
 const dyn = import('https://esm.sh/@audio/dynamics@0.2.5')
 const TARGETS = [['Spotify', -14], ['YouTube', -14], ['Apple Music', -16], ['Podcasts', -16], ['EBU R128', -23]]
 const db = (x, d = 1) => (x > 0 ? '+' : '') + x.toFixed(d)
+// (a limit as a spec states it: -17, -22.8)
+const lim = v => String(+v.toFixed(1))
+
+// Delivery specs, held as the audio library's check() holds a take to them (audio@2.15.1, fn/check.js): the same
+// limits, the same judging (a rule passes when its value, rounded to 0.01 as printed, lies within its bounds), the
+// same names. Loudness by ITU-R BS.1770-4, as the library measures it.
+// Apple Podcasts, https://podcasters.apple.com/support/893-audio-requirements: "around -16 dB LKFS, with a +/- 1 dB
+//   tolerance, and that the true-peak value doesn't exceed -1 dB FS".
+// Spotify, https://support.spotify.com/us/artists/article/loudness-normalization/: it plays at -14 LUFS, turning a
+//   louder master down and a quieter one up only as far as 1 dB of true-peak headroom allows, so loudness is no rule
+//   there; true peak below -1 dBTP, below -2 dBTP for a master louder than -14 LUFS.
+// EBU R 128-2023, https://tech.ebu.ch/docs/r/r128.pdf: -23.0 LUFS, ±0.2 LU in quality control, true peak at most -1 dBTP.
+const printed = v => Math.round(v * 100) / 100
+const rule = (name, value, unit, min, max) => ({ name, value, unit, min, max, pass: printed(value) >= (min ?? -Infinity) && printed(value) <= (max ?? Infinity) })
+// Spotify's playback gain, as the library reckons it: down to -14 for a louder master, up only while its true peak stays under -1
+const spotifyGain = (L, tp) => printed(L) > -14 ? -14 - L : Math.max(0, Math.min(-14 - L, -1 - tp))
+const SPECS = [
+  { name: 'Apple Podcasts', rules: (L, tp) => [rule('Loudness', L, 'LUFS', -17, -15), rule('True peak', tp, 'dBTP', null, -1)] },
+  { name: 'Spotify', rules: (L, tp) => [rule('True peak', tp, 'dBTP', null, printed(L) > -14 ? -2 : -1)], plays: (L, tp) => { const g = spotifyGain(L, tp); return Math.abs(printed(g)) < .01 ? 'plays as is' : 'plays ' + Math.abs(g).toFixed(1) + ' dB ' + (g < 0 ? 'quieter' : 'louder') } },
+  { name: 'EBU R 128', rules: (L, tp) => [rule('Loudness', L, 'LUFS', -23.2, -22.8), rule('True peak', tp, 'dBTP', null, -1)] },
+]
+// A take held to a spec: whether it passes, and its words: each rule that fails, its value and what the spec wants;
+// where none fails, what was measured (and how Spotify will play it)
+const wanted = r => r.min != null && r.max != null ? lim(r.min) + ' to ' + lim(r.max) : lim(r.max) + ' or lower'
+function held(spec, L, tp) {
+  const rules = spec.rules(L, tp), failed = rules.filter(r => !r.pass), pass = !failed.length
+  const says = pass ? [spec.plays?.(L, tp), 'loudness ' + db(L) + ' LUFS', 'true peak ' + db(tp) + ' dBTP'].filter(Boolean).join(', ') : failed.map(r => r.name.toLowerCase() + ' ' + db(r.value) + ' ' + r.unit + ', wants ' + wanted(r)).join('; ')
+  return { pass, says, failed: failed.map(r => r.name) }
+}
+const verdicts = (L, tp, was) => SPECS.map((s, i) => {
+  const c = held(s, L, tp), w = was?.[i]
+  return { k: s.name, v: c.pass ? 'Passing' : 'Not passing', cls: c.pass ? 'ok' : 'warn', note: c.says[0].toUpperCase() + c.says.slice(1) + (w && w.pass !== c.pass ? '. Before: ' + (w.pass ? 'passing' : 'not passing, ' + w.says) : '') + '.', held: c }
+})
 
 export default async function process(a, o, ui) {
   const { lufs, truepeak, lra } = await lib
@@ -174,9 +207,10 @@ export default async function process(a, o, ui) {
 { k: 'Integrated loudness', v: db(L) + '<small>LUFS</small>' },
 { k: 'True peak', v: db(tp) + '<small>dBTP</small>', cls: tp > -1 ? 'warn' : '' },
 { k: 'Loudness range', v: range.toFixed(1) + '<small>LU</small>' },
-{ k: 'Platform playback', cls: 'list wide', v: TARGETS.map(([n, t]) => n + ' ' + db(t - L) + ' dB').join(', '), note: 'Gain each platform will apply on playback (negative = turned down). Mastering above the target buys nothing.' },
+{ k: 'Platform playback', cls: 'list wide', v: TARGETS.map(([n, t]) => n + ' ' + db(n === 'Spotify' ? spotifyGain(L, tp) : t - L) + ' dB').join(', '), note: 'Gain each platform will apply on playback (negative = turned down; Spotify turns a quiet track up only as far as 1 dB of true-peak headroom allows). Mastering above the target buys nothing.' },
   ]
-  if (!o.target) return { report }
+  const before = verdicts(L, tp)
+  if (!o.target) return { report: [...report, ...before.map(({ held, ...r }) => r)] }
   const target = +o.target, gain = target - L, g = Math.pow(10, gain / 20)
   ui.status('Normalizing to ' + target + ' LUFS…')
   const { limiter } = await dyn
@@ -184,6 +218,8 @@ export default async function process(a, o, ui) {
   const limited = channelData.map(ch => limiter(ch, { ceiling: +o.ceiling, fs }))
   const after = lufs(limited, { fs }), tp2 = truepeak(limited, { fs })
   report.push({ k: 'Applied gain', v: db(gain) + '<small>dB</small>' }, { k: 'Result loudness', v: db(after) + '<small>LUFS</small>', cls: 'ok' }, { k: 'Result true peak', v: db(tp2) + '<small>dBTP</small>', cls: 'ok', note: Math.abs(after - target) > 0.5 ? 'The true-peak limiter pulled the level below target: the material is too dense for this target at this ceiling.' : 'Within 0.5 LU of target after limiting.' })
+  // the result held to the same specs, each saying how the take fared before where it fared otherwise
+  report.push(...verdicts(after, tp2, before.map(b => b.held)).map(({ held, ...r }) => r))
   return { report, audio: { channelData: limited, sampleRate: fs }, suffix: '-' + Math.abs(target) + 'lufs' }
 }
 `,
@@ -193,6 +229,7 @@ export default async function process(a, o, ui) {
       ['What is LUFS?', 'Loudness Units relative to Full Scale, the perceptual loudness measure defined by ITU-R BS.1770. Integrated LUFS describes the whole file with gating, so silence does not pull it down. Streaming services normalize to a LUFS target.'],
       ['What loudness should I master to?', 'Spotify, YouTube and Tidal play back at -14 LUFS, Apple Music and most podcast platforms at -16, EBU broadcast at -23 with a -1 dBTP ceiling. A louder master is simply turned down on playback.'],
       ['What is true peak?', 'The peak level after 4× oversampling, which reveals inter-sample peaks that clip in DACs and lossy codecs. Keep it at or below -1 dBTP for streaming.'],
+      ['Does it say whether my file passes a platform\'s spec?', 'Yes, for three. Apple Podcasts: -16 LUFS within 1 LU, true peak at most -1 dBTP. Spotify: true peak under -1 dBTP, under -2 for a master louder than -14 LUFS; it plays every track at -14 and fails none for its loudness, so the page says how much louder or quieter it will play yours. EBU R 128: -23 LUFS within 0.2 LU, true peak at most -1 dBTP. Each rule that fails is named with what the spec wants, and after normalizing the result is held to the same rules. The limits and the judging are those of the audio library\'s check(), which quotes each platform\'s own page.'],
       ['Is the measurement standard-compliant?', 'Yes. @audio/loudness implements ITU-R BS.1770-4 K-weighting with absolute and relative gating, EBU R128 loudness range (EBU Tech 3342) and 4× oversampled true peak, and is verified against the EBU test vectors.'],
     ],
     seo: `
@@ -207,6 +244,8 @@ export default async function process(a, o, ui) {
         <li>Amazon Music, SoundCloud: about -18 LUFS</li>
         <li>EBU R128 broadcast: -23 LUFS, -1 dBTP; ATSC A/85 (US): -24 LKFS, -2 dBTP</li>
       </ul>
+      <h3>Does it pass?</h3>
+      <p>Under the numbers the page holds the file to three delivery specs, as the <code>audio</code> library's <code>check()</code> does, each limit from the platform's own page: <a href="https://podcasters.apple.com/support/893-audio-requirements" target="_blank" rel="noopener">Apple Podcasts</a> (-16 LUFS ±1, true peak ≤ -1 dBTP), <a href="https://support.spotify.com/us/artists/article/loudness-normalization/" target="_blank" rel="noopener">Spotify</a> (true peak below -1 dBTP, below -2 when louder than -14 LUFS; loudness only changes how it plays) and <a href="https://tech.ebu.ch/docs/r/r128.pdf" target="_blank" rel="noopener">EBU R 128</a> (-23 LUFS ±0.2 LU, true peak ≤ -1 dBTP). A spec the file does not pass names the rule that fails; normalize, and the result is checked again.</p>
       <h3>What the numbers mean</h3>
       <p><strong>Integrated LUFS</strong> is the loudness of the whole program. <strong>Loudness range (LRA)</strong> in LU describes how much the loudness varies; speech sits around 3 to 8 LU, dynamic music above 10. <strong>True peak</strong> catches inter-sample overs that a sample-peak meter misses.</p>`,
   },
@@ -281,19 +320,22 @@ audio: { channelData, sampleRate: fs }, suffix: '-' + method
       <p>Automatic mode handles the common cases. If you know the problem, choose the method: dehum for a ground loop, declick for a scratched record, declip for a hot recording, gate for silence between takes. The output plays in the page so you can compare before saving.</p>`,
   },
   {
-    slug: 'key-bpm', name: 'Key and BPM finder', short: 'Musical key, Camelot code, tempo, chords',
-    title: 'Key and BPM finder: detect the key, tempo and chords of any song',
-    description: 'Find the musical key, Camelot code, BPM and chord progression of a song in your browser. Drop an MP3, WAV, FLAC or video; nothing is uploaded.',
-    lead: 'Drop a song. Get its key, Camelot code, BPM and chords in seconds.',
-    powered: ['@audio/mir', '@audio/beat'], repo: 'https://github.com/audiojs/mir',
-    body: drop('Drop a song here'),
+    // (its address keeps the tempo it once found, key-bpm: the page is indexed, and Pages cannot redirect)
+    slug: 'key-bpm', name: 'Key finder', short: 'Musical key, Camelot code, chords',
+    title: 'Key finder: detect the key, Camelot code and chords of any song',
+    description: 'Find the musical key, Camelot code and chord progression of a song in your browser. Drop an MP3, WAV, FLAC or video; nothing is uploaded.',
+    lead: 'Drop a song. Get its key, Camelot code and chords in seconds.',
+    powered: ['@audio/mir'], repo: 'https://github.com/audiojs/mir',
+    body: drop('Drop a song here') + `
+    <style>.report .v .off { color: var(--c-mute); font-weight: 500; }</style>`,
     worker: `
 
 const mir = import('https://esm.sh/@audio/mir@1.1.2')
-const beat = import('https://esm.sh/@audio/beat@2.1.2')
 const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']
 const CAMELOT_MAJOR = ['8B', '3B', '10B', '5B', '12B', '7B', '2B', '9B', '4B', '11B', '6B', '1B']
 const CAMELOT_MINOR = ['5A', '12A', '7A', '2A', '9A', '4A', '11A', '6A', '1A', '8A', '3A', '10A']
+// a key's seven notes, semitones over its tonic: the major scale, the natural minor
+const SCALE = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] }
 
 export default async function process(a, o, ui) {
   const fs = a.sampleRate
@@ -304,41 +346,45 @@ export default async function process(a, o, ui) {
   const frames = []
   for (let i = 0; i + 4096 <= span; i += 4096) frames.push(chroma(mono.subarray(i, i + 4096), { fs }))
   const k = key(frames)
-  ui.status('Tracking the beat…')
-  await new Promise(r => setTimeout(r, 20))
-  const { detect } = await beat
-  const b = detect(mono.subarray(0, Math.min(n, fs * 90)), { fs })
   let chords = []
   try { chords = smoothChords(frames, { selfProb: 0.5 }) } catch {}
   const seq = []
   for (const c of chords) { const label = c?.label ?? c; if (label && seq[seq.length - 1] !== label) seq.push(label) }
   const camelot = (k.mode === 'minor' ? CAMELOT_MINOR : CAMELOT_MAJOR)[k.tonic]
+  // each note's strength: its share of the chroma over the frames the key is read from, the strongest 100; the key's
+  // own seven in the full ink, the rest quieter
+  const sum = new Float64Array(12)
+  for (const f of frames) for (let c = 0; c < 12; c++) sum[c] += f[c]
+  const top = Math.max(...sum) || 1, own = new Set(SCALE[k.mode].map(d => (k.tonic + d) % 12))
+  const notes = [...sum.keys()].sort((x, y) => sum[y] - sum[x]).map(c => (own.has(c) ? '' : '<span class="off">') + NAMES[c] + ' ' + Math.round(sum[c] / top * 100) + (own.has(c) ? '' : '</span>'))
   return { report: [
 { k: 'Key', v: NAMES[k.tonic] + ' ' + k.mode + '<small>' + Math.round(k.confidence * 100) + '% sure</small>' },
 { k: 'Camelot', v: camelot, note: 'Mix with ' + camelot + ', ' + neighbours(camelot).join(', ') + ' for harmonic mixing.' },
-{ k: 'Tempo', v: Math.round(b.bpm) + '<small>BPM</small>', note: b.confidence < 0.4 ? 'Low confidence: the beat is soft or the tempo drifts. Half or double time is possible.' : 'Alternatives: ' + Math.round(b.bpm / 2) + ' or ' + Math.round(b.bpm * 2) + ' BPM if you count half or double time.' },
+{ k: 'Notes, by strength', cls: 'list wide', v: notes.join(', '), note: 'How strong each note is in the song, the strongest 100; the seven of the key in full ink.' },
 ...(seq.length ? [{ k: 'Chord progression', cls: 'list wide', v: seq.slice(0, 32).join(', ') + (seq.length > 32 ? ' …' : '') }] : []),
+// (where the tempo was: the page that finds it)
+{ k: 'Tempo', cls: 'list', v: '<a href="/util/bpm/">BPM finder</a>' },
   ] }
   function neighbours(c) { const num = parseInt(c), l = c.slice(-1); return [((num + 10) % 12 + 1) + l, (num % 12 + 1) + l, num + (l === 'A' ? 'B' : 'A')] }
 }
 `,
-    tool: { busy: 'Listening for key and tempo…' },
+    tool: { busy: 'Listening for the key…' },
     script: `tool({ process: PROCESS, ...TOOL })`,
     faq: [
       ['How accurate is key detection?', 'Chroma features over the first two minutes are matched against Krumhansl key profiles, the same approach as desktop DJ software. Clear tonal music lands the right key most of the time; ambiguous or modal material may report the relative major or minor, which shares every note.'],
       ['What is a Camelot code?', 'A wheel notation DJs use for harmonic mixing: 1A to 12A are minor keys, 1B to 12B their relative majors. Tracks that are one step apart on the wheel, or share a number, mix without clashing.'],
-      ['Why is the BPM double or half what I expect?', 'Tempo has an octave ambiguity: a 90 BPM groove with strong eighth notes also fits 180. The report lists both. Pick the one that matches how you count.'],
-      ['Does it upload my music?', 'No. Analysis runs in your browser with @audio/mir and @audio/beat, open-source music information retrieval libraries.'],
+      ['Where is the tempo?', 'On a page of its own, the BPM finder: the tempo with its half and double, its beats drawn on the waveform, a click on them to check it by ear, and tap tempo.'],
+      ['Does it upload my music?', 'No. Analysis runs in your browser with @audio/mir, open-source music information retrieval.'],
     ],
     seo: `
-      <h2>Song key and tempo, found on your device</h2>
-      <p>Key finders on the web upload your track to a server. This one runs <code>@audio/mir</code> (chroma, key, chord estimation) and <code>@audio/beat</code> (onset detection and beat tracking) in your browser. Drop an MP3, WAV, FLAC, M4A or a video and read the key, its Camelot code for harmonic mixing, the BPM, and the chord sequence.</p>
+      <h2>Song key and chords, found on your device</h2>
+      <p>Key finders on the web upload your track to a server. This one runs <code>@audio/mir</code> (chroma, key, chord estimation) in your browser. Drop an MP3, WAV, FLAC, M4A or a video and read the key, its Camelot code for harmonic mixing, how strong each note is in it, and the chord sequence. For the tempo, the <a href="/util/bpm/">BPM finder</a> draws the song's beats on its waveform and plays a click on them.</p>
       <h3>For DJs</h3>
-      <p>The Camelot code tells you which tracks mix harmonically: same number, one step around the wheel, or the A/B partner. The BPM is estimated from the beat grid; the report also gives the half and double time in case your genre counts differently.</p>
+      <p>The Camelot code tells you which tracks mix harmonically: same number, one step around the wheel, or the A/B partner.</p>
       <h3>For musicians and producers</h3>
       <p>The chord progression is read from the same chroma frames, smoothed to suppress passing notes. Use it as a starting point for a lead sheet or to find a sample's key before pitching it.</p>
       <h3>How it works</h3>
-      <p>Chroma vectors (12 pitch classes per frame) are matched against major and minor key profiles; the best-scoring key wins with a confidence figure. Tempo comes from spectral-flux onsets and a comb-filter tempogram, then a beat tracker aligns the grid.</p>`,
+      <p>Chroma vectors (12 pitch classes per frame) are matched against major and minor key profiles; the best-scoring key wins with a confidence figure. The notes' strengths are the same chroma summed over those frames, the strongest set at 100.</p>`,
   },
   {
     slug: 'vocal-remover', isolated: true, name: 'Vocal remover', short: 'Karaoke track or isolated vocal, by a trained model (SCNet, Mel-Band RoFormer) or mid/side',
@@ -836,7 +882,7 @@ ${p.isolated ? `  <!-- cross-origin isolated (util/isolate.js), so the model run
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebApplication', '@id': `${SITE}/util/${p.slug}/#app`, name: p.name, url: `${SITE}/util/${p.slug}/`, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript and Web Audio', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: p.description, author: { '@type': 'Organization', name: 'audiojs', url: SITE + '/', logo: SITE + '/icon-512.png' }, softwareHelp: { '@type': 'CreativeWork', url: p.repo } },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'audiojs', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Utilities', item: SITE + '/util/' }, ...(p.slug ? [{ '@type': 'ListItem', position: 3, name: p.name, item: `${SITE}/util/${p.slug}/` }] : [])] },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'audiojs', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Tools', item: SITE + '/util/' }, ...(p.slug ? [{ '@type': 'ListItem', position: 3, name: p.name, item: `${SITE}/util/${p.slug}/` }] : [])] },
       ...(p.faq.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
     ]
   }, null, 2).replace(/\n/g, '\n  ')}
@@ -849,23 +895,24 @@ ${chrome()}  <link rel="stylesheet" href="${CSS}">
 const header = (path) => `
   ${bar(path)}`
 // The utilities by what they do to a sound: the shelves the index sets them on and every page's rail lists; a utility
-// on none of them comes last, under More
+// on none of them comes last, under More. A shelf's asks, on the home: what is asked for in a search's own words, a
+// few, each the way to the tool of that shelf that does it (a tool's own title and description say it does)
 const SHELVES = [
-  ['Convert', ['convert-audio', 'extract-audio', 'video-audio', 'midi-to-mp3', 'audio-to-midi']],
-  ['Measure', ['loudness', 'lossless-check', 'key-bpm', 'tuner', 'spectrogram', 'measure', 'latency']],
-  ['Clean up', ['denoise', 'dewow']],
-  ['Edit', ['pitch-tempo', 'desilence']],
-  ['Separate', ['vocal-remover', 'stem-splitter']],
-  ['Voice', ['transcribe', 'prosody']],
-  ['Make', ['metronome', 'recorder', 'tone-generator']]
+  ['Convert', ['convert-audio', 'extract-audio', 'video-audio', 'midi-to-mp3', 'audio-to-midi'], [['mp3 to wav', 'convert-audio'], ['flac to mp3', 'convert-audio'], ['m4a to mp3', 'convert-audio'], ['mp4 to mp3', 'extract-audio'], ['midi to mp3', 'midi-to-mp3']]],
+  ['Analyze', ['loudness', 'lossless-check', 'bpm', 'key-bpm', 'tuner', 'spectrogram', 'measure', 'latency', 'transcribe'], [['lufs meter', 'loudness'], ['bpm finder', 'bpm'], ['key finder', 'key-bpm'], ['guitar tuner', 'tuner'], ['audio to text', 'transcribe']]],
+  ['Edit', ['denoise', 'dewow', 'pitch-tempo', 'desilence', 'vocal-remover', 'stem-splitter', 'prosody'], [['remove background noise', 'denoise'], ['remove vocals', 'vocal-remover'], ['remove silence', 'desilence'], ['change pitch', 'pitch-tempo'], ['split stems', 'stem-splitter']]],
+  ['Make', ['metronome', 'recorder', 'tone-generator'], [['online metronome', 'metronome'], ['voice recorder', 'recorder'], ['tone generator', 'tone-generator']]]
 ]
+for (const [name, slugs, asks] of SHELVES) for (const [ask, slug] of asks) if (!slugs.includes(slug)) throw Error(`shelves: "${ask}" asks for ${slug}, which is not on ${name}`)
 const shelves = () => {
   const placed = new Set(SHELVES.flatMap(([, s]) => s)), more = pages.filter(p => !placed.has(p.slug))
-  return [...SHELVES.map(([name, slugs]) => [name, slugs.map(s => pages.find(p => p.slug === s)).filter(Boolean)]), ...more.length ? [['More', more]] : []].filter(([, ps]) => ps.length)
+  return [...SHELVES.map(([name, slugs, asks]) => [name, slugs.map(s => pages.find(p => p.slug === s)).filter(Boolean), asks]), ...more.length ? [['More', more, []]] : []].filter(([, ps]) => ps.length)
 }
+// (a shelf's asks, a line: each the way to its tool, parted by commas)
+const asked = asks => asks.length ? `<p class="asks">${asks.map(([ask, slug]) => `<a href="/util/${slug}/">${ask}</a>`).join(', ')}</p>` : ''
 const shelfId = name => name.toLowerCase().replace(/\W+/g, '-')
 // a utility's rail: every utility by its shelf, its own marked; the index's, the shelves and how many each holds
-const rail = current => `<nav class="site-rail" aria-label="Utilities">${shelves().map(([name, ps]) => `
+const rail = current => `<nav class="site-rail" aria-label="Tools">${shelves().map(([name, ps]) => `
       <h2>${name}</h2>
       <ul>${ps.map(p => `<li><a href="/util/${p.slug}/"${p.slug === current ? ' aria-current="page"' : ''}><span class="ticked">${p.name}</span></a></li>`).join('')}</ul>`).join('')}
     </nav>`
@@ -889,7 +936,7 @@ ${p.body}
     <p class="privacy">${NO_UPLOAD}${p.powered.map(pkg).join(p.powered.length > 2 ? ', ' : ' and ')}.</p>
     <section class="seo">${p.seo}${faq(p.faq)}
       <div class="more">
-        <h3>More audio utilities</h3>
+        <h3>More audio tools</h3>
         <ul>${pages.filter(o => o !== p).map(o => `\n          <li><a href="/util/${o.slug}/">${o.name}</a></li>`).join('')}
         </ul>
       </div>
@@ -897,20 +944,20 @@ ${p.body}
   </main>
   </div>${footer(p.repo)}
   <script type="module">
-    import { tool, dropzone, mic, $, el, FORMATS, encodeAudio, saveBlob, fmtSize, fmtTime } from '${JS}'
+    import { tool, dropzone, mic, $, el, FORMATS, encodeAudio, saveBlob, fmtSize, fmtTime, workerRunner, ticks } from '${JS}'
     ${p.script.trim().replace('PROCESS', `'/util/${p.slug}/process.js?v=${p.worker ? sha(p.worker) : ''}'`).replace('TOOL', JSON.stringify(p.tool || {}))}
   </script>
 </body>
 </html>
 `
 
-const index = () => `${head({ slug: '', title: 'Free audio utilities that run in your browser', name: 'Audio utilities', description: 'Free audio tools in your browser: convert, extract, normalize, denoise, split songs into stems, transcribe, tune, generate tones. Your audio is never uploaded.', repo: 'https://github.com/audiojs', faq: [] }).replace(/util\/\//g, 'util/')}
+const index = () => `${head({ slug: '', title: 'Free audio tools that run in your browser', name: 'Audio tools', description: 'Free audio tools in your browser: convert, extract, normalize, denoise, split songs into stems, transcribe, tune, generate tones. Your audio is never uploaded.', repo: 'https://github.com/audiojs', faq: [] }).replace(/util\/\//g, 'util/')}
 <body>${header('/util/')}
   <div class="site-page">
     ${shelfRail()}
   <main class="site-main inner collection">
     <section class="hero">
-      <h1>Audio utilities</h1>
+      <h1>Audio tools</h1>
       <p>${pages.length} tools for a sound, each in your browser on an open-source audiojs package. Nothing is uploaded.</p>
     </section>${shelves().map(([name, ps]) => `
     <section class="shelf" id="${shelfId(name)}" aria-labelledby="${shelfId(name)}-h">
@@ -937,6 +984,8 @@ const lab = existsSync(`${ROOT}lab/index.html`) ? readdirSync(`${ROOT}lab`, { wi
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+${existsSync(`${ROOT}comparison/index.html`) ? `
+  <url><loc>${SITE}/comparison/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>` : ''}
   <url><loc>${SITE}/modules/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${modules.map(m => `
   <url><loc>${SITE}/modules/${m}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('')}
   <url><loc>${SITE}/util/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${pages.map(p => `
@@ -958,19 +1007,55 @@ Sitemap: ${SITE}/sitemap.xml
 const workerModule = src => `// Generated by scripts/util-pages.mjs — runs in a module Worker (see util/worker.js)\nimport { fmtTime } from '/util/util.js'\nconst load = u => import(u).catch(() => new Promise(r => setTimeout(r, 300)).then(() => import(u)))\n${src.trim().replace(/\bimport\((['"]https:\/\/esm\.sh\/[^'"]+['"])\)/g, 'load($1)')}\n`
 for (const p of pages) { mkdirSync(`${ROOT}util/${p.slug}`, { recursive: true }); writeFileSync(`${ROOT}util/${p.slug}/index.html`, page(p)); if (p.worker) writeFileSync(`${ROOT}util/${p.slug}/process.js`, workerModule(p.worker)) }
 writeFileSync(`${ROOT}util/index.html`, index())
-// The home's utilities: those a reader comes looking for most (FEATURED), each with its shelf and its preview
-// (util-previews.mjs), between its markers; how many there are in all, wherever it says (data-utils)
-const FEATURED = ['metronome', 'tuner', 'prosody', 'recorder', 'denoise', 'convert-audio', 'transcribe', 'stem-splitter']
+// The home's tools, the #tools part written whole, on the sheet: its head, a band of the dark as every part's; then
+// every shelf a row, its words and its tools: its name, how many stand on it and what is asked of it most; its tools in
+// the shelf's order, each a device (util-previews.mjs: its picture; the set named on the block, data-pics, its
+// stylesheet in the head), one size for all, its name under it; the build stopped where a tool on a shelf has no
+// picture, or a picture no tool; how many there are in all, wherever it says (data-utils)
 {
   let home = readFileSync(`${ROOT}index.html`, 'utf8')
-  const open = home.indexOf('<!-- featured:'), close = home.indexOf('<!-- /featured -->')
-  if (open < 0 || close < 0) throw Error('index.html: featured markers not found')
-  const items = FEATURED.map(slug => {
-    const p = pages.find(p => p.slug === slug), fig = preview(slug), shelf = SHELVES.find(([, s]) => s.includes(slug))?.[0]
-    if (!p || !fig || !shelf) throw Error(`featured ${slug}: ${!p ? 'no such utility' : !fig ? 'no preview' : 'on no shelf'}`)
-    return `\n          <li><a href="/util/${slug}/"><span class="t-name ticked">${esc(p.name)}</span><span class="t-desc">${esc(p.short)}</span><small>${shelf}</small>${fig}</a></li>`
-  }).join('')
-  home = home.slice(0, home.indexOf('-->', open) + 3) + items + '\n          ' + home.slice(close)
+  const shelved = shelves(), lost = DRAWN.filter(slug => !shelved.some(([, ps]) => ps.some(p => p.slug === slug))), bare = shelved.flatMap(([, ps]) => ps).filter(p => !preview(p.slug))
+  if (lost.length) throw Error(`home/pictures: drawn, but no utility on a shelf: ${lost.join(', ')}`)
+  if (bare.length) throw Error(`home/pictures/${SET}.js: no picture for ${bare.map(p => p.slug).join(', ')}: every tool on a shelf stands as a device`)
+  // (the caret devices' motion comes in two forms while it is chosen, a variant each (home/variants.js): stream, as
+  // written, and swipe, home/variants/tools-swipe.css)
+  const part = `<section class="part" id="tools" aria-labelledby="tools-title" data-variants="stream swipe">
+      <div class="utils wrap" data-pics="${SET}">
+      <!-- written by scripts/util-pages.mjs, whole. On the sheet. Its head, as every part's: its name and how many
+           there are, a line on what the tools are (the owner's words: no count in it, the number changes), the way to
+           all of them. Then every shelf a row: its words (its name, the way to its place in the index; how many stand
+           on it; what is asked of it most, in a search's words, each the way to the tool that does it) and its tools,
+           in its order, each a device (home/pictures/panel.js draws it: a black panel, what the tool does drawn on it,
+           its readouts), one size for all, one row scrolled sideways, from the sheet's left edge over the shelf's
+           words, which fade as the first tile comes over them (home/index.css, home/index.js), its name under it.
+           Under the hand or the focus the name takes the cyan -->
+      <header class="head">
+        <h2 id="tools-title">Tools<span class="tag"><b data-utils>${pages.length}</b><span class="vh"> tools</span></span></h2>
+        <p>Audio utilities that run in your browser, nothing uploaded. Built with audio packages.</p>
+        <a class="all" href="/util/"><span>All <b data-utils>${pages.length}</b> tools</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></a>
+      </header>
+      <div class="shelves">${shelved.map(([name, ps, asks]) => `
+        <div class="shelf" data-shelf="${shelfId(name)}">
+          <div class="words">
+            <h3><a href="/util/#${shelfId(name)}">${name}</a><small>${ps.length}<span class="vh"> tools</span></small></h3>
+            ${asked(asks)}
+          </div>
+          <div class="tray"><ol class="tiles">${ps.map(p => `
+            <li data-shelf="${shelfId(name)}"><a href="/util/${p.slug}/">${preview(p.slug)}<span class="t-name">${esc(p.name)}</span></a></li>`).join('')}
+          </ol></div>
+        </div>`).join('')}
+      </div>
+      </div>
+    </section>`
+  // (the tools' set's stylesheet in the head, written in once before the other sets' where it is not: the hidden
+  // parts' app.css and the modules' stay)
+  const at = /<section class="part[^"]*" id="tools"[\s\S]*?<\/section>/, sheets = /<link rel="stylesheet" href="\/home\/pictures\/[\w-]+\.css">/, own = `<link rel="stylesheet" href="/home/pictures/${SET}.css">`
+  if (!at.test(home) || !sheets.test(home)) throw Error('index.html: no tools part (section#tools), or no stylesheet of the pictures in its head')
+  home = home.replace(at, () => part)
+  if (!home.includes(own)) home = home.replace(sheets, m => `${own}\n  ${m}`)
+  // (and a picture wherever else the page asks for one by its key, from the set its block names: the plugins' and the
+  // applications' panels, the recipes' icons)
+  home = draw(home)
   writeFileSync(`${ROOT}index.html`, home.replace(/(<b data-utils>)\d+(<\/b>)/g, `$1${pages.length}$2`))
 }
 writeFileSync(`${ROOT}sitemap.xml`, sitemap())

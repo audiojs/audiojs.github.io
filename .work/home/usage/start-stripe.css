@@ -1,0 +1,33 @@
+/* Usage with a stripe (#start; written with none, home/index.css): at the part's top a row of the site's pulses as wide
+ * as the sheet, never past it (.divide): light on the dark, a small step of the scale tall (8 px), as dense as the
+ * bands of the foot's command are (home/index.js lays as many as stand in the sheet's width at a band's pitch), the
+ * sine as long as theirs and running on; where motion is reduced it stands. It is the opening's foot: its dark runs on
+ * into the sheet's first half cell, over no dot (the dots begin half a cell under the sheet's top), and the light
+ * begins under it, the part where it is in its own form. And at the page's foot, over the foot's columns, the closing
+ * banner (.foot .closing), as wide as the sheet: its name on the cyan, from the banner's left edge to the middle of
+ * the gap after the first column, in the lit ink; a line and the way to the docs on the grey, in the sheet's inks; at
+ * its right, from the page's fourth column to its right edge, top to foot, the two bands of pulses and across their
+ * seam the command in its black box. Narrower than 1100 px the cyan the name's row, the line under it, the bands a
+ * strip along the banner's foot. Out of sight in the part's own form */
+/* (from the sheet's very top, over the dot of room there and the cell of room over the part, the first tab where it
+ * is in the part's own form) */
+#start[data-variant="stripe"] .divide { display: flex; height: var(--space-sm); margin: calc(-1 * (var(--dot) + var(--space-md))) calc(-1 * var(--frame-r)) var(--space-lg) calc(-1 * var(--frame)); overflow: hidden; background: var(--dark); }
+#start[data-variant="stripe"] .divide i { animation-delay: calc((var(--p) / 2 - 5) * var(--turn)); }
+:root:has(#start[data-variant="stripe"]) .foot .closing { --pane: #157b8f; --col: var(--column);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; box-sizing: border-box; max-width: var(--sheet-wide); margin-inline: auto; padding: var(--space-xl) var(--frame-r) var(--space-xl) var(--frame); background: var(--grey); color: var(--color-ink); color-scheme: light; }
+.foot .closing::after { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(var(--frame) + var(--col) + var(--gap) / 2); background: var(--pane); }
+.foot .closing h2 { grid-column: 1; margin: 0 0 0 calc(-1 * var(--face-bearing)); font: var(--type-name); letter-spacing: var(--track-display); color: var(--lit); white-space: nowrap; }
+.foot .closing > p { --cap: calc(var(--rise-text) * 1em); grid-area: 1 / 2 / auto / span 2; max-width: 62ch; margin: calc(var(--rise-tight) * var(--text-heading) - var(--cap) + var(--x-drop) * (var(--text-heading) - 1em)) 0 0; color: var(--color-soft-ink); text-wrap: pretty; }
+.foot .closing > .out { grid-area: 2 / 2 / auto / span 2; justify-self: start; display: inline-flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-ms); border-radius: var(--radius-sm); font: var(--type-strong); color: var(--color-ink); }
+.foot .closing > .out:hover { background-color: oklch(0% 0 0 / .09); box-shadow: 0 0 0 3px oklch(0% 0 0 / .09); }
+.foot .closing .bars { position: absolute; inset: 0 0 0 calc(var(--frame) + 3 * var(--col) + 3 * var(--gap)); display: grid; grid-template-rows: 1fr 1fr; background: var(--dark); }
+.foot .closing .bars .plug { position: absolute; inset: 0; width: max-content; height: max-content; margin: auto; }
+@media (max-width: 1100px) {
+  :root:has(#start[data-variant="stripe"]) .foot .closing { grid-template-columns: minmax(0, 1fr); padding-bottom: calc(var(--space-xl) + 2 * var(--space-2xl)); }
+  .foot .closing::after { width: auto; right: 0; bottom: auto; height: calc(var(--space-xl) + var(--text-heading) * var(--leading-tight) + var(--space-ms)); }
+  .foot .closing > p { grid-area: auto; margin-top: var(--space-lg); }
+  .foot .closing > .out { grid-area: auto; }
+  .foot .closing .bars { inset: auto 0 0; height: calc(2 * var(--space-2xl)); }
+}
+@media (max-width: 720px) { .foot .closing .bars .plug { font-size: var(--text-md); } }
+@media (prefers-reduced-motion: reduce) { #start[data-variant="stripe"] .divide i { transform: scaleX(calc(.5 + .44 * cos(var(--p) * 180deg))); } }

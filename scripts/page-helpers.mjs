@@ -5,6 +5,14 @@ import { fileURLToPath } from 'url'
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const sha = text => createHash('sha256').update(text).digest('hex').slice(0, 8)
+// A page's text with what stands between a pair of its markers (<!-- name: … --> and <!-- /name -->) written anew.
+// Each marker must stand once, the opening first: a second comment opening the same way would be taken for it, and
+// what lies between the two lost
+export const between = (page, name, inner, file = 'index.html') => {
+  const a = `<!-- ${name}:`, b = `<!-- /${name} -->`, open = page.indexOf(a), close = page.indexOf(b)
+  if (open < 0 || close < open || page.indexOf(a, open + 1) >= 0 || page.indexOf(b, close + 1) >= 0) throw Error(`${file}: the ${name} markers must stand once each, <!-- ${name}: … --> before <!-- /${name} -->`)
+  return page.slice(0, page.indexOf('-->', open) + 3) + inner + page.slice(close)
+}
 export const hash = f => sha(readFileSync(`${ROOT}util/${f}`))
 
 export const WAVE = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23.5" stroke="#0d1014"/><path d="M3.73 24.42c5.39 0 6.26-.12 9-6.15 3.54-7.78 6.18-8.6 10.08 6.15 3.9 14.74 7.04 12.71 9.84 3.95 4.07-12.77 5.14-3.95 9.91-3.95h1.7" stroke="#0d1014" fill="none"/></svg>`

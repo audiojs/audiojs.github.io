@@ -1,0 +1,140 @@
+/* Pictures, "app" (home/pictures/app.js): each a black panel on the sheet, its corners round, casting the old audio
+ * widget's long shadow (the design system's --shadow-slab: a highlight along its top, a dark ring, then layers doubling
+ * offset and blur), the layers scaled to the tile (--cast). On it two inks and the one cyan, red only where it records,
+ * set as an app's panel is, small: a label in Geist Mono, the softer ink; a scale's figures smaller; a line of words
+ * and a value in Geist, the ink, a value's unit after it softer; lines a pixel or so; what is set, or marks the
+ * moment, cyan */
+[data-pics="app"] .pic {
+  --cast: .5;
+  border-radius: var(--radius-slab); background: var(--dark); fill: none; stroke-linecap: round; stroke-linejoin: round;
+  box-shadow: inset 0 1px 0 var(--color-screen-rule), 0 0 0 1px var(--color-bezel),
+    0 calc(var(--cast) * 2px) calc(var(--cast) * 2px) oklch(0% 0 0 / .06), 0 calc(var(--cast) * 12px) calc(var(--cast) * 6px) oklch(0% 0 0 / .09),
+    0 calc(var(--cast) * 16px) calc(var(--cast) * 12px) oklch(0% 0 0 / .08), 0 calc(var(--cast) * 24px) calc(var(--cast) * 24px) oklch(0% 0 0 / .07),
+    0 calc(var(--cast) * 40px) calc(var(--cast) * 40px) oklch(0% 0 0 / .06), 0 calc(var(--cast) * 72px) calc(var(--cast) * 72px) oklch(0% 0 0 / .055),
+    0 calc(var(--cast) * 136px) calc(var(--cast) * 136px) oklch(0% 0 0 / .05), 0 calc(var(--cast) * 264px) calc(var(--cast) * 264px) oklch(0% 0 0 / .04);
+}
+@media (max-width: 720px) { [data-pics="app"] .pic { --cast: .3; } }
+[data-pics="app"] .pic :is(text, tspan) { stroke: none; }
+[data-pics="app"] .pic .lb { font: 500 7.5px/1 var(--font-mono); letter-spacing: .05em; fill: var(--on-dark-3); }
+[data-pics="app"] .pic .fn { font: 400 6.8px/1 var(--font-mono); fill: var(--on-dark-3); }
+[data-pics="app"] .pic .tx { font: 400 9px/1 var(--font-display); fill: var(--on-dark); }
+[data-pics="app"] .pic .vl { font-family: var(--font-display); font-weight: 500; letter-spacing: -.035em; fill: var(--on-dark); }
+[data-pics="app"] .pic .un { font: 400 9px/1 var(--font-display); letter-spacing: 0; fill: var(--on-dark-3); }
+[data-pics="app"] .pic .kt { font: 600 6.8px/1 var(--font-mono); fill: var(--on-dark-3); }
+[data-pics="app"] .pic :is(text, tspan).lit { fill: var(--on-dark); }
+[data-pics="app"] .pic :is(text, tspan).dim { fill: var(--on-dark-3); fill-opacity: .8; }
+[data-pics="app"] .pic :is(text, tspan).hot { fill: var(--hot); stroke: none; }
+/* on a phone, half as wide, a picture is a thumbnail: its words a size up, so the labels still read */
+@media (max-width: 720px) {
+  [data-pics="app"] .pic .lb { font-size: 9px; letter-spacing: 0; }
+  [data-pics="app"] .pic :is(.fn, .kt) { font-size: 8px; }
+  [data-pics="app"] .pic :is(.tx, .un) { font-size: 10.5px; }
+}
+[data-pics="app"] .pic .wv { stroke: var(--on-dark-2); stroke-width: .9; }
+[data-pics="app"] .pic .wv.dim { stroke: oklch(100% 0 0 / .3); }
+[data-pics="app"] .pic .wv.lit { stroke: var(--on-dark); }
+[data-pics="app"] .pic .hot { stroke: var(--hot); stroke-width: 1.3; }
+[data-pics="app"] .pic circle.hot { fill: var(--hot); stroke: none; }
+[data-pics="app"] .pic .ln { stroke: oklch(100% 0 0 / .11); stroke-width: .7; stroke-linecap: butt; }
+[data-pics="app"] .pic .tk { stroke: var(--on-dark-3); stroke-width: .7; stroke-linecap: butt; opacity: .8; }
+[data-pics="app"] .pic .tk.c { stroke: var(--on-dark); stroke-width: 1.2; opacity: 1; }
+[data-pics="app"] .pic .rec { fill: var(--warn); }
+[data-pics="app"] .pic .bt { stroke: var(--on-dark-3); stroke-width: 1.2; }
+[data-pics="app"] .pic .bt.a { fill: var(--hot); stroke: var(--hot); }
+[data-pics="app"] .pic .sd { fill: var(--on-dark-3); opacity: .7; }
+[data-pics="app"] .pic .bk { fill: var(--dark); stroke: var(--dark); stroke-width: .8; }
+[data-pics="app"] .pic .mt { stroke: var(--dark-rule); stroke-width: 4; stroke-linecap: butt; }
+[data-pics="app"] .pic .lv { stroke: var(--on-dark); stroke-width: 4; stroke-linecap: butt; }
+[data-pics="app"] .pic .lv.hot { stroke: var(--hot); }
+[data-pics="app"] .pic .pk { stroke: var(--on-dark); stroke-width: 1.2; stroke-linecap: butt; }
+[data-pics="app"] .pic .tr { stroke: var(--dark-rule); stroke-width: 1.4; }
+[data-pics="app"] .pic .th { fill: var(--on-dark); }
+[data-pics="app"] .pic .kb { stroke: var(--dark-rule); stroke-width: .8; }
+[data-pics="app"] .pic .kb.lit { fill: var(--on-dark); stroke: var(--on-dark); }
+[data-pics="app"] .pic .kt.lit { fill: var(--dark); }
+[data-pics="app"] .pic .cp { stroke: var(--dark-rule); stroke-width: .8; }
+[data-pics="app"] .pic .cp.lit { stroke: var(--on-dark-2); }
+[data-pics="app"] .pic .ic { stroke: var(--on-dark-2); stroke-width: 1.1; }
+[data-pics="app"] .pic .sh { stroke: var(--on-dark-3); stroke-width: 1; opacity: .7; }
+[data-pics="app"] .pic .sh.lit { stroke: var(--on-dark); opacity: 1; }
+[data-pics="app"] .pic .ct { stroke: var(--on-dark); stroke-width: 1.3; }
+[data-pics="app"] .pic .hot.ct { stroke: var(--hot); }
+[data-pics="app"] .pic .nt { stroke: var(--on-dark-3); stroke-width: 3; stroke-linecap: butt; opacity: .5; }
+[data-pics="app"] .pic .hot.nt { stroke: var(--hot); stroke-width: 3; opacity: .45; }
+[data-pics="app"] .pic .was { stroke: oklch(100% 0 0 / .34); stroke-width: .9; stroke-dasharray: 1.6 2.2; }
+[data-pics="app"] .pic .clean { opacity: 0; }
+/* a film's frames and what is in them, its holes; a note on a roll, a quieter one fainter, the one struck cyan; the
+ * black keys' rows; a spectrogram's lines at three strengths, the strongest cyan, and the cover it is worked out
+ * under; a speed curve; the track that comes in, cyan, out of sight till then; the output not chosen, faint */
+[data-pics="app"] .pic .fr { stroke: var(--on-dark-3); stroke-width: .8; }
+[data-pics="app"] .pic .fr.lit { stroke: var(--on-dark-2); }
+[data-pics="app"] .pic .fs { stroke: var(--on-dark-3); stroke-width: .7; opacity: .75; }
+[data-pics="app"] .pic .pf { stroke: var(--on-dark-3); stroke-width: 1.6; stroke-linecap: butt; opacity: .55; }
+[data-pics="app"] .pic .nb { stroke: var(--on-dark); stroke-width: 2.2; stroke-linecap: butt; }
+[data-pics="app"] .pic .nb.dim { opacity: .45; }
+[data-pics="app"] .pic .nb.on { stroke: var(--hot); }
+[data-pics="app"] .pic .kr { fill: oklch(100% 0 0 / .045); stroke: none; }
+[data-pics="app"] .pic .sg { stroke: var(--on-dark-2); stroke-width: 1.2; stroke-linecap: butt; opacity: .75; }
+[data-pics="app"] .pic .sg.lit { stroke: var(--on-dark); stroke-width: 1.6; opacity: 1; }
+[data-pics="app"] .pic .sg.dim { stroke: var(--on-dark-3); opacity: .45; }
+[data-pics="app"] .pic .sg.on { stroke: var(--hot); stroke-width: 1.6; opacity: 1; }
+[data-pics="app"] .pic .cv { fill: var(--dark); stroke: none; scale: 0 1; }
+[data-pics="app"] .pic .sp { stroke: var(--on-dark-3); stroke-width: 1.1; }
+[data-pics="app"] .pic .rp { opacity: 0; }
+[data-pics="app"] .pic .rp .wv { stroke: var(--hot); }
+[data-pics="app"] .pic .iso { opacity: .35; }
+
+/* What runs, under the hand or the focus alone: the beats light in turn at 120; the stems play on, and the rendered
+ * MIDI; the tone's cycle runs; the needle settles; the dot blinks as it records; the edge clears the hum as it goes;
+ * the sliders go from the middle, where they stood, to where they were set; the pulled word is dragged down and up
+ * again; the file goes over; the video's sound is drawn out of it; a track of one's own takes the removed one's place;
+ * the karaoke and the vocals take turns; the notes found light as they are struck; the spectrogram is worked out again,
+ * frame by frame; the sweep runs up the response; the sound goes out and comes back at the delay; the edge is looked
+ * for up the spectrum; the wow is straightened out; the pauses close up. The meter, the key and the words stand */
+@media (prefers-reduced-motion: no-preference) {
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .bt { animation: app-beat 2s steps(1) calc(var(--k) * .5s) infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .ph { animation: app-go 5s linear infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .cyc { animation: app-run 1s linear infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .ndl { animation: app-settle 2.4s cubic-bezier(.2, .7, .3, 1) infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .rec { animation: app-blink 1.2s steps(1) infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .th.hot { animation: app-from 1.4s ease-in-out infinite alternate; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .lift { animation: app-lift 2.8s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .edge { animation: app-clear 3s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .before { animation: app-noisy 3s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .clean { animation: app-cleaned 3s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .go { animation: app-over 1.2s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .ex { animation: app-out 2.4s ease-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .rp { animation: app-in 3s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .kar { animation: app-mute 3s steps(1) infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .iso { animation: app-unmute 3s steps(1) infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .st { animation: app-struck 2.4s steps(1) var(--at) infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .cv { animation: app-work 3s linear infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .sw { stroke-dasharray: 1; animation: app-sweep 3s linear infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .rtn { animation: app-trip 2s cubic-bezier(.2, .7, .3, 1) infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .co { animation: app-find 3s ease-in infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .sp { animation: app-flat 3s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .kp { animation: app-close 3s ease-in-out infinite; }
+  [data-pics="app"] a:is(:hover, :focus-visible) .pic .gp { animation: app-noisy 3s ease-in-out infinite; }
+}
+@keyframes app-beat { 0% { fill: var(--hot); stroke: var(--hot); } 25%, 100% { fill: none; stroke: var(--on-dark-3); } }
+@keyframes app-go { to { translate: 60px 0; } }
+@keyframes app-run { to { translate: -57.333px 0; } }
+@keyframes app-settle { 0% { translate: 22px 0; } 18% { translate: -9px 0; } 34% { translate: 4px 0; } 50% { translate: -1.5px 0; } 62%, 100% { translate: 0 0; } }
+@keyframes app-blink { 50% { opacity: .25; } }
+@keyframes app-from { from { translate: var(--d) 0; } }
+@keyframes app-lift { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 27px; } }
+@keyframes app-clear { 0%, 10%, 100% { translate: 0 0; } 50%, 70% { translate: -86px 0; } }
+@keyframes app-noisy { 0%, 10%, 100% { opacity: 1; } 50%, 70% { opacity: 0; } }
+@keyframes app-cleaned { 0%, 10%, 100% { opacity: 0; } 50%, 70% { opacity: 1; } }
+@keyframes app-over { 0% { translate: -4px 0; opacity: 0; } 30%, 70% { opacity: 1; } 100% { translate: 4px 0; opacity: 0; } }
+@keyframes app-out { 0% { translate: 0 var(--d); opacity: 0; } 30% { opacity: 1; } 60%, 100% { translate: 0 0; } }
+@keyframes app-in { 0%, 10% { translate: var(--d) 0; opacity: 1; } 45%, 75% { translate: 0 0; opacity: 1; } 90%, 100% { translate: 0 0; opacity: 0; } }
+@keyframes app-mute { 50% { opacity: .35; } }
+@keyframes app-unmute { 50% { opacity: 1; } }
+@keyframes app-struck { 0% { stroke: var(--hot); } 17%, 100% { stroke: var(--on-dark); } }
+@keyframes app-work { 0% { scale: 1 1; } 75%, 100% { scale: 0 1; } }
+@keyframes app-sweep { 0% { stroke-dashoffset: 1; } 80%, 100% { stroke-dashoffset: 0; } }
+@keyframes app-trip { 0% { translate: var(--d) 0; } 50%, 100% { translate: 0 0; } }
+@keyframes app-find { 0% { translate: var(--d) 0; opacity: 0; } 8% { opacity: 1; } 55% { translate: 1.5px 0; } 62%, 100% { translate: 0 0; } }
+@keyframes app-flat { 0%, 10%, 100% { scale: 1 1; } 50%, 70% { scale: 1 .04; } }
+@keyframes app-close { 0%, 10%, 100% { translate: 0 0; } 50%, 70% { translate: var(--d) 0; } }

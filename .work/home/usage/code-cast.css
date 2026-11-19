@@ -1,0 +1,15 @@
+/* Usage's code with a cast, as it was written till the owner chose it flat (18 Nov: "make them flat, it's not
+ * device"): every code panel of usage, the least use, the cards, the command, a device's look, the home's black
+ * panels' layered shadow under it (--cast, .4; the least use's .5), an edge along its top (the screen's rule, inset)
+ * and a ring round it (the bezel's dark, 1 px). On the code's key beside it then, flat (home/variants/code-flat.css):
+ * the same with --cast: 0, the edge and the ring kept. The page now has none of the three (home/index.css). To put it
+ * back in a trial, link this after home/index.css */
+.uses { --code-edge: var(--color-screen-rule); --code-line: var(--color-transparent); --code-ring: var(--color-bezel); --code-clear: 1px; }
+.uses :where(pre, .run > .install) { --cast: .4;
+  box-shadow: inset 0 1px 0 var(--code-edge), inset 0 0 0 1px var(--code-line), 0 0 0 var(--code-clear) var(--code-ring),
+    0 calc(var(--cast) * 2px) calc(var(--cast) * 2px) oklch(0% 0 0 / .06), 0 calc(var(--cast) * 12px) calc(var(--cast) * 6px) oklch(0% 0 0 / .09),
+    0 calc(var(--cast) * 16px) calc(var(--cast) * 12px) oklch(0% 0 0 / .08), 0 calc(var(--cast) * 24px) calc(var(--cast) * 24px) oklch(0% 0 0 / .07),
+    0 calc(var(--cast) * 40px) calc(var(--cast) * 40px) oklch(0% 0 0 / .06); }
+.uses .first { --cast: .5; }
+/* (the flat form of it, the key's second: no cast, the edge and the ring kept) */
+#code[data-variant="flat"] :where(pre, .run > .install) { --cast: 0; }

@@ -1,0 +1,86 @@
+/* Pictures, "device": each tool an appliance of one family (home/pictures/device.js). The body a paler grey than the
+ * sheet, a hairline about it; what is set into it (a window, an LCD, a grille, a key) the sheet's greys, a little
+ * darker, under hairlines; a knob's skirt and cap the body's own; an LCD's figures dark over their unlit segments;
+ * printed words small in Geist Mono; one part of each in sound's cyan, as it stands on the sheet; what records, red */
+.utils[data-pics="device"] .pic { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.utils[data-pics="device"] .pic .bd { fill: oklch(100% 0 0 / .55); stroke: var(--leaf-rule); }
+.utils[data-pics="device"] .pic :is(.win, .lcd) { fill: oklch(0% 0 0 / .055); stroke: oklch(0% 0 0 / .16); }
+.utils[data-pics="device"] .pic .gh { fill: oklch(0% 0 0 / .05); }
+.utils[data-pics="device"] .pic :is(.sg, .sgl) { fill: var(--on-leaf); }
+.utils[data-pics="device"] .pic .sgo { fill: oklch(0% 0 0 / .08); }
+.utils[data-pics="device"] .pic .gr { fill: oklch(0% 0 0 / .34); }
+.utils[data-pics="device"] .pic .tk { stroke: var(--on-leaf-3); stroke-width: .75; }
+.utils[data-pics="device"] .pic .tk.lg { stroke-width: 1; }
+.utils[data-pics="device"] .pic .tk.c { stroke: var(--on-leaf); stroke-width: 1.25; }
+.utils[data-pics="device"] .pic .ring { stroke: oklch(0% 0 0 / .2); stroke-width: .75; }
+.utils[data-pics="device"] .pic .rod { stroke: var(--on-leaf); stroke-width: 1.5; }
+.utils[data-pics="device"] .pic .hot { fill: var(--leaf-hot); }
+.utils[data-pics="device"] .pic .hot2 { stroke: var(--leaf-hot); stroke-width: 1.5; }
+.utils[data-pics="device"] .pic .red { fill: var(--warn); }
+.utils[data-pics="device"] .pic .pv { fill: var(--on-leaf); }
+.utils[data-pics="device"] .pic .pend { transform-box: view-box; transform-origin: 76px 116px; rotate: -16deg; }
+.utils[data-pics="device"] .pic :is(.pt, .ndl, .reel) { transform-box: view-box; }
+.utils[data-pics="device"] .pic text { stroke: none; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.utils[data-pics="device"] .pic .pr { font-size: 6.5px; font-weight: 500; letter-spacing: .1em; fill: var(--on-leaf-3); }
+.utils[data-pics="device"] .pic .pr.sm { font-size: 5.5px; letter-spacing: .06em; }
+.utils[data-pics="device"] .pic .pr.em { fill: var(--on-leaf); }
+.utils[data-pics="device"] .pic .lc { fill: var(--on-leaf-2); }
+.utils[data-pics="device"] .pic .lt { font-size: 7.5px; font-weight: 500; fill: var(--on-leaf); }
+.utils[data-pics="device"] .pic .caret { fill: var(--on-leaf); }
+.utils[data-pics="device"] .pic :is(.ky, .kn) { fill: oklch(100% 0 0 / .45); stroke: var(--leaf-rule); }
+.utils[data-pics="device"] .pic .ky.on { fill: oklch(0% 0 0 / .1); }
+.utils[data-pics="device"] .pic .kc { fill: oklch(100% 0 0 / .6); stroke: oklch(0% 0 0 / .12); }
+.utils[data-pics="device"] .pic .pt { stroke: var(--on-leaf); stroke-width: 2; }
+.utils[data-pics="device"] .pic .pt.hp { stroke: var(--leaf-hot); }
+.utils[data-pics="device"] .pic .sn { stroke: var(--on-leaf-2); stroke-width: 1.25; }
+.utils[data-pics="device"] .pic .jk { fill: var(--on-leaf); }
+.utils[data-pics="device"] .pic .lp { fill: oklch(0% 0 0 / .14); }
+.utils[data-pics="device"] .pic .lp.hot { fill: var(--leaf-hot); }
+.utils[data-pics="device"] .pic .pk { fill: oklch(0% 0 0 / .11); stroke: oklch(0% 0 0 / .16); }
+.utils[data-pics="device"] .pic .fl { fill: oklch(100% 0 0 / .6); stroke: oklch(0% 0 0 / .16); }
+.utils[data-pics="device"] .pic .sp { stroke: var(--on-leaf-3); stroke-width: 1.5; }
+.utils[data-pics="device"] .pic .tp { stroke: var(--on-leaf-3); }
+.utils[data-pics="device"] .pic .lv { fill: oklch(0% 0 0 / .1); }
+.utils[data-pics="device"] .pic .lv.on { fill: var(--on-leaf-2); }
+.utils[data-pics="device"] .pic .mix { fill: none; }
+.utils[data-pics="device"] .pic .sl { stroke: oklch(0% 0 0 / .3); stroke-width: 2.5; }
+.utils[data-pics="device"] .pic .cap { fill: oklch(100% 0 0 / .75); stroke: var(--on-leaf-3); }
+.utils[data-pics="device"] .pic .ln2 { stroke: oklch(0% 0 0 / .05); stroke-width: 4.5; stroke-linecap: butt; }
+.utils[data-pics="device"] .pic .ct { stroke: var(--on-leaf); stroke-width: 1.25; }
+.utils[data-pics="device"] .pic .was { stroke: oklch(0% 0 0 / .3); stroke-dasharray: 1.5 2; }
+.utils[data-pics="device"] .pic .slot { fill: var(--on-leaf-2); }
+.utils[data-pics="device"] .pic .fc { fill: var(--lit); stroke: var(--on-leaf-3); }
+.utils[data-pics="device"] .pic .got { translate: 0 26px; }
+
+/* What runs, under the hand or the focus alone: the pendulum swings, a beat each way at 120; the needle settles in
+ * tune; the reels turn; the output's lamp lights; the bars rise and fall about the target; the keys that mix with the
+ * song light in turn; the dial goes from auto to the method chosen; the knobs turn from where they stood; the faders
+ * move; the caret blinks where the words are being written; the lifted syllable is moved down and up again; the file
+ * goes in and the smaller one comes out */
+@media (prefers-reduced-motion: no-preference) {
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .pend { animation: device-swing .5s cubic-bezier(.37, 0, .63, 1) -.25s infinite alternate; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .ndl { animation: device-settle 2.4s cubic-bezier(.2, .7, .3, 1) infinite; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .reel { animation: device-turn 2.4s linear infinite; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .lp:not(.hot) { fill: var(--leaf-hot); }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .bars { animation: device-level 1.3s steps(5) infinite alternate; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic :is(.ck, .mix) { animation: device-mix 3.2s steps(1) calc(var(--k) * .8s) infinite; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .ck { animation-name: device-key; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic :is(.dial, .turn) { animation: device-from 1.6s ease-in-out infinite alternate; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .cap { animation: device-fader 2.6s ease-in-out calc(var(--k) * -.7s) infinite alternate; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .caret { animation: device-blink 1.06s steps(1) infinite; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .lift { animation: device-lift 2.8s ease-in-out infinite; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .put { animation: device-in 3s ease-in-out infinite; }
+  .utils[data-pics="device"] a:is(:hover, :focus-visible) .pic .got { animation: device-out 3s ease-in-out infinite; }
+}
+@keyframes device-swing { from { rotate: -24deg; } to { rotate: 24deg; } }
+@keyframes device-settle { 0% { rotate: 30deg; } 18% { rotate: -12deg; } 34% { rotate: 8deg; } 50% { rotate: 1deg; } 62%, 100% { rotate: 3deg; } }
+@keyframes device-turn { to { rotate: 360deg; } }
+@keyframes device-level { from { translate: 0 14px; } to { translate: 0 0; } }
+@keyframes device-mix { 0% { fill: var(--leaf-hot); } 25%, 100% { fill: none; } }
+@keyframes device-key { 0% { fill: var(--leaf-hot); } 25%, 100% { fill: oklch(0% 0 0 / .08); } }
+@keyframes device-from { from { rotate: var(--from); } }
+@keyframes device-fader { from { translate: 0 10px; } to { translate: 0 -10px; } }
+@keyframes device-blink { 50% { opacity: 0; } }
+@keyframes device-lift { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 13.5px; } }
+@keyframes device-in { 0%, 10% { translate: 0 0; } 40%, 100% { translate: 0 26px; } }
+@keyframes device-out { 0%, 45% { translate: 0 26px; } 75%, 100% { translate: 0 0; } }

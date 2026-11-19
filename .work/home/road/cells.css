@@ -1,0 +1,16 @@
+/* The ways to take part as cells, the third form on the roadmap's key, as it was (home/variants/road-cells.css,
+ * removed 18 Nov when it was written into the page, with a rule of its own over each cell in place of the one over the
+ * row, and rows on a phone: home/index.css .join) */
+/* The ways to take part as cells (#road; written as three columns, home/index.css): a row of three small cells, as
+ * the opening's recipes are, one rule over the row: at a cell's left its sign, small, in the sheet's third ink; beside
+ * it its name, a label's; under the name a line on it, small, and where it leads. Under the hand or the focus the
+ * sign, the name and the address in the cyan */
+/* (on the lattice: the row's rule the sheet's (home/index.css), the doors' own none; a cell's words two cells in, past
+ * its sign, the whole cell a block of words as wide as they are) */
+#road[data-variant="cells"] .join .door::before { display: none; }
+#road[data-variant="cells"] .join .door { display: grid; grid-template-columns: var(--space-lg) minmax(0, max-content); column-gap: var(--space-sm); align-content: start; padding-top: var(--space-md); }
+#road[data-variant="cells"] .join .sign { display: block; grid-row: span 3; width: var(--space-lg); height: var(--space-lg); stroke-width: 3; color: var(--on-leaf-3); }
+#road[data-variant="cells"] .join .door:is(:hover, :has(:focus-visible)) .sign { color: var(--leaf-hot); }
+#road[data-variant="cells"] .join .door h3 { grid-column: 2; margin: 0; font: var(--type-label); letter-spacing: var(--track-head); }
+#road[data-variant="cells"] .join .door p { grid-column: 2; margin: var(--space-xs) 0 0; font: var(--type-small); }
+#road[data-variant="cells"] .join .door .at { grid-column: 2; margin-top: var(--space-sm); font-size: var(--text-xs); }

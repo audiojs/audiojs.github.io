@@ -1,0 +1,90 @@
+/* Usage as written before its ways went across (the owner, 17 Nov): the six ways a list down the page's first column,
+ * each a tab, a rule between two, kept in sight while what it shows passes; on a phone a row of names. Copied from
+ * home/index.css when the across form was written into the page; with start-across.css and start-stripe.css here */
+.uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+/* (the list and what it shows both in the part's first row, in their columns, under the code's key, which spans the row) */
+.uses .tabs { grid-area: 1 / 1; position: sticky; top: var(--space-lg); }
+.uses input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* (a way a tab, filled: its ground (::after) covers the dots under its name and its line, from half a cell into the
+ * margin to half a cell past the column, a pixel past its box's top and foot, so no dot's half shows there; no room
+ * over or under them in it (the owner, 17 Nov: "remove padding-y within each tab"): as tall as they are, whole cells,
+ * its foot padded to them; the tabs one under another, a rule between two (the sheet's, on the dot row they meet on,
+ * as wide as their ground), no dot between them; pressed anywhere on it) */
+.uses .tabs { display: grid; }
+.uses label { position: relative; display: grid; padding: 0 var(--space-sm) var(--snap); cursor: pointer; color: var(--on-leaf-3); transition: color var(--dur-micro); }
+.uses label::after { content: ''; position: absolute; z-index: -1; inset: -1px calc(-1 * var(--space-sm)); background: var(--leaf); pointer-events: none; }
+.uses label + input + label::before { left: calc(-1 * var(--space-sm) - 1px); width: calc(100% + 2 * var(--space-sm) + 2px); }
+/* (a way's name a path, lowercase, its slash first (the owner, 17 Nov: /audio, /cli, /modules, /repl, /mcp, /app),
+ * in the page's own face as his picture's are: the group's line, at its weight (the owner, 17 Nov: "use bolder
+ * font"), some 1.7 times the line under it; the slash's side bearing, the face's own (.04 em), taken off its left, so its ink stands
+ * on the line's edge under it) */
+.uses h3 { margin: 0 0 0 calc(-1 * var(--face-bearing)); font: var(--type-group); letter-spacing: var(--track-head); color: var(--on-leaf-3); transition: color var(--dur-micro); }
+.uses h3::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: .32em; border-radius: var(--radius-pill); vertical-align: .12em; background: var(--leaf-hot); scale: 0; transition: scale var(--dur-short) var(--ease-out); }
+/* (the slash half as strong as the name it leads) */
+.uses h3 .slash { opacity: .5; }
+.uses label p { margin: 0; font: var(--type-small); text-wrap: pretty; }
+.uses label:hover h3 { color: var(--on-leaf-2); }
+.uses input:checked + label { color: var(--on-leaf-2); }
+.uses input:checked + label h3 { color: var(--on-leaf); }
+.uses input:checked + label h3::after { scale: 1; }
+.uses input:focus-visible + label { outline: 1.5px solid var(--on-leaf); outline-offset: 2px; }
+/* (what a way goes with, favicon-sized, at the tab's right end on its name's line (the owner, 17 Nov: "each of items
+ * can have like favicon-size associates"): the library's runtimes, their own marks (home/runtimes/, in the sheet's
+ * greys as about's are); the others a sign of the site's (home/pictures/ways.js: a terminal, blocks, the web, an
+ * agent, a laptop), line only. Quiet, the chosen tab's at the full ink; taking no room of the tab's height) */
+@media (min-width: 721px) {
+  .uses label { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-sm); }
+  .uses label > :not(.with) { grid-column: 1; }
+}
+.uses .with { grid-area: 1 / 2; align-self: center; display: flex; gap: var(--space-xs); color: var(--on-leaf-3); transition: color var(--dur-micro); }
+.uses .with svg { width: var(--space-md); height: var(--space-md); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.uses .with img { width: var(--space-md); height: var(--space-md); object-fit: contain; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: .45; transition: opacity var(--dur-micro); }
+.uses input:checked + label .with { color: var(--on-leaf); }
+.uses input:checked + label .with img { opacity: 1; }
+
+
+/* (usage's two keys at the sheet's right edge, one under the other: the part's own, bare and stripe, at the part's
+ * top, not kept in sight; the code's under it, at rest nine cells down, kept in sight while the ways pass, so the two
+ * never meet) */
+#start:has(.uses > .pick) { position: relative; }
+#start > .pick { position: absolute; top: 0; right: 0; }
+.uses > .pick { grid-area: 1 / 1 / auto / -1; margin: calc(9 * var(--dot)) calc(-1 * var(--frame-r)) 0 0; }
+
+/* narrower than 1100 px */
+@media (max-width: 1100px) {
+  .uses { grid-template-columns: round(down, (100% - var(--space-xl)) / 3 + .1px, var(--dot)) minmax(0, 1fr); column-gap: var(--space-xl); }
+  .uses .demos { grid-column: 2; }
+  .uses .cases li { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .uses .first { font-size: var(--text-sm); }
+}
+/* on a phone */
+@media (max-width: 720px) {
+  /* (the ways a row of tabs, their names side by side, a label's size: six are wider than a phone, so the row is
+     scrolled sideways from the window's very left to its right, no scrollbar, fading at the window's sides, as the
+     recipes' row is; a name chosen by the keys is scrolled into sight (home/index.js). Under the row the line on the
+     one chosen, as wide as the page, standing still while the names scroll over it (the part, a container, is its
+     measure); then what it shows, as wide as the page: a line of code too long for it scrolls in its panel. A label
+     has no box here: its name and its line are the row's own things, the names on its first line, the last name's
+     column taking what the row has to spare, so the line under them never widens a name's. A name a tab, three cells
+     tall: the row filled whole, the window's width, for it moves over the dots as it scrolls, where no tab could
+     keep to them; padded at its foot to whole cells) */
+  .uses { display: block; container-type: inline-size; }
+  .uses .tabs { position: static; display: grid; grid-template-columns: repeat(5, max-content) minmax(max-content, 1fr); gap: 0 var(--space-lg); margin: 0 calc(-1 * var(--frame-r)) var(--space-xl) calc(-1 * var(--frame)); padding: 0 0 var(--snap) var(--frame); background: var(--leaf); box-shadow: 0 0 0 1px var(--leaf); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--frame); scrollbar-width: none;
+    -webkit-mask: linear-gradient(to right, transparent, #000 var(--frame), #000 calc(100% - var(--frame)), transparent); mask: linear-gradient(to right, transparent, #000 var(--frame), #000 calc(100% - var(--frame)), transparent); }
+  .uses .tabs::-webkit-scrollbar { display: none; }
+  .uses label { display: contents; }
+  .uses label::after, .uses label + input + label::before { content: none; }
+  /* (a way's signs not in the row of names: six names already run past a phone's width) */
+  .uses .with { display: none; }
+  .uses h3 { grid-row: 1; min-height: calc(3 * var(--dot)); margin-bottom: 0; padding-block: var(--space-ms); font: var(--type-label); letter-spacing: var(--track-head); }
+  /* (the room at the row's end, the margin, an empty box past the last name, its own: Firefox leaves a grid
+     scroller's end padding and its last item's margin out of what it scrolls, a box placed past the name in) */
+  .uses label:last-of-type h3 { position: relative; }
+  .uses label:last-of-type h3::before { content: ''; position: absolute; left: 100%; width: var(--frame); height: 1px; }
+  .uses label p { display: none; grid-area: 2 / 1 / auto / -1; position: sticky; left: 0; width: 100cqw; color: var(--on-leaf-2); }
+  .uses input:checked + label p { display: block; }
+  .uses input:focus-visible + label h3 { outline: 1.5px solid var(--on-leaf); outline-offset: 2px; }
+  /* (its least use one line still, scrolled sideways as the code under it is: no word of it broken) */
+  .uses .first { padding: var(--space-md) var(--space-md) calc(var(--space-md) + var(--snap)); }
+  .uses .say { max-width: none; margin-block: var(--space-md); font: var(--type-body); }
+}

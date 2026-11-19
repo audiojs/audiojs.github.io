@@ -1,0 +1,6 @@
+/* The frame 20 px thick (home/variants.js, ?border=20; bar.css --edge): the left bar, the top bar and the right side,
+ * the scrollbar's track and a band of the dark past it, each 20 px where a scrollbar takes room (none where it takes
+ * none). The owner, 18 Nov: "I think we can enlarge the side border a bit": a bit past the scrollbar's own (15 px,
+ * Chromium's classic scrollbars on a Mac). The one size here not a step of the space scale (16, then 24), offered as
+ * the nearest to his "a bit"; chosen, it is the frame's own length, as the scrollbar's width is */
+#border[data-variant="20"] { --edge-want: 20px; }

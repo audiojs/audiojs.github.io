@@ -44,7 +44,10 @@ const FILE_TOOLS = {
   'convert-audio': { save: /\.mp3$/ },
   'loudness': { report: r => Math.abs(parseFloat(r['Integrated loudness']) + 10.6) < 1, opts: { target: '-14' }, after: r => /-14\.0/.test(r['Result loudness']) },
   'denoise': { report: r => /wiener|omlsa|specsub/.test(r['Method chosen by the classifier']), opts: { method: 'dehum' }, after: r => r['Method'] === 'dehum' },
-  'key-bpm': { report: r => /A minor/.test(r['Key']) && r['Camelot'] === '8A' && /12[01]|60/.test(r['Tempo']) },
+  // the key and its Camelot code; no tempo, the BPM finder's way where it was
+  'key-bpm': { report: r => /A minor/.test(r['Key']) && r['Camelot'] === '8A' && r['Tempo'] === 'BPM finder' && !/\d\s*BPM/.test(Object.values(r).join(' ')) },
+  // the fixture's kick every 0.5 s: 120 BPM, by construction
+  'bpm': { report: r => r['Tempo'] === '120BPM' },
   // Playwright's Firefox build runs the model's wasm some 25 times slower than release Firefox: there, the instant
   // mid/side method (the model has its own tests, scripts/pages/vocal-remover.test.mjs)
   'vocal-remover': { save: /-karaoke\.mp3$/, opts: { mode: 'isolate' }, afterSave: /-vocals\.mp3$/, firefox: { method: 'midside' } },
@@ -68,9 +71,16 @@ for (const name of engines) {
   for (const [slug, t] of Object.entries(FILE_TOOLS)) {
     // a page that isolates itself (util/isolate.js) reloads once its service worker takes control, and the document
     // that reload brings begins controlled and stays: that reload waited for, never raced by an opening of the test's
-    await page.goto(`${base}/util/${slug}/`)
+    // (its opening given two minutes: where the reload comes before the first document has loaded, the opening is
+    // the reload's to finish, and in Playwright's Firefox that document's load comes some 40 s late, below)
+    await page.goto(`${base}/util/${slug}/`, { timeout: 120000 })
     for (let tries = 0; tries < 3 && !await page.evaluate(() => window.__controlled || !document.head.innerHTML.includes('/util/isolate.js')).catch(() => false); tries++)
       await page.waitForEvent('load', { timeout: 20000 }).catch(() => {})
+    // and that document whole before a file is dropped on it: controlled says only that it has begun. Its tool's own
+    // script runs once its stylesheets are in, and Playwright's Firefox (1538) brings a controlled page's stylesheets
+    // some 40 s late (read 18 Nov: body parsed at once, load at 41.7 s; release Firefox 148 loads it in a second):
+    // dropped on before that, the file met no listener and the test read a page that had done nothing
+    await page.waitForFunction(() => document.readyState === 'complete', null, { timeout: 90000 })
     if (t[name]) await page.evaluate(pre => { for (const [k, v] of Object.entries(pre)) document.querySelector(`#opts [name="${k}"]`).value = v }, t[name])
     await page.evaluate(() => window.__drop(window.__wav()))
     let r = await page.evaluate(() => window.__done())

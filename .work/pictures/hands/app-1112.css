@@ -1,0 +1,74 @@
+/* Pictures, "app": each tool a miniature of its own page on the page's dark (home/pictures/app.js). Its words in
+ * Geist Mono: a label small, spaced, in the softest ink; a value in the softer, a name the tool was given in the ink;
+ * a readout large, in the ink. What the tool is worked with drawn in hairlines of the dark's rule, the one to press
+ * filled; what it marks, sound's cyan as it stands on the dark; what records, and what fails, red */
+.utils[data-pics="app"] .pic { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.utils[data-pics="app"] .pic .bg { fill: var(--dark); }
+.utils[data-pics="app"] .pic text { stroke: none; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.utils[data-pics="app"] .pic .l { font-size: 7.5px; font-weight: 500; letter-spacing: .08em; fill: var(--on-dark-3); }
+.utils[data-pics="app"] .pic .v { font-size: 9px; font-weight: 500; fill: var(--on-dark-2); }
+.utils[data-pics="app"] .pic .v.s { font-size: 8px; }
+.utils[data-pics="app"] .pic .v.f { fill: var(--on-dark); }
+.utils[data-pics="app"] .pic .n2 { font-size: 18px; fill: var(--on-dark); }
+.utils[data-pics="app"] .pic .n1 { font-size: 30px; letter-spacing: -.03em; fill: var(--on-dark); }
+.utils[data-pics="app"] .pic .big { font-size: 50px; letter-spacing: -.05em; fill: var(--on-dark); }
+.utils[data-pics="app"] .pic .warn { fill: var(--warn); }
+.utils[data-pics="app"] .pic .bl { fill: var(--dark); }
+.utils[data-pics="app"] .pic .hr { stroke: var(--dark-rule); stroke-linecap: butt; }
+.utils[data-pics="app"] .pic :is(.ro, .bo) { stroke: oklch(100% 0 0 / .3); }
+.utils[data-pics="app"] .pic .bf { fill: var(--on-dark); }
+.utils[data-pics="app"] .pic .ln { stroke: var(--on-dark-2); stroke-width: 1.25; }
+.utils[data-pics="app"] .pic .ln.c { stroke: var(--on-dark); stroke-width: 1.5; }
+.utils[data-pics="app"] .pic .dash { stroke: oklch(100% 0 0 / .3); stroke-dasharray: 2 2.5; stroke-linecap: butt; }
+.utils[data-pics="app"] .pic .tr { stroke: var(--dark-rule); stroke-width: 2; }
+.utils[data-pics="app"] .pic .tf { stroke: var(--on-dark-3); stroke-width: 2; stroke-linecap: butt; stroke-dasharray: var(--at) 1; }
+.utils[data-pics="app"] .pic .th { fill: var(--on-dark); }
+.utils[data-pics="app"] .pic .bt { stroke: var(--on-dark-2); stroke-width: 1.25; }
+.utils[data-pics="app"] .pic .bt.a { stroke-width: 1.5; }
+.utils[data-pics="app"] .pic .mt { fill: var(--dark-rule); }
+.utils[data-pics="app"] .pic .mt2 { stroke: var(--dark-rule); stroke-width: 5; }
+.utils[data-pics="app"] .pic .hot { fill: var(--hot); }
+.utils[data-pics="app"] .pic .rec { fill: var(--warn); }
+.utils[data-pics="app"] .pic .dot { fill: var(--dark); }
+.utils[data-pics="app"] .pic .pl { fill: oklch(100% 0 0 / .08); }
+.utils[data-pics="app"] .pic .pf { fill: var(--on-dark-2); }
+.utils[data-pics="app"] .pic .cv { stroke: var(--dark-rule); }
+.utils[data-pics="app"] .pic .wv { stroke: var(--on-dark); stroke-width: 1.25; }
+.utils[data-pics="app"] .pic .wb { stroke: var(--on-dark-2); stroke-width: 1.2; stroke-linecap: butt; }
+.utils[data-pics="app"] .pic .silent { opacity: .35; }
+.utils[data-pics="app"] .pic .ph { stroke: var(--hot); stroke-width: 1.5; stroke-linecap: butt; }
+.utils[data-pics="app"] .pic .ln2 { fill: oklch(100% 0 0 / .045); }
+.utils[data-pics="app"] .pic .c3 { font-size: 6.5px; }
+.utils[data-pics="app"] .pic .ct { stroke: var(--on-dark); stroke-width: 1.25; }
+.utils[data-pics="app"] .pic .nt { stroke: var(--on-dark-3); stroke-width: 1.75; stroke-linecap: butt; }
+.utils[data-pics="app"] .pic .was { stroke: oklch(100% 0 0 / .3); stroke-dasharray: 1.5 2; }
+.utils[data-pics="app"] .pic .hot2 { stroke: var(--hot); stroke-width: 1.25; }
+.utils[data-pics="app"] .pic .hot2.nt { stroke-width: 1.75; }
+.utils[data-pics="app"] .pic .take { opacity: 0; }
+
+/* What runs, under the hand or the focus alone: the metronome's beats light in turn at 120, the first, the accent,
+ * again at each bar; the tuner's needle settles in tune; the recorder records, its level moving; the tone's wave runs;
+ * the cleaned recording, the transposed solo and the converted take play, and the stems with them; the solo's sliders
+ * go from where they stood to where they were set; the lifted syllable is dragged down and up again */
+@media (prefers-reduced-motion: no-preference) {
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .bt { animation: app-beat 2s steps(1) calc(var(--k) * .5s) infinite; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .needle { animation: app-settle 2.4s cubic-bezier(.2, .7, .3, 1) infinite; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .idle { opacity: 0; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .take { opacity: 1; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .lvl { animation: app-level .9s steps(6) infinite alternate; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .wv { animation: app-run 1s linear infinite; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic :is(.play .th, .ph) { animation: app-go 6s linear infinite; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .play .tf { animation: app-played 6s linear infinite; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .set .th { animation: app-from 1.4s ease-in-out infinite alternate; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .set .tf { animation: app-from-part 1.4s ease-in-out infinite alternate; }
+  .utils[data-pics="app"] a:is(:hover, :focus-visible) .pic .lift { animation: app-lift 2.8s ease-in-out infinite; }
+}
+@keyframes app-beat { 0% { fill: var(--hot); stroke: var(--hot); } 25%, 100% { fill: none; stroke: var(--on-dark-2); } }
+@keyframes app-settle { 0% { translate: 22px 0; } 18% { translate: -9px 0; } 34% { translate: 4px 0; } 50% { translate: -1.5px 0; } 62%, 100% { translate: 0 0; } }
+@keyframes app-level { from { translate: -40px 0; } to { translate: 14px 0; } }
+@keyframes app-run { to { translate: -83px 0; } }
+@keyframes app-go { to { translate: var(--to) 0; } }
+@keyframes app-played { to { stroke-dasharray: .92 1; } }
+@keyframes app-from { from { translate: var(--d) 0; } }
+@keyframes app-from-part { from { stroke-dasharray: var(--from) 1; } }
+@keyframes app-lift { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 18px; } }

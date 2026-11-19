@@ -1,0 +1,16 @@
+/* The tools' shelves' arrows, as they were written till the owner took them out (18 Nov: "we did not need slider
+ * buttons in categories - we had scroll-x for rows"): under a shelf's words two quiet arrows, back and on, a press
+ * moving the row a sight at a time for a hand with no trackpad; out of sight where the row holds all, and where a
+ * hand has no hover (a finger moves it); the one it cannot go dimmed. Their markup is steer.html, their script
+ * steer.js (no check held them but one line of the lattice's pixel read, which kept them out of a phone's picture:
+ * Playwright's full-page picture drops (hover: none) after the first). To put them back in a trial: the markup into
+ * the generator's shelf (scripts/util-pages.mjs), this after home/index.css, the script into home/index.js's tools
+ * block */
+.utils .steer { display: flex; gap: var(--space-xs); margin-top: var(--space-md); }
+.utils .steer[hidden] { display: none; }
+.utils .steer button { display: grid; place-items: center; width: calc(var(--dot) * 2); height: calc(var(--dot) * 2); padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--on-leaf-3); cursor: pointer; transition: color var(--dur-micro); }
+.utils .steer button:hover:not(:disabled) { color: var(--leaf-hot); }
+.utils .steer button:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: 1px; }
+.utils .steer button:disabled { opacity: .35; cursor: default; }
+.utils .steer .back svg { transform: scaleX(-1); }
+@media (hover: none) { .utils .steer { display: none; } }

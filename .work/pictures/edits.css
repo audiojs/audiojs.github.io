@@ -1,0 +1,19 @@
+/* Pictures, "edit" (edits.js beside it, in the workshop): the suggested edits', on the page's dark, no panel of their own. Every
+ * line a hairline, 1 px whatever the size the picture is shown at (non-scaling), round-capped; a needle and a pointer
+ * half as heavy again; nothing filled but a small solid mark (.dt). Two inks, the ink and the soft (.sf, the softest
+ * grey of the dark's inks, a third of the way into the dark); the one thing the edit sets (.cy) in the ink, and in the cyan while its card is pointed at or
+ * focused. A line in the dark (.dk) clears what it crosses under the line drawn over it (the record's arm). The knob
+ * (.knob) the same in every card, its pointer (.turn) turned by the card's --at, 0 to 1 over the ring's 270°.
+ * The part of each picture that would move has a class of its own (edits.js); none moves yet */
+[data-pics="edit"] :is(.pic, .knob, .field) {
+  --tone: var(--on-dark); --soft: color-mix(in oklch, var(--on-dark-3) 62%, var(--dark));
+  display: block; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+[data-pics="edit"] .ln { stroke: var(--tone); stroke-width: 1px; vector-effect: non-scaling-stroke; transition: stroke var(--dur-micro); }
+[data-pics="edit"] .wd { stroke-width: 1.5px; }
+[data-pics="edit"] .dsh { stroke-dasharray: 1 3; }
+[data-pics="edit"] .dt { fill: var(--tone); stroke: none; transition: fill var(--dur-micro); }
+[data-pics="edit"] .sf { --tone: var(--soft); }
+[data-pics="edit"] .dk { stroke: var(--dark); stroke-width: 5px; }
+[data-pics="edit"] :is(button, a):is(:hover, :focus-visible) .cy { --tone: var(--hot); }
+[data-pics="edit"] .knob .turn { transform-origin: 36px 36px; rotate: calc(var(--at, .5) * 270deg - 135deg); }

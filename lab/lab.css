@@ -7,12 +7,12 @@
   --paper: var(--color-paper); --ink: var(--color-ink); --mute: var(--color-muted); --rule: var(--color-rule);
   --accent: var(--color-ink);
   /* the panels: kit.js draws canvases in these; figures set in HTML take them through a plate's own tokens */
-  --panel: #121212; --panel-ink: #bebebe; --panel-ink-2: #8f8f8f; --panel-ink-3: #636363; --panel-rule: #2e2e2e; --panel-accent: #5cbacc;
+  --panel: var(--dark); --panel-ink: #bebebe; --panel-ink-2: #8f8f8f; --panel-ink-3: #636363; --panel-rule: #2e2e2e; --panel-accent: var(--hot);
   --body: var(--font-display); --mono: var(--font-mono); --serif: 'Newsreader', ui-serif, Georgia, serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--dots), var(--paper); color: var(--ink); font: 400 18px/1.7 var(--body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--dark); color: var(--ink); font: 400 18px/1.7 var(--body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: var(--ink); color: var(--paper); }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
@@ -111,3 +111,4 @@ ol.refs { padding-left: 20px; }
   .experiments li:first-child span { font-size: 17px; }
 }
 footer { margin-top: 48px; font-size: 13px; color: var(--mute); }
+body > footer { margin: 0; padding: 28px var(--frame) 44px; text-align: center; color: var(--on-dark-3); }

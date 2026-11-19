@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparison &amp; Alternatives – audiojs</title>
+  <meta name="description" content="audio beside pydub, librosa, aubio, Essentia, Pedalboard, SoX, FFmpeg, Audacity and MATLAB, feature by feature; the tools of another kind; what was measured, and what it means.">
+  <meta name="theme-color" content="#0d1014">
+  <link rel="canonical" href="https://audio.js.org/comparison/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audio.js.org/comparison/">
+  <meta property="og:title" content="Comparison &amp; Alternatives">
+  <meta property="og:description" content="audio beside pydub, librosa, aubio, Essentia, Pedalboard, SoX, FFmpeg, Audacity and MATLAB, feature by feature; the tools of another kind; what was measured, and what it means.">
+  <meta property="og:site_name" content="audiojs">
+  <meta property="og:image" content="https://audio.js.org/icon-512.png">
+  <script>(root => { const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
+  <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css?v=545c1aee">
+  <link rel="modulepreload" href="/util/util.js?v=af55f763">
+  <script type="module" src="/bar.js?v=0805a0a8"></script>
+  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/modules/modules.css">
+</head>
+<body>
+  <header class="site-bar">
+    <div class="site-load" aria-hidden="true"></div>
+    <div class="site-top">
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
+      <div class="site-menu">
+        <nav aria-label="Sections"><a class="ticked" href="/modules/">modules</a><a class="ticked" href="/util/">tools</a><a class="ticked" href="/lab/">articles</a><a class="ticked" href="/audio/playground/">editor</a></nav>
+        <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
+      </div>
+    </div>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"/><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"/></g></svg>
+  </header>
+  <div class="site-page">
+    <nav class="site-rail" aria-label="Contents">
+      <ul>
+        <li><a href="#comparison-matrix"><span class="ticked">Comparison matrix</span></a></li>
+        <li><a href="#adjacent-different-paradigm"><span class="ticked">Adjacent (different paradigm)</span></a></li>
+        <li><a href="#other-notable-tools"><span class="ticked">Other notable tools</span></a></li>
+        <li><a href="#performance"><span class="ticked">Performance</span></a></li>
+      </ul>
+    </nav>
+    <main class="site-main">
+      <article class="dossier">
+        <header class="file">
+          <nav class="trail" aria-label="Breadcrumb"><a class="ticked" href="/">audio</a> / <span aria-current="page">comparison</span></nav>
+          <h1>Comparison &amp; Alternatives</h1>
+          <p class="lead">A landscape of audio tools across the web, Python, CLI, and desktop. The goal: help you pick the right tool for the job — including, often, <em>not</em> <code>audio</code>.</p>
+        </header>
+        <div class="readme">
+<p><code>audio</code> occupies a specific niche: <strong>a non-destructive audio workstation library for JavaScript runtimes (Node, Deno, Bun, browsers)</strong>. Decode, edit, analyze, encode, play, record — chainable API + CLI, nothing to compile: 146.8 KB gzipped in a page (the whole library minified; codecs and plugins load on first use), 16.6 MB installed in Node with every codec and plugin (2.15.1).</p>
+<p><code>audio</code> is part of the <a href="https://github.com/audiojs">audiojs</a> ecosystem — a constellation of small focused packages (<code>@audio/decode</code>, <code>@audio/encode</code>, <code>@audio/speaker</code>, <code>@audio/mic</code>, <code>@audio/filter</code>, <code>@audio/dynamics</code>, <code>@audio/denoise</code>, <code>wavearea</code>, ...) that together cover most JS audio needs. <code>audio</code> itself composes many of them into a unified workstation.</p>
+<h2 id="comparison-matrix">Comparison matrix</h2>
+<p>Cells contain method/op names where supported, <code>—</code> if absent. For <code>audio</code>, plain names are built-ins; the rest are <code>@audio/*</code> registry atoms (<code>npm i</code> the package, then <code>audio.use(&#39;name&#39;)</code> — same chainable API). Comma-separated lists are not exhaustive.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>audio</strong></th>
+<th><strong>pydub</strong></th>
+<th><strong>librosa</strong></th>
+<th><strong>aubio</strong></th>
+<th><strong>essentia</strong></th>
+<th><strong>Pedalboard</strong></th>
+<th><strong>SoX</strong></th>
+<th><strong>FFmpeg</strong></th>
+<th><strong>Audacity</strong></th>
+<th><strong>MATLAB Audio Toolbox</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Identity</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>edit + analyze + play + record</td>
+<td>high-level edit (slice/fade/normalize)</td>
+<td>MIR / analysis</td>
+<td>pitch + onset + beat + MFCC</td>
+<td>MIR / 240+ algorithms</td>
+<td>effects + VST hosting</td>
+<td>CLI batch DSP</td>
+<td>CLI multimedia</td>
+<td>desktop GUI editor</td>
+<td>scientific DSP + ML for audio</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>JS / TS</td>
+<td>Python</td>
+<td>Python</td>
+<td>C (Python/JS bindings)</td>
+<td>C++ (Python/JS bindings)</td>
+<td>Python (C++/JUCE core)</td>
+<td>C</td>
+<td>C</td>
+<td>C++</td>
+<td>MATLAB</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Node, Deno, Bun, browser</td>
+<td>Python (needs FFmpeg)</td>
+<td>Python 3</td>
+<td>native, Python, browser (WASM)</td>
+<td>native, Python, browser (essentia.js)</td>
+<td>Python (native)</td>
+<td>native CLI</td>
+<td>native CLI + libs</td>
+<td>native app (Win/Mac/Linux)</td>
+<td>MATLAB R20xx+</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td><code>npm i audio</code> (16.6 MB installed, nothing compiled)</td>
+<td><code>pip install pydub</code></td>
+<td><code>pip install librosa</code></td>
+<td><code>brew install aubio</code>, <code>pip install aubio</code></td>
+<td><code>brew install essentia</code>, build from source</td>
+<td><code>pip install pedalboard</code></td>
+<td><code>brew install sox</code></td>
+<td><code>brew install ffmpeg</code></td>
+<td>standalone installer</td>
+<td>Mathworks license</td>
+</tr>
+<tr>
+<td>License</td>
+<td>MIT</td>
+<td>MIT</td>
+<td>ISC</td>
+<td>GPL-3</td>
+<td>AGPL-3 (commercial avail.)</td>
+<td>GPL-3</td>
+<td>GPL/LGPL</td>
+<td>LGPL/GPL</td>
+<td>GPL-2</td>
+<td>proprietary</td>
+</tr>
+<tr>
+<td>Open/closed</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>API style</td>
+<td>chainable + plan</td>
+<td>chainable <code>AudioSegment</code></td>
+<td>functional (NumPy)</td>
+<td>functional + CLI</td>
+<td>algorithm objects <code>Algo()(in)</code></td>
+<td>callable chain</td>
+<td>CLI args</td>
+<td>CLI args</td>
+<td>GUI + Nyquist + macros</td>
+<td>functional + System objects</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td><code>audio in.wav ...</code></td>
+<td>—</td>
+<td>—</td>
+<td>aubiopitch/onset/tempo/notes/mfcc/quiet/track</td>
+<td><code>essentia_streaming_extractor_music</code></td>
+<td>—</td>
+<td>yes</td>
+<td>yes</td>
+<td>macros only</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Link</td>
+<td><a href="https://github.com/audiojs/audio">https://github.com/audiojs/audio</a></td>
+<td><a href="https://github.com/jiaaro/pydub">https://github.com/jiaaro/pydub</a></td>
+<td><a href="https://librosa.org">https://librosa.org</a></td>
+<td><a href="https://aubio.org">https://aubio.org</a></td>
+<td><a href="https://essentia.upf.edu">https://essentia.upf.edu</a></td>
+<td><a href="https://github.com/spotify/pedalboard">https://github.com/spotify/pedalboard</a></td>
+<td><a href="https://sox.sourceforge.net">https://sox.sourceforge.net</a></td>
+<td><a href="https://ffmpeg.org">https://ffmpeg.org</a></td>
+<td><a href="https://audacityteam.org">https://audacityteam.org</a></td>
+<td><a href="https://mathworks.com/products/audio.html">https://mathworks.com/products/audio.html</a></td>
+</tr>
+<tr>
+<td><strong>I/O</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Decode formats</td>
+<td>wav, mp3, flac, ogg, opus, aac, aiff, caf, webm, amr, wma, qoa; the audio of mp4/mov video</td>
+<td>anything FFmpeg supports</td>
+<td>wav, mp3, flac, ogg (audioread)</td>
+<td>wav, aiff, flac, ogg, mp3 (libsndfile/ffmpeg)</td>
+<td>wav, mp3, flac, ogg, m4a (FFmpeg)</td>
+<td>wav, aiff, flac, mp3, ogg (+ AAC/AC3/WMA per platform)</td>
+<td>wav, aiff, mp3, flac, ogg, au</td>
+<td>virtually every codec</td>
+<td>wav, mp3, flac, ogg, opus, m4a, ...</td>
+<td>wav, flac, mp3, ogg, mp4, m4a</td>
+</tr>
+<tr>
+<td>Encode formats</td>
+<td>wav, mp3, flac, opus, ogg, aiff, caf, wv, qoa, m4a (alac, flac, opus; aac in browsers); source bit depth kept, bitrate/quality settable; audio track of mp4/mov video replaced</td>
+<td>export via FFmpeg</td>
+<td>wav (via soundfile)</td>
+<td>wav</td>
+<td>wav</td>
+<td>same as decode</td>
+<td>same as decode</td>
+<td>same as decode</td>
+<td>wav, mp3, flac, ogg, opus</td>
+<td>wav, flac, ogg, m4a, mp4</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td>yes (page-based, OPFS)</td>
+<td>no</td>
+<td>eager (NumPy)</td>
+<td>yes (frame-by-frame source)</td>
+<td>yes (streaming network)</td>
+<td>yes (chunked O(1)-mem)</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td><code>dsp.AudioFileReader</code></td>
+</tr>
+<tr>
+<td>Async iterator</td>
+<td><code>for await (chunk of a.stream())</code></td>
+<td>—</td>
+<td>—</td>
+<td>source iteration</td>
+<td>streaming network</td>
+<td><code>while f.tell() &lt; f.frames</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>block-by-block read</td>
+</tr>
+<tr>
+<td><strong>Editing</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Non-destructive</td>
+<td>yes (edit plan, replayable)</td>
+<td>no</td>
+<td>no</td>
+<td>n/a (analysis)</td>
+<td>n/a (analysis)</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>partial (history)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td><code>a.undo(n?)</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>yes (GUI)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Serialize edits</td>
+<td><code>JSON.stringify(a)</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>pool serialization</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>project file</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Crop / trim</td>
+<td><code>crop({at, duration})</code></td>
+<td><code>seg[a:b]</code></td>
+<td>slicing</td>
+<td>source slicing</td>
+<td><code>Slicer</code>, <code>Trimmer</code></td>
+<td>array slice</td>
+<td><code>trim</code></td>
+<td><code>atrim</code></td>
+<td>Trim</td>
+<td>array slice</td>
+</tr>
+<tr>
+<td>Remove range</td>
+<td><code>remove({at, duration})</code></td>
+<td>manual</td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>Cut</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>Insert</td>
+<td><code>insert(src, {at})</code></td>
+<td><code>seg[:a] + new + seg[a:]</code></td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>Paste</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td><code>repeat(n)</code></td>
+<td><code>seg * n</code></td>
+<td><code>np.tile</code></td>
+<td>—</td>
+<td>—</td>
+<td>manual</td>
+<td><code>repeat</code></td>
+<td><code>aloop</code></td>
+<td>Repeat</td>
+<td><code>repmat</code></td>
+</tr>
+<tr>
+<td>Pad silence</td>
+<td><code>pad(before, after?)</code></td>
+<td><code>silence + seg</code></td>
+<td><code>pad_center</code></td>
+<td>—</td>
+<td>—</td>
+<td>manual</td>
+<td><code>pad</code></td>
+<td><code>apad</code></td>
+<td>Generate→Silence</td>
+<td>zeros padding</td>
+</tr>
+<tr>
+<td>Mix / overlay</td>
+<td><code>mix(b, {at})</code></td>
+<td><code>overlay()</code></td>
+<td><code>y1+y2</code></td>
+<td>—</td>
+<td>—</td>
+<td>manual sum</td>
+<td><code>-m combine</code></td>
+<td><code>amix</code>, <code>amerge</code></td>
+<td>Mix and Render</td>
+<td>sum</td>
+</tr>
+<tr>
+<td>Concat / crossfade</td>
+<td><code>crossfade(b, dur, curve?)</code></td>
+<td><code>+</code>, <code>append(crossfade=)</code></td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>splice</code></td>
+<td><code>acrossfade</code></td>
+<td>Crossfade Tracks</td>
+<td><code>crossfade</code></td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td><code>reverse({at,duration})</code></td>
+<td><code>reverse()</code></td>
+<td><code>y[::-1]</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>reverse</code></td>
+<td><code>areverse</code></td>
+<td>Reverse</td>
+<td><code>flip</code></td>
+</tr>
+<tr>
+<td>Pan</td>
+<td><code>pan(value, {at, duration})</code></td>
+<td><code>pan()</code></td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>(via remix matrix)</td>
+<td><code>pan</code></td>
+<td>Stereo→Mono only</td>
+<td><code>audioPanner</code></td>
+</tr>
+<tr>
+<td>Remix channels</td>
+<td><code>remix(layout)</code>, surround downmix per ITU-R BS.775</td>
+<td><code>set_channels()</code></td>
+<td>manual</td>
+<td>—</td>
+<td><code>MonoMixer</code>, <code>StereoMuxer</code></td>
+<td>—</td>
+<td><code>remix</code></td>
+<td><code>channelmap</code>, <code>pan</code></td>
+<td>Stereo to Mono</td>
+<td>matrix multiply</td>
+</tr>
+<tr>
+<td><strong>Time / pitch</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Speed (pitch+tempo)</td>
+<td><code>speed(rate)</code></td>
+<td><code>speedup()</code></td>
+<td>resample</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>speed</code></td>
+<td><code>asetrate</code></td>
+<td>Change Speed</td>
+<td>resample-based</td>
+</tr>
+<tr>
+<td>Time stretch</td>
+<td><code>stretch(factor)</code></td>
+<td>—</td>
+<td><code>effects.time_stretch</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>tempo</code>, <code>stretch</code></td>
+<td><code>atempo</code>, <code>rubberband</code></td>
+<td>Change Tempo, Paulstretch</td>
+<td><code>stretchAudio</code></td>
+</tr>
+<tr>
+<td>Pitch shift</td>
+<td><code>pitch(semitones)</code></td>
+<td>—</td>
+<td><code>effects.pitch_shift</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>PitchShift(semitones)</code></td>
+<td><code>pitch</code></td>
+<td><code>rubberband=pitch</code></td>
+<td>Change Pitch</td>
+<td><code>shiftPitch</code></td>
+</tr>
+<tr>
+<td>Resample</td>
+<td><code>resample(sr, opts?)</code></td>
+<td><code>set_frame_rate()</code></td>
+<td><code>librosa.resample</code></td>
+<td>—</td>
+<td><code>Resample</code></td>
+<td><code>Resample(target_sr)</code></td>
+<td><code>rate</code></td>
+<td><code>aresample</code></td>
+<td>Project rate</td>
+<td><code>resample</code></td>
+</tr>
+<tr>
+<td>Band split (crossover)</td>
+<td><code>crossover(...freqs)</code></td>
+<td>—</td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td><code>MultibandSplit</code></td>
+<td>—</td>
+<td><code>acrossover</code></td>
+<td>—</td>
+<td><code>crossoverFilter</code></td>
+</tr>
+<tr>
+<td><strong>Volume / dynamics</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Gain (dB)</td>
+<td><code>gain(dB | t=&gt;dB)</code></td>
+<td><code>seg + dB</code></td>
+<td><code>y * gain</code></td>
+<td>—</td>
+<td><code>Multiplier</code></td>
+<td><code>Gain(db)</code></td>
+<td><code>gain</code>, <code>vol</code></td>
+<td><code>volume</code></td>
+<td>Amplify</td>
+<td>scalar multiply</td>
+</tr>
+<tr>
+<td>Fade in/out</td>
+<td><code>fade(in, out?, curve?)</code></td>
+<td><code>fade_in/fade_out</code></td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>fade</code></td>
+<td><code>afade</code></td>
+<td>Fade In/Out, Adjustable Fade</td>
+<td><code>fade</code></td>
+</tr>
+<tr>
+<td>Peak normalize</td>
+<td><code>normalize()</code></td>
+<td><code>effects.normalize</code></td>
+<td><code>util.normalize</code></td>
+<td>—</td>
+<td><code>Normalize</code></td>
+<td>—</td>
+<td><code>norm</code></td>
+<td><code>volume=normalize</code></td>
+<td>Normalize</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>LUFS normalize</td>
+<td><code>normalize(&#39;podcast&#39;)</code>, <code>normalize(-18, &#39;lufs&#39;)</code>: true-peak limited, loudness made up</td>
+<td>—</td>
+<td>custom</td>
+<td>—</td>
+<td><code>LoudnessEBUR128</code> (measure)</td>
+<td>—</td>
+<td>—</td>
+<td><code>loudnorm</code></td>
+<td>Loudness Normalization</td>
+<td><code>integratedLoudness</code></td>
+</tr>
+<tr>
+<td>DC removal</td>
+<td><code>normalize({dc:true})</code></td>
+<td>—</td>
+<td>custom</td>
+<td>—</td>
+<td><code>DCRemoval</code></td>
+<td>—</td>
+<td><code>dcshift</code></td>
+<td><code>dcshift</code></td>
+<td>DC</td>
+<td>highpass at low f</td>
+</tr>
+<tr>
+<td>Compressor</td>
+<td><code>compressor()</code>, <code>compand()</code>, <code>leveler()</code></td>
+<td><code>compress_dynamic_range()</code></td>
+<td>custom</td>
+<td>—</td>
+<td>—</td>
+<td><code>Compressor(thr, ratio)</code></td>
+<td><code>compand</code></td>
+<td><code>acompressor</code></td>
+<td>Compressor</td>
+<td><code>compressor</code></td>
+</tr>
+<tr>
+<td>Limiter</td>
+<td><code>limiter()</code>, <code>truePeak: true</code> for dBTP</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>Limiter</code></td>
+<td>(<code>compand</code> ∞)</td>
+<td><code>alimiter</code></td>
+<td>Limiter</td>
+<td><code>limiter</code></td>
+</tr>
+<tr>
+<td>Gate</td>
+<td><code>gate()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>compand</code> neg</td>
+<td><code>agate</code></td>
+<td>Noise Gate</td>
+<td><code>noisegate</code></td>
+</tr>
+<tr>
+<td>Distortion / clip</td>
+<td><code>softclip()</code>, <code>distortion()</code>, <code>waveshaper()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>Distortion</code>, <code>Clipping</code></td>
+<td><code>overdrive</code></td>
+<td><code>asoftclip</code></td>
+<td>Distortion</td>
+<td>custom</td>
+</tr>
+<tr>
+<td>Bit crush</td>
+<td><code>bitcrusher()</code>, <code>lofi()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>Bitcrush</code></td>
+<td>—</td>
+<td><code>acrusher</code></td>
+<td>(plugin)</td>
+<td>custom</td>
+</tr>
+<tr>
+<td><strong>Filters</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Highpass</td>
+<td><code>highpass(f)</code></td>
+<td><code>high_pass_filter()</code></td>
+<td><code>scipy.signal.butter</code></td>
+<td><code>digital_filter</code></td>
+<td><code>HighPass</code></td>
+<td><code>HighpassFilter</code></td>
+<td><code>highpass</code></td>
+<td><code>highpass</code></td>
+<td>High-Pass Filter</td>
+<td><code>designfilt</code>, <code>highpass</code></td>
+</tr>
+<tr>
+<td>Lowpass</td>
+<td><code>lowpass(f)</code></td>
+<td><code>low_pass_filter()</code></td>
+<td><code>scipy.signal.butter</code></td>
+<td>filter</td>
+<td><code>LowPass</code></td>
+<td><code>LowpassFilter</code></td>
+<td><code>lowpass</code></td>
+<td><code>lowpass</code></td>
+<td>Low-Pass Filter</td>
+<td><code>lowpass</code></td>
+</tr>
+<tr>
+<td>Bandpass</td>
+<td><code>bandpass(f, Q?)</code></td>
+<td><code>band_pass_filter()</code></td>
+<td><code>butter</code></td>
+<td>filter</td>
+<td><code>BandPass</code></td>
+<td>—</td>
+<td><code>bandpass</code></td>
+<td><code>bandpass</code></td>
+<td>(Filter Curve)</td>
+<td><code>bandpass</code></td>
+</tr>
+<tr>
+<td>Notch</td>
+<td><code>notch(f, Q?)</code></td>
+<td>—</td>
+<td>custom</td>
+<td>filter</td>
+<td><code>BandReject</code></td>
+<td>—</td>
+<td><code>band -n</code></td>
+<td><code>bandreject</code></td>
+<td>Notch Filter</td>
+<td><code>bandstop</code></td>
+</tr>
+<tr>
+<td>Allpass</td>
+<td><code>allpass(f, Q?)</code></td>
+<td>—</td>
+<td>custom</td>
+<td>filter</td>
+<td><code>AllPass</code></td>
+<td>—</td>
+<td><code>allpass</code></td>
+<td><code>allpass</code></td>
+<td>—</td>
+<td><code>designfilt</code></td>
+</tr>
+<tr>
+<td>Low/high shelf</td>
+<td><code>lowshelf/highshelf(f, dB, Q?)</code></td>
+<td>—</td>
+<td>custom</td>
+<td>filter</td>
+<td><code>LowShelf</code>, <code>HighShelf</code></td>
+<td>—</td>
+<td><code>bass</code>/<code>treble</code></td>
+<td><code>bass</code>/<code>treble</code></td>
+<td>Bass and Treble</td>
+<td><code>designShelvingEQ</code></td>
+</tr>
+<tr>
+<td>Parametric EQ</td>
+<td><code>eq(f, dB, Q?)</code></td>
+<td>—</td>
+<td>custom</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>equalizer</code></td>
+<td><code>equalizer</code>, <code>anequalizer</code></td>
+<td>Filter Curve EQ, Graphic EQ</td>
+<td><code>multibandParametricEQ</code>, <code>graphicEQ</code></td>
+</tr>
+<tr>
+<td>FIR / convolution</td>
+<td><code>convolve(ir)</code> (no latency), <code>@audio/eq-fir</code></td>
+<td>—</td>
+<td><code>scipy.signal.fftconvolve</code></td>
+<td>—</td>
+<td>FFT-based</td>
+<td><code>Convolution</code></td>
+<td>—</td>
+<td><code>afir</code>, <code>firequalizer</code></td>
+<td>(plugin)</td>
+<td><code>dsp.FIRFilter</code>, <code>dsp.Convolver</code></td>
+</tr>
+<tr>
+<td>Ladder filter</td>
+<td><code>moog()</code> (lowpass, highpass, bandpass; 2 or 4 poles), <code>diode()</code>, <code>korg35()</code>, <code>oberheim()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>LadderFilter</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Derivative / integral</td>
+<td><code>derivative()</code>, <code>integral()</code></td>
+<td>—</td>
+<td><code>np.diff</code> / <code>np.cumsum</code></td>
+<td>—</td>
+<td><code>Derivative</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>aderivative</code>, <code>aintegral</code></td>
+<td>—</td>
+<td><code>diff</code>, <code>cumsum</code></td>
+</tr>
+<tr>
+<td><strong>Spatial effects</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Reverb</td>
+<td><code>freeverb()</code>, <code>plate()</code>, <code>fdn()</code>, <code>spring()</code>, <code>shimmer()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>Reverb</code>, <code>Convolution</code></td>
+<td><code>reverb</code></td>
+<td><code>afir</code></td>
+<td>Reverb</td>
+<td><code>reverberator</code></td>
+</tr>
+<tr>
+<td>Echo / delay</td>
+<td><code>delay()</code>, <code>multitap()</code>, <code>pingpong()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>Delay</code></td>
+<td><code>echo</code>, <code>echos</code>, <code>delay</code></td>
+<td><code>aecho</code>, <code>adelay</code></td>
+<td>Echo, Delay</td>
+<td>examples</td>
+</tr>
+<tr>
+<td>Chorus</td>
+<td><code>chorus()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>Chorus</code></td>
+<td><code>chorus</code></td>
+<td><code>chorus</code></td>
+<td>(VST)</td>
+<td>examples</td>
+</tr>
+<tr>
+<td>Flanger</td>
+<td><code>flanger()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>flanger</code></td>
+<td><code>flanger</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Phaser</td>
+<td><code>phaser()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>Phaser</code></td>
+<td><code>phaser</code></td>
+<td><code>aphaser</code></td>
+<td>Phaser</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tremolo</td>
+<td><code>tremolo()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>tremolo</code></td>
+<td><code>tremolo</code></td>
+<td>Tremolo</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Vibrato</td>
+<td><code>vibrato()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>(via <code>bend</code>)</td>
+<td><code>vibrato</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Stereo widen / image</td>
+<td><code>widener()</code>, <code>haas()</code>, <code>midside()</code>, <code>surround()</code>, <code>crossfeed()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>oops</code>, <code>earwax</code></td>
+<td><code>stereotools</code>, <code>stereowiden</code>, <code>crossfeed</code>, <code>bs2b</code></td>
+<td>(plugin)</td>
+<td><code>crossoverFilter</code></td>
+</tr>
+<tr>
+<td>HRTF / binaural</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>sofalizer</code>, <code>headphone</code></td>
+<td>(plugin)</td>
+<td><code>interpolateHRTF</code></td>
+</tr>
+<tr>
+<td><strong>Restoration</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Denoise</td>
+<td><code>specsub()</code>, <code>wiener()</code>, <code>omlsa()</code>, <code>dehum()</code>, <code>dereverb()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>noisered</code>, <code>noiseprof</code></td>
+<td><code>afftdn</code>, <code>arnndn</code>, <code>anlmdn</code></td>
+<td>Noise Reduction</td>
+<td><code>wdenoise</code></td>
+</tr>
+<tr>
+<td>Declick</td>
+<td><code>declick()</code>, <code>decrackle()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>ClickDetector</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>adeclick</code></td>
+<td>Click Removal</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>Declip</td>
+<td><code>declip()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>adeclip</code></td>
+<td>Clip Fix</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>Dither</td>
+<td><code>dither(bits?)</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>dither</code></td>
+<td>(sample fmt)</td>
+<td>(project export)</td>
+<td><code>dither</code></td>
+</tr>
+<tr>
+<td>Codec preview</td>
+<td><code>codec(&#39;mp3&#39; | &#39;aac&#39; | &#39;opus&#39; | &#39;vorbis&#39; | &#39;gsm&#39;, kbps?, { quality? })</code>, lined up with the input</td>
+<td>(export)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>MP3Compressor</code>, <code>GSMFullRateCompressor</code></td>
+<td>(format chain)</td>
+<td>(encode, decode)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Analysis (volume)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Peak (dB)</td>
+<td><code>stat(&#39;db&#39;)</code></td>
+<td><code>seg.max_dBFS</code></td>
+<td><code>np.max(np.abs)</code></td>
+<td><code>aubioquiet</code></td>
+<td><code>MaxMagnitude</code></td>
+<td>—</td>
+<td><code>stat</code></td>
+<td><code>astats</code>, <code>volumedetect</code></td>
+<td>Plot Spectrum</td>
+<td><code>max(abs)</code></td>
+</tr>
+<tr>
+<td>RMS</td>
+<td><code>stat(&#39;rms&#39;)</code></td>
+<td><code>seg.rms</code>, <code>dBFS</code></td>
+<td><code>feature.rms</code></td>
+<td><code>aubioquiet</code></td>
+<td><code>RMS</code>, <code>Energy</code></td>
+<td>—</td>
+<td><code>stat</code></td>
+<td><code>astats</code></td>
+<td>Measure RMS</td>
+<td><code>rms</code></td>
+</tr>
+<tr>
+<td>LUFS loudness</td>
+<td><code>stat(&#39;loudness&#39; | &#39;momentary&#39; | &#39;shortterm&#39; | &#39;dialog&#39;)</code></td>
+<td>—</td>
+<td>custom</td>
+<td>—</td>
+<td><code>LoudnessEBUR128</code>, <code>Loudness</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>ebur128</code>, <code>loudnorm</code></td>
+<td>Loudness Normalization</td>
+<td><code>integratedLoudness</code>, <code>loudnessMeter</code></td>
+</tr>
+<tr>
+<td>Clipping</td>
+<td><code>stat(&#39;clipping&#39;)</code></td>
+<td>—</td>
+<td>manual</td>
+<td>—</td>
+<td><code>ClickDetector</code></td>
+<td>—</td>
+<td><code>stat</code></td>
+<td><code>astats</code></td>
+<td>Find Clipping</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>DC offset</td>
+<td><code>stat(&#39;dc&#39;)</code></td>
+<td>—</td>
+<td><code>np.mean</code></td>
+<td>—</td>
+<td><code>DCRemoval</code> (measure)</td>
+<td>—</td>
+<td><code>stat</code></td>
+<td><code>astats</code></td>
+<td>DC stat</td>
+<td><code>mean</code></td>
+</tr>
+<tr>
+<td>Silence</td>
+<td><code>stat(&#39;silence&#39;)</code>, <code>stat(&#39;sounds&#39;)</code>, <code>shrink()</code></td>
+<td><code>split_on_silence</code>, <code>detect_silence</code></td>
+<td><code>effects.split</code></td>
+<td><code>aubioquiet</code></td>
+<td><code>SilenceRate</code>, <code>StartStopSilence</code></td>
+<td>—</td>
+<td><code>silence</code></td>
+<td><code>silencedetect</code>, <code>silenceremove</code></td>
+<td>Truncate Silence, Label Sounds</td>
+<td><code>voiceActivityDetector</code></td>
+</tr>
+<tr>
+<td>Speech contrast (WCAG)</td>
+<td><code>stat(&#39;speech-contrast&#39;)</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Contrast</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Analysis (spectral)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FFT spectrum</td>
+<td><code>stat(&#39;spectrum&#39;)</code></td>
+<td>—</td>
+<td><code>librosa.stft</code></td>
+<td><code>pvoc</code>, <code>fft</code></td>
+<td><code>FFT</code>, <code>Spectrum</code></td>
+<td>—</td>
+<td><code>spectrogram</code></td>
+<td><code>showspectrum</code></td>
+<td>Plot Spectrum</td>
+<td><code>fft</code>, <code>stft</code>, <code>pspectrum</code></td>
+</tr>
+<tr>
+<td>MFCC</td>
+<td><code>stat(&#39;cepstrum&#39;)</code></td>
+<td>—</td>
+<td><code>feature.mfcc</code></td>
+<td><code>aubiomfcc</code>, <code>mfcc</code></td>
+<td><code>MFCC</code>, <code>BFCC</code>, <code>GFCC</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>(plugin)</td>
+<td><code>mfcc</code></td>
+</tr>
+<tr>
+<td>Mel spectrogram</td>
+<td>(in <code>cepstrum</code>)</td>
+<td>—</td>
+<td><code>feature.melspectrogram</code></td>
+<td><code>filterbank</code></td>
+<td><code>MelBands</code>, <code>BarkBands</code>, <code>ERBBands</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>melSpectrogram</code></td>
+</tr>
+<tr>
+<td>Chromagram</td>
+<td><code>stat(&#39;chroma&#39;)</code></td>
+<td>—</td>
+<td><code>feature.chroma_stft/cqt/cens</code></td>
+<td>—</td>
+<td><code>HPCP</code>, <code>Chromagram</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>Tonnetz</td>
+<td><code>stat(&#39;tonnetz&#39;)</code></td>
+<td>—</td>
+<td><code>feature.tonnetz</code></td>
+<td>—</td>
+<td><code>Tonnetz</code>, <code>TonalExtractor</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Spectral centroid/bw/flatness/rolloff</td>
+<td><code>stat(&#39;centroid&#39;/&#39;spread&#39;/&#39;flatness&#39;/&#39;rolloff&#39;)</code></td>
+<td>—</td>
+<td><code>feature.spectral_*</code></td>
+<td><code>specdesc</code></td>
+<td><code>Centroid</code>, <code>SpectralCentroidTime</code>, <code>Flatness</code>, <code>RollOff</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>aspectralstats</code></td>
+<td>—</td>
+<td><code>spectralCentroid</code>, <code>spectralFlatness</code>, <code>spectralRolloff</code></td>
+</tr>
+<tr>
+<td>Zero-crossing rate</td>
+<td><code>stat(&#39;zcr&#39;)</code></td>
+<td>—</td>
+<td><code>feature.zero_crossing_rate</code></td>
+<td><code>zero_crossing_rate</code></td>
+<td><code>ZeroCrossingRate</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>zerocrossrate</code></td>
+</tr>
+<tr>
+<td><strong>Analysis (rhythm/melody)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tempo / BPM</td>
+<td><code>stat(&#39;bpm&#39;)</code></td>
+<td>—</td>
+<td><code>beat.tempo</code>, <code>beat.beat_track</code></td>
+<td><code>aubiotempo</code></td>
+<td><code>RhythmExtractor</code>, <code>PercivalBpmEstimator</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Beat Finder</td>
+<td><code>tempo</code></td>
+</tr>
+<tr>
+<td>Beat tracking</td>
+<td><code>stat(&#39;beats&#39;)</code></td>
+<td>—</td>
+<td><code>beat.beat_track</code></td>
+<td><code>aubiotrack</code></td>
+<td><code>BeatTrackerMultiFeature</code>, <code>BeatsLoudness</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Beat Finder</td>
+<td><code>beat</code></td>
+</tr>
+<tr>
+<td>Onset detection</td>
+<td><code>stat(&#39;onsets&#39;)</code>, <code>stat(&#39;hits&#39;)</code> (at the zero crossing to cut at)</td>
+<td>—</td>
+<td><code>onset.onset_detect</code></td>
+<td><code>aubioonset</code>, <code>onset</code></td>
+<td><code>OnsetDetection</code>, <code>Onsets</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Sound Finder</td>
+<td><code>detectSpeech</code> (vad)</td>
+</tr>
+<tr>
+<td>Pitch (notes, F0)</td>
+<td><code>stat(&#39;notes&#39;)</code></td>
+<td>—</td>
+<td><code>pyin</code>, <code>piptrack</code></td>
+<td><code>aubiopitch</code>, <code>aubionotes</code></td>
+<td><code>PitchYin</code>, <code>PitchYinFFT</code>, <code>PredominantPitchMelodia</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>(plugin)</td>
+<td><code>pitch</code></td>
+</tr>
+<tr>
+<td>Chord recognition</td>
+<td><code>stat(&#39;chords&#39;)</code></td>
+<td>—</td>
+<td>(3rd-party)</td>
+<td>—</td>
+<td><code>ChordsDetection</code>, <code>ChordsDetectionBeats</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Key detection</td>
+<td><code>stat(&#39;key&#39;)</code></td>
+<td>—</td>
+<td>(3rd-party)</td>
+<td>—</td>
+<td><code>KeyExtractor</code>, <code>Key</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Downbeat</td>
+<td><code>stat(&#39;downbeat&#39;)</code></td>
+<td>—</td>
+<td>(madmom)</td>
+<td>—</td>
+<td><code>BeatTrackerMultiFeature</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Stem separation</td>
+<td><code>@audio/neural-separate</code> (import)</td>
+<td>—</td>
+<td><code>effects.hpss</code></td>
+<td>—</td>
+<td><code>HarmonicMask</code>, HPSS</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>(OpenVINO plugin)</td>
+<td><code>separateSpeakers</code></td>
+</tr>
+<tr>
+<td><strong>Playback / record</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Playback</td>
+<td><code>a.play({at, duration, rate, loop})</code></td>
+<td><code>play(seg)</code> (simpleaudio)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>play</code> (utility)</td>
+<td><code>ffplay</code> (separate)</td>
+<td>GUI transport</td>
+<td><code>audioplayer</code>, <code>sound</code></td>
+</tr>
+<tr>
+<td>Pause / seek</td>
+<td><code>a.pause()</code>, <code>a.seek(t)</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>GUI</td>
+<td><code>pause</code>, <code>resume</code></td>
+</tr>
+<tr>
+<td>Volume / loop / rate</td>
+<td><code>a.volume</code>, <code>a.loop</code>, <code>a.playbackRate</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>GUI</td>
+<td>limited</td>
+</tr>
+<tr>
+<td>Recording (mic)</td>
+<td><code>a.record({deviceId, sampleRate, channels})</code></td>
+<td>pyaudio</td>
+<td>—</td>
+<td>source from mic</td>
+<td>streaming source</td>
+<td>—</td>
+<td>(<code>rec</code>)</td>
+<td>(avfoundation/dshow)</td>
+<td>GUI Record</td>
+<td><code>audioDeviceReader</code>, <code>audiorecorder</code></td>
+</tr>
+<tr>
+<td>Events</td>
+<td><code>&#39;data&#39;</code>, <code>&#39;timeupdate&#39;</code>, <code>&#39;play&#39;</code>, <code>&#39;ended&#39;</code>, <code>&#39;progress&#39;</code>, ...</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>GUI</td>
+<td>listeners on System objects</td>
+</tr>
+<tr>
+<td>Streaming meter</td>
+<td><code>a.meter({type, smoothing, hold})</code></td>
+<td>—</td>
+<td>—</td>
+<td>per-frame source</td>
+<td>streaming network outputs</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>GUI meters</td>
+<td><code>dsp.SpectrumAnalyzer</code>, <code>timescope</code></td>
+</tr>
+<tr>
+<td><strong>Synthesis</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Generators</td>
+<td><code>audio.from(fn, {duration})</code></td>
+<td>tone generator</td>
+<td>manual</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>synth</code></td>
+<td><code>aevalsrc</code>, <code>sine</code>, <code>anoisesrc</code></td>
+<td>Tone, Noise, Chirp, DTMF, Pluck, Risset Drum, Rhythm Track</td>
+<td><code>audioOscillator</code>, <code>dsp.SineWave</code></td>
+</tr>
+<tr>
+<td>Synth voices</td>
+<td><code>voice()</code>, <code>poly()</code> (note events)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Envelopes (ADSR)</td>
+<td><code>adsr()</code>, gain automation</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Envelope tool</td>
+<td>examples</td>
+</tr>
+<tr>
+<td>LFO</td>
+<td>function-arg automation, <code>tremolo()</code>, <code>autopan()</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>audioOscillator</code></td>
+</tr>
+<tr>
+<td>Transport / scheduling</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MIDI</td>
+<td>note events (<code>voice</code>/<code>poly</code>), <code>@audio/tune-midi</code> (import)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>MIDI import</td>
+<td><code>midiread</code>, <code>midiwrite</code></td>
+</tr>
+<tr>
+<td><strong>Plugin hosting</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>VST3 / AU / CLAP / LV2 / WAM</td>
+<td><code>plugin(ref)</code> (<code>@audio/host</code>): VST3, CLAP, AU, LV2; latency, tails, MIDI, tempo, automation, sidechain, isolation; WAM 2.0 in a page or Node</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>VST3, AU</td>
+<td>—</td>
+<td>LADSPA, LV2</td>
+<td>VST/AU/LV2/Nyquist</td>
+<td><code>validateAudioPlugin</code> (export)</td>
+</tr>
+<tr>
+<td>Custom processors</td>
+<td><code>audio.op(name, descriptor)</code></td>
+<td>Python function</td>
+<td>Python function</td>
+<td>C/Python plugin</td>
+<td>C++ algorithm</td>
+<td>Python <code>Plugin</code> subclass</td>
+<td>—</td>
+<td>C filter</td>
+<td>Nyquist</td>
+<td>System object subclass</td>
+</tr>
+<tr>
+<td>Macros / batch</td>
+<td>CLI macro</td>
+<td>scripts</td>
+<td>scripts</td>
+<td>shell + scripts</td>
+<td>scripts + extractor profiles</td>
+<td>Python scripts</td>
+<td>shell scripts</td>
+<td>filter graph</td>
+<td>Audacity Macros</td>
+<td>scripts / Live Editor</td>
+</tr>
+<tr>
+<td><strong>Misc</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>measured — <a href="#performance">§ Performance</a></td>
+<td>slow (shells out to ffmpeg)</td>
+<td>numpy-fast</td>
+<td>native</td>
+<td>native</td>
+<td>native</td>
+<td>native</td>
+<td>native</td>
+<td>n/a</td>
+<td>native</td>
+</tr>
+<tr>
+<td>Bundle size</td>
+<td>146.8 KB gz, minified; codecs and plugins on first use</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Last release</td>
+<td>active</td>
+<td>active</td>
+<td>active</td>
+<td>active</td>
+<td>active</td>
+<td>active</td>
+<td>2015</td>
+<td>active</td>
+<td>active</td>
+<td>active</td>
+</tr>
+<tr>
+<td>Integrations</td>
+<td>Wavearea, audiojs ecosystem</td>
+<td>FFmpeg</td>
+<td>scikit-learn, torchaudio, numpy</td>
+<td>PureData, MaxMSP, Python, JS</td>
+<td>TensorFlow, Gaia, essentia.js</td>
+<td>TensorFlow, PyTorch, JUCE plugins</td>
+<td>shell, FFmpeg</td>
+<td>LADSPA/LV2, ffmpeg.wasm</td>
+<td>VST/AU/LV2 plugins</td>
+<td>Simulink, Deep Learning Toolbox</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="adjacent-different-paradigm">Adjacent (different paradigm)</h2>
+<p>These are not direct competitors — they solve a different problem — but often appear in the same conversations.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Scope</th>
+<th>Why different</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tone.js</strong></td>
+<td>live synth + transport + scheduling on Web Audio</td>
+<td>aimed at music <em>creation</em> (synth voices, sequencer, MIDI), not file processing</td>
+<td><a href="https://tonejs.github.io">https://tonejs.github.io</a></td>
+</tr>
+<tr>
+<td><strong>Wavesurfer.js</strong></td>
+<td>waveform UI + player + region/spectrogram plugins</td>
+<td>a <em>visualization component</em>, not a processing library</td>
+<td><a href="https://wavesurfer.xyz">https://wavesurfer.xyz</a></td>
+</tr>
+<tr>
+<td><strong>audiotool / probe</strong></td>
+<td>André Michelle&#39;s browser DAW + analyzer</td>
+<td>full DAW UI, not a library</td>
+<td><a href="https://probe.audiotool.com">https://probe.audiotool.com</a></td>
+</tr>
+<tr>
+<td><strong>Web Audio API</strong></td>
+<td>browser native real-time audio graph</td>
+<td>substrate everything in the browser builds on</td>
+<td><a href="https://developer.mozilla.org/Web/API/Web_Audio_API">https://developer.mozilla.org/Web/API/Web_Audio_API</a></td>
+</tr>
+<tr>
+<td><strong>WebCodecs API</strong></td>
+<td>low-level browser encode/decode</td>
+<td>format codec primitives, no editing or analysis</td>
+<td><a href="https://developer.mozilla.org/Web/API/WebCodecs_API">https://developer.mozilla.org/Web/API/WebCodecs_API</a></td>
+</tr>
+<tr>
+<td><strong>JUCE</strong></td>
+<td>C++ framework for plugins / native apps</td>
+<td>industry standard for VST/AU/AAX authoring</td>
+<td><a href="https://juce.com">https://juce.com</a></td>
+</tr>
+<tr>
+<td><strong>Faust</strong></td>
+<td>DSP-specific functional language → C++/JS/WASM</td>
+<td>language for <em>writing</em> DSP, not using it</td>
+<td><a href="https://faust.grame.fr">https://faust.grame.fr</a></td>
+</tr>
+<tr>
+<td><strong>Csound, SuperCollider, Pure Data, Max/MSP</strong></td>
+<td>music synthesis languages/environments</td>
+<td>composition + live performance</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="other-notable-tools">Other notable tools</h2>
+<p>Compact one-liners for tools not in the matrix.</p>
+<h3 id="web-javascript">Web / JavaScript</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Scope</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTML5 <code>&lt;audio&gt;</code></td>
+<td>element-level playback; universal</td>
+<td><a href="https://developer.mozilla.org/Web/HTML/Element/audio">https://developer.mozilla.org/Web/HTML/Element/audio</a></td>
+</tr>
+<tr>
+<td>Howler.js</td>
+<td>playback only: load, play, fade, sprite</td>
+<td><a href="https://howlerjs.com">https://howlerjs.com</a></td>
+</tr>
+<tr>
+<td>Pizzicato.js</td>
+<td>Web Audio effects wrapper (Distortion, Delay, Reverb, Compressor)</td>
+<td><a href="https://alemangui.github.io/pizzicato/">https://alemangui.github.io/pizzicato/</a></td>
+</tr>
+<tr>
+<td>Tuna.js</td>
+<td>Web Audio effects (Chorus, Filter, Compressor, Convolver, Phaser, Overdrive)</td>
+<td><a href="https://github.com/Theodeus/tuna">https://github.com/Theodeus/tuna</a></td>
+</tr>
+<tr>
+<td>Meyda</td>
+<td>Web Audio feature extraction (MFCC, chroma, centroid, RMS, ZCR)</td>
+<td><a href="https://meyda.io">https://meyda.io</a></td>
+</tr>
+<tr>
+<td>Essentia.js</td>
+<td>WASM port of Essentia; full MIR (key, BPM, danceability)</td>
+<td><a href="https://mtg.github.io/essentia.js">https://mtg.github.io/essentia.js</a></td>
+</tr>
+<tr>
+<td>Wavearea</td>
+<td>DOM-native editable waveform component</td>
+<td><a href="https://github.com/dy/wavearea">https://github.com/dy/wavearea</a></td>
+</tr>
+<tr>
+<td>Magenta.js</td>
+<td>TensorFlow.js music ML (generation, transcription)</td>
+<td><a href="https://magenta.tensorflow.org/js">https://magenta.tensorflow.org/js</a></td>
+</tr>
+<tr>
+<td>audiojs ecosystem</td>
+<td><code>@audio/decode</code>, <code>@audio/encode</code>, <code>@audio/speaker</code>, <code>@audio/mic</code>, <code>@audio/filter</code>, <code>@audio/stretch</code>, <code>@audio/mir</code></td>
+<td><a href="https://github.com/audiojs">https://github.com/audiojs</a></td>
+</tr>
+</tbody></table>
+<h3 id="python">Python</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Scope</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>soundfile</td>
+<td>libsndfile binding for I/O</td>
+<td><a href="https://github.com/bastibe/python-soundfile">https://github.com/bastibe/python-soundfile</a></td>
+</tr>
+<tr>
+<td>scipy.signal</td>
+<td>DSP primitives (filter design, convolution, resample)</td>
+<td><a href="https://docs.scipy.org/doc/scipy/reference/signal.html">https://docs.scipy.org/doc/scipy/reference/signal.html</a></td>
+</tr>
+<tr>
+<td>madmom</td>
+<td>MIR specialized for music (beats, downbeats, chords, key)</td>
+<td><a href="https://github.com/CPJKU/madmom">https://github.com/CPJKU/madmom</a></td>
+</tr>
+<tr>
+<td>torchaudio</td>
+<td>PyTorch audio I/O + transforms + datasets</td>
+<td><a href="https://pytorch.org/audio">https://pytorch.org/audio</a></td>
+</tr>
+<tr>
+<td>noisereduce</td>
+<td>spectral gating noise reduction</td>
+<td><a href="https://github.com/timsainb/noisereduce">https://github.com/timsainb/noisereduce</a></td>
+</tr>
+<tr>
+<td>demucs / spleeter</td>
+<td>source separation (stems)</td>
+<td><a href="https://github.com/facebookresearch/demucs">https://github.com/facebookresearch/demucs</a></td>
+</tr>
+</tbody></table>
+<h3 id="cli-native">CLI / native</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Scope</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ecasound</td>
+<td>Linux multitrack CLI, chain-based effects</td>
+<td><a href="https://ecasound.seul.org">https://ecasound.seul.org</a></td>
+</tr>
+<tr>
+<td>mhwaveedit</td>
+<td>minimalist GTK editor</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rubber Band</td>
+<td>time-stretch + pitch-shift library + CLI</td>
+<td><a href="https://breakfastquay.com/rubberband">https://breakfastquay.com/rubberband</a></td>
+</tr>
+</tbody></table>
+<h3 id="desktop-daws">Desktop DAWs</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Scope</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reaper</td>
+<td>affordable cross-platform DAW; deep scripting (Lua, Python, EEL)</td>
+<td><a href="https://reaper.fm">https://reaper.fm</a></td>
+</tr>
+<tr>
+<td>Adobe Audition</td>
+<td>pro audio editor; spectral repair, multitrack</td>
+<td><a href="https://adobe.com/products/audition">https://adobe.com/products/audition</a></td>
+</tr>
+<tr>
+<td>Logic Pro</td>
+<td>Apple DAW; pro mixing/mastering</td>
+<td><a href="https://apple.com/logic-pro">https://apple.com/logic-pro</a></td>
+</tr>
+<tr>
+<td>Pro Tools</td>
+<td>industry standard for audio post; HDX integration</td>
+<td><a href="https://avid.com/pro-tools">https://avid.com/pro-tools</a></td>
+</tr>
+<tr>
+<td>Ardour</td>
+<td>open-source DAW</td>
+<td><a href="https://ardour.org">https://ardour.org</a></td>
+</tr>
+<tr>
+<td>Ocenaudio</td>
+<td>free cross-platform editor; leaner than Audacity</td>
+<td><a href="https://ocenaudio.com">https://ocenaudio.com</a></td>
+</tr>
+<tr>
+<td>WaveLab</td>
+<td>Steinberg mastering suite</td>
+<td>—</td>
+</tr>
+<tr>
+<td>iZotope RX</td>
+<td>gold-standard audio repair (declick, denoise, declip, dialogue isolate)</td>
+<td><a href="https://izotope.com/en/products/rx.html">https://izotope.com/en/products/rx.html</a></td>
+</tr>
+</tbody></table>
+<h3 id="scientific-industrial">Scientific / industrial</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Scope</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GNU Octave + signal package</td>
+<td>open-source MATLAB-alike</td>
+<td><a href="https://octave.sourceforge.io/signal/">https://octave.sourceforge.io/signal/</a></td>
+</tr>
+<tr>
+<td>R <code>tuneR</code>, <code>seewave</code></td>
+<td>R packages for audio + bioacoustics</td>
+<td><a href="https://cran.r-project.org/package=tuneR">https://cran.r-project.org/package=tuneR</a></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="performance">Performance</h2>
+<p>Measured 2026-11: 10-minute 44.1 kHz stereo fixture (105 MB WAV / 192 kbps MP3, mixed tones + shaped noise + 120 BPM pulse), one op per cell, <strong>end-to-end from the input file</strong> — decode for decode rows, decode + analyze for analysis rows, decode + op + encode-to-file for transform rows. Best of 3 warm runs. CLI tools (<code>audio</code>, SoX, FFmpeg) run as a fresh subprocess per rep, so their cells include process startup and full decode (~100 ms of every <code>audio</code> cell is Node boot + import). librosa/Pedalboard are libraries and run in-process — their cells <em>exclude</em> interpreter startup, which flatters them slightly. Apple M4 Max, macOS 26.5, Node 25.9, FFmpeg 8.0.1, SoX 14.4.2, librosa 1.0, Pedalboard 0.9.25. Reproduce: <code>npm run bench</code> (<a href="https://github.com/audiojs/audio/blob/HEAD/bench/bench.js">bench/bench.js</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th><code>audio</code> (Node)</th>
+<th>librosa</th>
+<th>Pedalboard</th>
+<th>SoX</th>
+<th>FFmpeg</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WAV decode</td>
+<td>246 ms</td>
+<td>86 ms</td>
+<td>34 ms</td>
+<td>50 ms</td>
+<td>73 ms</td>
+</tr>
+<tr>
+<td>MP3 decode</td>
+<td>306 ms</td>
+<td>278 ms</td>
+<td>447 ms</td>
+<td>—</td>
+<td>484 ms</td>
+</tr>
+<tr>
+<td>Peak normalize</td>
+<td>405 ms</td>
+<td>—</td>
+<td>—</td>
+<td>555 ms</td>
+<td>—</td>
+</tr>
+<tr>
+<td>LUFS measurement</td>
+<td>229 ms</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>336 ms</td>
+</tr>
+<tr>
+<td>Resample 44.1k→48k</td>
+<td>450 ms</td>
+<td>605 ms</td>
+<td>3.51 s</td>
+<td>1.04 s</td>
+<td>292 ms</td>
+</tr>
+<tr>
+<td>Time stretch 0.8×</td>
+<td>3.09 s</td>
+<td>5.46 s</td>
+<td>—</td>
+<td>5.82 s</td>
+<td>665 ms</td>
+</tr>
+<tr>
+<td>Pitch shift +2 st</td>
+<td>2.83 s</td>
+<td>5.20 s</td>
+<td>9.12 s</td>
+<td>6.02 s</td>
+<td>821 ms</td>
+</tr>
+<tr>
+<td>FFT spectrum (1024-pt)</td>
+<td>664 ms</td>
+<td>444 ms</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MFCC (13 coeff)</td>
+<td>707 ms</td>
+<td>604 ms</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Beat tracking</td>
+<td>255 ms</td>
+<td>1.11 s</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>Reading the numbers honestly:</p>
+<ul>
+<li><strong>Analysis is <code>audio</code>&#39;s strong lane.</strong> Stats ride the decode pass (the always-resident index), so LUFS/FFT/MFCC/beat cells are ≈ decode cost + 0–0.5 s. Beat tracking takes a quarter of librosa&#39;s wall time — <em>including</em> Node startup that librosa&#39;s cell doesn&#39;t pay. LUFS takes two-thirds of FFmpeg&#39;s; FFT and MFCC run 1.2–1.5× librosa&#39;s. Ten stats on one file cost one decode, not ten passes.</li>
+<li><strong>WAV decode is ~3–7× native, MP3 decode level with it.</strong> JS and WebAssembly codecs; an MP3 file&#39;s parts decode on threads, 1.1× librosa&#39;s time and ahead of Pedalboard and FFmpeg. The WAV gap is real; it buys zero native dependencies on every platform.</li>
+<li><strong>Stretch/pitch is ~1.8–2.1× faster than SoX/librosa</strong> — a phase vocoder at ~190–210× realtime, its FFT and phase-lock step in WebAssembly SIMD. Ahead of those native tools, 4.6× behind FFmpeg&#39;s <code>atempo</code> and 3.4× behind its <code>asetrate</code>+<code>aresample</code> (which is the cheap resample trick, not a duration-preserving vocoder like the others — not like-for-like). Earlier drafts of this table read ~15× slower here; that was a streaming-encode defect (per-block <code>await</code> kept V8 from tiering up the FFT), fixed 2026-07 — see the note below.</li>
+<li><strong>Resample beats librosa, SoX and Pedalboard, trails FFmpeg, on a lighter filter.</strong> Going up, <code>audio</code> interpolates linearly by default where SoX, FFmpeg and librosa run band-limited sincs: not like-for-like. Its <code>type: &#39;sinc&#39;</code> takes about 1 s here, level with SoX. <code>normalize</code> includes writing 105 MB of output, and comes in under SoX&#39;s; the LUFS row shows the measure-only cost.</li>
+</ul>
+<blockquote>
+<p><strong>Why the CLI transform numbers moved 6–9×.</strong> Until 2026-07, <code>save</code>/<code>encode</code> drove the DSP through a per-1024-sample-block async loop, which prevented V8 from tiering up the FFT-heavy ops for the whole file (baseline JIT, ~10× slower on a one-shot process). The fix renders the plan through the synchronous generator in large synchronous bursts, crossing an <code>await</code> only for I/O between bursts — bit-identical output, JIT-friendly. <code>read()</code> was always on the fast path. The remaining gap to native is a genuine constant factor, addressable via the atom contract&#39;s WASM lane (jz) for the streaming/realtime case that can&#39;t batch.</p>
+</blockquote>
+<blockquote>
+<p><strong>Why they moved again, 3–5×, by 2026-11.</strong> Part came with the releases since July. In November the inner loops went to WebAssembly SIMD kernels, each beside the JS loop it replaces and giving its numbers bit for bit: the vocoder&#39;s FFT pair and phase-lock step, WAV decode and encode, the index&#39;s block measure. A WAV opened by its path decodes a page at a time, an MP3 its parts on threads; the command line no longer sleeps 100 ms before a save.</p>
+</blockquote>
+<p><code>audio</code> aims to match native FFmpeg/SoX on raw throughput and is not there yet: today ergonomics + portability + non-destructive editing come at a constant-factor cost. Where it competes structurally already:</p>
+<ul>
+<li><strong>Time-to-first-sample</strong> — <code>audio</code> plays during decode; native CLIs render then play</li>
+<li><strong>Amortized analysis</strong> — the index makes the 2nd..Nth stat/waveform query ~free; CLI tools re-decode per query</li>
+<li><strong>Bundle size</strong> — <code>audio</code> 146.8 KB gz in a page, codecs on first use, vs ffmpeg.wasm ~25 MiB</li>
+<li><strong>Cold-start in browser</strong> — no install, no native binary, no subprocess</li>
+</ul>
+
+          <p>The document: <a href="https://github.com/audiojs/audio/blob/HEAD/docs/comparison.md">docs/comparison.md</a> in audiojs/audio. This page is made from it.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

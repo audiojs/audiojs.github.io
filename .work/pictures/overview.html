@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Suggested edits</title>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css">
+  <script>(root => { const room = innerWidth - root.getBoundingClientRect().width; root.style.setProperty('--bar', (room > 1.5 ? room : 0) + 'px') })(document.documentElement)</script>
+  <script type="module" src="/bar.js"></script>
+  <link rel="stylesheet" href="/home/index.css">
+  <link rel="stylesheet" href="/.work/pictures/edits.css">
+  <script type="module" src="/audio/playground/embed.js"></script>
+  <style>
+    /* Suggested edits: a strip under the opening, on the page's dark, the window's whole width. A cell an edit to make
+     * on a sound (it will open in the editor over it), side by side, no line between, no ground of their own; the last
+     * the way to them all, on the sheet's cyan a step deeper (--pane: a white word on it holds 4.9 to 1; on the
+     * sheet's own, #1a889e, 4.15). In a cell, top to foot: its number, small, in the mono; its name; a line on it,
+     * small and soft; its picture (edits.js beside this page, inked by edits.css); its knob between the two ends of its
+     * range. A cell is a button: the keys reach it, its focus a ring; pointed at or focused, its picture's one mark
+     * takes the cyan. The row scrolls sideways (a trackpad, a finger, the keys), no scrollbar: its first cell's words
+     * on the page's column's left edge, the row on past the column to the window's right edge, the last cell ending on
+     * the column's right edge scrolled to its end; from the window's very left, under the page's left bar. A cell
+     * about as wide as a tool's picture: five in sight at 1440 px, one and a half on a phone.
+     * --edge: from the strip's side to the page's column (as .wrap sets it) */
+    .try { --cell: clamp(248px, 19vw, 288px); --pane: #157b8f; --edge: max(var(--frame), calc((100% - var(--page)) / 2 + var(--frame))); background: var(--dark); color: var(--on-dark); }
+    .try ol { display: flex; margin: 0 0 0 calc(-1 * var(--bar, 0px)); padding: 0 var(--edge) 0 calc(var(--bar, 0px) + var(--edge) - var(--space-md)); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: calc(var(--bar, 0px) + var(--edge) - var(--space-md)) var(--edge); scrollbar-width: none; list-style: none; }
+    .try ol::-webkit-scrollbar { display: none; }
+    .try li { flex: none; display: flex; width: var(--cell); }
+    .try .cell { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; margin: 0; padding: var(--space-md); border: 0; border-radius: 0; background: none; color: inherit; font: var(--type-body); text-align: left; text-decoration: none; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .try .cell:focus-visible { outline: 1.5px solid currentColor; outline-offset: -1.5px; }
+    .try .no { font: var(--type-code); font-size: var(--text-xs); letter-spacing: 0; color: var(--on-dark-3); }
+    .try .name { margin-top: var(--space-ms); font: var(--type-label); letter-spacing: var(--track-head); }
+    .try .line { margin-top: var(--space-xs); font: var(--type-small); letter-spacing: 0; color: var(--on-dark-3); }
+    .try .pic { width: 100%; height: auto; margin-top: var(--space-md); }
+    .try .dial { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: auto; padding-top: var(--space-sm); font: var(--type-code); font-size: var(--text-xs); letter-spacing: 0; color: var(--on-dark-2); }
+    .try .dial :last-child { text-align: right; }
+    .try .knob { width: 64px; height: 64px; }
+    /* (the way to them all: its field of dots at its top, its name and an arrow at its foot) */
+    .try .more { background: var(--pane); color: var(--color-screen-bright); }
+    .try .more .field { --tone: oklch(100% 0 0 / .72); width: 100%; height: auto; margin-top: var(--space-xs); }
+    .try .more .name { display: flex; align-items: center; gap: var(--space-sm); margin-top: auto; }
+    .try .more .go { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: translate var(--dur-short) var(--ease-out); }
+    .try .more:is(:hover, :focus-visible) .go { translate: 3px 0; }
+
+    /* (this page's own: the drawings at twice the size, under the strip, so a fault in one shows) */
+    .big { padding: var(--space-3xl) 0 var(--space-4xl); }
+    .big h2 { margin: 0 0 var(--space-xs); font: var(--type-group); letter-spacing: var(--track-head); }
+    .big > .wrap > p { max-width: 70ch; margin: 0 0 var(--space-xl); font: var(--type-small); color: var(--on-dark-3); }
+    .big ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: var(--space-xl) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+    .big li { display: grid; gap: var(--space-sm); align-content: start; }
+    .big .pic { width: 100%; max-width: 480px; height: auto; outline: 1px dashed var(--dark-rule); }
+    .big .knob { width: 216px; height: 216px; outline: 1px dashed var(--dark-rule); }
+    .big b { font: var(--type-code); color: var(--on-dark-2); }
+    .big .cy { --tone: var(--hot); }
+  </style>
+</head>
+<body>
+  <svg class="site-sprite" aria-hidden="true"><symbol id="i-go" viewBox="0 0 12 12"><path d="M1.5 6h9M7 2.5L10.5 6 7 9.5"/></symbol></svg>
+  <header class="site-bar on-dark">
+    <div class="site-top">
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
+      <div class="site-menu">
+        <nav aria-label="Sections"><a class="ticked" href="/#modules">modules</a><a class="ticked" href="/#tools">tools</a><a class="ticked" href="/#lab">articles</a><a class="ticked" href="/audio/playground/">editor</a></nav>
+      </div>
+    </div>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"/><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"/></g></svg>
+  </header>
+
+  <main>
+    <!-- (the home's opening, copied from index.html as it is on 16 Nov, so the strip is seen where it would stand) -->
+    <div class="board">
+      <section class="hero" aria-labelledby="title">
+        <div class="wrap">
+          <h1 id="title">Open audio</h1>
+          <p class="lead"><a href="/modules/decode/">Decode</a>, <a href="/modules/audio/">edit</a>, <a href="/modules/?tag=effects">process</a>, <a href="/modules/?tag=repair">repair</a>, <a href="/modules/?tag=analysis">analyze</a>, <a href="/modules/?tag=synthesis">synthesize</a>, <a href="/modules/speaker/">play</a> sound and <a href="/modules/">more</a>.</p>
+          <p class="more"><span>An <a href="https://github.com/audiojs/audio/blob/HEAD/license.md">open</a> audio stack for JS/TS/WASM.</span> <span>Works in browser, Node, Deno, Bun.</span> <span><a href="/comparison/#performance">Fast</a>, <a href="/modules/">modular</a> DSP. <a href="/#faq">No WAA</a>.</span></p>
+        </div>
+        <figure class="scope">
+          <audio-repl panel="none" display="wave" controls="sound play clock loop history save link loudness rate channels view" ops="trim(-40) normalize(-1) fade(1, 1) stretch(1.25) pitch(-2) reverse" background="page" ui='{"zoom":{"out":1},"overshoot":0,"scroll":"hover","grid":"paper","axis":"inside","edits":"chain","kind":"birdsong","about":"A blackbird\nRecorded by Diana Tudor, xeno-canto 1059970, CC BY 4.0, an excerpt","font":"sans","wave":{"fill":"rms"},"inset":["max(var(--bar, 0px) + clamp(12px, 4.45vw, 64px), 50vw + var(--bar, 0px) / 2 - 656px)","max(clamp(12px, 4.45vw, 64px), 50vw - var(--bar, 0px) / 2 - 656px)"]}' height="320" title="audio editor: a blackbird to play and edit">
+<pre><code>audio('/home/blackbird.mp3')</code></pre>
+          </audio-repl>
+        </figure>
+      </section>
+    </div>
+
+    <!-- Suggested edits, under the opening, in place of the contents: a cell an edit to make on the sound over it
+         (a button: what it does when pressed is to come), the last the way to the editor and every edit in it. Each
+         picture asked for by its key, as the tools' are, and written in from edits.js beside this page by this
+         page's script (the home's strip that the build drew them into is gone: 2026-11-16); the knob and the field
+         of dots the same way -->
+    <section class="try" id="try" aria-label="Suggested edits" data-pics="edit">
+      <ol>
+        <li><button class="cell" type="button" data-edit="enhance" style="--at: .75"><span class="no" aria-hidden="true">+ 01</span><span class="name">enhance speech</span><span class="line">a voice memo, podcast-ready</span><svg class="pic" data-pic="enhance" aria-hidden="true"></svg><span class="dial" aria-hidden="true"><span>raw</span><svg class="knob" data-pic="knob"></svg><span>clean</span></span></button></li>
+        <li><button class="cell" type="button" data-edit="master" style="--at: .62"><span class="no" aria-hidden="true">+ 02</span><span class="name">master a song</span><span class="line">levelled for streaming</span><svg class="pic" data-pic="master" aria-hidden="true"></svg><span class="dial" aria-hidden="true"><span>quiet</span><svg class="knob" data-pic="knob"></svg><span>loud</span></span></button></li>
+        <li><button class="cell" type="button" data-edit="denoise" style="--at: .55"><span class="no" aria-hidden="true">+ 03</span><span class="name">remove noise</span><span class="line">hiss, hum and room</span><svg class="pic" data-pic="denoise" aria-hidden="true"></svg><span class="dial" aria-hidden="true"><span>less</span><svg class="knob" data-pic="knob"></svg><span>more</span></span></button></li>
+        <li><button class="cell" type="button" data-edit="tighten" style="--at: .6"><span class="no" aria-hidden="true">+ 04</span><span class="name">tighten pauses</span><span class="line">silences shortened, cuts joined</span><svg class="pic" data-pic="tighten" aria-hidden="true"></svg><span class="dial" aria-hidden="true"><span>loose</span><svg class="knob" data-pic="knob"></svg><span>tight</span></span></button></li>
+        <li><button class="cell" type="button" data-edit="retune" style="--at: .71"><span class="no" aria-hidden="true">+ 05</span><span class="name">change key and tempo</span><span class="line">pitch and time, each alone</span><svg class="pic" data-pic="retune" aria-hidden="true"></svg><span class="dial" aria-hidden="true"><span>low</span><svg class="knob" data-pic="knob"></svg><span>high</span></span></button></li>
+        <li><button class="cell" type="button" data-edit="restore" style="--at: .7"><span class="no" aria-hidden="true">+ 06</span><span class="name">restore a record</span><span class="line">clicks, crackle and rumble</span><svg class="pic" data-pic="restore" aria-hidden="true"></svg><span class="dial" aria-hidden="true"><span>worn</span><svg class="knob" data-pic="knob"></svg><span>clean</span></span></button></li>
+        <li><button class="cell" type="button" data-edit="slow" style="--at: 1"><span class="no" aria-hidden="true">+ 07</span><span class="name">slow a birdsong</span><span class="line">slowed to hear its notes</span><svg class="pic" data-pic="slow" aria-hidden="true"></svg><span class="dial" aria-hidden="true"><span>1×</span><svg class="knob" data-pic="knob"></svg><span>8×</span></span></button></li>
+        <li><a class="cell more" href="/audio/playground/"><svg class="field" data-pic="field" aria-hidden="true"></svg><span class="name">all edits<svg class="go" aria-hidden="true"><use href="#i-go"/></svg></span></a></li>
+      </ol>
+    </section>
+
+    <!-- (this page's own: each drawing at twice its size, the knob at three times) -->
+    <section class="big" data-pics="edit" aria-labelledby="big-title">
+      <div class="wrap">
+        <h2 id="big-title">Twice the size</h2>
+        <p>Each drawing at 480 by 300, its box dashed; the knob at three times. The one mark of each is in the cyan here, as it is under the hand.</p>
+        <ul id="big"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    // the pictures written in where the page asks for one by its key, as the build writes the tools' (here the
+    // drawings, the knob and the field of dots alike)
+    import set from '/.work/pictures/edits.js'
+    const all = { ...set.pictures, knob: set.knob, field: set.field }
+    const draw = svg => { const p = all[svg.dataset.pic]; if (!p) throw Error(`not drawn: ${svg.dataset.pic}`); svg.setAttribute('viewBox', p.viewBox); svg.innerHTML = p.svg }
+    document.querySelectorAll('svg[data-pic]').forEach(draw)
+    const big = document.getElementById('big')
+    big.innerHTML = [...Object.keys(set.pictures), 'knob'].map(k => `<li><svg class="${k === 'knob' ? 'knob' : 'pic'}" data-pic="${k}" style="--at:.62" aria-hidden="true"></svg><b>${k}</b></li>`).join('')
+    big.querySelectorAll('svg[data-pic]').forEach(draw)
+  </script>
+</body>
+</html>

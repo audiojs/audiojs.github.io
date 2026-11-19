@@ -1,0 +1,21 @@
+/* Usage's tabs with their marks in a row on the name's line, at the tab's right end, as they stood on 18 Nov before the
+ * marks were tried under the tab's line (the owner, 18 Nov: "I think icons in tabs can be under description - can we
+ * try?"). To put back: these rules in home/index.css in the place of the ones of the same selectors, and the two
+ * checks of scripts/home-test.mjs (inline, row) as they were. */
+.uses label { position: relative; display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-ms); padding: var(--space-sm) var(--dot) calc(var(--space-lg) + var(--snap)) var(--in); color: var(--on-leaf-3); cursor: pointer; transition: color var(--dur-micro); }
+.uses label p { grid-area: 2 / 1 / auto / -1; margin: var(--space-xs) 0 0; font: var(--type-small); line-height: var(--leading-snug); color: var(--on-leaf-3); text-wrap: pretty; }
+/* (what the way goes with: its marks in a row on the name's line, at the tab's right end, their middle on the name's
+ * line's (the owner, 17 Nov: "make square layout for the icons", then "Keep them small, favicons size or less, these are
+ * secondary icons"; 18 Nov: "better display icons inline if place allows"): 16 px each, a small step between. Where
+ * the name leaves the row less than its length (none does at a tab's least width, thirteen cells: the longest name, /modules,
+ * its three marks and the gap take 165 px of its 176, as measured), the marks two across instead, a square as they were (--row, the row's
+ * length for its --n marks; the width one or the other, nothing between: a clamp on what is left of the name's line),
+ * the name's line then as tall as they are and the tab's line under both; fewer than four from the right in either.
+ * Which marks and whose they are, home/ways/ and its README. Each a mask of its file in the tab's quiet ink, the one
+ * its line has: the dark's, the sheet's; on the cyan the lit ink sunk a fifth into it, quieter than the words there
+ * (3.5 to 1 to their 4.6); each named, its tooltip its name and what it stands for, reached on a hit area two pixels
+ * wider every way than the mark (::before; the mask on ::after, since a mask also cuts what the pointer finds), the gap
+ * between two kept) */
+.uses .with { --n: 4; --row: calc(var(--n) * var(--space-md) + (var(--n) - 1) * var(--space-xs)); grid-area: 1 / 2; justify-self: end; align-self: center; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-xs); inline-size: clamp(2 * var(--space-md) + var(--space-xs), (100% - var(--row) + .5px) * 9999, var(--row)); color: var(--on-leaf-3); }
+.uses .with:not(:has(> :nth-child(4))) { --n: 3; }
+.uses .with:not(:has(> :nth-child(3))) { --n: 2; }

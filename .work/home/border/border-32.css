@@ -1,0 +1,5 @@
+/* The frame 32 px thick (home/variants.js, ?border=32; bar.css --edge): the left bar, the top bar and the right side,
+ * the scrollbar's track and a band of the dark past it, each two cells of the dots', twice the scrollbar's width or
+ * so, where a scrollbar takes room (none where it takes none): the most offered, to see where it begins to weigh (the
+ * owner, 17 Nov: a wider dark at the sides "weighed too much") */
+#border[data-variant="32"] { --edge-want: var(--space-xl); }

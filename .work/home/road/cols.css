@@ -1,0 +1,33 @@
+/* The ways to take part as cols, the form written into the page till the owner chose cells (18 Nov: "Cells v3 looks
+ * best, should become v2 in mobiles, but - separate border like in cols v1"): three columns, a rule over each, a way's
+ * name a block's, a line on it, where it leads in the mono, no sign; one under another on a phone. Copied from
+ * home/index.css as it stood, with the roadmap's block in about (.why .ahead, its name an h3 and its key of forms) and
+ * the two lists its blocks stood in (a rule over a block; a block of words clearing the dots). The cells form the
+ * page holds now keeps the rule over each cell from this one (home/index.css .join) */
+/* why: what it is for, the line on its head, set as every head's is; under it the features and the
+ * numbers (above); then its block under a rule and its own name, a block's: the roadmap with the ways to take part
+ * (.ahead: the key to their forms at the sheet's right edge, home/variants.js), the last (in the wild, once its last
+ * block, is a part of its own after it, below; the acknowledgements the foot's first: .foot .thanks) */
+.why .head { padding-bottom: var(--space-md); }
+.why .ahead { position: relative; padding-top: var(--space-xl); }
+.why .ahead > h3 { width: fit-content; margin: 0 0 var(--space-xl) calc(-1 * var(--face-bearing)); font: var(--type-block); letter-spacing: var(--track-display); }
+.why .ahead > .pick { position: absolute; top: 0; right: calc(-1 * var(--frame-r)); }
+/* The ways to take part (.join), under the road's stages in its part, what was a part of its own, Community, in one
+ * of three forms (home/variants.js, on the part's key). As written, cols: three columns, two steps of room over
+ * them, a rule over each: a way's name, a block's, the way out to it; a line on it; where it leads, in the mono, an
+ * arrow after; no sign (the owner, 17 Nov: the drawn signs were poor); one under another on a phone. Nothing filled,
+ * no outline, no cast. Under the hand or the focus the name and the address in the cyan. The others: rows
+ * (home/variants/road-rows.css), cells (home/variants/road-cells.css) */
+.join { margin-top: var(--space-3xl); }
+.join .doors { display: grid; grid-template-columns: repeat(2, round(down, (100% - 2 * var(--gap)) / 3 + .1px, var(--dot))) minmax(0, 1fr); column-gap: var(--gap); }
+.join .door { --foot: 0px; padding-top: var(--space-md); }
+.join .sign { display: none; stroke-width: 1.2; }
+.join .sign .dot { fill: currentColor; stroke: none; }
+.join .door h3 { margin: 0 0 var(--space-sm) calc(-1 * var(--face-bearing)); }
+.join .door p { max-width: 44ch; margin: 0 0 var(--space-ms); }
+.join .door .at { display: flex; gap: var(--space-sm); max-width: none; margin: 0; font: var(--type-code); color: var(--on-leaf-2); overflow-wrap: anywhere; transition: color var(--dur-micro); }
+.join .door .at::after { content: '\2197'; flex: none; }
+.join .door:is(:hover, :has(h3 :focus-visible)) .at { color: var(--leaf-hot); }
+@media (max-width: 720px) { .join { margin-top: var(--space-xl); } .join .doors { grid-template-columns: minmax(0, 1fr); } .join .door { --foot: var(--space-xl); } }
+/* in the rules' list: .why .ahead, .join .door, :where(#road[data-variant="cells"]) .join */
+/* in the words' list (and home/index.js WORDS): .why .ahead > h3, .road :is(.stage, h4, li > p:last-child), .join .door, :where(#road[data-variant="rows"]) .join .door > :is(h3, p) (WORDS: .join .door > :is(h3, p)) */

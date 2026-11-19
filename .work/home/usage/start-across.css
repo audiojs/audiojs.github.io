@@ -1,0 +1,80 @@
+/* Usage's ways across (#start; written as bare, home/index.css): the owner, 17 Nov, "I am a bit concerned with our
+ * left tabs for the usage section. Without header it somehow looks SO lame. Can we prototype a variant of it? ... with
+ * nice illustrations under them", after a row of six columns on a light ground, each a path's name, light and large,
+ * two short lines under it and a line drawing under them, a thin rule between two.
+ * The six ways a row of six columns across the content, the same radios (a press, the arrows; no script needed), each
+ * a tab filled as in the bare form (its ground covers the dots under it, the next one's running on from it, half a
+ * cell into the margin at the row's two ends), a rule between two on the dot column where the next begins, as about's
+ * features are ruled (the ink on the column's pixel, the sheet's ground on the one before it, a pixel past each end);
+ * none at the row's ends. A column is a sixth of the content in whole cells, ten at the least (--way). Six cannot
+ * stand on the page's four columns' edges (only the first does: at a 1440 px window the content is 81 cells, the page's
+ * columns begin at 0, 21, 42, 63, the six at 0, 13, 26, 39, 52, 65), so the row is its own: the first column on the
+ * content's left edge, every column whole cells, the last taking what the content has past six (under a column: 3
+ * cells at 1440, none at 1920), so the row ends on the content's right edge, as the cards under it do. Its words two cells in from its rule where
+ * the column is thirteen cells or more, one under that (--in), the first's on the content's edge: the way's name, its
+ * path, and its line, the one the page has, no second (the owner's words are final, and the page says none), in the
+ * bare form's two styles, the group's line and the small (the owner, 17 Nov: "use bolder font - we need to reduce
+ * number of fonts"); no room over the name or under the picture in the tab ("remove padding-y within each tab"), the
+ * row as tall as they are, whole cells. At its foot its picture (.art: home/pictures/uses.js, the set "use"), as wide as the
+ * column less its two insets, half as tall rounded to whole cells, the drawing laid in it at its foot and its left, so
+ * the six stand on one line whatever their words take. The small signs at a tab's right end are not shown here: the
+ * picture says larger what they said. The one chosen: its name in the full ink, the lamp after it, its picture in the
+ * ink with its one touch of the cyan; the others quieter, their pictures in the third ink, the cyan there too. Under
+ * the row what the way chosen shows, across the content: its cards as many across as it holds them, its least use and
+ * its words each at its own measure (a code line's 56 cells, a paragraph's 62 letters). Where six columns of ten cells
+ * are wider than the content (narrower than some 1060 px) the row is scrolled sideways from the window's left edge to
+ * its right, no scrollbar, fading at the window's sides, as the recipes' row is; on a phone its columns nine cells, a
+ * cell of room in them where there were two, the picture as it is, smaller: two columns in sight and the edge of a
+ * third */
+#start[data-variant="across"] {
+  --way: max(10 * var(--dot), round(down, var(--content) / 6 + .1px, var(--dot)));
+  --in: clamp(var(--dot), round(down, (var(--way) - 9 * var(--dot)) / 2, var(--dot)), 2 * var(--dot));
+  --art: calc(var(--way) - 2 * var(--in));
+}
+#start[data-variant="across"] .uses { display: grid; grid-template-columns: minmax(0, 1fr); }
+#start[data-variant="across"] .uses .tabs { grid-area: 1 / 1; position: relative; top: auto; display: grid; grid-template-columns: repeat(5, var(--way)) minmax(var(--way), 1fr); gap: 0; margin: 0; padding: 0; background: none; box-shadow: none; }
+#start[data-variant="across"] .uses label { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; padding: 0 var(--in) var(--snap); }
+#start[data-variant="across"] .uses label:first-of-type { padding-left: 0; }
+/* (its ground, the tab's, from rule to rule; half a cell past the row's two ends) */
+#start[data-variant="across"] .uses label::after { content: ''; inset: -1px 0; }
+#start[data-variant="across"] .uses label:first-of-type::after { left: calc(var(--dot) / -2); }
+#start[data-variant="across"] .uses label:last-of-type::after { right: calc(var(--dot) / -2); }
+#start[data-variant="across"] .uses label + input + label::before { content: ''; top: -1px; bottom: -1px; left: -1px; width: 2px; height: auto; border-bottom: 0; border-right: 1px solid var(--leaf-rule); }
+#start[data-variant="across"] .uses h3 { grid-row: auto; min-height: 0; margin: 0 0 0 calc(-1 * var(--face-bearing)); padding-block: 0; font: var(--type-group); letter-spacing: var(--track-head); white-space: nowrap; outline: none; }
+#start[data-variant="across"] .uses label:last-of-type h3::before { content: none; }
+#start[data-variant="across"] .uses label p { display: block; grid-area: auto; position: static; width: auto; color: inherit; }
+#start[data-variant="across"] .uses .with { display: none; }
+#start[data-variant="across"] .uses .art { display: block; grid-row: 4; margin-top: var(--space-xl); }
+#start[data-variant="across"] .uses .art .pic { display: block; width: var(--art); height: round(nearest, var(--art) / 2, var(--dot)); }
+/* (the pictures' inks, the modules' icons' (home/pictures/modules.css): the tone, the picture's colour, the ink where
+ * the way is chosen and the third ink where it is not; one soft grey, the tone half sunk in the sheet; the cyan, the
+ * sheet's, where chosen, the tone elsewhere. Every stroke as wide in pixels at every size: a line 1.5, a bar 1) */
+#start[data-variant="across"] [data-pics="use"] .pic { --mark: currentColor; overflow: visible; color: var(--on-leaf-3); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; transition: color var(--dur-micro); }
+#start[data-variant="across"] [data-pics="use"] .pic * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+#start[data-variant="across"] [data-pics="use"] .pic .br { stroke-width: 1px; stroke-linecap: butt; }
+#start[data-variant="across"] [data-pics="use"] .pic .fl { fill: currentColor; stroke: none; }
+#start[data-variant="across"] [data-pics="use"] .pic .sf { stroke: color-mix(in oklch, currentColor 45%, var(--leaf)); }
+#start[data-variant="across"] [data-pics="use"] .pic .fl.sf { fill: color-mix(in oklch, currentColor 45%, var(--leaf)); }
+#start[data-variant="across"] [data-pics="use"] .pic .cy { stroke: var(--mark); }
+#start[data-variant="across"] [data-pics="use"] .pic .fl.cy { fill: var(--mark); }
+#start[data-variant="across"] [data-pics="use"] .pic .dkf { fill: var(--leaf); }
+#start[data-variant="across"] .uses label:hover .pic { color: var(--on-leaf-2); }
+#start[data-variant="across"] .uses input:checked + label .pic { --mark: var(--leaf-hot); color: var(--on-leaf); }
+/* (what the way chosen shows, under the row, across the content; the code's key beside both rows, so it never makes
+ * the row taller than its tabs) */
+#start[data-variant="across"] .uses > .pick { grid-area: 1 / 1 / 3 / -1; }
+#start[data-variant="across"] .uses .demos { grid-area: 2 / 1; max-width: none; margin-top: var(--space-2xl); }
+#start[data-variant="across"] .uses .demo > :is(.install, .first) { max-width: calc(56 * var(--dot)); }
+/* (narrower: the row scrolled sideways from the window's left edge to its right, the room at its end an empty track,
+ * which every engine scrolls to (Firefox leaves a grid scroller's end padding out); a step of room over and under it
+ * inside the scroller, so the rules' ends and a focus ring are not cut, taken back outside it) */
+@media (max-width: 1100px) {
+  #start[data-variant="across"] .uses .tabs { grid-template-columns: repeat(5, var(--way)) minmax(var(--way), 1fr) var(--frame-r); margin: calc(-1 * var(--space-xs)) calc(-1 * var(--frame-r)) calc(-1 * var(--space-xs)) calc(-1 * var(--frame)); padding: var(--space-xs) 0 var(--space-xs) var(--frame); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--frame) var(--frame-r); scrollbar-width: none;
+    -webkit-mask: linear-gradient(to right, transparent, #000 var(--frame), #000 calc(100% - var(--frame-r)), transparent); mask: linear-gradient(to right, transparent, #000 var(--frame), #000 calc(100% - var(--frame-r)), transparent); }
+  #start[data-variant="across"] .uses .tabs::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 720px) {
+  #start[data-variant="across"] { --way: calc(9 * var(--dot)); --in: var(--dot); }
+  #start[data-variant="across"] .uses .art { margin-top: var(--space-md); }
+  #start[data-variant="across"] .uses .demos { margin-top: var(--space-xl); }
+}

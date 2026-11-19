@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naming a sound – audiojs lab</title>
+  <meta name="description" content="How the audio playground says what a sound is: silence by level, speech or music by inaSpeechSegmenter's network, anything else by YAMNet's 521 classes and a rule. What it costs in a browser, and where the word is wrong.">
+  <link rel="canonical" href="https://audio.js.org/lab/naming-a-sound/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://audio.js.org/lab/naming-a-sound/">
+  <meta property="og:title" content="Naming a sound">
+  <meta property="og:description" content="Speech, music, birdsong, a clarinet, silence: a level, two networks and a rule choose one word for a sound. How, at what cost, and where the word is wrong.">
+  <meta property="og:site_name" content="audiojs">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Naming a sound",
+    "description": "Speech, music, birdsong, a clarinet, silence: a level, two networks and a rule choose one word for a sound. How, at what cost, and where the word is wrong.",
+    "datePublished": "2026-11-12",
+    "url": "https://audio.js.org/lab/naming-a-sound/",
+    "author": { "@type": "Organization", "name": "audiojs", "url": "https://audio.js.org/" }
+  }
+  </script>
+  <script>(root => { const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
+  <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css?v=545c1aee">
+  <link rel="modulepreload" href="/util/util.js?v=af55f763">
+  <script type="module" src="/bar.js?v=0805a0a8"></script>
+  <link rel="stylesheet" href="/lab/lab.css">
+  <link rel="stylesheet" href="article.css">
+  <script type="module" src="figures.js"></script>
+</head>
+<body>
+  <header class="site-bar">
+    <div class="site-load" aria-hidden="true"></div>
+    <div class="site-top">
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
+      <div class="site-menu">
+        <nav aria-label="Sections"><a class="ticked" href="/modules/">modules</a><a class="ticked" href="/util/">tools</a><a class="ticked" href="/lab/" aria-current="true">articles</a><a class="ticked" href="/audio/playground/">editor</a></nav>
+        <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
+      </div>
+    </div>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"/><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"/></g></svg>
+  </header>
+<div class="site-page">
+<nav class="site-rail" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul><li><a href="#one-word"><span class="ticked">One word</span><small>1</small></a></li><li><a href="#silence"><span class="ticked">Silence by level</span><small>2</small></a></li><li><a href="#speech-or-music"><span class="ticked">Speech or music</span><small>3</small></a></li><li><a href="#everything-else"><span class="ticked">Everything else</span><small>4</small></a></li><li><a href="#a-word-from-scores"><span class="ticked">A word from the scores</span><small>5</small></a></li><li><a href="#in-code"><span class="ticked">The whole of it, in code</span><small>6</small></a></li><li><a href="#name-your-own"><span class="ticked">Name your own</span><small>7</small></a></li><li><a href="#cost"><span class="ticked">What it costs</span><small>8</small></a></li><li><a href="#wrong"><span class="ticked">Where it is wrong</span><small>9</small></a></li><li><a href="#other-listeners"><span class="ticked">Other listeners</span><small>10</small></a></li></ul>
+</nav>
+<main class="site-main article">
+  <nav class="top"><span class="crumb"><a href="/lab/">Lab</a></span><a href="https://github.com/audiojs/audiojs.github.io/tree/main/lab/naming-a-sound">Source</a></nav>
+  <h1>Naming a sound</h1>
+  <p class="lead">Drop a file into the playground and it says in a word what the sound is: speech, music, birdsong, a clarinet, silence. A level, two trained networks and a rule choose that word. How they choose it, what it costs, and where it is wrong.</p>
+  <p class="meta"><span>November 2026</span><span>8 min read</span><span>From the <a href="/audio/playground/">playground</a></span><span>Readings made 12 November 2026</span></p>
+
+  <h2 id="one-word"><span class="n">01</span>One word</h2>
+  <p>The playground names what it is given: of this site's blackbird it says <em>birdsong</em>. (On the home page, where the blackbird plays, the page says that word of its own sound; of any other, the listeners below do.) The word is one of four kinds: silence; speech, music, or speech and music; a name from a list of 127, such as clarinet, rain or telephone; or no word at all.</p>
+  <p>Here are nine sounds this page holds or makes, and what the playground calls each.</p>
+
+  <figure id="fig-1-1">
+    <div class="plate" data-fig="sounds"></div>
+    <figcaption><b>FIG. 1.1</b>Nine sounds and the word each gets, as <a href="readings.json">readings.json</a> records them. In full ink, what the playground listens to: the whole sound up to a minute, else six stretches of 10&nbsp;s spread over it, as for the podcast. Under each word, who said it.</figcaption>
+  </figure>
+
+  <p>Three listeners stand in line. A level comes first and can only say <em>silence</em>. Then a network trained to tell speech from music. Where it has no word, a second network that scores 521 kinds of sound, and a rule that turns its scores into a word.</p>
+  <p>Of these nine, the level names one, the first network five, the second three. Two of those three are wrong: a 440&nbsp;Hz tone is called a telephone, and white noise a waterfall. A voice made of three vowels, with no words in it, is called speech.</p>
+
+  <h2 id="silence"><span class="n">02</span>Silence by level</h2>
+  <p>If no sample reaches −70&nbsp;dBFS, 0.000316 of full scale, the sound is silence, and neither network is asked. It is the cheapest test, and it is the only way the word <em>silence</em> is said.</p>
+  <p>The second network has a class called Silence, and it is not used. It gives that class to recordings that are quiet but not silent. DEMAND's recordings of places,<sup><a href="#r9">9</a></sup> at −37 to −56&nbsp;dBFS RMS, score Silence 0.91 to 1.00: a park, a field, a hallway, a room with a washing machine running. A river bank scores 0.50. Said, every one of those would be wrong, so a quiet place gets no word.</p>
+
+  <h2 id="speech-or-music"><span class="n">03</span>Speech or music</h2>
+  <p>The first listener is the speech, music and noise network of inaSpeechSegmenter,<sup><a href="#r5">5</a></sup> made at Ina, France's national audiovisual institute. <code>@audio/neural-denoise</code> carries it to keep its denoisers off music, and from version 0.7 gives its reading as <code>segments()</code>:<sup><a href="#r7">7</a></sup> 782,403 weights, 1.56&nbsp;MB as float16, inside the package.</p>
+  <p>It hears the sound at 16&nbsp;kHz as 24 mel bands, keeps the lowest 21, and judges patches of 0.68&nbsp;s, one every 100&nbsp;ms, each scaled by its own mean and deviation so that loudness does not count. A Viterbi pass over the whole input joins the patches into segments. Changing kind costs so much there that a segment lasts a second or more.</p>
+<pre class="code"><code>import { segments } from '@audio/neural-denoise'
+
+await segments(pcm, 44100)
+<i>// [{ kind: 'speech', start: 0, end: 8.1 }, { kind: 'music', start: 8.1, end: 12.9 }, { kind: 'noise', start: 12.9, end: 26 }]</i></code></pre>
+
+  <figure id="fig-3-1">
+    <div class="plate" data-fig="programme"></div>
+    <figcaption><b>FIG. 3.1</b>A programme of 26&nbsp;s: 8&nbsp;s of the podcast, the band, 8&nbsp;s of the blackbird, the tone, the noise. Over the waveform, what each part is; under it, the first listener's segments, the reading above. It moves to music 0.1&nbsp;s late and leaves it 0.1&nbsp;s early, and hears the blackbird, the tone and the noise as one stretch of noise.</figcaption>
+  </figure>
+
+  <p>The playground gives it a sound in parts of 10&nbsp;s at most and adds up how long each kind holds over them. Where speech and music each hold a quarter or more, it says <em>speech and music</em>. Otherwise it says speech where speech holds at least as much as music and as much as noise, and music where music holds at least as much as noise. Noise is never said: to this network, noise is whatever is neither, a blackbird and a door alike. The programme holds speech 31%, music 19%, noise 50%, and gets no word from it.</p>
+  <p>On the package's labelled test sets it names speech as speech and songs as music almost without fail. A voice singing alone falls between the two. Noise alone it takes for speech or music about one frame in five, which is why its word for noise is not used.</p>
+
+  <div class="table">
+    <table>
+      <thead><tr><th>Test set: the share of its active 10&nbsp;ms frames named each kind<sup><a href="#r7">7</a></sup></th><th>Speech</th><th>Music</th><th>Noise</th></tr></thead>
+      <tbody>
+        <tr><th>VoiceBank+DEMAND speech, clean / noisy, 824 files each</th><td>99.9 / 99.8%</td><td>0.0 / 0.0%</td><td>0.1 / 0.2%</td></tr>
+        <tr><th>The same speech over a music bed 10&nbsp;dB down, 275</th><td>98.6%</td><td>1.4%</td><td>0.0%</td></tr>
+        <tr><th>MUSDB18 test previews, songs, 50</th><td>0.0%</td><td>100%</td><td>0.0%</td></tr>
+        <tr><th>VocalSet sung phrases, 20</th><td>26.8%</td><td>66.4%</td><td>6.8%</td></tr>
+        <tr><th>MUSDB18 vocal stems alone, 50</th><td>38.1%</td><td>57.5%</td><td>4.4%</td></tr>
+        <tr><th>DEMAND noise alone, 824</th><td>13.6%</td><td>7.8%</td><td>78.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Before networks this was done with rules. Scheirer and Slaney<sup><a href="#r6">6</a></sup> tried 13 features on FM radio, among them energy modulated at 4&nbsp;Hz (the rate of syllables), the share of quiet frames, the spectrum's centroid, rolloff and flux, and zero crossings. Their best classifier got 5.8% of frames wrong, and 1.4% of 2.4&nbsp;s segments. Split three ways, speech, music, or both at once, it was about 65% right, and they doubted the features could tell one genre from another. Rules need no download. They cannot name a blackbird.</p>
+
+  <h2 id="everything-else"><span class="n">04</span>Everything else</h2>
+  <p>Where the first listener has no word, the second is asked: YAMNet, by Manoj Plakal and Dan Ellis at Google,<sup><a href="#r2">2</a></sup> a MobileNet v1<sup><a href="#r4">4</a></sup> trained on AudioSet,<sup><a href="#r1">1</a></sup> 2,084,320 ten-second clips from YouTube labelled by people. Of AudioSet's classes it predicts 521.</p>
+  <p>It hears 0.96&nbsp;s at a time, a patch every 0.48&nbsp;s, as 64 mel bands from 125 to 7,500&nbsp;Hz, and scores every class on each patch independently, so a patch can be Speech and Music at once. It has 3.7 million weights and makes 69.2 million multiplications a patch. <code>@audio/neural-tag</code> computes its input in JavaScript as Google's <code>features.py</code> does and runs the network through ONNX Runtime.<sup><a href="#r8">8</a></sup> Its file, 7,495,175 bytes, keeps the larger weights in float16. On 49 patches its scores differ from Google's Keras model by 3.6&nbsp;×&nbsp;10<sup>−3</sup> at most, and the best class is the same in all 49. <code>tag()</code> ranks the classes by their mean over the patches.</p>
+
+  <figure id="fig-4-1">
+    <div class="plate" data-fig="patches"></div>
+    <figcaption><b>FIG. 4.1</b>The blackbird in 39 patches: the eight classes with the highest mean, each cell as bright as its score. The bird classes hold through the song; the row in colour gave the word. Point at a patch to read it.</figcaption>
+  </figure>
+
+  <p>Google gives its accuracy over the 521 classes on AudioSet's evaluation set: a balanced mean average precision of 0.306.<sup><a href="#r2">2</a></sup> Its model card warns that "YAMNet's classifier outputs have not been calibrated across classes, so you cannot directly treat the outputs as probabilities."<sup><a href="#r3">3</a></sup> A Clarinet of 0.6 and a Bird of 0.6 need not be equally sure.</p>
+
+  <h2 id="a-word-from-scores"><span class="n">05</span>A word from the scores</h2>
+  <p>The rule, <code>called()</code>, knows 132 of the 521 classes and gives them 127 words. 123 classes are particular, their words such as birdsong, clarinet, rain, typing; nine are general: speech, music, animal, birds, insects, water, vehicle, engine, noise. It says the best particular class whose mean score is 0.5 or more, else the best general one, else nothing.</p>
+  <p>The bar is high because the scores are not calibrated. It was set by reading about thirty files, the EBU's instrument excerpts and this site's blackbird among them. It is not fitted to a labelled set, and how often it is right on other sounds is not measured.</p>
+  <p>No family of instruments is said, though YAMNet has classes for them (brass, woodwind, bowed, plucked, mallet). It has no class for a bassoon, and scores one Brass instrument 0.58; none for a celesta, and scores one Vibraphone 0.36.</p>
+
+  <figure id="fig-5-1">
+    <div class="plate" data-fig="bar"></div>
+    <figcaption><b>FIG. 5.1</b>The 29 sounds read for this article, each with the tagger's twelve best classes on a scale from 0 to 1: filled where the class has a word here, hollow where it has none, in colour where the word came from. The dashed line is the bar. <i>As the playground</i>, the level and the first listener speak first and the tagger only where they have no word; <i>the tagger alone</i>, what it would say of each. Drag the bar.</figcaption>
+  </figure>
+
+  <p>Lower the bar to 0.35 and the glockenspiel is named, rightly; for the tagger alone, the bassoon becomes a french horn and the celesta a vibraphone. Raise it to 0.6 and the white noise loses its waterfall, and the trumpet its name. The first listener also hides some of the tagger's best answers: it calls the violin and the harp music, so the tagger, which would name them (0.68 and 0.61), is never asked.</p>
+
+  <h2 id="in-code"><span class="n">06</span>The whole of it, in code</h2>
+<pre class="code"><code>import { segments } from '@audio/neural-denoise'  <i>// 0.7: the first listener, its weights inside</i>
+import { tag } from '@audio/neural-tag'            <i>// 0.1: YAMNet, its model fetched on first use</i>
+import { kindOf } from './kind.js'                 <i>// the rule, as the playground has it</i>
+import { heard } from './listen.js'                <i>// the stretches the playground listens to</i>
+
+const stretches = heard(channels, 44100).map(s =&gt; s.x)
+const { kind, shares, tags } = await kindOf(stretches, 44100, {
+  segments,
+  tag: (x, rate) =&gt; tag(x, rate, { top: Infinity })
+})
+<i>// kind: 'silence', 'speech', 'music', 'speech and music', a word from the list, or ''</i></code></pre>
+  <p><code>heard</code> gives what the playground listens to: the whole sound up to a minute, in equal parts of 10&nbsp;s at most, so that its worker, which also plays, is never held longer than one part takes; else six stretches of 10&nbsp;s spread from its start to its end; each the mean of its channels (<a href="listen.js"><code>listen.js</code></a>). Inside, <code>kindOf</code> returns silence if no sample of any stretch reaches −70&nbsp;dBFS; otherwise asks <code>segments</code> of each stretch and adds up the time each kind holds; returns that word if there is one; otherwise asks <code>tag</code> once, of the stretches end to end, and returns what <code>called()</code> makes of its scores. A tagger that fails says nothing and throws nothing. <a href="kind.js"><code>kind.js</code></a> beside this article is the playground's own, <code>repl/kind.js</code> in audiojs/audio, copied; a test holds the two the same.</p>
+
+  <h2 id="name-your-own"><span class="n">07</span>Name your own</h2>
+  <p>Drop a sound on the panel, choose a file, or pick one of this page's. Nothing is fetched until you do. Then the first listener loads from jsDelivr with its weights, and, if it has no word, the tagger with ONNX Runtime and the model from Hugging Face. Both run in this page; the sound goes nowhere.</p>
+
+  <figure id="fig-7-1">
+    <div class="plate" data-fig="yours"></div>
+    <figcaption><b>FIG. 7.1</b>Your sound, named as the playground names it: the word and who said it; its waveform, what was heard of it in full ink; the first listener's segments and the share each kind holds; where the tagger was asked, its five best, each meter marked at 0.5. A listener that cannot be loaded is named in a red line, and the other still speaks.</figcaption>
+  </figure>
+
+  <h2 id="cost"><span class="n">08</span>What it costs</h2>
+  <p>Bytes, fetched once and then kept by the browser, as measured in Chromium:</p>
+  <div class="table" id="bytes">
+    <table>
+      <thead><tr><th>What</th><th>Bytes</th><th>From</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><th>The first listener: its module, the resampler's and the runtime adapter's</th><td>about 48,000*</td><td>jsDelivr</td><td>the first sound</td></tr>
+        <tr><th>Its weights, <code>guard.bin</code></th><td>1,564,806</td><td>jsDelivr</td><td>the first sound</td></tr>
+        <tr><th>The tagger's module and its FFT</th><td>about 29,000*</td><td>jsDelivr</td><td rowspan="3">the first sound the first listener has no word for</td></tr>
+        <tr><th>ONNX Runtime Web 1.30, script and WebAssembly</th><td>14,359,684, compressed 3,115,576</td><td>jsDelivr</td></tr>
+        <tr><th>YAMNet, <code>yamnet.fp16.onnx</code></th><td>7,495,175</td><td>Hugging Face</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">* The two packages' own modules as built here from their 0.7.0 and 0.1.0 source, the way jsDelivr builds a package; jsDelivr's builds may differ by a few kilobytes.</p>
+  <p>Time, on an Apple M4 Max (14 cores) under macOS 26.5, running other jobs at a load average of 4 to 11. In Node 25.9 with onnxruntime-node 1.30, nothing loaded, the blackbird's 18.8&nbsp;s got its word in 358&nbsp;ms: 265&nbsp;ms for the first listener, its weights unpacked first, and 93&nbsp;ms for the tagger, its session made first. A 2&nbsp;s tone after that took 28&nbsp;ms.</p>
+  <p>In headless Chromium, the two packages and the model served from this machine and ONNX Runtime fetched from jsDelivr, the blackbird's first word took 2.5&nbsp;s, 2.1&nbsp;s of it the tagger loading and running for the first time; the second time, 0.44&nbsp;s. WebKit took as long, 2.5&nbsp;s and then 0.40&nbsp;s. In Firefox, as Playwright runs it, the first listener was 16 times slower than in Chromium, 2.0&nbsp;s for 10&nbsp;s of sound against 0.12&nbsp;s, resampled or not, and the blackbird's first word took 9.1&nbsp;s. Why is not traced.</p>
+  <p>Per minute of audio, by their own measurements: the first listener 1.1&nbsp;s of CPU per channel,<sup><a href="#r7">7</a></sup> the tagger 0.49 to 0.54&nbsp;s on one thread.<sup><a href="#r8">8</a></sup> In the playground both run in its worker, off the page's thread. In this article they run on the page's own thread, so a long file holds the page still for as long as they take.</p>
+
+  <h2 id="wrong"><span class="n">09</span>Where it is wrong</h2>
+  <p><strong>Wrong names, said.</strong> A 440&nbsp;Hz sine is a telephone (Telephone 0.99, Dial tone 0.97), and so is the playground's own test sound, the same tone (0.98). Telephone lines do play such tones: the North American dial tone is 350 and 440&nbsp;Hz together.<sup><a href="#r10">10</a></sup> But the file is a test tone. White noise is a waterfall (0.58; White noise 0.26).</p>
+  <p><strong>Right names, not said.</strong> The violin (0.68) and the harp (0.61) would be named by the tagger, and the first listener says music before it is asked. The guitar (0.23) and the piano (0.42) score under the bar either way.</p>
+  <p><strong>No word for some.</strong> The glockenspiel scores 0.36 and gets none. Quiet places get none. A mix such as the programme gets none: the tagger hears it whole, and nothing in it reaches 0.5.</p>
+  <p><strong>Speech that is not speech.</strong> The synthetic voice, a sawtooth through three formants singing three vowels, is speech to the first listener throughout. A voice singing alone is either: MUSDB18's vocal stems are 57.5% music and 38.1% speech to it.</p>
+  <p><strong>Whose words.</strong> What counts as speech or music is what the first listener's training examples were labelled; its README does not say what they were. The tagger's classes are AudioSet's, labelled on YouTube clips.</p>
+  <p><strong>The bar.</strong> 0.5, set by reading these sounds, over scores their makers say are not calibrated.</p>
+  <p>Nothing here understands a sound. One network splits time into three kinds, the other gives 521 numbers for every 0.96&nbsp;s, and a rule picks a word. Read the word as a label to check.</p>
+
+  <h2 id="other-listeners"><span class="n">10</span>Other listeners</h2>
+  <p>Each project's own figures, not measured alike:</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Model</th><th>Size</th><th>On AudioSet</th><th>Licence</th></tr></thead>
+      <tbody>
+        <tr><th>YAMNet, here<sup><a href="#r2">2</a></sup></th><td>3.7M weights, 7.5&nbsp;MB</td><td>balanced mAP 0.306</td><td>Apache-2.0</td></tr>
+        <tr><th>CED-tiny<sup><a href="#r11">11</a></sup></th><td>5.5M parameters, ONNX 6.7&nbsp;MB</td><td>mAP 48.1</td><td>weights Apache-2.0, code GPL-3.0</td></tr>
+        <tr><th>PANNs, the best of them<sup><a href="#r12">12</a></sup></th><td></td><td>mAP 0.439</td><td></td></tr>
+        <tr><th>AST<sup><a href="#r13">13</a></sup></th><td>86.6M parameters</td><td>mAP 0.4593</td><td>BSD-3-Clause</td></tr>
+        <tr><th>CLAP, any words as labels<sup><a href="#r14">14</a></sup></th><td>quantized ONNX: audio 34.3&nbsp;MB, text 127&nbsp;MB</td><td></td><td>Apache-2.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>CED-tiny reports a higher score at a size close to YAMNet's; its weights and its code carry different licences, which would need settling with its authors before it is bundled. MediaPipe's Audio Classifier runs YAMNet in a browser too, as <code>@mediapipe/tasks-audio</code>.<sup><a href="#r15">15</a></sup></p>
+
+  <ol class="refs">
+    <li id="r1">J. F. Gemmeke, D. P. W. Ellis, D. Freedman, A. Jansen, W. Lawrence, R. C. Moore, M. Plakal, M. Ritter, “<a href="https://research.google.com/pubs/archive/45857.pdf">Audio Set: An ontology and human-labeled dataset for audio events</a>,” ICASSP 2017. Counts as <a href="https://research.google.com/audioset/">its page</a> gives them.</li>
+    <li id="r2">YAMNet, M. Plakal and D. Ellis: <a href="https://github.com/tensorflow/models/blob/c14bf9ad91962cf189f9f58db2132c06247fcd53/research/audioset/yamnet/README.md">tensorflow/models research/audioset/yamnet</a> at c14bf9a, its README: classes, weights, multiplications, patches, accuracy.</li>
+    <li id="r3">YAMNet's model card, <a href="https://github.com/tensorflow/tfhub.dev/blob/master/assets/docs/google/models/yamnet/1.md">TF Hub google/yamnet/1</a>, Limitations.</li>
+    <li id="r4">A. G. Howard et al., “<a href="https://arxiv.org/abs/1704.04861">MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications</a>,” 2017.</li>
+    <li id="r5">D. Doukhan, J. Carrive, F. Vallet, A. Larcher, S. Meignier, “An Open-Source Speaker Gender Detection Framework for Monitoring Gender Equality,” ICASSP 2018; D. Doukhan, E. Lechapt, M. Evrard, J. Carrive, “INA's MIREX 2018 Music and Speech Detection System,” MIREX 2018, on its speech detection; <a href="https://github.com/ina-foss/inaSpeechSegmenter">ina-foss/inaSpeechSegmenter</a>, its <code>smn</code> engine, the more recent of its two: by its README, the one the papers used had no noise class.</li>
+    <li id="r6">E. Scheirer and M. Slaney, “<a href="https://www.cs.princeton.edu/courses/archive/spring13/cos598C/ScheiS97-mussp.pdf">Construction and evaluation of a robust multifeature speech/music discriminator</a>,” ICASSP 1997: features, Tables 1 to 3, the conclusion.</li>
+    <li id="r7"><a href="https://github.com/audiojs/neural/tree/main/packages/neural-denoise"><code>@audio/neural-denoise</code></a> 0.7.0, its README: the music guard, <code>segments()</code>, the kinds test (<code>scripts/accuracy.mjs kinds test</code>), speed.</li>
+    <li id="r8"><a href="https://github.com/audiojs/neural"><code>@audio/neural-tag</code></a> 0.1.0, <code>packages/neural-tag</code>, its README: features, verification against Keras, the model file, speed.</li>
+    <li id="r9">The sounds read here and not played: <a href="https://tech.ebu.ch/publications/sqamcd">EBU SQAM</a> (Tech 3253) excerpts as the declipping survey of Záviška, Rajmic, Ozerov and Rencker uses them (<a href="https://github.com/rajmic/declipping2020_codes">rajmic/declipping2020_codes</a>); J. Thiemann, N. Ito, E. Vincent, <a href="https://zenodo.org/records/1227121">DEMAND</a>, channel 1 of NRIVER, NPARK, NFIELD, DWASHING, OHALLWAY; Mihai Sorohan, <a href="https://freesound.org/s/77711/">solo trumpet 06</a>, CC BY 3.0; US Army Strings, Brahms, Hungarian Dance no. 5, Musopen, public domain; Kevin MacLeod, <a href="https://freemusicarchive.org/music/Kevin_MacLeod/Classical_Sampler/Dance_of_the_Sugar_Plum_Fairy">Dance of the Sugar Plum Fairy</a> and <a href="https://freemusicarchive.org/music/Kevin_MacLeod/Jazz_Sampler/Vibe_Ace">Vibe Ace</a>, CC BY 3.0; audiojs/audio's <code>test/fixture.wav</code>. Played: the blackbird, Diana Tudor, <a href="https://xeno-canto.org/1059970">xeno-canto XC1059970</a>, CC BY 4.0, an excerpt; NASA, <a href="https://www.nasa.gov/podcasts/houston-we-have-a-podcast/artemis-iii-training/">Houston We Have a Podcast 434</a>, public domain. The rest are made in <a href="sounds.js"><code>sounds.js</code></a>.</li>
+    <li id="r10"><a href="https://en.wikipedia.org/wiki/Precise_Tone_Plan">Precise Tone Plan</a>: dial tone, 350 and 440&nbsp;Hz.</li>
+    <li id="r11"><a href="https://github.com/RicherMans/CED">RicherMans/CED</a>; <a href="https://huggingface.co/mispeech/ced-tiny">mispeech/ced-tiny</a>, mAP on AudioSet's full training set.</li>
+    <li id="r12">Q. Kong et al., “<a href="https://arxiv.org/abs/1912.10211">PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition</a>,” 2019, the abstract.</li>
+    <li id="r13">Y. Gong, Y.-A. Chung, J. Glass, “<a href="https://arxiv.org/abs/2104.01778">AST: Audio Spectrogram Transformer</a>,” 2021; <a href="https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593">MIT/ast-finetuned-audioset-10-10-0.4593</a>, named for its mAP.</li>
+    <li id="r14"><a href="https://huggingface.co/laion/clap-htsat-unfused">laion/clap-htsat-unfused</a>; its ONNX files, <a href="https://huggingface.co/Xenova/clap-htsat-unfused">Xenova/clap-htsat-unfused</a>.</li>
+    <li id="r15"><a href="https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier">MediaPipe Audio Classifier</a>.</li>
+  </ol>
+  <footer><a href="/lab/">Audio Lab</a>, experiments from <a href="/">audiojs</a>. The readings: <a href="readings.mjs"><code>readings.mjs</code></a> wrote <a href="readings.json"><code>readings.json</code></a>.</footer>
+</main>
+</div>
+</body>
+</html>

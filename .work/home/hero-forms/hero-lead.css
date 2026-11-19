@@ -1,0 +1,15 @@
+/* The opening's words with no title in sight (#hero; written with one, home/index.css): the owner, 17 Nov, "the title
+ * 'Open audio' a bit duplicative, there's already audio in the logo ... I think we had just intro phrase bigger". The
+ * sentence of what audiojs does is the headline: a part's name's size (--type-name), the largest step of the scale
+ * that lets it stand in two lines at a 1440 px window, its words the ways to what they name and their cards over them
+ * as written; the note at the right as written, its first line's capitals at the height of the sentence's. The title
+ * kept for the page's outline and a screen reader (out of sight as .vh keeps a word). The cards open over their
+ * words: five cells of room over the sentence (the least that lets the tallest, analyze's, stand over its word on the
+ * first line; the playground's row being at its least, the opening grows by what is added). Narrower than 900 px: the sentence, then the note, one under another */
+#hero[data-variant="lead"] h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#hero[data-variant="lead"] .lead { max-width: 20em; margin-top: calc(var(--space-3xl) + var(--space-md)); font: var(--type-name); letter-spacing: var(--track-display); }
+@media (min-width: 900px) {
+  #hero[data-variant="lead"] .lead { grid-area: 1 / 1 / span 2; align-self: start; }
+  #hero[data-variant="lead"] .more { margin-top: calc(var(--space-3xl) + var(--space-md) + var(--rise-tight) * var(--text-heading) - var(--rise-text) * 1em); }
+}
+@media (max-width: 720px) { #hero[data-variant="lead"] .lead { margin-top: 0; font: var(--type-block); letter-spacing: var(--track-display); } }

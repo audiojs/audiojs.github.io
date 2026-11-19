@@ -1,0 +1,19 @@
+/* The ways to take part as rows, the second form on the roadmap's key (home/variants/road-rows.css, removed 18 Nov when
+ * cells was written into the page; on a phone the page now lays them as these rows do narrower than 1100 px: one
+ * under another, a rule over each, the name, the line and the address under it, the door one block of words) */
+/* The ways to take part as rows (#road; written as three columns, home/index.css): three sections one under another,
+ * a rule over each, set in the page's four columns as a part's head is: a way's name in the first; a line on it over
+ * the second and third; where it leads at the right of the fourth; the three on one baseline. Narrower than 1100 px
+ * the line under the name, the address under the line */
+#road[data-variant="rows"] .join .doors { display: block; }
+/* (on the lattice: a row a cell of room over its words and under them, padded at its foot; each of its words a block
+ * of words, the row itself none) */
+#road[data-variant="rows"] .join .door { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding-block: var(--space-md) calc(var(--space-md) + var(--snap)); }
+#road[data-variant="rows"] .join .door::after { content: none; }
+#road[data-variant="rows"] .join .door h3 { grid-area: 1 / 1; justify-self: start; margin: 0 0 0 calc(-1 * var(--face-bearing)); }
+#road[data-variant="rows"] .join .door p { grid-area: 1 / 2 / auto / span 2; justify-self: start; max-width: 62ch; margin: 0; }
+#road[data-variant="rows"] .join .door .at { grid-area: 1 / 4; justify-self: end; }
+@media (max-width: 1100px) {
+  #road[data-variant="rows"] .join .door { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-sm); }
+  #road[data-variant="rows"] .join .door p, #road[data-variant="rows"] .join .door .at { grid-area: auto; justify-self: start; }
+}

@@ -2,10 +2,11 @@
 import { fmtTime } from '/util/util.js'
 const load = u => import(u).catch(() => new Promise(r => setTimeout(r, 300)).then(() => import(u)))
 const mir = load('https://esm.sh/@audio/mir@1.1.2')
-const beat = load('https://esm.sh/@audio/beat@2.1.2')
 const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']
 const CAMELOT_MAJOR = ['8B', '3B', '10B', '5B', '12B', '7B', '2B', '9B', '4B', '11B', '6B', '1B']
 const CAMELOT_MINOR = ['5A', '12A', '7A', '2A', '9A', '4A', '11A', '6A', '1A', '8A', '3A', '10A']
+// a key's seven notes, semitones over its tonic: the major scale, the natural minor
+const SCALE = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] }
 
 export default async function process(a, o, ui) {
   const fs = a.sampleRate
@@ -16,20 +17,24 @@ export default async function process(a, o, ui) {
   const frames = []
   for (let i = 0; i + 4096 <= span; i += 4096) frames.push(chroma(mono.subarray(i, i + 4096), { fs }))
   const k = key(frames)
-  ui.status('Tracking the beat…')
-  await new Promise(r => setTimeout(r, 20))
-  const { detect } = await beat
-  const b = detect(mono.subarray(0, Math.min(n, fs * 90)), { fs })
   let chords = []
   try { chords = smoothChords(frames, { selfProb: 0.5 }) } catch {}
   const seq = []
   for (const c of chords) { const label = c?.label ?? c; if (label && seq[seq.length - 1] !== label) seq.push(label) }
   const camelot = (k.mode === 'minor' ? CAMELOT_MINOR : CAMELOT_MAJOR)[k.tonic]
+  // each note's strength: its share of the chroma over the frames the key is read from, the strongest 100; the key's
+  // own seven in the full ink, the rest quieter
+  const sum = new Float64Array(12)
+  for (const f of frames) for (let c = 0; c < 12; c++) sum[c] += f[c]
+  const top = Math.max(...sum) || 1, own = new Set(SCALE[k.mode].map(d => (k.tonic + d) % 12))
+  const notes = [...sum.keys()].sort((x, y) => sum[y] - sum[x]).map(c => (own.has(c) ? '' : '<span class="off">') + NAMES[c] + ' ' + Math.round(sum[c] / top * 100) + (own.has(c) ? '' : '</span>'))
   return { report: [
 { k: 'Key', v: NAMES[k.tonic] + ' ' + k.mode + '<small>' + Math.round(k.confidence * 100) + '% sure</small>' },
 { k: 'Camelot', v: camelot, note: 'Mix with ' + camelot + ', ' + neighbours(camelot).join(', ') + ' for harmonic mixing.' },
-{ k: 'Tempo', v: Math.round(b.bpm) + '<small>BPM</small>', note: b.confidence < 0.4 ? 'Low confidence: the beat is soft or the tempo drifts. Half or double time is possible.' : 'Alternatives: ' + Math.round(b.bpm / 2) + ' or ' + Math.round(b.bpm * 2) + ' BPM if you count half or double time.' },
+{ k: 'Notes, by strength', cls: 'list wide', v: notes.join(', '), note: 'How strong each note is in the song, the strongest 100; the seven of the key in full ink.' },
 ...(seq.length ? [{ k: 'Chord progression', cls: 'list wide', v: seq.slice(0, 32).join(', ') + (seq.length > 32 ? ' …' : '') }] : []),
+// (where the tempo was: the page that finds it)
+{ k: 'Tempo', cls: 'list', v: '<a href="/util/bpm/">BPM finder</a>' },
   ] }
   function neighbours(c) { const num = parseInt(c), l = c.slice(-1); return [((num + 10) % 12 + 1) + l, (num % 12 + 1) + l, num + (l === 'A' ? 'B' : 'A')] }
 }

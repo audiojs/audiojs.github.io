@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tool pictures</title>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css">
+  <link rel="stylesheet" href="workshop.css">
+  <script type="module" src="workshop.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Tool pictures</h1>
+    <p>Every drawing of each tool the site has had, oldest first, each in the stylesheet of its time. Point at one, or
+      reach it with the keys, to see what it does; press it to pick it, one a tool. The picks stay in this browser.
+      The sheet lays one hand out as the tools could stand on the home: each at its own size where the hand gives one.</p>
+    <p class="warn" id="warn" hidden></p>
+  </header>
+  <div class="bar" role="toolbar" aria-label="Workshop">
+    <div class="group" role="group" aria-labelledby="view-name">
+      <span class="name" id="view-name">View</span>
+      <button type="button" data-view="rows" aria-pressed="true">Rows</button>
+      <button type="button" data-view="sheet" aria-pressed="false">Sheet</button>
+    </div>
+    <div class="group on-sheet" role="group" aria-labelledby="sheet-name" id="sheet-of">
+      <span class="name" id="sheet-name">Hand</span>
+    </div>
+    <div class="group on-rows" role="group" aria-labelledby="size-name">
+      <span class="name" id="size-name">Size</span>
+      <button type="button" data-size="288" aria-pressed="true">Wide tile, 288 px</button>
+      <button type="button" data-size="165" aria-pressed="false">Phone, 165 px</button>
+    </div>
+    <div class="group on-rows" role="group" aria-labelledby="hands-name" id="hands">
+      <span class="name" id="hands-name">Hands</span>
+    </div>
+    <div class="group picks on-rows">
+      <span class="count" id="count" aria-live="polite">Picked 0</span>
+      <button type="button" id="copy">Copy picks</button>
+      <button type="button" id="reset">Reset</button>
+      <span class="said" id="said" aria-live="polite"></span>
+    </div>
+  </div>
+  <main id="tools" class="on-rows"><p class="loading">Loading the drawings…</p></main>
+  <section id="sheet" class="sheet on-sheet" aria-label="The tools on one sheet"></section>
+  <footer class="sources">
+    <h2>Where each hand comes from</h2>
+    <dl id="sources"></dl>
+    <p>Not recovered: the first screens of 11 Nov (210 × 141, a tool's shelf and a reading over its picture; three of
+      their pictures live on in "literal", the other five were drawn over that night and never saved whole), and the
+      first stubs of the app and device sets (12 Nov 20:18, written over within a quarter of an hour). The old prototypes in .scratch/ draw
+      none of the tools. Old stylesheets are shown with today's tokens: an ink, the dark or the cyan may differ a little
+      from what it was that day.</p>
+  </footer>
+</body>
+</html>

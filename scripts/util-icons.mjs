@@ -11,8 +11,10 @@ const icons = {
   loudness: '<path d="M6 25v-4M11 25v-8M16 25v-12M21 25v-15M26 25v-11"/><path d="M3.5 9.5h25" stroke-dasharray="2 2.5"/>',
   // the sound clear of the specks around it
   denoise: '<path d="M3.5 16c3 0 3.5-7 6.25-7s3.5 14 6.25 14 3.5-14 6.25-14 3.5 7 6.25 7"/><circle cx="6" cy="7" r=".9" fill="currentColor" stroke="none"/><circle cx="27" cy="25" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="26.5" r=".9" fill="currentColor" stroke="none"/><circle cx="21" cy="5.5" r=".9" fill="currentColor" stroke="none"/>',
-  // a key, and the beat of the song in it
-  'key-bpm': '<path d="M8.5 6v20M13.5 5v20M5 13l12-3M5 21l12-3"/><path d="M21 19v6M24.5 13v12M28 17v8"/>',
+  // a key: its sharp, and a note in it
+  'key-bpm': '<path d="M7.5 7v19M12.5 6v19M4 14l12-3M4 22l12-3"/><path d="M26.5 22.5V7l3 2"/><circle cx="23.5" cy="22.5" r="3"/>',
+  // a sound's hits, and its beats marked over them
+  bpm: '<path d="M8 4.5v4M16 4.5v4M24 4.5v4"/><path d="M8 13v14M16 13v14M24 13v14M4 18.5v3M12 18.5v3M20 18.5v3M28 18.5v3"/>',
   // a metronome
   metronome: '<path d="M11.5 4.5h9l5 23h-19z"/><path d="M8.5 21.5h15"/><path d="M16 21.5 22 8"/><circle cx="20.6" cy="11.2" r="1.4"/>',
   // a voice taken out

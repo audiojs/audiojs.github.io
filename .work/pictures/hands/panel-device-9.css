@@ -1,0 +1,95 @@
+/* panel.css as it stood 17 Nov 12:18, beside panel-device-9.js: the ninth devices and their first motion */
+/* Pictures, "panel" (home/pictures/panel.js, its system at its head): each tool a device, a black panel (the page's
+ * dark), its corners the small radius, its cast set where it stands (home/index.css). In it each figure's own grid, in
+ * its plot area only (.gd: a hairline in white at .07, 1 px at any size, its ends fading out in two steps, .f1 and
+ * .f2; .st a piano roll's stripe, a band in white at .05, its ends fading the same way); on it white and one grey
+ * (.g), and two flat steps under the white for a spectrogram's runs as they die, flush (.l1, .l2); the cyan once at
+ * most, on what is lit, set or found; red on the recorder alone. A shape's tone is its class (none: the white); .fn a
+ * line that is read (1 unit: the divider, white), .ln a line that is the subject (1.5), .wv a wave's bars (1 unit
+ * wide), .bd a spectrum's body, bars from its floor (1 unit wide), .hl a hairline in its tone (an axis); .cut the
+ * panel's own dark, cut out of what lies under it; .sh a shaded stretch; .dash a line dashed. A readout is real text
+ * in two sizes: Geist Mono, 9 units (.g: the grey, every word of the head line), and the large value, Geist at 600, 30
+ * units (.big); it is the drawing's, out of the page's words and their floor, and the head that holds the readouts
+ * (.chrome) goes whole where the device is too small to hold them at 8 px (a tile under 192 px wide: a phone's two
+ * across). Every rule under the block that names the set (data-pics). What moves, pointed at, is listed under Motion,
+ * below */
+[data-pics="panel"] .pic {
+  --tone: var(--on-dark);
+  --g: color-mix(in oklch, var(--on-dark) 46%, var(--dark));
+  border-radius: var(--radius-sm); background: var(--dark);
+}
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g { --tone: var(--g); }
+[data-pics="panel"] .pic .l1 { --tone: color-mix(in oklch, var(--on-dark) 62%, var(--dark)); }
+[data-pics="panel"] .pic .l2 { --tone: color-mix(in oklch, var(--on-dark) 32%, var(--dark)); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic .cut { --tone: var(--dark); }
+[data-pics="panel"] .pic :is(.fn, .ln, .wv, .bd, .hl, .gd) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic :is(.fn, .wv, .bd) { stroke-width: 1; }
+[data-pics="panel"] .pic :is(.wv, .bd) { stroke-linecap: butt; }
+[data-pics="panel"] .pic .ln { stroke-width: 1.5; }
+[data-pics="panel"] .pic :is(.hl, .gd) { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+[data-pics="panel"] .pic .gd { stroke: rgb(255 255 255 / .07); }
+[data-pics="panel"] .pic .gd.f1 { stroke: rgb(255 255 255 / .045); }
+[data-pics="panel"] .pic .gd.f2 { stroke: rgb(255 255 255 / .02); }
+[data-pics="panel"] .pic .st { fill: rgb(255 255 255 / .05); }
+[data-pics="panel"] .pic .st.f1 { fill: rgb(255 255 255 / .032); }
+[data-pics="panel"] .pic .st.f2 { fill: rgb(255 255 255 / .015); }
+[data-pics="panel"] .pic .sh { fill: rgb(255 255 255 / .06); }
+[data-pics="panel"] .pic .dash { stroke-dasharray: 2 2; }
+[data-pics="panel"] .pic text { font: 400 9px/1 var(--font-mono); fill: var(--on-dark); }
+[data-pics="panel"] .pic text.g { fill: var(--g); }
+[data-pics="panel"] .pic text.hot { fill: var(--hot); }
+[data-pics="panel"] .pic text.big { font: 600 30px/1 var(--font-display); letter-spacing: -.03em; }
+/* Motion, pointed at or reached by the keys (the tile's link), never at rest and never where motion is reduced: a
+ * device does what its tool does, once and holding where a thing happens once, looping at its pace where it runs. The
+ * picture at rest is the one drawn: a motion starts from elsewhere and ends where the drawing stands, or holds an end
+ * that is the tool's result (what it takes away gone); what moves are groups, each its own class. The kinds:
+ *   draw   .drawn, .lane > path: a result drawn out from the divider (or from its own left), clipped from its left
+ *   come   .scan, .needle, .echo, .step, .drag: a thing come from where it was (--dx, --dy) to where it stands
+ *   turn   .dial: the key's wheel turning a quarter (--deg) to rest on the key found
+ *   fill   .level, .strength: a value filling to its reading, from its left
+ *   fade   .hiss, .taken: what the tool takes away going, and staying gone
+ *   close  .close path: a pause closing in to what is kept of it (--to)
+ *   light  .beat path: the beats lit in turn, at the metronome's 120, a beat each half second
+ *   cue    .cursor, .spoken path: a caret passing over the speech, each word's box coming as it is reached (--at)
+ *   run    .sine: the tone's sine drawn on and on
+ * A move takes four of the short steps (--dur-short), on the page's ease out */
+[data-pics="panel"] .pic .cursor { opacity: 0; }
+[data-pics="panel"] .pic :is(.dial, .level, .strength, .close path) { transform-box: fill-box; }
+[data-pics="panel"] .pic :is(.level, .strength) { transform-origin: left; }
+[data-pics="panel"] .pic .dial, [data-pics="panel"] .pic .close path { transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-pics="panel"] .pic { --move: calc(var(--dur-short) * 4); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic :is(.drawn, .lane > path) { animation: panel-draw var(--move) var(--ease-out) both; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .lane > path:nth-child(2) { animation-delay: var(--dur-micro); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .lane > path:nth-child(3) { animation-delay: calc(var(--dur-micro) * 2); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .lane > path:nth-child(4) { animation-delay: calc(var(--dur-micro) * 3); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic :is(.scan, .needle, .echo, .step, .drag) { animation: panel-come var(--move) var(--ease-out) both; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .dial { animation: panel-turn var(--move) var(--ease-out) both; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic :is(.level, .strength) { animation: panel-fill var(--move) var(--ease-out) both; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic :is(.hiss, .taken) { animation: panel-fade var(--move) var(--ease-out) forwards; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .close path { animation: panel-close var(--move) var(--ease-out) forwards; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path { animation: panel-light 2s step-end infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(2) { animation-delay: .5s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(3) { animation-delay: 1s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(4) { animation-delay: 1.5s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .cursor { animation: panel-cue calc(var(--move) * 2) linear both; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .spoken path { animation: panel-word var(--dur-short) var(--ease-out) calc(var(--at) * var(--move) * 2) both; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .sine { animation: panel-run calc(var(--move) * 2) var(--ease-in-out) infinite; }
+}
+@keyframes panel-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes panel-come { from { transform: translate(var(--dx), var(--dy)); } }
+@keyframes panel-turn { from { transform: rotate(var(--deg)); } }
+@keyframes panel-fill { from { transform: scaleX(0); } }
+@keyframes panel-fade { to { opacity: 0; } }
+@keyframes panel-close { to { transform: scaleX(var(--to)); } }
+@keyframes panel-light { 0% { stroke: var(--hot); } 25%, 100% { stroke: var(--on-dark); } }
+@keyframes panel-cue { from { opacity: 1; transform: translateX(0); } 96% { opacity: 1; transform: translateX(196px); } to { opacity: 0; transform: translateX(196px); } }
+@keyframes panel-word { from { opacity: 0; } }
+@keyframes panel-run { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+/* (where a device is too small to hold its head line, the line goes and the device with it is as much lower: cut at
+ * its top by the line's room, 18 units, the picture kept to its foot (its preserveAspectRatio), so no empty strip stands
+ * over the figure) */
+@container (max-width: 191px) { [data-pics="panel"] .pic .chrome { display: none; } [data-pics="panel"] .pic { aspect-ratio: 216 / 118; } }

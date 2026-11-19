@@ -1,0 +1,48 @@
+/* panel.css as it stood 17 Nov 08:29, beside panel-device-4.js: the fourth devices */
+/* Pictures, "panel" (home/pictures/panel.js, its system at its head): each tool a device, a black panel (the page's
+ * dark), its corners the small radius, its cast set where it stands (home/index.css). In it each figure's own grid,
+ * in its plot area only (.gd: a hairline in white at .07, 1 px at any size, its ends fading out in two steps, .f1 and
+ * .f2); on it white and one grey (.g); the cyan once at most, on what is lit, set or found; red on the recorder alone.
+ * A shape's tone is its class (none: the white); .fn a line that is read (1 unit: the divider, white; a pill's
+ * outline), .ln a line that is the subject (1.5), .wv a wave's bars (1 unit wide), .bar a spectrogram's band (1.4),
+ * .hl a hairline in its tone (an axis); .cut the panel's own dark, cut out of what lies under it; .sh a shaded
+ * stretch; .dash a line dashed, .dot a line of dots. A readout is real text, Geist Mono at one size, white (.g: the
+ * grey); it is the drawing's, out of the page's words and their floor, and the lines that hold it (.chrome: the head,
+ * and the foot with its pills where there is one) go whole where the device is too small to hold them at 8 px (a tile
+ * under 192 px wide: a phone's two across), no pill left standing empty. Every rule under the block that names the set
+ * (data-pics).
+ * Nothing moves yet; what could has its own class: .flow (the sound into the converter), .drop (the sound drawn out of
+ * the film), .swap (the film the new track goes into), .notes (the notes found or played), .level (the meter), .scan
+ * (the cut found), .wheel and .found (the key's notes, the key found), .needle (the pitch heard), .cells (the
+ * spectrogram), .sweep (the response), .echo (the chirp heard back), .words, .hiss, .wobble, .step (the notes moved),
+ * .close (what is kept and cut), .taken (the voice taken out), .lane (the stems), .drag (the syllable lifted), .beat,
+ * .pen (the recorder's head), .keys (a device's pills) */
+[data-pics="panel"] .pic {
+  --tone: var(--on-dark);
+  --g: color-mix(in oklch, var(--on-dark) 46%, var(--dark));
+  border-radius: var(--radius-sm); background: var(--dark);
+}
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g { --tone: var(--g); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic .cut { --tone: var(--dark); }
+[data-pics="panel"] .pic :is(.fn, .ln, .wv, .hl, .gd, .bar) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic :is(.fn, .wv) { stroke-width: 1; }
+[data-pics="panel"] .pic :is(.wv, .bar) { stroke-linecap: butt; }
+[data-pics="panel"] .pic .bar { stroke-width: 1.4; }
+[data-pics="panel"] .pic .ln { stroke-width: 1.5; }
+[data-pics="panel"] .pic :is(.hl, .gd) { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+[data-pics="panel"] .pic .gd { stroke: rgb(255 255 255 / .07); }
+[data-pics="panel"] .pic .gd.f1 { stroke: rgb(255 255 255 / .045); }
+[data-pics="panel"] .pic .gd.f2 { stroke: rgb(255 255 255 / .02); }
+[data-pics="panel"] .pic .sh { fill: rgb(255 255 255 / .06); }
+[data-pics="panel"] .pic .dash { stroke-dasharray: 2 2; }
+[data-pics="panel"] .pic .dot { stroke-dasharray: 0 2.5; }
+[data-pics="panel"] .pic text { font: 400 9px/1 var(--font-mono); fill: var(--on-dark); }
+[data-pics="panel"] .pic text.g { fill: var(--g); }
+/* (where a device is too small to hold its head line, the line goes and the device with it is as much lower: cut at
+ * its top by the line's room, 18 units, the picture kept to its foot (its preserveAspectRatio), so no empty strip stands
+ * over the figure; a device's foot line goes with its head, its pills with it, its room left dark at its foot, the
+ * figure over it whole) */
+@container (max-width: 191px) { [data-pics="panel"] .pic .chrome { display: none; } [data-pics="panel"] .pic { aspect-ratio: 216 / 118; } }

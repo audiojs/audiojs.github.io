@@ -65,7 +65,7 @@
   --color-screen-rule: oklch(30% 0 0); --color-screen-select: oklch(100% 0 0 / .16); --color-screen-edge: oklch(100% 0 0 / .16);
   --color-screen-bright: oklch(100% 0 0); --color-screen-ink: oklch(94% 0 0); --color-screen-soft: oklch(80% 0 0);
   --color-screen-muted: oklch(68% 0 0); --color-screen-dim: oklch(62% 0 0); --color-screen-error: oklch(74% .14 28);
-  --color-screen-accent: oklch(76% .15 58); --color-screen-wave: oklch(78% 0 0); --color-notch: oklch(12% 0 0);
+  --color-screen-accent: #5cbacc; --color-screen-wave: oklch(78% 0 0); --color-notch: oklch(12% 0 0);
   --shadow-menu: inset 0 1px 0 var(--color-screen-rule), 0 0 0 1px var(--color-bezel), 0 2px 6px oklch(0% 0 0 / .2), 0 16px 36px oklch(0% 0 0 / .24);
   --font-body: 'Geist', ui-sans-serif, system-ui, sans-serif; --font-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
   --radius-slab: 14px; --ease-out: cubic-bezier(.16, 1, .3, 1); --dur-micro: 120ms;
@@ -203,7 +203,7 @@
 .app .chip { flex: none; min-height: 26px; padding: 0 9px; border: 1px solid var(--color-screen-rule); border-radius: 999px; background: none; color: var(--color-screen-muted); font: 11.5px var(--font-mono); white-space: nowrap; }
 .app .chip b { color: var(--color-screen-ink); font-weight: 500; }
 .app .chip:hover { border-color: var(--color-screen-muted); color: var(--color-screen-soft); }
-.app .chip[aria-pressed="true"] { border-color: var(--color-screen-accent); color: var(--color-screen-bright); background: oklch(76% .15 58 / .12); }
+.app .chip[aria-pressed="true"] { border-color: var(--color-screen-accent); color: var(--color-screen-bright); background: color-mix(in oklch, var(--color-screen-accent) 12%, transparent); }
 .app .chips .sep { flex: none; color: var(--color-screen-rule); }
 .app .chips .fill { flex: 1; min-width: 12px; }
 .app .inspector, .app .drawer { display: flex; flex: 0 0 0; flex-direction: column; min-width: 0; overflow: hidden; visibility: hidden; transition: flex-basis 220ms var(--ease-out), visibility 0s 220ms; }
@@ -272,7 +272,7 @@
 .app .code .fn { color: var(--color-screen-ink); }
 .app .code .lit { color: var(--color-screen-muted); }
 .app .code .hot { animation: hot 1.4s var(--ease-out); }
-@keyframes hot { from { background: oklch(76% .15 58 / .22); } to { background: transparent; } }
+@keyframes hot { from { background: color-mix(in oklch, var(--color-screen-accent) 22%, transparent); } to { background: transparent; } }
 
 /* The console and its command line; the agent's thread */
 .app .log, .app .thread { flex: 1; min-height: 0; overflow: auto; padding: 8px 16px; font: 12px/1.6 var(--font-mono); }
@@ -389,7 +389,7 @@
 .app .tabset.focused .tab[aria-selected="true"] { box-shadow: inset 0 2px 0 var(--color-screen-accent); }
 /* dragging a tab: the ghost under the pointer and where it would land */
 .app .ghost { position: absolute; z-index: 60; padding: 5px 10px; border-radius: 7px; background: var(--color-screen-pill-active); color: var(--color-screen-bright); font-size: 12px; box-shadow: var(--shadow-menu); pointer-events: none; translate: -50% -130%; }
-.app .drop { position: absolute; z-index: 50; border-radius: 8px; background: oklch(76% .15 58 / .16); box-shadow: inset 0 0 0 1.5px var(--color-screen-accent); pointer-events: none; transition: all 80ms var(--ease-out); }
+.app .drop { position: absolute; z-index: 50; border-radius: 8px; background: color-mix(in oklch, var(--color-screen-accent) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--color-screen-accent); pointer-events: none; transition: all 80ms var(--ease-out); }
 .app .dragging .plot, .app .dragging .code, .app .dragging .part { pointer-events: none; }
 
 /* ── On a phone ─────────────────────────────────────────────── */

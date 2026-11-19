@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPM finder: find the tempo of a song, or tap it in – audiojs</title>
+  <meta name="description" content="Find the BPM of a song, a loop or a beat in your browser: the tempo with its half and double, the beats drawn on the waveform, a click on them to check by ear, the tempo over time. Or tap the tempo in. Nothing is uploaded.">
+  <meta name="theme-color" content="#0d1014">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://audio.js.org/util/bpm/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://audio.js.org/util/bpm/">
+  <meta property="og:title" content="BPM finder: find the tempo of a song, or tap it in">
+  <meta property="og:description" content="Find the BPM of a song, a loop or a beat in your browser: the tempo with its half and double, the beats drawn on the waveform, a click on them to check by ear, the tempo over time. Or tap the tempo in. Nothing is uploaded.">
+  <meta property="og:site_name" content="audiojs">
+  <meta property="og:image" content="https://audio.js.org/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://audio.js.org/icon-512.png">
+  <meta name="twitter:site" content="@audio_js">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://audio.js.org/util/bpm/#app",
+        "name": "BPM finder",
+        "url": "https://audio.js.org/util/bpm/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and Web Audio",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Find the BPM of a song, a loop or a beat in your browser: the tempo with its half and double, the beats drawn on the waveform, a click on them to check by ear, the tempo over time. Or tap the tempo in. Nothing is uploaded.",
+        "author": {
+          "@type": "Organization",
+          "name": "audiojs",
+          "url": "https://audio.js.org/",
+          "logo": "https://audio.js.org/icon-512.png"
+        },
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://github.com/audiojs/beat"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "audiojs",
+            "item": "https://audio.js.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://audio.js.org/util/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "BPM finder",
+            "item": "https://audio.js.org/util/bpm/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does it find the tempo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It measures how much the spectrum rises from one frame to the next, every 512 samples (11.6 ms at 44.1 kHz: spectral flux), finds the beat period at which those onsets repeat most (a comb over their autocorrelation, after Davies and Plumbley), and places the beats where the onsets are strongest (dynamic programming, after Ellis). The tempo shown is the even grid that best fits those beats, to a tenth of a BPM. Each 10-second stretch, every 2.5 seconds, is read the same way: that is the tempo over time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is it half or double what I expect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A beat can be counted at more than one speed: a groove at 87 BPM with hi-hats on every eighth note also fits 174, and drum and bass at 174 is often felt at 87. The detector leans towards tempos near 120 and can land on either. The half and the double stand beside the tempo: press the one you count, and the marks and the click follow it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How sure is it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two things say it. Beat clarity is how much of the sound's onset strength repeats one beat later. The click tracks and drum loops this page is tested on read 64 to 83 %, five songs with drums 37 to 79 %, a recorded interview and a blackbird's song 15 % at most. Where fewer than a quarter of the stretches reach 30 %, the page gives no tempo rather than a guess. Over time says whether the tempo holds through the track. Then check by ear: play the file with the click on, and a wrong tempo runs away from the music within a few bars."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it follow a change of tempo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A change that holds, as from 100 to 140 BPM halfway through a track, reads as Changes: each part's tempo, where it starts to within a couple of seconds, and an even grid of beats of its own. A gradual speeding up shows in the tempo over time as a slope and is cut into steadier parts, each with an even grid. Rubato is not followed beat by beat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it find the time signature or the first beat of the bar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Nothing here measures how many beats make a bar or which beat is the first: every beat is marked alike. Count the bar yourself against the click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does tap tempo work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap the button, or press Space or T, on the beat. The tempo is the median gap of your last eight taps, so one early or late tap does not move it; the ± figure is how far the tempo of each gap strays. A pause of two seconds starts over. Tap along while the file plays to set your count beside the page's."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my music uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The file is decoded and analysed in this tab, by @audio/beat, which loads from esm.sh; the sound never leaves your device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://esm.sh">
+  <script>(root => { const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
+  <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css?v=545c1aee">
+  <link rel="modulepreload" href="/util/util.js?v=af55f763">
+  <script type="module" src="/bar.js?v=0805a0a8"></script>
+  <link rel="stylesheet" href="/util/util.css?v=950ecf24">
+  <link rel="modulepreload" href="/util/util.js?v=af55f763">
+</head>
+<body>
+  <header class="site-bar">
+    <div class="site-load" aria-hidden="true"></div>
+    <div class="site-top">
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
+      <div class="site-menu">
+        <nav aria-label="Sections"><a class="ticked" href="/modules/">modules</a><a class="ticked" href="/util/" aria-current="true">tools</a><a class="ticked" href="/lab/">articles</a><a class="ticked" href="/audio/playground/">editor</a></nav>
+        <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
+      </div>
+    </div>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"/><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"/></g></svg>
+  </header>
+  <div class="site-page">
+    <nav class="site-rail" aria-label="Tools">
+      <h2>Convert</h2>
+      <ul><li><a href="/util/convert-audio/"><span class="ticked">Audio converter</span></a></li><li><a href="/util/extract-audio/"><span class="ticked">Extract audio from video</span></a></li><li><a href="/util/video-audio/"><span class="ticked">Remove or replace video audio</span></a></li><li><a href="/util/midi-to-mp3/"><span class="ticked">MIDI to MP3</span></a></li><li><a href="/util/audio-to-midi/"><span class="ticked">Audio to MIDI converter</span></a></li></ul>
+      <h2>Analyze</h2>
+      <ul><li><a href="/util/loudness/"><span class="ticked">Loudness meter and normalizer</span></a></li><li><a href="/util/lossless-check/"><span class="ticked">Lossless audio checker</span></a></li><li><a href="/util/bpm/" aria-current="page"><span class="ticked">BPM finder</span></a></li><li><a href="/util/key-bpm/"><span class="ticked">Key finder</span></a></li><li><a href="/util/tuner/"><span class="ticked">Tuner</span></a></li><li><a href="/util/spectrogram/"><span class="ticked">Spectrogram</span></a></li><li><a href="/util/measure/"><span class="ticked">Room and speaker measurement</span></a></li><li><a href="/util/latency/"><span class="ticked">Audio latency test</span></a></li><li><a href="/util/transcribe/"><span class="ticked">Transcribe audio to text and subtitles</span></a></li></ul>
+      <h2>Edit</h2>
+      <ul><li><a href="/util/denoise/"><span class="ticked">Noise remover</span></a></li><li><a href="/util/dewow/"><span class="ticked">Wow and flutter fixer</span></a></li><li><a href="/util/pitch-tempo/"><span class="ticked">Pitch and tempo changer</span></a></li><li><a href="/util/desilence/"><span class="ticked">Remove silence from audio</span></a></li><li><a href="/util/vocal-remover/"><span class="ticked">Vocal remover</span></a></li><li><a href="/util/stem-splitter/"><span class="ticked">Stem splitter</span></a></li><li><a href="/util/prosody/"><span class="ticked">Speech prosody editor</span></a></li></ul>
+      <h2>Make</h2>
+      <ul><li><a href="/util/metronome/"><span class="ticked">Metronome</span></a></li><li><a href="/util/recorder/"><span class="ticked">Audio recorder</span></a></li><li><a href="/util/tone-generator/"><span class="ticked">Tone generator</span></a></li></ul>
+    </nav>
+  <main class="site-main inner">
+    <section class="hero">
+      <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4.5v4M16 4.5v4M24 4.5v4"/><path d="M8 13v14M16 13v14M24 13v14M4 18.5v3M12 18.5v3M20 18.5v3M28 18.5v3"/></svg>
+      <h1>BPM finder</h1>
+      <p>Drop a song, a loop or a beat: its tempo, its beats on the waveform, a click on them to check it by ear. Or tap the tempo in.</p>
+    </section>
+
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a file">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23.5" stroke="#0d1014"/><path d="M3.73 24.42c5.39 0 6.26-.12 9-6.15 3.54-7.78 6.18-8.6 10.08 6.15 3.9 14.74 7.04 12.71 9.84 3.95 4.07-12.77 5.14-3.95 9.91-3.95h1.7" stroke="#0d1014" fill="none"/></svg>
+      <div class="t">Drop a song, a loop or a beat here</div>
+      <div class="s">or click to choose, or paste with <kbd>Ctrl</kbd>+<kbd>V</kbd></div>
+      <input type="file" id="file" accept="audio/*,video/*,.mkv,.m4a,.flac,.opus,.ac3,.dts">
+    </div>
+    <style>
+      .report > div:has(> .v.tempo) { grid-column: 1 / -1; }
+      .report .v.tempo { font-size: clamp(56px, 13vw, 96px); letter-spacing: -.04em; line-height: 1; }
+      .report .v.tempo small { font-size: var(--fs-md); }
+      .report .v.none { font-size: var(--fs-lg); }
+      .report .lv { display: inline-flex; margin-top: 4px; border: 1px solid var(--c-rule); border-radius: 6px; overflow: hidden; background: var(--c-paper); }
+      .report .lv button { min-width: 3.4em; padding: 8px 10px; border: 0; background: transparent; color: var(--c-ink); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+      .report .lv button + button { border-left: 1px solid var(--c-rule); }
+      .report .lv button small { margin: 0 0 0 .25em; color: inherit; opacity: .7; }
+      .report .lv button[aria-pressed=true] { background: var(--c-ink); color: var(--c-paper); }
+      .beats { padding: 16px 20px 20px; }
+      .beats .wave { position: relative; height: 128px; cursor: pointer; touch-action: pan-y; }
+      .beats .over { position: relative; height: 36px; margin-top: 10px; cursor: pointer; touch-action: pan-y; }
+      .beats .curve { position: relative; height: 44px; margin-top: 10px; }
+      .beats canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .beats .over:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 2px; }
+      .beats .label { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: var(--fs-xs); font-weight: 500; color: var(--c-mute); font-variant-numeric: tabular-nums; }
+      .beats .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; font-size: var(--fs-sm); font-weight: 500; }
+      .beats .ctl .btn { min-width: 6.5em; justify-content: center; }
+      .beats .ctl label { display: inline-flex; align-items: center; gap: 8px; }
+      .beats .ctl input { width: 18px; height: 18px; margin: 0; accent-color: var(--c-ink); }
+      .beats .time { margin-left: auto; color: var(--c-mute); font-variant-numeric: tabular-nums; }
+      #tapper h2 { font-size: var(--fs-md); font-weight: 700; letter-spacing: -.01em; }
+      #tapper .big small { font-size: var(--fs-md); font-weight: 600; letter-spacing: 0; color: var(--c-mute); margin-left: .2em; }
+      #tapper .big.idle { color: var(--c-rule); }
+      #tapper #tap { min-width: 9em; min-height: 56px; justify-content: center; font-size: var(--fs-md); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+      #tapper #tap.hit { opacity: .7; }
+      #tapper .keys { margin: 18px 0 0; font-size: var(--fs-xs); color: var(--c-mute); }
+      #tapper kbd { font: inherit; padding: 0 .35em; border: 1px solid var(--c-rule); border-radius: 3px; }
+    </style>
+    <section class="live" id="tapper" aria-labelledby="tapper-h">
+      <h2 id="tapper-h">Tap tempo</h2>
+      <div class="big idle" id="tapv" aria-live="polite">–</div>
+      <div class="sub" id="taps">Tap along on the beat, twice or more</div>
+      <div class="actions"><button class="btn" id="tap" type="button">Tap</button></div>
+      <p class="keys"><kbd>Space</kbd> or <kbd>T</kbd> taps too; a pause of 2 s starts over</p>
+    </section>
+    <p class="privacy">Nothing is uploaded. Everything runs in this tab with <a href="/modules/beat/"><code>@audio/beat</code></a>.</p>
+    <section class="seo">
+    <style>.seo ol.refs { margin-top: 12px; padding-left: 1.4em; font-size: var(--fs-xs); color: var(--c-mute); } .seo sup { line-height: 0; } .seo sup a { text-decoration: none; color: var(--c-accent); font-weight: 600; }</style>
+    <h2>A BPM finder that shows its beats</h2>
+    <p>A tempo on its own is hard to trust. This page draws the beats it found over the sound's waveform and plays them as a click with the file, so a wrong reading shows and is heard: marks that slide off the hits, a click that drifts from the drums. It runs <a href="/modules/beat/"><code>@audio/beat</code></a> in your browser: <a href="/modules/onset/"><code>@audio/onset</code></a> measures the onsets as spectral flux<sup><a href="#r1">1</a></sup>, <a href="/modules/beat-tempo/"><code>@audio/beat-tempo</code></a> finds the beat period with a comb over their autocorrelation<sup><a href="#r2">2</a></sup><sup><a href="#r3">3</a></sup>, and <a href="/modules/beat-track/"><code>@audio/beat-track</code></a> places the beats by dynamic programming<sup><a href="#r4">4</a></sup>. The tempo is the even grid that fits those beats best, to a tenth of a BPM, so a loop made at 127.5 reads 127.5.</p>
+    <h3>Half and double time</h3>
+    <p>Every tempo detector meets the same question: is it 87 or 174, 70 or 140? Both are in the music; which one is the tempo depends on how you count. The page gives its reading with the half and the double beside it. Press the one you count: the beat marks and the click change with it.</p>
+    <h3>Tempo over time</h3>
+    <p>The sound is also read in stretches of 10 seconds, 2.5 seconds apart. Where they agree, the tempo is steady and one grid of beats runs through the track; where a run of stretches holds another tempo, the page says the tempo changes, gives each part's tempo and lays each part its own grid. Stretches with no clear beat, an intro or a break, are left out of the line.</p>
+    <p>The key of the same song, its Camelot code and its chords: the <a href="/util/key-bpm/">Key finder</a>.</p>
+    <h3>Limits</h3>
+    <ul>
+      <li>Music without a steady pulse (free time, rubato, much ambient music) has no single tempo. Where fewer than a quarter of its 10-second stretches reach a beat clarity of 30 %, the page says so and gives no number.</li>
+      <li>The time signature and the first beat of the bar are not measured.</li>
+      <li>Tempo is searched between 60 and 200 BPM; slower or faster music reads at its double or half, which the buttons give.</li>
+      <li>A held chord of pure sine tones, a test signal with no attack at all, can read as a beat: the spectrum of steady tones still flickers from frame to frame at a fixed rate.</li>
+    </ul>
+    <h3>References</h3>
+    <ol class="refs">
+      <li id="r1">S. Dixon, “Onset Detection Revisited,” <i>Proc. DAFx</i> 2006: spectral flux.</li>
+      <li id="r2">M. E. P. Davies, M. D. Plumbley, “Context-Dependent Beat Tracking of Musical Audio,” <i>IEEE TASLP</i> 15(3), 2007: the comb over the autocorrelation, the Rayleigh weighting of the period, the adaptive threshold this page measures beat clarity after.</li>
+      <li id="r3">E. D. Scheirer, “Tempo and Beat Analysis of Acoustic Musical Signals,” <i>JASA</i> 103(1), 1998.</li>
+      <li id="r4">D. P. W. Ellis, “Beat Tracking by Dynamic Programming,” <i>Journal of New Music Research</i> 36(1), 2007.</li>
+    </ol>
+      <section class="faq" aria-label="Questions">
+        <h3>Questions</h3>
+        <details><summary>How does it find the tempo?</summary><p>It measures how much the spectrum rises from one frame to the next, every 512 samples (11.6 ms at 44.1 kHz: spectral flux), finds the beat period at which those onsets repeat most (a comb over their autocorrelation, after Davies and Plumbley), and places the beats where the onsets are strongest (dynamic programming, after Ellis). The tempo shown is the even grid that best fits those beats, to a tenth of a BPM. Each 10-second stretch, every 2.5 seconds, is read the same way: that is the tempo over time.</p></details>
+        <details><summary>Why is it half or double what I expect?</summary><p>A beat can be counted at more than one speed: a groove at 87 BPM with hi-hats on every eighth note also fits 174, and drum and bass at 174 is often felt at 87. The detector leans towards tempos near 120 and can land on either. The half and the double stand beside the tempo: press the one you count, and the marks and the click follow it.</p></details>
+        <details><summary>How sure is it?</summary><p>Two things say it. Beat clarity is how much of the sound's onset strength repeats one beat later. The click tracks and drum loops this page is tested on read 64 to 83 %, five songs with drums 37 to 79 %, a recorded interview and a blackbird's song 15 % at most. Where fewer than a quarter of the stretches reach 30 %, the page gives no tempo rather than a guess. Over time says whether the tempo holds through the track. Then check by ear: play the file with the click on, and a wrong tempo runs away from the music within a few bars.</p></details>
+        <details><summary>Does it follow a change of tempo?</summary><p>A change that holds, as from 100 to 140 BPM halfway through a track, reads as Changes: each part's tempo, where it starts to within a couple of seconds, and an even grid of beats of its own. A gradual speeding up shows in the tempo over time as a slope and is cut into steadier parts, each with an even grid. Rubato is not followed beat by beat.</p></details>
+        <details><summary>Does it find the time signature or the first beat of the bar?</summary><p>No. Nothing here measures how many beats make a bar or which beat is the first: every beat is marked alike. Count the bar yourself against the click.</p></details>
+        <details><summary>How does tap tempo work?</summary><p>Tap the button, or press Space or T, on the beat. The tempo is the median gap of your last eight taps, so one early or late tap does not move it; the ± figure is how far the tempo of each gap strays. A pause of two seconds starts over. Tap along while the file plays to set your count beside the page's.</p></details>
+        <details><summary>Is my music uploaded?</summary><p>No. The file is decoded and analysed in this tab, by @audio/beat, which loads from esm.sh; the sound never leaves your device.</p></details>
+      </section>
+      <div class="more">
+        <h3>More audio tools</h3>
+        <ul>
+          <li><a href="/util/extract-audio/">Extract audio from video</a></li>
+          <li><a href="/util/video-audio/">Remove or replace video audio</a></li>
+          <li><a href="/util/convert-audio/">Audio converter</a></li>
+          <li><a href="/util/loudness/">Loudness meter and normalizer</a></li>
+          <li><a href="/util/denoise/">Noise remover</a></li>
+          <li><a href="/util/desilence/">Remove silence from audio</a></li>
+          <li><a href="/util/dewow/">Wow and flutter fixer</a></li>
+          <li><a href="/util/transcribe/">Transcribe audio to text and subtitles</a></li>
+          <li><a href="/util/key-bpm/">Key finder</a></li>
+          <li><a href="/util/vocal-remover/">Vocal remover</a></li>
+          <li><a href="/util/stem-splitter/">Stem splitter</a></li>
+          <li><a href="/util/pitch-tempo/">Pitch and tempo changer</a></li>
+          <li><a href="/util/midi-to-mp3/">MIDI to MP3</a></li>
+          <li><a href="/util/audio-to-midi/">Audio to MIDI converter</a></li>
+          <li><a href="/util/tuner/">Tuner</a></li>
+          <li><a href="/util/metronome/">Metronome</a></li>
+          <li><a href="/util/tone-generator/">Tone generator</a></li>
+          <li><a href="/util/prosody/">Speech prosody editor</a></li>
+          <li><a href="/util/recorder/">Audio recorder</a></li>
+          <li><a href="/util/lossless-check/">Lossless audio checker</a></li>
+          <li><a href="/util/spectrogram/">Spectrogram</a></li>
+          <li><a href="/util/measure/">Room and speaker measurement</a></li>
+          <li><a href="/util/latency/">Audio latency test</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  </div>
+  <footer><a href="/">audiojs</a>, open audio stack for JavaScript, <a href="https://github.com/audiojs/beat" target="_blank" rel="noopener">source</a>, <a href="https://github.com/sponsors/audiojs" target="_blank" rel="noopener">sponsor</a></footer>
+  <script type="module">
+    import { tool, dropzone, mic, $, el, FORMATS, encodeAudio, saveBlob, fmtSize, fmtTime, workerRunner, ticks } from '/util/util.js?v=af55f763'
+    function rectify(odf, q) {
+  const n = odf.length, out = new Float64Array(n), c = new Float64Array(n + 1), h = q >> 1
+  for (let i = 0; i < n; i++) c[i + 1] = c[i] + odf[i]
+  for (let i = 0; i < n; i++) { const a = Math.max(0, i - h), b = Math.min(n, i + h + 1); out[i] = Math.max(0, odf[i] - (c[b] - c[a]) / (b - a)) }
+  return out
+}
+function clarity(x, lag) {
+  const n = x.length
+  if (!(lag > 0) || lag + 2 >= n) return 0
+  let m = 0
+  for (let i = 0; i < n; i++) m += x[i] / n
+  const ac = k => { let s = 0; for (let i = 0; i + k < n; i++) s += (x[i] - m) * (x[i + k] - m); return s / (n - k) }
+  const r0 = ac(0)
+  if (!(r0 > 0)) return 0
+  let best = 0
+  for (let d = -1; d <= 1; d += 0.5) { const t = lag + d, k = Math.floor(t), f = t - k; best = Math.max(best, (ac(k) * (1 - f) + ac(k + 1) * f) / r0) }
+  return Math.min(1, best)
+}
+function fold(bpm, ref) {
+  if (!(bpm > 0) || !(ref > 0)) return bpm
+  const k = Math.round(Math.log2(ref / bpm))
+  return k && Math.abs(Math.log2(ref / bpm) - k) < Math.log2(1.06) ? bpm * 2 ** k : bpm
+}
+function fit(beats, period, fixed = false) {
+  let pts = [], k = 0
+  beats.forEach((t, i) => { if (i) k += Math.max(1, Math.round((t - beats[i - 1]) / period)); pts.push([k, t]) })
+  let t0 = beats[0], p = period
+  for (let round = 0; round < 4 && pts.length > 1; round++) {
+    let mx = 0, my = 0, sxy = 0, sxx = 0
+    for (const [x, y] of pts) { mx += x / pts.length; my += y / pts.length }
+    for (const [x, y] of pts) { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2 }
+    if (!fixed && sxx) p = sxy / sxx
+    t0 = my - p * mx
+    const kept = pts.filter(([x, y]) => Math.abs(y - t0 - p * x) < p / 4)
+    if (kept.length === pts.length || kept.length < 2) break
+    pts = kept
+  }
+  return { t0, period: p }
+}
+function median(a) { const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2 }
+function analyse(mono, fs, B, o) {
+  const { spectralFlux, combTempo, beatTrack, ODF } = B, seconds = mono.length / fs
+  if (seconds < o.min) return { kind: 'short', seconds }
+  const sf = spectralFlux(mono, { fs })
+  if (!sf.nFrames) return { kind: 'silent', seconds }
+  const n = sf.nFrames, rate = fs / sf.hopSize
+  // (the package stamps an onset frame with the time it starts; the onset it holds sits at its middle)
+  const late = sf.frameSize / 2 / fs
+  const part = (a, b) => ({ fs, [ODF]: { ...sf, odf: sf.odf.subarray(a, b), nFrames: b - a } })
+  const near = (a, b) => Math.abs(Math.log(a / b)) < Math.log(1 + o.tol)
+  // the grid of a stretch or a part, from frame a to b: the line through the beats the package places there (one it
+  // put at 0 is its own reach back to the start, not a beat it found); where they are too few, or the line strays over
+  // 3 % from the comb's whole BPM, that BPM's period through them
+  const line = (a, b, bpm) => {
+    const beats = [...beatTrack(null, { ...part(a, b), bpm }).beats].filter(t => t > 0)
+    if (beats.length < 2) return { t0: beats[0] ?? 0, period: 60 / bpm }
+    const l = fit(beats, 60 / bpm, (b - a) / rate < o.fit || beats.length < 4)
+    return Math.abs(l.period * bpm / 60 - 1) > 0.03 ? fit(beats, 60 / bpm, true) : l
+  }
+  const x = rectify(sf.odf, Math.round(0.186 * rate)), W = Math.min(n, Math.round(o.win * rate)), H = Math.round(o.hop * rate)
+  const ref = combTempo(null, part(0, n)).bpm, starts = []
+  for (let s = 0; s + W < n; s += H) starts.push(s)
+  starts.push(n - W)
+  const wins = starts.map(s => {
+    const e = s + W, { bpm } = combTempo(null, part(s, e)), c = bpm ? clarity(x.subarray(s, e), rate * 60 / bpm) : 0
+    return { s, e, at: (s + e) / 2 / rate + late, bpm: c >= o.clear ? fold(60 / line(s, e, bpm).period, ref) : bpm, c }
+  })
+  const clear = wins.filter(w => w.c >= o.clear)
+  if (!clear.length || clear.length < wins.length / 4) return { kind: 'none', seconds, clarity: Math.max(...wins.map(w => w.c)), stretches: wins.length, clear: clear.length }
+  // stretches in a row that agree on a tempo are a run; a run of fewer than `o.run` stretches (15 s) is let go, a misread
+  // or a passing figure, unless none is longer, and runs on either side of it that agree are one
+  const runs = []
+  for (const w of clear) { const r = runs.at(-1); r && near(w.bpm, r.bpm) ? (r.wins.push(w), r.bpm = median(r.wins.map(v => v.bpm))) : runs.push({ bpm: w.bpm, wins: [w] }) }
+  const long = runs.filter(r => r.wins.length >= o.run), kept = []
+  for (const r of long.length ? long : [runs.reduce((a, b) => b.wins.length > a.wins.length ? b : a)]) {
+    const last = kept.at(-1)
+    last && near(last.bpm, r.bpm) ? (last.wins.push(...r.wins), last.bpm = median(last.wins.map(v => v.bpm))) : kept.push({ ...r, wins: [...r.wins] })
+  }
+  // a part runs from its first stretch's start to its last one's end, or to halfway to the next part's first stretch
+  const mid = (a, b) => Math.round((a.s + a.e + b.s + b.e) / 4)
+  const parts = kept.map((r, i) => {
+    const a = i ? mid(kept[i - 1].wins.at(-1), r.wins[0]) : r.wins[0].s, b = i < kept.length - 1 ? mid(r.wins.at(-1), kept[i + 1].wins[0]) : r.wins.at(-1).e
+    const l = line(a, b, r.bpm)
+    return { from: a ? a / rate + late : 0, to: b < n ? b / rate + late : seconds, t0: l.t0 + a / rate + late, period: l.period, bpm: 60 / l.period }
+  })
+  // the tempo over time: every stretch of the parts, in the octave of the part that lasts longest
+  const main = parts.reduce((a, b) => b.to - b.from > a.to - a.from ? b : a), curve = kept.flatMap(r => r.wins).map(w => [w.at, fold(w.bpm, main.bpm)])
+  const tempos = curve.map(c => c[1])
+  return { kind: 'beat', seconds, bpm: main.bpm, clarity: median(clear.map(w => w.c)), steady: parts.length === 1, parts, curve, lo: Math.min(...tempos), hi: Math.max(...tempos), stretches: wins.length, clear: clear.length }
+}
+function grid(part, k = 1) {
+  const p = part.period / k, out = [], lo = part.from || -p / 4
+  for (let t = part.t0 - Math.floor((part.t0 - lo) / p) * p; t < part.to; t += p) out.push(Math.max(0, t))
+  return out
+}
+function tapped(taps, gap = 2000) {
+  let from = 0
+  for (let i = 1; i < taps.length; i++) if (taps[i] - taps[i - 1] > gap) from = i
+  const t = taps.slice(Math.max(from, taps.length - 8)), d = t.slice(1).map((x, i) => x - t[i])
+  if (!d.length) return null
+  const each = d.map(g => 60000 / g), mean = each.reduce((a, b) => a + b, 0) / each.length
+  return { bpm: 60000 / median(d), taps: t.length, spread: Math.sqrt(each.reduce((a, b) => a + (b - mean) ** 2, 0) / each.length) }
+}
+function fmtBpm(x) { return (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '') }
+    const run = workerRunner('/util/bpm/process.js?v=2d679010')
+    const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+
+    // ── tap tempo: the button pressed, or Space or T outside a field; the reading kept until a tap after a pause ──
+    const tapEl = $('tap'), tapV = $('tapv'), tapsEl = $('taps')
+    let taps = [], pause = 0
+    function tap(at) {
+      taps = [...taps, at].slice(-16)
+      const r = tapped(taps)
+      tapEl.classList.add('hit'); setTimeout(() => tapEl.classList.remove('hit'), 80)
+      clearTimeout(pause); pause = setTimeout(() => { if (taps.length > 1) tapsEl.textContent += '. Paused: the next tap starts over' }, 2000)
+      if (!r) { tapV.innerHTML = '–'; tapV.classList.add('idle'); tapsEl.textContent = 'One tap: keep going'; return }
+      tapV.classList.remove('idle')
+      tapV.innerHTML = Math.round(r.bpm) + '<small>BPM</small>'
+      tapsEl.textContent = r.taps < 4 ? r.taps + ' taps: a few more' : 'Last ' + r.taps + ' taps, ±' + fmtBpm(r.spread) + ' BPM tap to tap'
+    }
+    tapEl.addEventListener('pointerdown', e => { if (e.button === 0) tap(e.timeStamp) })
+    tapEl.addEventListener('click', e => { if (e.detail === 0) tap(e.timeStamp) })
+    // (T anywhere but where it is typed; Space where it presses nothing else)
+    addEventListener('keydown', e => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || (e.key !== ' ' && e.key !== 't' && e.key !== 'T')) return
+      if (e.target.closest?.('input, select, textarea, [contenteditable]')) return
+      if (e.key === ' ' && e.target.closest?.('button, a, summary, [role=slider], [tabindex]')) return
+      e.preventDefault(); tap(e.timeStamp)
+    })
+
+    // ── a sound played with a click on its beats: the file and the clicks on one audio clock, the clicks laid AHEAD s
+    // ahead every TICK ms ──
+    const AHEAD = 0.15, TICK = 25
+    let ctx = null
+    function player(a, onTick) {
+      let buf = null, src = null, out = null, at = 0, from = 0, timer = 0, raf = 0, next = 0, beats = [], click = true, starting = false
+      const pos = () => src ? Math.min(a.duration, from + Math.max(0, ctx.currentTime - at)) : from
+      function blip() {
+        const n = Math.round(0.03 * ctx.sampleRate), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0)
+        for (let i = 0; i < n; i++) d[i] = 0.6 * Math.sin(2 * Math.PI * 1800 * i / ctx.sampleRate) * Math.exp(-i / ctx.sampleRate / 0.006)
+        return b
+      }
+      let tick = null
+      function lay() {
+        const end = ctx.currentTime + AHEAD
+        while (next < beats.length && at + beats[next] - from < end) {
+          const when = at + beats[next] - from
+          if (click && when >= ctx.currentTime) { const s = ctx.createBufferSource(); s.buffer = tick; s.connect(out); s.start(when) }
+          next++
+        }
+      }
+      function frame() { onTick(pos()); if (src) raf = requestAnimationFrame(frame) }
+      function stop(keep = true) {
+        if (!src) return
+        from = keep ? pos() : 0
+        src.onended = null; src.stop(); src.disconnect(); out.disconnect(); src = out = null
+        clearInterval(timer); cancelAnimationFrame(raf); onTick(from)
+      }
+      async function play() {
+        if (src || starting) return
+        // (made and resumed in the press itself: Safari lets a page's sound start only there)
+        if (!ctx) { if (navigator.audioSession) navigator.audioSession.type = 'playback'; ctx = new AudioContext({ latencyHint: 'interactive' }) }
+        const resumed = ctx.resume()
+        buf ??= (() => { const b = ctx.createBuffer(a.channels, a.channelData[0].length, a.sampleRate); a.channelData.forEach((c, i) => b.copyToChannel(c, i)); return b })()
+        tick ??= blip()
+        starting = true
+        try { await resumed } finally { starting = false }
+        if (from >= a.duration - 0.05) from = 0
+        out = ctx.createGain(); out.connect(ctx.destination)
+        src = ctx.createBufferSource(); src.buffer = buf; src.connect(out)
+        at = ctx.currentTime + 0.05; src.start(at, from)
+        src.onended = () => { stop(false); onEnd() }
+        next = beats.findIndex(t => t >= from); if (next < 0) next = beats.length
+        lay(); timer = setInterval(lay, TICK); raf = requestAnimationFrame(frame)
+      }
+      let onEnd = () => {}
+      return {
+        play, stop, pos, get playing() { return !!src }, set ended(f) { onEnd = f },
+        seek(t) { const was = !!src; stop(); from = Math.max(0, Math.min(a.duration, t)); onTick(from); if (was) play() },
+        beats(b) { beats = b; if (src) { next = beats.findIndex(t => t >= pos() + AHEAD); if (next < 0) next = beats.length } },
+        click(on) { click = on },
+      }
+    }
+
+    // ── the result: the report, and the waveform with its beats, an overview to move in, the tempo over time ──
+    // the highest sample in each of a sound's slices of 1/RES s and the lowest, over the sound's peak: what the waveform
+    // is drawn from, as tall as the box at its loudest
+    const RES = 200
+    function peaks(mono, fs) {
+      const per = fs / RES, m = Math.ceil(mono.length / per), lo = new Float32Array(m), hi = new Float32Array(m)
+      let top = 0
+      for (let j = 0; j < m; j++) { let a = 0, b = 0; for (let i = Math.floor(j * per), e = Math.min(mono.length, Math.floor((j + 1) * per)); i < e; i++) { const v = mono[i]; if (v < a) a = v; if (v > b) b = v } lo[j] = a; hi[j] = b; top = Math.max(top, b, -a) }
+      if (top) for (let j = 0; j < m; j++) { lo[j] /= top; hi[j] /= top }
+      return { lo, hi }
+    }
+    // a box's canvas at the screen's pixels, cleared (sized again only where the box has changed)
+    function canvasOf(box) {
+      const c = box.querySelector('canvas'), r = box.getBoundingClientRect(), k = devicePixelRatio || 1, w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k))
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
+      const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.setTransform(k, 0, 0, k, 0, 0)
+      return { g, w: r.width, h: r.height }
+    }
+    // a span of the waveform, from t0 to t1 s, over the box's width, h tall from top
+    function wave(g, w, h, pk, t0, t1, ink, top = 0) {
+      g.fillStyle = ink
+      for (let x = 0; x < w; x++) {
+        const a = Math.floor((t0 + (t1 - t0) * x / w) * RES), b = Math.max(a + 1, Math.floor((t0 + (t1 - t0) * (x + 1) / w) * RES))
+        let lo = 0, hi = 0
+        for (let j = a; j < b && j < pk.hi.length; j++) { if (pk.lo[j] < lo) lo = pk.lo[j]; if (pk.hi[j] > hi) hi = pk.hi[j] }
+        const y0 = top + h / 2 - hi * h / 2, y1 = top + h / 2 - lo * h / 2
+        g.fillRect(x, y0, 1, Math.max(1, y1 - y0))
+      }
+    }
+    function view(a, mono, r) {
+      const dur = a.duration, pk = peaks(mono, a.sampleRate), beat = r.kind === 'beat'
+      let k = 1, beats = beat ? r.parts.flatMap(q => grid(q, k)) : [], at = 0
+      const box = el('div', { class: 'beats' })
+      box.innerHTML = '<div class="wave" aria-hidden="true"><canvas></canvas></div>'
+        + '<div class="over" role="slider" tabindex="0" aria-label="Where to play from"><canvas></canvas></div>'
+        + (beat && r.curve.length > 2 ? '<div class="curve" aria-hidden="true"><canvas></canvas></div><div class="label"><span>Tempo over time</span><span>' + (r.steady && r.hi - r.lo < 0.15 ? fmtBpm(r.bpm) + ' BPM throughout' : fmtBpm(r.lo) + ' to ' + fmtBpm(r.hi) + ' BPM') + '</span></div>' : '')
+        + '<div class="ctl"><button class="btn" type="button" aria-pressed="false">Play</button>'
+        + (beat ? '<label><input type="checkbox" checked> Click on the beats</label>' : '') + '<span class="time"></span></div>'
+      const [waveEl, overEl, curveEl] = ['.wave', '.over', '.curve'].map(s => box.querySelector(s)), playEl = box.querySelector('.ctl .btn'), timeEl = box.querySelector('.time')
+      const p = player(a, t => { at = t; draw() })
+      p.beats(beats)
+      p.ended = () => { playEl.textContent = 'Play'; playEl.setAttribute('aria-pressed', 'false') }
+      // the waveform's window: as many seconds as its width shows a beat apart clearly, the play position a quarter in
+      const span = w => Math.min(dur, Math.max(4, Math.min(10, w / 90)))
+      function draw() {
+        if (!box.isConnected) return
+        const ink = css('--on-leaf-3'), hot = css('--leaf-hot'), strong = css('--on-leaf'), rule = css('--leaf-rule')
+        {
+          // (each beat a line behind the sound, so a hit off its beat shows beside it, and a tick over it)
+          const { g, w, h } = canvasOf(waveEl), s = span(w), t0 = Math.max(0, Math.min(dur - s, at - s / 4)), x = t => Math.round((t - t0) / s * w), seen = beats.filter(b => b >= t0 && b <= t0 + s)
+          g.fillStyle = hot; g.globalAlpha = 0.4
+          for (const b of seen) g.fillRect(Math.max(0, x(b) - 1), 10, 2, h - 10)
+          g.globalAlpha = 1
+          for (const b of seen) g.fillRect(Math.max(0, x(b) - 1), 0, 2, 7)
+          wave(g, w, h - 10, pk, t0, t0 + s, ink, 10)
+          g.fillStyle = strong; g.fillRect(x(at), 0, 1, h)
+          overEl.dataset.from = t0; overEl.dataset.to = t0 + s
+        }
+        {
+          const { g, w, h } = canvasOf(overEl)
+          wave(g, w, h, pk, 0, dur, ink)
+          g.fillStyle = rule; g.fillRect(+overEl.dataset.from / dur * w, 0, (+overEl.dataset.to - +overEl.dataset.from) / dur * w, h)
+          g.fillStyle = strong; g.fillRect(Math.round(at / dur * w), 0, 1, h)
+        }
+        if (curveEl) {
+          const { g, w, h } = canvasOf(curveEl), lo = Math.min(r.lo, r.bpm) * 0.96, hi = Math.max(r.hi, r.bpm) * 1.04, y = v => h - 3 - (v - lo) / (hi - lo) * (h - 6)
+          g.strokeStyle = strong; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath()
+          r.curve.forEach(([t, v], i) => { const X = t / dur * w; i && r.curve[i - 1] && t - r.curve[i - 1][0] < 3 ? g.lineTo(X, y(v)) : g.moveTo(X, y(v)) })
+          g.stroke()
+          g.fillStyle = strong; g.fillRect(Math.round(at / dur * w), 0, 1, h)
+        }
+        timeEl.textContent = fmtTime(at) + ' / ' + fmtTime(dur)
+        overEl.setAttribute('aria-valuemin', 0); overEl.setAttribute('aria-valuemax', dur.toFixed(1)); overEl.setAttribute('aria-valuenow', at.toFixed(1)); overEl.setAttribute('aria-valuetext', fmtTime(at) + ' of ' + fmtTime(dur))
+      }
+      playEl.addEventListener('click', () => {
+        if (p.playing) { p.stop(); playEl.textContent = 'Play'; playEl.setAttribute('aria-pressed', 'false'); return }
+        p.play(); playEl.textContent = 'Pause'; playEl.setAttribute('aria-pressed', 'true')
+      })
+      box.querySelector('.ctl input')?.addEventListener('change', e => p.click(e.target.checked))
+      // a press on the overview plays from there; on the waveform, from that point of its window
+      overEl.addEventListener('pointerdown', e => { const b = overEl.getBoundingClientRect(); p.seek((e.clientX - b.left) / b.width * dur) })
+      waveEl.addEventListener('pointerdown', e => { const b = waveEl.getBoundingClientRect(); p.seek(+overEl.dataset.from + (e.clientX - b.left) / b.width * (+overEl.dataset.to - +overEl.dataset.from)) })
+      overEl.addEventListener('keydown', e => {
+        const to = { ArrowLeft: at - 5, ArrowRight: at + 5, Home: 0, End: dur }[e.key]
+        if (to === undefined) return
+        e.preventDefault(); p.seek(to)
+      })
+      // (drawn on the next frame: a redraw that moved the box inside the observer's own call would loop it)
+      new ResizeObserver(() => requestAnimationFrame(draw)).observe(box)
+      // half and double: the beats and the click follow the tempo the person counts
+      const level = x => {
+        k = x; beats = r.parts.flatMap(q => grid(q, k)); p.beats(beats); draw()
+        const t = document.getElementById('bpm-v'); if (t) t.textContent = fmtBpm(+fmtBpm(r.bpm) * k)
+        for (const b of document.querySelectorAll('#panel .lv button')) b.setAttribute('aria-pressed', String(+b.dataset.k === k))
+      }
+      return { box, p, level }
+    }
+
+    // ── the file: the decoded sound mixed to one channel, read in the worker; the report and the view of it ──
+    let shown = null
+    function report(r) {
+      if (r.kind === 'silent') return [{ k: 'Tempo', v: 'No sound', cls: 'none', note: 'The file is silent: there is no beat to find.' }]
+      if (r.kind === 'short') return [{ k: 'Tempo', v: 'Too short', cls: 'none', note: 'A tempo needs a few beats; this sound lasts ' + r.seconds.toFixed(1) + ' s. Tap the tempo below if you hear one.' }]
+      if (r.kind === 'none') return [
+        { k: 'Tempo', v: 'No steady beat', cls: 'none' },
+        { k: 'Beat clarity', v: Math.round(r.clarity * 100) + '<small>%</small>', note: (r.clear ? 'Only ' + r.clear + ' of its ' + r.stretches + ' stretches of 10 s reach' : r.stretches > 1 ? 'None of its ' + r.stretches + ' stretches of 10 s reaches' : 'It does not reach') + ' the beat clarity of 30 % this page asks of a beat, so no tempo is given: a number here would be a guess. Speech, birdsong and field recordings read so. Tap the tempo below if you hear one.' },
+      ]
+      const lv = [0.5, 1, 2].map(x => '<button type="button" data-k="' + x + '" aria-pressed="' + (x === 1) + '">' + fmtBpm(+fmtBpm(r.bpm) * x) + (x === 1 ? '' : '<small>' + (x < 1 ? '½' : '×2') + '</small>') + '</button>').join('')
+      // (over time only where there is more than one stretch of 10 s to compare)
+      return [
+        { k: 'Tempo', v: '<span id="bpm-v">' + fmtBpm(r.bpm) + '</span><small>BPM</small>', cls: 'tempo' },
+        { k: 'Count it as', v: '<span class="lv" role="group" aria-label="Count it at half, as found, or at double">' + lv + '</span>', cls: 'list' },
+        { k: 'Beat clarity', v: Math.round(r.clarity * 100) + '<small>%</small>' },
+        ...(r.stretches > 1 ? [{ k: 'Over time', v: r.steady ? 'Steady' : 'Changes', ...(r.steady ? {} : { note: r.parts.map(q => fmtBpm(q.bpm) + ' from ' + fmtTime(q.from)).join(', then ') }) }] : []),
+      ]
+    }
+    tool({
+      ...{"busy":"Finding the beat…"},
+      async process(a, o, ui) {
+        const n = a.channelData[0].length, mono = new Float32Array(n)
+        for (const ch of a.channelData) for (let i = 0; i < n; i++) mono[i] += ch[i] / a.channelData.length
+        const r = await run({ channelData: [mono], sampleRate: a.sampleRate }, o, ui)
+        shown?.p.stop()
+        shown = r.kind === 'silent' ? null : view(a, mono, r)
+        return { report: report(r), ...(shown ? { viz: shown.box } : {}) }
+      },
+    })
+    // the result's sound stops when the result goes: Another file pressed, another file in, the same one read again
+    const panel = $('panel'), vizRow = panel.querySelector('.viz')
+    const watch = new MutationObserver(() => { if (panel.hidden || vizRow.hidden) shown?.p.stop() })
+    for (const n of [panel, vizRow]) watch.observe(n, { attributes: true, attributeFilter: ['hidden'] })
+    panel.addEventListener('click', e => { const b = e.target.closest('.lv button'); if (b) shown?.level(+b.dataset.k) })
+  </script>
+</body>
+</html>

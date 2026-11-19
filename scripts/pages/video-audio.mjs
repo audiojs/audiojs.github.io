@@ -33,7 +33,7 @@ export default {
       </div>
       <div class="row" id="progress" hidden>
         <div class="status" id="status"></div>
-        <div class="bar" id="bar"><i></i></div>
+        <div class="bar" id="bar"></div>
       </div>
       <div class="row report" id="report" hidden></div>
       <div class="row out" id="out" hidden>
@@ -52,7 +52,7 @@ export default {
 
     const dropA = $('drop'), fileA = $('file'), dropB = $('drop2'), fileB = $('file2'), dropBWrap = $('dropBWrap')
     const form = $('opts'), panel = $('panel'), name = $('name'), meta = $('meta'), reset = $('reset')
-    const progress = $('progress'), status = $('status'), bar = $('bar')
+    const progress = $('progress'), status = $('status'), bar = $('bar'), meter = ticks(bar)
     const report = $('report'), out = $('out'), player = $('player'), save = $('save'), saveLabel = $('saveLabel')
     const hasAAC = typeof AudioEncoder !== 'undefined'
     const CODEC_LABEL = { aac: 'AAC, <small>192 kbps</small>', opus: 'Opus, <small>192 kbps</small>', alac: 'ALAC, <small>lossless</small>', flac: 'FLAC, <small>lossless</small>' }
@@ -121,7 +121,7 @@ export default {
       report.hidden = false
     }
     function setMsg(msg, { busy = false, err = false } = {}) {
-      progress.hidden = false; status.textContent = msg; status.classList.toggle('err', err); bar.hidden = !busy; bar.classList.toggle('busy', busy)
+      progress.hidden = false; status.textContent = msg; status.classList.toggle('err', err); bar.hidden = !busy; if (busy) meter.set(null)
     }
     const yieldUI = () => new Promise(r => setTimeout(r, 30))
     const UNSUPPORTED_EXT = /\\.(mkv|webm|avi)$/i

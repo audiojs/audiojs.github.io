@@ -1,0 +1,55 @@
+/* The tools' pictures, the set "literal" (home/pictures/literal.js): bars, lines, outlines and a word or two in the
+ * sheet's ink, half of it and a faint one; the one thing a picture marks the cyan; what records, red */
+.utils[data-pics="literal"] .pic { --bright: var(--on-leaf); }
+.utils[data-pics="literal"] .pic .b { fill: var(--bright); }
+.utils[data-pics="literal"] .pic .m { fill: oklch(0% 0 0 / .42); }
+.utils[data-pics="literal"] .pic .d { fill: oklch(0% 0 0 / .13); }
+.utils[data-pics="literal"] .pic .s { fill: none; stroke: var(--bright); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.utils[data-pics="literal"] .pic .s.wide { stroke-width: 4; }
+.utils[data-pics="literal"] .pic .s.mid { stroke-width: 2.8; }
+.utils[data-pics="literal"] .pic .s.fine { stroke: oklch(0% 0 0 / .6); stroke-width: 1.2; }
+.utils[data-pics="literal"] .pic .sd { fill: none; stroke: oklch(0% 0 0 / .3); }
+.utils[data-pics="literal"] .pic .hot { fill: var(--leaf-hot); }
+.utils[data-pics="literal"] .pic .hs { fill: none; stroke: var(--leaf-hot); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.utils[data-pics="literal"] .pic .rec { fill: var(--warn); }
+.utils[data-pics="literal"] .pic text { fill: var(--bright); font: 600 10px var(--font-display); }
+.utils[data-pics="literal"] .pic .note { font-size: 50px; letter-spacing: -.04em; }
+.utils[data-pics="literal"] .pic .oct { font-size: 15px; }
+.utils[data-pics="literal"] .pic .tag { letter-spacing: .06em; }
+.utils[data-pics="literal"] .pic .words text { font-size: 11.5px; letter-spacing: -.01em; }
+/* a picture's parts as they stand: the needle a little sharp; the pitch as said, not yet set; the take two thirds
+ * in, its head at its end; the noise as far as the line, the speech alone past it; the third word said */
+.utils[data-pics="literal"] .pic .needle { transform-origin: 128px 104px; rotate: 10.8deg; }
+.utils[data-pics="literal"] .pic .set { opacity: 0; }
+.utils[data-pics="literal"] .pic .take { clip-path: inset(0 32% 0 0); }
+.utils[data-pics="literal"] .pic .heading { translate: 127.6px 0; }
+.utils[data-pics="literal"] .pic .hiss { clip-path: inset(0 50% 0 0); }
+.utils[data-pics="literal"] .pic .words g:nth-child(3) > * { fill: var(--leaf-hot); }
+/* under the hand or the focus: the mark steps through its sixteenths; the needle swings onto the note; the pitch as
+ * said gives way to the pitch as set; the take is recorded from its start; the line goes back over the noise; the
+ * arrow goes on to the file made; the words are said in turn; the four come together as the song and part again */
+@media (prefers-reduced-motion: no-preference) {
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .run { animation: literal-run 2s steps(16) infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .needle { animation: literal-tune 2.8s var(--ease-out) infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .said { animation: literal-fade 3s ease-in-out infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .set { animation: literal-show 3s ease-in-out infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .take { animation: literal-take 3.2s linear infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .heading { animation: literal-head 3.2s linear infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .hiss { animation: literal-hush 3.2s ease-in-out infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .sweep { animation: literal-sweep 3.2s ease-in-out infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .go { animation: literal-go 1.2s var(--ease-out) infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .words g > * { animation: literal-word 2s linear calc(var(--k) * .5s - 2s) infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic [style*="--y"] { animation: literal-lift 2.8s ease-in-out infinite; }
+  .utils[data-pics="literal"] a:is(:hover, :focus-visible) .pic .fan { animation: literal-fade 2.8s ease-in-out infinite; }
+}
+@keyframes literal-run { to { translate: 192px 0; } }
+@keyframes literal-tune { 0%, 100% { rotate: 10.8deg; } 28% { rotate: -6deg; } 46% { rotate: 2.4deg; } 60%, 88% { rotate: 0deg; } }
+@keyframes literal-fade { 0%, 15%, 100% { opacity: 1; } 45%, 75% { opacity: .22; } }
+@keyframes literal-show { 0%, 15%, 100% { opacity: 0; } 45%, 75% { opacity: 1; } }
+@keyframes literal-take { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes literal-head { from { translate: 0 0; } to { translate: 187.6px 0; } }
+@keyframes literal-hush { 0%, 12%, 100% { clip-path: inset(0 50% 0 0); } 50%, 78% { clip-path: inset(0 100% 0 0); } }
+@keyframes literal-sweep { 0%, 12%, 100% { translate: 0 0; } 50%, 78% { translate: -93px 0; } }
+@keyframes literal-go { 0%, 100% { translate: 0 0; } 55% { translate: 7px 0; } }
+@keyframes literal-word { 0%, 24% { fill: var(--leaf-hot); } 25%, 100% { fill: var(--bright); } }
+@keyframes literal-lift { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 var(--y); } }

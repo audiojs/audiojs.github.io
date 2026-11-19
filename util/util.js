@@ -110,7 +110,7 @@ export const audioBuffer = ({ channelData, sampleRate, meta = null }) => ({ chan
 // the isolating service worker gives what is in the page's folder alone: there the worker comes from a blob, which
 // takes the page's own, and imports the shared one (its imports resolve against its own URL)
 const spawn = () => new Worker(crossOriginIsolated ? URL.createObjectURL(new Blob([`import ${JSON.stringify(WORKER.href)}`], { type: 'text/javascript' })) : WORKER, { type: 'module' })
-function workerRunner(url) {
+export function workerRunner(url) {
   const worker = spawn()
   let seq = 0, pending = null
   worker.onmessage = e => {
@@ -130,6 +130,54 @@ function workerRunner(url) {
     if (bytes) plain.bytes = bytes.slice()
     worker.postMessage({ id, url, audio: plain, opts }, plain.bytes ? [plain.bytes.buffer] : [])
   })
+}
+
+// ── the progress bar (util.css .bar), on any `.bar` element: a row of cells, one in each PITCH px or a little more,
+// made for its width (again where its width changes, each at the share at once); set(p) fills the share p of it, a
+// step filling the cells it crosses in turn from the left (each one's delay, --d), a step back thinning them from the
+// right; set(null) is busy with no figure, no cell filled, after a moment (a status line said between two figures does
+// not empty the bar). Only the cells whose share changes are touched, and a cell's fill is a transform, so a long
+// decode's progress costs no layout. Read as a progressbar: its value while it has one, none while busy ──
+const PITCH = 6, BUSY_AFTER = 120
+export function ticks(bar) {
+  if (bar.ticks) return bar.ticks
+  let n = 0, share = 0, busy = false, wait = 0
+  for (const [k, v] of Object.entries({ role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': 0, 'aria-valuemax': 100 })) if (!bar.hasAttribute(k)) bar.setAttribute(k, v)
+  // (cell i's share of the work done, 0 to 1, where `at` cells are)
+  const fill = (i, at) => Math.min(1, Math.max(0, at - i))
+  const lay = () => {
+    const m = Math.max(1, Math.floor(bar.clientWidth / PITCH))
+    if (!bar.clientWidth || m === n) return
+    n = m
+    bar.replaceChildren(...Array.from({ length: n }, (_, i) => { const c = document.createElement('i'); c.style.setProperty('--p', +((i + .5) / n).toFixed(4)); if (!busy) c.style.setProperty('--f', fill(i, share * n)); return c }))
+  }
+  const idle = () => {
+    busy = true; share = 0
+    bar.classList.add('busy'); bar.removeAttribute('aria-valuenow')
+    for (const c of bar.children) { c.style.removeProperty('--f'); c.style.removeProperty('--d') }
+  }
+  function set(p) {
+    if (p == null) { if (!busy) { clearTimeout(wait); wait = setTimeout(idle, BUSY_AFTER) } return }
+    clearTimeout(wait)
+    p = Math.min(1, Math.max(0, +p || 0))
+    const was = share * n, to = p * n
+    share = p
+    if (busy) { busy = false; bar.classList.remove('busy') }
+    const v = String(Math.round(p * 100))
+    if (bar.getAttribute('aria-valuenow') !== v) bar.setAttribute('aria-valuenow', v)
+    // the cells between the two shares, each delayed by how far along the step it stands, from the left going on and
+    // from the right going back: a step of 8 cells or more sweeps in two turns of --dur-short
+    const lo = Math.floor(Math.min(was, to)), hi = Math.min(n, Math.ceil(Math.max(was, to))), sweep = Math.min(Math.abs(to - was), 8) / 4
+    for (let i = lo; i < hi; i++) {
+      const c = bar.children[i], f = fill(i, to)
+      if (+c.style.getPropertyValue('--f') === f) continue
+      c.style.setProperty('--d', +(sweep * (to > was ? i - lo : hi - 1 - i) / Math.max(1, hi - lo - 1)).toFixed(3))
+      c.style.setProperty('--f', f)
+    }
+  }
+  new ResizeObserver(lay).observe(bar)
+  idle()
+  return bar.ticks = { set }
 }
 
 // ── drop zone: the `drop()` partial wired to one file callback ──
@@ -169,7 +217,7 @@ export function tool(cfg) {
   const panel = el('section', { class: 'panel', id: 'panel', hidden: '', 'aria-live': 'polite' })
   const name = el('div', { class: 'n' }), meta = el('div', { class: 'm' })
   const reset = el('button', { class: 'btn ghost', type: 'button' }, 'Another file')
-  const status = el('div', { class: 'status' }), bar = el('div', { class: 'bar' }, el('i'))
+  const status = el('div', { class: 'status' }), bar = el('div', { class: 'bar' }), meter = ticks(bar)
   const progress = el('div', { class: 'row' }, status, bar)
   const report = el('div', { class: 'row report', hidden: '' })
   const viz = el('div', { class: 'row viz', hidden: '' })
@@ -195,8 +243,8 @@ export function tool(cfg) {
   opts?.addEventListener('input', e => { const o = e.target.closest('label')?.querySelector('output'); if (o && e.target.type === 'range') o.value = e.target.value })
 
   const ui = {
-    status(msg, busy = true) { progress.hidden = false; status.textContent = msg; status.classList.remove('err'); bar.hidden = false; bar.classList.toggle('busy', busy) },
-    progress(p) { bar.classList.remove('busy'); bar.firstElementChild.style.width = (p * 100).toFixed(1) + '%' },
+    status(msg, busy = true) { progress.hidden = false; status.textContent = msg; status.classList.remove('err'); bar.hidden = false; if (busy) meter.set(null) },
+    progress(p) { meter.set(p) },
     error(msg) { progress.hidden = false; status.textContent = msg; status.classList.add('err'); bar.hidden = true },
     opts: () => opts ? Object.fromEntries(new FormData(opts)) : {},
   }

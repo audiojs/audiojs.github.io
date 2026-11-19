@@ -1,0 +1,24 @@
+/* the bands of pulses and the command's box (.plug), the foot's closing banner's, copied from home/index.css when
+ * usage's stripe form went */
+/* Bands of pulses, a cassette card's bars (the page's closing banner, in usage's stripe form, home/variants/start-stripe.css): two bands one over the
+ * other, each a row of pulses in the sheet's own colour, each pulse as wide as a slow sine makes it, from a hairline
+ * to all but its whole room; half of the sine across the row, so a band is heavy at one end and light at the other,
+ * and the sine runs on, a turn in --turn. The lower band is the upper's negative (the sheet's colour its ground, its
+ * pulses the dark, each as wide as the one over it): a thin pulse over stands in the gap between two thick ones
+ * under. (The old home's band, archive/2026/, set there in wavefont; a link's stripe, bar.css, is the same thing,
+ * small.) Each pulse knows how far along it is (--p, 0 to 1). Where motion is reduced it stands. On the bands,
+ * across their seam, the command that installs audio, a black box (.plug): npm i in the mono and the name as the
+ * header has it, pressed to copy */
+/* (the sheet's colour as the page has it, --color-paper, whatever a head where they stand calls --leaf) */
+.stripe { --turn: 9s; display: flex; color: var(--color-paper); }
+.stripe + .stripe { background: var(--color-paper); color: var(--dark); }
+.stripe i { flex: 1; background: currentColor; animation: band var(--turn) cubic-bezier(.37, 0, .63, 1) calc((var(--p) / 2 - 1.5) * var(--turn)) infinite; }
+@keyframes band { 0%, 100% { transform: scaleX(.06); } 50% { transform: scaleX(.94); } }
+.plug { display: inline-flex; align-items: baseline; gap: .7em; padding: var(--space-md) var(--space-lg); border-radius: 0; background: var(--dark); color: var(--ink); font-size: var(--text-lg); }
+.plug .prompt { color: var(--ink-3); }
+.plug .site-brand { color: inherit; font-size: var(--text-2xl); }
+/* (its mark is drawn in the box's ink as it loads: under the hand, where the box turns, it is darkened with the words) */
+.plug:hover .site-brand canvas { filter: brightness(0); }
+.plug:hover { background: var(--hot); color: var(--label); }
+.plug:hover .prompt { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .stripe i { animation: none; transform: scaleX(calc(.94 - .88 * var(--p))); } }

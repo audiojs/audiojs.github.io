@@ -1,0 +1,16 @@
+/* The modules in three columns by name alone (home/variants.js, ?modules=names), the second trial beside the two
+ * columns as written (the owner, 18 Nov: "let's try 3 cols, not just 2 - 2 is too generious (try variants)"): what a
+ * module does is not said in its row, it is its floater's, by the pointer (so a finger never reads it: a trial's
+ * limit), and a row is three cells: the name and, at the row's end, an umbrella's chevron. Laid as the other trial is
+ * (modules-three.css): across, row by row, the two lists' rows the block's own */
+@media (min-width: 1101px) {
+  #modules[data-variant="names"] .shelf > .cols { grid-template-columns: repeat(3, round(down, (100% - 2 * var(--gap)) / 3 + .1px, var(--dot))); }
+  #modules[data-variant="names"] .cols > .list { display: contents; }
+  #modules[data-variant="names"] li[data-module] { grid-template-columns: max-content minmax(0, 1fr) var(--space-md); }
+  #modules[data-variant="names"] li[data-module] > .what { display: none; }
+  #modules[data-variant="names"] li[data-module] > .fold > summary { grid-area: 1 / 3; }
+  #modules[data-variant="names"] .fold::details-content { grid-area: 2 / 1 / 3 / -1; padding-left: calc(var(--pic) + var(--pic-gap)); }
+  #modules[data-variant="names"] .cols > .list:first-child > li[data-module]:nth-child(-n + 3)::before { display: none; }
+  #modules[data-variant="names"] .cols > .list:first-child:has(> li:nth-child(3)) + .list > li[data-module]:first-child::before { display: block; }
+  #modules[data-variant="names"] .cols > .list:first-child:not(:has(> li:nth-child(2))) + .list > li[data-module]:nth-child(2)::before { display: none; }
+}

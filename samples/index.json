@@ -1,0 +1,335 @@
+[
+ {
+  "file": "speech/gettysburg-address.mp3",
+  "name": "Gettysburg Address",
+  "category": "speech",
+  "kind": "speech",
+  "about": "The Gettysburg Address, 1863, read aloud\nJohn Greenman, LibriVox, public domain",
+  "by": "John Greenman, LibriVox",
+  "license": "Public domain",
+  "page": "https://archive.org/details/gettysburg_johng_librivox"
+ },
+ {
+  "file": "music/classical/goldberg-aria.mp3",
+  "name": "Goldberg Variations, Aria",
+  "category": "music",
+  "group": "classical",
+  "kind": "music",
+  "about": "Bach, Goldberg Variations: the Aria, on piano\nKimiko Ishizaka, CC0, an excerpt",
+  "by": "Kimiko Ishizaka",
+  "license": "CC0",
+  "page": "https://freemusicarchive.org/music/Kimiko_Ishizaka/The_Open_Goldberg_Variations/KIMIKO_ISHIZAKA_-_Goldberg_Variations_BWV_988_-_01_-_Aria__44k-24b/"
+ },
+ {
+  "file": "music/classical/goldberg-variation-5.mp3",
+  "name": "Goldberg Variations, Variation 5",
+  "category": "music",
+  "group": "classical",
+  "kind": "music",
+  "about": "Bach, Goldberg Variations: Variation 5, on piano\nKimiko Ishizaka, CC0, an excerpt",
+  "by": "Kimiko Ishizaka",
+  "license": "CC0",
+  "page": "https://freemusicarchive.org/music/Kimiko_Ishizaka/The_Open_Goldberg_Variations/"
+ },
+ {
+  "file": "music/classical/prelude-in-c.mp3",
+  "name": "Prelude in C major",
+  "category": "music",
+  "group": "classical",
+  "kind": "music",
+  "about": "Bach, Prelude in C major, BWV 846, on piano\nKimiko Ishizaka, public domain, an excerpt",
+  "by": "Kimiko Ishizaka",
+  "license": "Public domain",
+  "page": "http://welltemperedclavier.org/"
+ },
+ {
+  "file": "music/classical/nocturne-in-e-flat.mp3",
+  "name": "Nocturne in E-flat major",
+  "category": "music",
+  "group": "classical",
+  "kind": "music",
+  "about": "Chopin, Nocturne in E-flat major, Op. 9 No. 2\nFrank Levy, Musopen, CC0, an excerpt",
+  "by": "Frank Levy, Musopen",
+  "license": "CC0",
+  "page": "https://archive.org/details/musopen-chopin"
+ },
+ {
+  "file": "music/classical/cello-sonata-largo.mp3",
+  "name": "Cello Sonata, Largo",
+  "category": "music",
+  "group": "classical",
+  "kind": "music",
+  "about": "Chopin, Cello Sonata in G minor: the Largo\nChristopher Harding, Yeonjin Kim, Musopen, CC0",
+  "by": "Christopher Harding and Yeonjin Kim, Musopen",
+  "license": "CC0",
+  "page": "https://archive.org/details/musopen-chopin"
+ },
+ {
+  "file": "music/classical/egmont-overture.mp3",
+  "name": "Egmont Overture",
+  "category": "music",
+  "group": "classical",
+  "kind": "music",
+  "about": "Beethoven, Egmont Overture: its opening\nCzech Nat. Symphony Orchestra, public domain",
+  "by": "Czech National Symphony Orchestra, Musopen",
+  "license": "Public domain",
+  "page": "https://archive.org/details/musopen-lossless-dvd"
+ },
+ {
+  "file": "music/classical/string-quartet-notturno.mp3",
+  "name": "String Quartet No. 2, Notturno",
+  "category": "music",
+  "group": "classical",
+  "kind": "music",
+  "about": "Borodin, String Quartet No. 2: the Notturno\nCzech Nat. Symphony Orchestra, public domain",
+  "by": "Czech National Symphony Orchestra, Musopen",
+  "license": "Public domain",
+  "page": "https://archive.org/details/musopen-lossless-dvd"
+ },
+ {
+  "file": "music/modern/local-forecast.mp3",
+  "name": "Local Forecast",
+  "category": "music",
+  "group": "modern",
+  "kind": "music",
+  "about": "Jazz for piano, flute, trumpet, drums, 93 BPM\nKevin MacLeod (incompetech.com), CC BY 4.0",
+  "by": "Kevin MacLeod (incompetech.com)",
+  "license": "CC BY 4.0",
+  "page": "https://incompetech.com/music/royalty-free/faq.html"
+ },
+ {
+  "file": "music/8-bit/chibi-ninja.mp3",
+  "name": "Chibi Ninja",
+  "category": "music",
+  "group": "8-bit",
+  "kind": "music",
+  "about": "Game Boy chiptune from Resistor Anthems\nEric Skiff, CC BY 4.0, an excerpt",
+  "by": "Eric Skiff",
+  "license": "CC BY 4.0",
+  "page": "https://ericskiff.com/music/"
+ },
+ {
+  "file": "music/8-bit/battle-loop.mp3",
+  "name": "8-Bit Battle Loop",
+  "category": "music",
+  "group": "8-bit",
+  "kind": "music",
+  "about": "A battle loop in the NES's voices, FamiTracker\nWolfgang_, CC0, an excerpt",
+  "by": "Wolfgang_",
+  "license": "CC0",
+  "page": "https://opengameart.org/content/8-bit-battle-loop"
+ },
+ {
+  "file": "music/8-bit/c64-adventure-theme.mp3",
+  "name": "Melodic Adventure Theme, C64 Style",
+  "category": "music",
+  "group": "8-bit",
+  "kind": "music",
+  "about": "Commodore 64 SID music, from an emulator\nskrjablin, CC0, an excerpt",
+  "by": "skrjablin",
+  "license": "CC0",
+  "page": "https://opengameart.org/content/melodic-adventure-theme-and-rhythmic-variation-c64-style"
+ },
+ {
+  "file": "music/8-bit/chiptune-adventures-stage-1.mp3",
+  "name": "Chiptune Adventures, Stage 1",
+  "category": "music",
+  "group": "8-bit",
+  "kind": "music",
+  "about": "A looping stage theme for a retro game\nJuhani Junkala, CC0, an excerpt",
+  "by": "Juhani Junkala",
+  "license": "CC0",
+  "page": "https://opengameart.org/node/74001"
+ },
+ {
+  "file": "music/8-bit/beat-em-up-canyon.mp3",
+  "name": "Level 1 Canyon",
+  "category": "music",
+  "group": "8-bit",
+  "kind": "music",
+  "about": "From an 8-bit beat 'em up soundtrack, in LSDj\nwyver9, CC BY 3.0, an excerpt",
+  "by": "wyver9",
+  "license": "CC BY 3.0",
+  "page": "https://opengameart.org/node/145040"
+ },
+ {
+  "file": "sacred/song-celestial-12.mp3",
+  "name": "The Song Celestial, chapter 12",
+  "category": "sacred",
+  "kind": "speech",
+  "about": "Bhagavad Gita, chapter 12, Arnold's translation\nJothi Tharavant, LibriVox, public domain",
+  "by": "Jothi Tharavant, LibriVox",
+  "license": "Public domain",
+  "page": "https://librivox.org/the-bhagavad-gita/"
+ },
+ {
+  "file": "sacred/gyuto-monks.mp3",
+  "name": "Tibetan monks chanting",
+  "category": "sacred",
+  "kind": "music",
+  "about": "Monks chanting, Gyuto Branch Monastery, 2015\nSamuel Corwin, CC BY 4.0, an excerpt",
+  "by": "Samuel Corwin",
+  "license": "CC BY 4.0",
+  "page": "https://freemusicarchive.org/music/Samuel_Corwin/Selected_Field_Recordings_from_India_and_Nepal_Volume_II_Religious_Music/Samuel_Corwin-09-Tibetan_Monks_Chanting_at_Gyuto_Branch_Monastery_House_No_422_McLeod_Ganj/"
+ },
+ {
+  "file": "historic/au-clair-de-la-lune.mp3",
+  "name": "Au clair de la lune, 1860",
+  "category": "historic",
+  "kind": "singing",
+  "about": "The earliest recognizable recorded voice, 1860\nFirst Sounds, CC BY 4.0, an excerpt",
+  "by": "First Sounds",
+  "license": "CC BY 4.0",
+  "page": "https://www.firstsounds.org/sounds/scott.php"
+ },
+ {
+  "file": "historic/florence-nightingale.mp3",
+  "name": "Florence Nightingale, 1890",
+  "category": "historic",
+  "kind": "speech",
+  "about": "Florence Nightingale on a wax cylinder, 1890\nWellcome Library, CC BY-SA 3.0, an excerpt",
+  "by": "Wellcome Library",
+  "license": "CC BY-SA 3.0",
+  "page": "https://archive.org/details/FlorenceNightingale2ndRendition1890GreetingsToTheDearOldComradesOf"
+ },
+ {
+  "file": "animals/humpback-song.mp3",
+  "name": "Humpback whale song",
+  "category": "animals",
+  "kind": "whale song",
+  "about": "Humpback whales' song, Southern Ocean, 2010\nGarland et al., PLOS ONE, CC0, an excerpt",
+  "by": "Garland et al., PLOS ONE",
+  "license": "CC0",
+  "page": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0079422"
+ },
+ {
+  "file": "animals/elk-bugle.mp3",
+  "name": "Elk bugling",
+  "category": "animals",
+  "kind": "animal",
+  "about": "Bugling elk, Great Sand Dunes National Park\nNational Park Service, public domain, an excerpt",
+  "by": "National Park Service",
+  "license": "Public domain",
+  "page": "https://www.nps.gov/subjects/sound/sounds-elk.htm"
+ },
+ {
+  "file": "animals/crickets.mp3",
+  "name": "Crickets",
+  "category": "animals",
+  "kind": "crickets",
+  "about": "Crickets in the Mojave National Preserve\nNational Park Service, public domain, an excerpt",
+  "by": "National Park Service",
+  "license": "Public domain",
+  "page": "https://www.nps.gov/subjects/sound/sounds-crickets.htm"
+ },
+ {
+  "file": "animals/green-tree-frog.mp3",
+  "name": "Green tree frog",
+  "category": "animals",
+  "kind": "frogs",
+  "about": "A green tree frog, Everglades National Park\nNPS / Theresa Thom, public domain",
+  "by": "National Park Service, Theresa Thom",
+  "license": "Public domain",
+  "page": "https://www.nps.gov/subjects/sound/sounds-green-treefrog.htm"
+ },
+ {
+  "file": "animals/dawn-chorus.mp3",
+  "name": "Dawn chorus",
+  "category": "animals",
+  "kind": "birdsong",
+  "about": "Birds at daybreak, Bryce Canyon, Utah\nNational Park Service, public domain",
+  "by": "National Park Service, Bryce Canyon",
+  "license": "Public domain",
+  "page": "https://www.nps.gov/subjects/sound/sounds-dawnchorus_bryce.htm"
+ },
+ {
+  "file": "ambient/thunder.mp3",
+  "name": "Thunder",
+  "category": "ambient",
+  "kind": "thunderstorm",
+  "about": "A thunderstorm recorded in a national park\nNational Park Service, public domain, an excerpt",
+  "by": "National Park Service",
+  "license": "Public domain",
+  "page": "https://www.nps.gov/subjects/sound/sounds-thunder.htm"
+ },
+ {
+  "file": "ambient/forest-rain.mp3",
+  "name": "Rain in a forest",
+  "category": "ambient",
+  "kind": "rain",
+  "about": "Rain in an Illinois forest, thunder and a bird\nkvgarlic, CC0, an excerpt",
+  "by": "kvgarlic",
+  "license": "CC0",
+  "page": "https://freesound.org/people/kvgarlic/sounds/349454/"
+ },
+ {
+  "file": "ambient/st-helens-eruption.mp3",
+  "name": "Mount St. Helens, 1980",
+  "category": "ambient",
+  "kind": "explosion",
+  "about": "Mount St. Helens, 1980, heard 140 miles away\ndaveincamas, CC BY 4.0, an excerpt",
+  "by": "daveincamas",
+  "license": "CC BY 4.0",
+  "page": "https://freesound.org/people/daveincamas/sounds/21432/"
+ },
+ {
+  "file": "ambient/fjord-waves.mp3",
+  "name": "Waves on a fjord shore",
+  "category": "ambient",
+  "kind": "waves",
+  "about": "Waves on a fjord shore at Røsnæs, Denmark\nLuftrum, CC BY 4.0, an excerpt",
+  "by": "Luftrum",
+  "license": "CC BY 4.0",
+  "page": "https://freesound.org/people/Luftrum/sounds/48412/"
+ },
+ {
+  "file": "science/mars-first-sounds.mp3",
+  "name": "First sounds from Mars",
+  "category": "science",
+  "kind": "noise",
+  "about": "Mars as Perseverance's microphone heard it\nNASA/JPL-Caltech, US public domain",
+  "by": "NASA/JPL-Caltech",
+  "license": "Public domain in the US",
+  "page": "https://science.nasa.gov/resource/nasas-perseverance-rover-microphone-captures-sounds-from-mars/"
+ },
+ {
+  "file": "science/saturn-radio.mp3",
+  "name": "Saturn's radio emissions",
+  "category": "science",
+  "kind": "radio",
+  "about": "Saturn's auroras in radio, recorded by Cassini\nNASA/JPL/University of Iowa, US public domain",
+  "by": "NASA/JPL/University of Iowa",
+  "license": "Public domain in the US",
+  "page": "https://science.nasa.gov/photojournal/bizarre-sounds-of-saturns-radio-emissions/"
+ },
+ {
+  "file": "science/voyager-interstellar.mp3",
+  "name": "Voyager 1 in interstellar space",
+  "category": "science",
+  "kind": "plasma waves",
+  "about": "Plasma waves in interstellar space, Voyager 1\nNASA/JPL-Caltech/U. of Iowa, US public domain",
+  "by": "NASA/JPL-Caltech/University of Iowa",
+  "license": "Public domain in the US",
+  "page": "https://science.nasa.gov/photojournal/voyager-captures-sounds-of-interstellar-space/"
+ },
+ {
+  "file": "medical/heartbeat.mp3",
+  "name": "Heartbeat",
+  "category": "medical",
+  "kind": "heartbeat",
+  "about": "A heartbeat after a workout, by stethoscope\nkathol, CC0",
+  "by": "kathol",
+  "license": "CC0",
+  "page": "https://freesound.org/people/kathol/sounds/43621/"
+ },
+ {
+  "file": "medical/fetal-heartbeat.mp3",
+  "name": "Fetal heartbeat",
+  "category": "medical",
+  "kind": "heartbeat",
+  "about": "A fetal heartbeat at 16 weeks, by Doppler\nwjoojoo, CC0",
+  "by": "wjoojoo",
+  "license": "CC0",
+  "page": "https://freesound.org/people/wjoojoo/sounds/204339/"
+ }
+]

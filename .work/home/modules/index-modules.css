@@ -1,0 +1,110 @@
+/* The modules, on the sheet's dots as the tools and the FAQ are, the search alone filled. Its head on one line at its
+ * top: the part's name and its count, the catalogue's search across the middle (a field and its press; typed into, it
+ * narrows the part in place, home/index.js; narrower, under the name), the way to the catalogue at the right. Then the
+ * categories in two columns, each its own box (.half: five and five, the script choosing which stand in which so the
+ * two are nearest as tall with every category opened), so one opened leaves the other where it was; one narrower
+ * than 900 px. A category a fold, all shut as the page opens, under
+ * a rule, but the first in sight of a column, which stands under the head's band; a rule between two categories and
+ * none closing a column, as the FAQ's (the owner, 17 Nov): its row the page's sign, its name, how many packages it
+ * holds small after it; the rule over it ink under the hand and while it is open. Opened (pressed, the keys, the
+ * browser's search in the page, the search over it), its room growing as the FAQ's does (home/index.js, one piece for
+ * both), its modules a row each (below); no way to the
+ * catalogue at its foot, the head's being the way there; several open at once. A module its icon
+ * (home/pictures/modules.js, 24 px, no tile round it, the dots cleared under it with its words) and its name on one
+ * line, what it does beside them, the whole of it its floater's (below). An umbrella's packages under what it does,
+ * always open: every one's name in the small sans, parted by commas, running on in lines, each the way to its
+ * dossier. Under the hand or the
+ * focus a name in the sheet's cyan. What the search leaves out, hidden; nothing left, a line says so. No word under
+ * 11 px */
+.eco { --pic: 24px; --pic-gap: var(--space-sm); --lead: calc(11 * var(--dot)); }
+.eco [hidden] { display: none !important; }
+.eco .find { display: flex; margin: 0; background: var(--leaf); box-shadow: var(--sheet); }
+.eco .find input { flex: 1; min-width: 0; margin: 0; padding: calc(var(--space-ms) - 1px) var(--space-md); border: 1px solid var(--on-leaf); border-radius: 0; background: var(--leaf); color: var(--on-leaf); font: var(--type-body); }
+.eco .find input::placeholder { color: var(--on-leaf-3); }
+.eco .find input:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: 0; }
+.eco .find input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; background: var(--on-leaf); cursor: pointer; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6 6 18' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.eco .find button { display: inline-flex; flex: none; align-items: center; gap: var(--space-sm); margin: 0; padding: 0 var(--space-md); border: 0; border-radius: 0; background: var(--on-leaf); color: var(--leaf); font: var(--type-ui); cursor: pointer; }
+.eco .find button:hover .i { translate: 3px 0; }
+.eco .find button:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: 2px; }
+.eco .head .find { grid-column: 2 / span 2; }
+.eco .nothing { width: fit-content; margin: 0 0 var(--space-xl); color: var(--on-leaf-2); }
+.eco .mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+/* (a category under a rule (::before, the sheet's rule), but the first in sight of a column; nothing closes a column:
+ * its row a cell over its name and a cell under it, the name two cells in, past the sign and its room) */
+.eco .category:has(> .fold:is([open]:not(.shutting), :has(> summary:hover), :has(> summary:focus-visible)))::before { border-bottom-color: var(--on-leaf); }
+.eco .half > .category:not(.category:not([hidden]) ~ *)::before { display: none; }
+.eco .fold > summary { display: grid; grid-template-columns: var(--space-lg) minmax(0, 1fr); align-items: start; column-gap: var(--space-sm); padding-block: var(--space-md); list-style: none; cursor: pointer; }
+.eco .fold > summary::-webkit-details-marker { display: none; }
+.eco .fold > summary:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: 3px; }
+.eco .fold h3 { --reach: var(--space-xl); justify-self: start; margin: 0; font: var(--type-group); letter-spacing: var(--track-head); text-transform: lowercase; }
+/* (a count beside a group's name, a category's or a shelf's: a soft tag, a faint ground of its ink, a tag's corners
+ * as the count on a part's name has, not a pill's (the owner, 17 Nov), the scale's smallest words, its middle on the
+ * middle of the name's lowercase) */
+:is(.eco .fold, .utils .words) h3 small { display: inline-block; vertical-align: middle; margin-left: var(--space-sm); padding: 3px var(--space-sm); border-radius: var(--radius-sm); background: oklch(0% 0 0 / .07); font: var(--type-tiny); letter-spacing: 0; color: var(--on-leaf-2); font-variant-numeric: tabular-nums; text-transform: none; }
+.eco .fold > summary .sign { grid-area: 1 / 1; margin-top: calc((var(--text-xl) * var(--leading-snug) - var(--s)) / 2); }
+.eco ul { margin: 0; padding: 0; list-style: none; }
+/* A category opened (the owner, 17 Nov: "version 2", a divider between two modules, all of them one way): its modules
+ * one under another, a row each, the sheet's rule over each (a dot row's hairline) but the first in sight. A row: at
+ * its left the module's icon and its name on a line two cells tall (the icon a cell and a half, a quarter cell over and
+ * under it), in a first track of eleven cells, which every name fits (fourier-transform, the longest, is 160.1 px with
+ * its icon and the room after it), so what follows stands on one dot column down the whole part; a cell after it,
+ * what it does in the body's words, its first line's middle on the name's, and under it its packages, quieter, a line
+ * a cell; half a cell of room over and under the row, so it is whole cells by its own lengths and clears the dots
+ * under it as words do (WORDS). Under the last a cell of room, the category's foot. Its other form, without
+ * categories: home/variants/modules-flat.css */
+.eco .fold > .list { padding-bottom: var(--space-md); }
+.eco li[data-module] { --foot: var(--space-sm); display: grid; grid-template-columns: var(--lead) minmax(0, 1fr); column-gap: var(--space-md); align-items: start; min-width: 0; padding-top: var(--space-sm); }
+.eco li[data-module]::before { display: none; }
+.eco li[data-module]:not([hidden]) ~ li[data-module]::before { display: block; }
+.eco li[data-module] > a { grid-area: 1 / 1 / 3; display: grid; grid-template-columns: var(--pic) minmax(0, 1fr); column-gap: var(--pic-gap); align-items: center; padding-block: var(--space-xs); }
+.eco li[data-module] .pic { display: block; width: var(--pic); height: var(--pic); }
+.eco li[data-module] > a .name { overflow: hidden; font: var(--type-ui); letter-spacing: var(--track-head); white-space: nowrap; text-overflow: ellipsis; transition: color var(--dur-micro); }
+.eco li[data-module] > a:is(:hover, :focus-visible) .name, .eco .kin li a:is(:hover, :focus-visible) { color: var(--leaf-hot); }
+/* (what it does: its package's own words, its line, a line or two; the whole of it the floater's) */
+.eco li[data-module] > .what { grid-area: 1 / 2; margin: 0; padding-top: var(--space-xs); font: var(--type-body); color: var(--on-leaf-2); text-wrap: pretty; }
+/* (an umbrella's packages, always open (no sign, no fold), under what it does: a list of names, not code, in the
+ * small sans, a line a cell, the names in the softer ink and a comma after each but the last in sight, quieter) */
+.eco li[data-module] > .kin { grid-area: 2 / 2; font: var(--type-small); line-height: var(--dot); color: var(--on-leaf-3); }
+.eco .kin li { display: inline; }
+.eco .kin li:not([hidden]):has(~ li:not([hidden]))::after { content: ','; }
+.eco .kin li a { color: var(--on-leaf-2); white-space: nowrap; transition: color var(--dur-micro); }
+/* The floater: a black panel as a tool's picture is (its ground, its corners, its cast), by the pointer as sprae's
+ * directives' is: hidden as written, home/index.js shows the one of the module under the pointer, a fixed offset over
+ * it and to its right (under it, or to its left, where there is no room), moving with it, or by the module whose link
+ * has the focus; it takes no pointer, nothing in it being pressed. One and a half modules wide: the module's version
+ * and how many packages an umbrella covers, what it does in three lines at most, the line that installs it, and the
+ * module in use as its README first shows it, five lines at most (scripts/modules-page.mjs cuts them) */
+.eco .floater { --cast: .5; position: fixed; top: 0; left: 0; z-index: 5; box-sizing: border-box; width: min(420px, calc(100vw - 16px)); margin: 0; padding: var(--space-ms) var(--space-md) var(--space-md); border-radius: var(--radius-sm); background: var(--dark); color: var(--ink); color-scheme: dark; pointer-events: none;
+  box-shadow: inset 0 1px 0 var(--color-screen-rule), 0 0 0 1px var(--color-bezel),
+    0 calc(var(--cast) * 2px) calc(var(--cast) * 2px) oklch(0% 0 0 / .06), 0 calc(var(--cast) * 12px) calc(var(--cast) * 6px) oklch(0% 0 0 / .09),
+    0 calc(var(--cast) * 16px) calc(var(--cast) * 12px) oklch(0% 0 0 / .08), 0 calc(var(--cast) * 24px) calc(var(--cast) * 24px) oklch(0% 0 0 / .07),
+    0 calc(var(--cast) * 40px) calc(var(--cast) * 40px) oklch(0% 0 0 / .06), 0 calc(var(--cast) * 72px) calc(var(--cast) * 72px) oklch(0% 0 0 / .055); }
+.eco .floater p { margin: 0; font: var(--type-small); text-wrap: pretty; }
+.eco .floater p:not([class]) { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.eco .floater .of { margin-bottom: var(--space-sm); font: var(--type-code); font-size: var(--text-xs); color: var(--ink-3); }
+.eco .floater .get { margin-top: var(--space-sm); font: var(--type-code); font-size: var(--text-xs); color: var(--ink-2); }
+.eco .floater .use { margin: var(--space-ms) 0 0; padding-top: var(--space-ms); overflow: hidden; border-top: 1px solid var(--rule); font: var(--type-code); font-size: var(--text-xs); white-space: pre; -webkit-mask: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.eco .floater .use i { font-style: normal; color: var(--ink-3); }
+/* (narrower, the search under the head's name; narrower than 900 px the categories one column, the second's first
+ * under the first's last and ruled, unless the first holds none in sight; on a phone the room between an icon and its
+ * name the scale's 4 px step (--pic-gap); and where a category is too narrow for what a module does beside its name,
+ * under 27 cells, as on a phone, what it does and its packages under the name, from where its words begin) */
+@media (max-width: 1100px) {
+  .eco .head .find { grid-area: 2 / 1 / auto / -1; }
+}
+@media (max-width: 900px) {
+  .eco .mods { grid-template-columns: minmax(0, 1fr); }
+  .eco .half:has(> .category:not([hidden])) + .half > .category::before { display: block; }
+}
+@media (max-width: 720px) {
+  .eco { --pic-gap: var(--space-xs); }
+}
+.eco .category { container: cat / inline-size; }
+@container cat (max-width: 431px) {
+  .eco li[data-module] { grid-template-columns: var(--pic) minmax(0, 1fr); column-gap: var(--pic-gap); }
+  .eco li[data-module] > a { grid-area: 1 / 1 / 2 / -1; grid-template-columns: subgrid; }
+  .eco li[data-module] > .what { grid-area: 2 / 2; padding-top: 0; }
+  .eco li[data-module] > .kin { grid-area: 3 / 2; }
+}
+/* (the categories as filters over the columns: the form without categories' alone, home/variants/modules-flat.css) */
+.eco .tags { display: none; }

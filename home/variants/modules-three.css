@@ -1,0 +1,20 @@
+/* The modules in three columns (home/variants.js, ?modules=three), a trial beside the two as written (the owner, 18
+ * Nov: "let's try 3 cols, not just 2 - 2 is too generious (try variants)"): from a window that holds three (1101 px),
+ * a category's modules run across three columns of whole cells, row by row in their order (the page writes them as
+ * two lists, a column each: here the lists lay no box and their rows are the block's own, so they read across, and a
+ * row opened moves the rows under it in every column; chosen, the page would write three lists, each flowing down on
+ * its own as the two do). A column is too narrow to hold what a module does beside its name, so that stands under
+ * the name, as on a phone: a row five cells. No rule over the first row */
+@media (min-width: 1101px) {
+  #modules[data-variant="three"] .shelf > .cols { grid-template-columns: repeat(3, round(down, (100% - 2 * var(--gap)) / 3 + .1px, var(--dot))); }
+  #modules[data-variant="three"] .cols > .list { display: contents; }
+  #modules[data-variant="three"] li[data-module] { grid-template-columns: calc(var(--pic) + var(--pic-gap)) max-content minmax(0, 1fr) var(--space-md); }
+  #modules[data-variant="three"] li[data-module] > a { grid-area: 1 / 1 / 2 / 3; }
+  #modules[data-variant="three"] li[data-module] > .what, #modules[data-variant="three"] li[data-module]:has(> .fold) > .what { grid-area: 2 / 2 / 3 / -1; padding-top: 0; }
+  #modules[data-variant="three"] li[data-module] > .fold > summary { grid-area: 1 / 4; }
+  #modules[data-variant="three"] .fold::details-content { grid-area: 3 / 2 / 4 / -1; }
+  /* (the first row: the first list's first three, or, where it holds fewer, what the second gives to fill it) */
+  #modules[data-variant="three"] .cols > .list:first-child > li[data-module]:nth-child(-n + 3)::before { display: none; }
+  #modules[data-variant="three"] .cols > .list:first-child:has(> li:nth-child(3)) + .list > li[data-module]:first-child::before { display: block; }
+  #modules[data-variant="three"] .cols > .list:first-child:not(:has(> li:nth-child(2))) + .list > li[data-module]:nth-child(2)::before { display: none; }
+}

@@ -1,0 +1,159 @@
+/* panel.css as it stood 17 Nov 19:02, beside panel-device-14.js: the fourteenth devices and their motion */
+/* Pictures, "panel" (home/pictures/panel.js, its system at its head): each tool a device, a black panel (the page's
+ * dark), its corners the small radius, its cast set where it stands (home/index.css). In it each figure's own grid, in
+ * its plot area only (.gd: a hairline in white at .07, 1 px at any size, plain, simply stopping; .st a piano roll's
+ * stripe, a band in white at .05, plain as well); on it white and one grey
+ * (.g), and two flat steps under the white for a spectrogram's runs as they die, flush (.l1, .l2); the cyan once at
+ * most, on what is lit, set or found; red on the recorder alone. A shape's tone is its class (none: the white); .fn a
+ * line that is read (1 unit: the divider, white), .ln a line that is the subject (1.5), .wv a wave's bars (1 unit
+ * wide), .bd a spectrum's body, bars from its floor (1 unit wide), .hl a hairline in its tone (an axis); .cut the
+ * panel's own dark, cut out of what lies under it (and a pass's ground); .sh a shaded stretch; .dash a line dashed;
+ * .sq an outline's corners square (a film's frames); .dotted a line dotted each 2 units; .specks dots alone (lines of
+ * no length: a dash would lose them in Chromium); .span an empty box, the field's, for a group to be clipped by. A
+ * readout is real text in Geist, the page's sans, its figures tabular, in two sizes: 9 units (.g: the grey, every word
+ * of the head line), and the large value, at 600, 30 units (.big); it is the drawing's, out of the page's words and
+ * their floor, and the head that holds the readouts (.chrome) goes whole where the device is too small to hold them at
+ * 8 px (a tile under 192 px wide: a phone's two across). Every rule under the block that names the set (data-pics).
+ * What moves, pointed at, is listed under Motion, below */
+[data-pics="panel"] .pic {
+  --tone: var(--on-dark);
+  --g: color-mix(in oklch, var(--on-dark) 46%, var(--dark));
+  border-radius: var(--radius-sm); background: var(--dark);
+}
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g { --tone: var(--g); }
+[data-pics="panel"] .pic .l1 { --tone: color-mix(in oklch, var(--on-dark) 62%, var(--dark)); }
+[data-pics="panel"] .pic .l2 { --tone: color-mix(in oklch, var(--on-dark) 32%, var(--dark)); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic .cut { --tone: var(--dark); }
+[data-pics="panel"] .pic :is(.fn, .ln, .wv, .bd, .hl, .gd) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic :is(.fn, .wv, .bd) { stroke-width: 1; }
+[data-pics="panel"] .pic :is(.wv, .bd) { stroke-linecap: butt; }
+[data-pics="panel"] .pic .ln { stroke-width: 1.5; }
+[data-pics="panel"] .pic :is(.hl, .gd) { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+[data-pics="panel"] .pic .gd { stroke: rgb(255 255 255 / .07); }
+[data-pics="panel"] .pic .st { fill: rgb(255 255 255 / .05); }
+[data-pics="panel"] .pic .sh { fill: rgb(255 255 255 / .06); }
+[data-pics="panel"] .pic .dash { stroke-dasharray: 2 2; }
+[data-pics="panel"] .pic .sq { stroke-linejoin: miter; }
+[data-pics="panel"] .pic :is(.dotted, .specks) { fill: none; stroke: var(--tone); stroke-width: 1; stroke-linecap: round; }
+[data-pics="panel"] .pic .dotted { stroke-dasharray: 0 2; }
+[data-pics="panel"] .pic .span { fill: none; }
+[data-pics="panel"] .pic text { font: 400 9px/1 var(--font-display); font-variant-numeric: tabular-nums; fill: var(--on-dark); }
+[data-pics="panel"] .pic text.g { fill: var(--g); }
+[data-pics="panel"] .pic text.hot { fill: var(--hot); }
+[data-pics="panel"] .pic text.big { font: 600 30px/1 var(--font-display); letter-spacing: -.03em; }
+/* Motion, pointed at or reached by the keys (the tile's link), never at rest and never where motion is reduced. Each
+ * device does what its tool does, in a loop, as long as it is pointed at: it begins the instant it is pointed at, at
+ * its own beginning, by a cut (a figure written in begins empty), plays, and at its end cuts back to its beginning and
+ * plays again: no lead-in, nothing faded in before it begins, nothing moved back to where it began. A loop's time is
+ * the drawing's (--T, where panel.js sets what is said with it), each motion a group of a class of its own:
+ *   stream   .flow: the caret devices (panel.js, THE PASS), as written: the caret still at the middle, what runs
+ *            moving on to the right at one pace, smoothly, 24 units a second, a period (--P) in --T, without end or
+ *            seam: a wave's outline over its still bars, a film, notes; a noise's specks by whole dots (.flow.by, --n
+ *            steps a period). The other kind, swipe, is a variant of the tools' part (home/variants/tools-swipe.css)
+ *   write    .write, .scan: a figure written from its left as time runs (--T: three quarters of it written, the rest
+ *            held), and the line that writes it where there is one (--span): the lossless check's spectrum, the
+ *            spectrogram, the response as the sweep reaches it, the heard chirp, the words' boxes
+ *   said     .win: what is in sight for its own time of the loop (--T, --o, --v: a half loop of its opacity, ending at
+ *            its end, and one of its visibility, beginning at its start), a readout's values (.says: at rest its first
+ *            alone) or a mark found (the cutoff, the delay)
+ *   swing    .waver, .level, .drag, .glide: the tuner's needle swinging about its reading, the meter's level
+ *            wandering about its reading, a syllable dragged through the pitches near it, the tone gliding from note to
+ *            note and held; each moving on from where it is, its readouts following it
+ *   key      .turn, .try: the keys read in turn (--key each, --k its turn), lit on the wheel, then their row (--late),
+ *            the bars settling to each reading's likelihoods
+ *   edit     .rise, .tight, .piece, .close path: a change made again from the start, alone and in turn, then held: the
+ *            tune's pitch, then its tempo; the pauses closed to what is kept of them
+ *   take     .take: the recording running on under the head, smoothly, a phrase a period (--P, 56 units: 4 s at 14
+ *            units a second); the record key blinking
+ *   light    .beat path, .beats path: the beats lit as they sound, at the metronome's 120 (the cyan fading to white)
+ *            and the BPM finder's 128 (--k a beat's place) */
+[data-pics="panel"] .pic .res { clip-path: inset(0 0 0 50%); }
+[data-pics="panel"] .pic :is(.says > :not(:first-child), .later, .turn:not(.found)) { opacity: 0; }
+[data-pics="panel"] .pic .scan { visibility: hidden; }
+[data-pics="panel"] .pic :is(.level, .tight, .try, .glide, .close path) { transform-box: fill-box; transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-pics="panel"] .pic { --loop: 3.6s; --key: 1.4s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .flow { animation: panel-flow var(--T) linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .flow.by { animation-timing-function: steps(var(--n)); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .write { animation: panel-write var(--T) linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .scan { animation: panel-scan var(--T) linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .win { animation: panel-o var(--T) step-end var(--o) infinite, panel-v var(--T) step-end var(--v) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .waver { animation: panel-waver var(--T) var(--ease-in-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .level { animation: panel-level var(--T) cubic-bezier(.37, 0, .63, 1) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .drag { animation: panel-drag var(--T) cubic-bezier(.37, 0, .63, 1) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .glide { animation: panel-glide var(--T) var(--ease-in-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .turn { animation: panel-turn calc(var(--key) * 4) var(--ease-in-out) calc(var(--key) * (var(--k) - 4.84) + var(--late, 0s)) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .try { animation: panel-try calc(var(--key) * 4) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .rise { animation: panel-rise var(--T) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .tight { animation: panel-tight var(--T) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .piece { animation: panel-gather var(--loop) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .close path { animation: panel-shorten var(--loop) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .take { animation: panel-take var(--T) linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .chrome > .rec { animation: panel-blink 1s linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path { animation: panel-light var(--T) linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(2) { animation-delay: calc(var(--T) / 4); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(3) { animation-delay: calc(var(--T) / 2); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(4) { animation-delay: calc(var(--T) * .75); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beats path { animation: panel-click calc(8 * 60s / 128) step-end calc(var(--k) * 60s / 128) infinite; }
+}
+/* (stream: what runs moved on by its period from where it stands at rest, so its first frame is the picture and its
+ * last the same again) */
+@keyframes panel-flow { from { transform: none; } to { transform: translateX(var(--P)); } }
+/* (write: from nothing at the loop's start, written to its end over three quarters of it, then held; the line that
+ * writes it with it, gone once it is written) */
+@keyframes panel-write { 0% { clip-path: inset(0 100% 0 0); } 75%, 100% { clip-path: inset(0); } }
+@keyframes panel-scan { 0% { transform: none; visibility: visible; } 75%, 100% { transform: translateX(var(--span)); visibility: hidden; } }
+/* (said: a half loop on, a half loop off; the two together leave a value in sight from its start to its end) */
+@keyframes panel-o { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes panel-v { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+/* (the needle about +3 cents: some 3 cents either way, 1.64 units a cent; its first swing easing out, so it goes at
+ * once; panel.js reads the same keyframes for the readouts) */
+@keyframes panel-waver {
+  /* the design system's --ease-out written out: a keyframe's timing does not read a variable */
+  0% { transform: none; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+  22% { transform: translateX(5px); } 47% { transform: translateX(-4.5px); } 70% { transform: translateX(3px); } 88% { transform: translateX(-1.5px); }
+  100% { transform: none; }
+}
+/* (the meter's level: seven points an eighth of the loop apart, the reading at its start and end, each turn a sine's,
+ * so it slows only as it turns (the design system's in-out lingers at each end, a stop), its first move a sine's
+ * second half, so it goes at once; panel.js sets them and reads them for the large value) */
+@keyframes panel-level {
+  0% { transform: none; animation-timing-function: cubic-bezier(.61, 1, .88, 1); }
+  100% { transform: none; }
+  12.5% { transform: var(--m1); } 25% { transform: var(--m2); } 37.5% { transform: var(--m3); } 50% { transform: var(--m4); }
+  62.5% { transform: var(--m5); } 75% { transform: var(--m6); } 87.5% { transform: var(--m7); }
+}
+/* (the drag: four points and on to where it began, panel.js's DRAG, each turn a sine's as the level's, its first move
+ * a sine's second half, so it goes at once) */
+@keyframes panel-drag { 0% { transform: var(--t0); animation-timing-function: cubic-bezier(.61, 1, .88, 1); } 100% { transform: var(--t0); } 25% { transform: var(--t1); } 55% { transform: var(--t2); } 80% { transform: var(--t3); } }
+/* (the tone: gliding to its second note, held, gliding to its third, held; cut to its first by the loop) */
+@keyframes panel-glide { 0% { transform: var(--t0); } 12%, 40% { transform: var(--t1); } 52%, 100% { transform: var(--t2); } }
+/* (key: lit a quarter of the round, fading into the next) */
+@keyframes panel-turn { 0%, 21% { opacity: 1; } 25%, 96% { opacity: 0; } 100% { opacity: 1; } }
+/* (the key's bars: settling to each reading as it is lit, a quarter each, the found key's last) */
+@keyframes panel-try {
+  0% { transform: var(--t0); }
+  7%, 25% { transform: var(--t1); }
+  32%, 50% { transform: var(--t2); }
+  57%, 75% { transform: var(--t3); }
+  82%, 100% { transform: var(--t0); }
+}
+/* (the tempo changer: from the tune as it was, its pitch raised (0 to 20 %), then its tempo drawn together (35 to
+ * 55 %), each easing out, held; the readouts change halfway through each, panel.js) */
+@keyframes panel-rise { 0% { transform: translateY(var(--dy)); } 20%, 100% { transform: none; } }
+@keyframes panel-tight { 0%, 35% { transform: scaleX(var(--s)); } 55%, 100% { transform: none; } }
+/* (the pauses closed over the loop's first third, then held) */
+@keyframes panel-gather { 0% { transform: none; } 33%, 100% { transform: translateX(var(--dx)); } }
+@keyframes panel-shorten { 0% { transform: none; } 33%, 100% { transform: translateX(var(--dx)) scaleX(var(--to)); } }
+@keyframes panel-take { to { transform: translateX(calc(var(--P) * -1)); } }
+@keyframes panel-blink { 0%, 4% { opacity: 1; } 10%, 50% { opacity: .3; } 56%, 100% { opacity: 1; } }
+/* (a beat sounding: the cyan at once, fading to white over a fifth of the bar, a little under its beat) */
+@keyframes panel-light { 0% { stroke: var(--hot); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 20%, 100% { stroke: var(--on-dark); } }
+@keyframes panel-click { 0% { stroke: var(--tone); } .5% { stroke: var(--hot); } 12.5%, 100% { stroke: var(--tone); } }
+/* (where a device is too small to hold its head line, the line goes and the device with it is as much lower: cut at
+ * its top by the line's room, 18 units, the picture kept to its foot (its preserveAspectRatio), so no empty strip stands
+ * over the figure) */
+@container (max-width: 191px) { [data-pics="panel"] .pic .chrome { display: none; } [data-pics="panel"] .pic { aspect-ratio: 216 / 118; } }

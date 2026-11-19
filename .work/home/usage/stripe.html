@@ -1,0 +1,36 @@
+<!-- usage's stripe form: the row of pulses at its top (in #start > .wrap) and the foot's closing banner (in .foot,
+     before its .wrap), copied from index.html when the across form was written into the page; the script that laid
+     their pulses (home/index.js) after them -->
+      <div class="stripe divide" aria-hidden="true"></div>
+    <!-- the page's closing banner, in usage's third form alone (home/variants/start-stripe.css; out of sight as
+         written): as wide as the sheet, the colouring usage's banner has: its name on the cyan, usage's line on the
+         grey with the way to the docs, the command on two bands of pulses at its right -->
+    <div class="closing">
+      <h2>Install</h2>
+      <p>Use audiojs in code, whole or a package at a time, or as a program.</p>
+      <a class="out" href="https://github.com/audiojs/audio#start">docs<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <div class="bars">
+        <div class="stripe" aria-hidden="true"><i style="--p:0.0104"></i><i style="--p:0.0312"></i><i style="--p:0.0521"></i><i style="--p:0.0729"></i><i style="--p:0.0938"></i><i style="--p:0.1146"></i><i style="--p:0.1354"></i><i style="--p:0.1562"></i><i style="--p:0.1771"></i><i style="--p:0.1979"></i><i style="--p:0.2188"></i><i style="--p:0.2396"></i><i style="--p:0.2604"></i><i style="--p:0.2812"></i><i style="--p:0.3021"></i><i style="--p:0.3229"></i><i style="--p:0.3438"></i><i style="--p:0.3646"></i><i style="--p:0.3854"></i><i style="--p:0.4062"></i><i style="--p:0.4271"></i><i style="--p:0.4479"></i><i style="--p:0.4688"></i><i style="--p:0.4896"></i><i style="--p:0.5104"></i><i style="--p:0.5312"></i><i style="--p:0.5521"></i><i style="--p:0.5729"></i><i style="--p:0.5938"></i><i style="--p:0.6146"></i><i style="--p:0.6354"></i><i style="--p:0.6562"></i><i style="--p:0.6771"></i><i style="--p:0.6979"></i><i style="--p:0.7188"></i><i style="--p:0.7396"></i><i style="--p:0.7604"></i><i style="--p:0.7812"></i><i style="--p:0.8021"></i><i style="--p:0.8229"></i><i style="--p:0.8438"></i><i style="--p:0.8646"></i><i style="--p:0.8854"></i><i style="--p:0.9062"></i><i style="--p:0.9271"></i><i style="--p:0.9479"></i><i style="--p:0.9688"></i><i style="--p:0.9896"></i></div>
+        <div class="stripe" aria-hidden="true"><i style="--p:0.0104"></i><i style="--p:0.0312"></i><i style="--p:0.0521"></i><i style="--p:0.0729"></i><i style="--p:0.0938"></i><i style="--p:0.1146"></i><i style="--p:0.1354"></i><i style="--p:0.1562"></i><i style="--p:0.1771"></i><i style="--p:0.1979"></i><i style="--p:0.2188"></i><i style="--p:0.2396"></i><i style="--p:0.2604"></i><i style="--p:0.2812"></i><i style="--p:0.3021"></i><i style="--p:0.3229"></i><i style="--p:0.3438"></i><i style="--p:0.3646"></i><i style="--p:0.3854"></i><i style="--p:0.4062"></i><i style="--p:0.4271"></i><i style="--p:0.4479"></i><i style="--p:0.4688"></i><i style="--p:0.4896"></i><i style="--p:0.5104"></i><i style="--p:0.5312"></i><i style="--p:0.5521"></i><i style="--p:0.5729"></i><i style="--p:0.5938"></i><i style="--p:0.6146"></i><i style="--p:0.6354"></i><i style="--p:0.6562"></i><i style="--p:0.6771"></i><i style="--p:0.6979"></i><i style="--p:0.7188"></i><i style="--p:0.7396"></i><i style="--p:0.7604"></i><i style="--p:0.7812"></i><i style="--p:0.8021"></i><i style="--p:0.8229"></i><i style="--p:0.8438"></i><i style="--p:0.8646"></i><i style="--p:0.8854"></i><i style="--p:0.9062"></i><i style="--p:0.9271"></i><i style="--p:0.9479"></i><i style="--p:0.9688"></i><i style="--p:0.9896"></i></div>
+        <button class="install plug" type="button" aria-label="Copy npm i audio"><span class="prompt">npm i</span> <span class="site-brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></span></button>
+      </div>
+    </div>
+<script type="module">
+// Usage's divider, in its stripe form (home/variants/start-stripe.css): a row of the site's pulses across the sheet,
+// as dense as the command's bands are in the foot's banner, which shows with it: a band holds BAND pulses, so as many
+// as stand in the row's width at a band's pitch; each knows how far along it is in bands (--p, past 1: the sine runs
+// on as long as theirs). Laid where the row's box or a band's changes; none while the row is out of sight
+const BAND = 48, divide = $('#start .divide'), bands = $('.foot .closing .bars')
+const strew = () => {
+  const wide = divide.offsetWidth, band = bands?.offsetWidth || wide
+  if (!wide) return
+  const n = Math.max(1, Math.min(8 * BAND, Math.round(wide / (band / BAND))))
+  if (divide.children.length !== n) divide.replaceChildren(...Array.from({ length: n }, (_, k) => { const i = document.createElement('i'); i.style.setProperty('--p', ((k + .5) / BAND).toFixed(4)); return i }))
+}
+if (divide) { const seen = new ResizeObserver(strew); seen.observe(divide); if (bands) seen.observe(bands) }
+
+// (the command's box's name, in the foot's closing banner: its mark drawn live in the logo's own look, a sine
+// through a Hann window with a Bartlett gradient (audiojs/audio's logo/mark.js), a mimic of the pointer over the
+// name; the tab's icon stays the header's mark's alone; the still mark stays where that can't load)
+import('/audio/logo/mark.js').then(({ mark }) => { for (const name of document.querySelectorAll('.plug .site-brand')) mark(name, { favicon: false }, { window: 'hann', gradient: 'bartlett' }) }, () => {})
+</script>

@@ -1,0 +1,23 @@
+/* Pictures, "silhouette" (hands/silhouette.js): each tool a device, one flat silhouette in the sheet's ink, printed on
+ * the sheet with nothing behind it; what is knocked out of it in the sheet's colour: hairlines, 1 px at any size
+ * (.h; .gh fainter, what recedes; .ih the ink's own, on a white part), bolder lines that scale with the drawing (.w,
+ * .ww; .iw the ink's), solid parts (.k; .g a lamp unlit). The cyan (.c, .cw) once in a picture at most, on what the
+ * tool sets or reads; red (.r) on the recorder's key alone. A cord or a gooseneck is the ink as a line (.cord, .neck);
+ * where a cord lies on the silhouette, a band of the sheet's colour under it (.case) parts it from the panel.
+ * Nothing moves yet: what could has its own class (.needle, .reel, .rod, .platter, .dial, .fader, .hand) */
+[data-pics="silhouette"] .pic { fill: var(--on-leaf); }
+[data-pics="silhouette"] .pic .k { fill: var(--leaf); }
+[data-pics="silhouette"] .pic .g { fill: var(--leaf); opacity: .32; }
+[data-pics="silhouette"] .pic .c { fill: var(--leaf-hot); }
+[data-pics="silhouette"] .pic .r { fill: var(--warn); }
+[data-pics="silhouette"] .pic :is(.h, .gh, .ih, .w, .ww, .iw, .cw, .cord, .case, .neck) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="silhouette"] .pic :is(.h, .gh, .ih) { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+[data-pics="silhouette"] .pic :is(.h, .w, .ww) { stroke: var(--leaf); }
+[data-pics="silhouette"] .pic .gh { stroke: var(--leaf); opacity: .42; }
+[data-pics="silhouette"] .pic :is(.ih, .iw, .cord, .neck) { stroke: var(--on-leaf); }
+[data-pics="silhouette"] .pic :is(.w, .iw) { stroke-width: 1.2; }
+[data-pics="silhouette"] .pic .ww { stroke-width: 2.4; }
+[data-pics="silhouette"] .pic .cw { stroke: var(--leaf-hot); stroke-width: 1.4; }
+[data-pics="silhouette"] .pic .cord { stroke-width: 2.4; }
+[data-pics="silhouette"] .pic .case { stroke: var(--leaf); stroke-width: 5; }
+[data-pics="silhouette"] .pic .neck { stroke-width: 4.2; }

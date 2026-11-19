@@ -1,0 +1,13 @@
+/* Usage's code on a light grey (#code; written on the dark, home/index.css): the owner, 17 Nov, "maybe gray but a bit
+ * lighter and without an outline". Every code panel of usage, the least use, the cards, the command: its ground halfway
+ * from the site's grey to the sheet's own (--grey and --leaf mixed in oklch: 86% to the sheet's 90%, 1.14 to 1 from
+ * it), so the dots never show through it; no line round it, no edge, no cast: it is set off by its tone alone and by
+ * the dots, which stop half a cell from its edges, as at a block of words (the sheet's ground round it, --code-ring,
+ * --code-clear), so none touches its edges or its corners. A cast would lift it off the sheet as a card, the white
+ * form's look the owner turned down; a line is the outline form's. Its inks the sheet's: its text the sheet's ink
+ * (12.55 to 1 on it), what recedes the third ink
+ * (5.28), what is audiojs's the sheet's cyan darkened in its own hue and chroma (relative colour, oklch: its lightness
+ * .13 less; as it is it holds 2.72 to 1 here, so 4.62). The command pressed turns to that cyan, its words the lit
+ * white on it (6.64) */
+#code[data-variant="grey"] { --code-ground: color-mix(in oklch, var(--grey), var(--leaf)); --code-ink: var(--on-leaf); --code-hot: oklch(from var(--leaf-hot) calc(l - .13) c h); --code-quiet: var(--on-leaf-3); --code-scheme: light; --code-edge: var(--color-transparent); --code-ring: var(--leaf); --code-clear: calc(var(--dot) / 2); --code-press: var(--code-hot); --code-press-ink: var(--lit); }
+#code[data-variant="grey"] :where(pre, .main > .install) { --cast: 0; }

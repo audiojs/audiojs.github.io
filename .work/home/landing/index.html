@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>audio: the landing, a prototype</title>
+    <meta name="description" content="Open audio stack for JavaScript. Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,564,209 npm downloads of audio-type, 18 Oct – 16 Nov 2026. W3C Web Audio, WPT 100%." data-downloads="">
+    <meta name="theme-color" content="#1d1d1d">
+    <meta name="robots" content="index, follow">
+    
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://audio.js.org/">
+    <meta property="og:title" content="audiojs: open audio stack for JavaScript">
+    <meta property="og:description" content="Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,564,209 npm downloads of audio-type, 18 Oct – 16 Nov 2026. W3C Web Audio, WPT 100%." data-downloads="">
+    <meta property="og:site_name" content="audiojs">
+    <meta property="og:image" content="https://audio.js.org/icon-512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://audio.js.org/icon-512.png">
+    <meta name="twitter:site" content="@audio_js">
+    <meta name="twitter:title" content="audiojs: open audio stack for JavaScript">
+    <meta name="twitter:description" content="Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,564,209 npm downloads of audio-type, 18 Oct – 16 Nov 2026. W3C Web Audio, WPT 100%." data-downloads="">
+
+    
+  <script>(root => { const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
+  <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css?v=545c1aee">
+  <link rel="modulepreload" href="/util/util.js?v=af55f763">
+  <script type="module" src="/bar.js?v=0805a0a8"></script>
+  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="/home/index.css">
+  <link rel="stylesheet" href="/home/pictures/panel.css">
+  <link rel="stylesheet" href="/home/pictures/app.css">
+  <link rel="stylesheet" href="/home/pictures/modules.css">
+  <script type="module" src="/audio/playground/embed.js"></script>
+  
+  <!-- the blocks' variants, to choose from (a review's tool: home/variants.js) -->
+  
+<style id="audio-repl-style">
+  audio-repl { display: block; position: relative; height: var(--audio-repl-height, 320px); margin: 1.5em 0; overflow: hidden; border-radius: 14px; background: #141414; color: #bdbdbd; contain: layout paint; }
+  audio-repl > pre { display: none; }
+  audio-repl > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: normal; opacity: 0; transition: opacity .2s ease-out; }
+  audio-repl[data-ready] > iframe { opacity: 1; }
+  /* till then, the skeleton: each part a block of the text's colour, faint, the picture's and the panel's fainter, one
+     light passing along them all at once (the gradient laid on the window, so one band crosses every block) */
+  audio-repl > .wait { position: absolute; inset: 0; pointer-events: none; transition: opacity .3s ease-out; --base: color-mix(in srgb, currentColor 7%, transparent); --light: color-mix(in srgb, currentColor 15%, transparent); }
+  audio-repl > .wait i { position: absolute; background: linear-gradient(90deg, var(--base) 0 42%, var(--light) 50%, var(--base) 58% 100%) fixed 0 0 / 200vw 100%; animation: audio-repl-wait 1.8s cubic-bezier(.4, 0, .6, 1) infinite; }
+  audio-repl > .wait i.area { --base: color-mix(in srgb, currentColor 4%, transparent); --light: color-mix(in srgb, currentColor 9%, transparent); }
+  @keyframes audio-repl-wait { from { background-position-x: 100vw; } to { background-position-x: -100vw; } }
+  audio-repl[data-ready] > .wait { opacity: 0; }
+  audio-repl[background] { background: none; border-radius: 0; color: inherit; }
+  /* narrow, the panel goes under the picture: room for both */
+  @media (max-width: 640px) { audio-repl:not([panel=none]) { height: max(var(--audio-repl-height, 320px), 440px); } }
+  @media (prefers-reduced-motion: reduce) { audio-repl > iframe { transition: none; } audio-repl > .wait i { animation: none; background-position-x: 100vw; } }</style>
+  <meta name="robots" content="noindex">
+  <style>/* The landing prototype's own rules (build.mjs writes them into its page): the home's stylesheets do the rest (the
+ * chrome, the opening, a part's head band, about, the foot). A prototype: laid on the page's columns and its scale,
+ * its words given a ground of the sheet's so the dots do not run through them, not yet held to the lattice's cell */
+#over .head { margin-bottom: 0; }
+#over .line code { font-family: var(--font-mono); font-size: .92em; }
+
+/* what is here: a row a part of the site */
+.over .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding-block: var(--space-xl); }
+.over .shelf + .shelf { border-top: 1px solid var(--leaf-rule); }
+.over .shelf > * { background: var(--leaf); box-shadow: 0 0 0 var(--space-sm) var(--leaf); width: fit-content; }
+.over .words h3 { margin: 0; font: var(--type-block); letter-spacing: var(--track-display); }
+.over .words h3 small { display: inline-block; vertical-align: middle; margin-left: var(--space-sm); padding: 3px var(--space-sm); border-radius: var(--radius-sm); background: oklch(0% 0 0 / .07); font: var(--type-tiny); letter-spacing: 0; color: var(--on-leaf-2); font-variant-numeric: tabular-nums; }
+.over .line { margin: 0; max-width: 40ch; font: var(--type-body); color: var(--on-leaf-2); text-wrap: pretty; }
+.over .some { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); margin: 0; padding: 0; list-style: none; font: var(--type-ui); }
+.over .some small { margin-left: var(--space-xs); font: var(--type-tiny); color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+.over .some a:hover, .over .words a:hover { color: var(--leaf-hot); }
+.over .all { justify-self: end; display: inline-flex; align-items: center; gap: var(--space-sm); font: var(--type-label); white-space: nowrap; }
+.over .all .i { width: 14px; height: 14px; }
+/* (the library's three ways under its row, from the second column on: its name, a line, its least use on a black panel) */
+.over .shelf > .ways { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); width: auto; margin: var(--space-lg) 0 0; padding: 0; list-style: none; background: none; box-shadow: none; }
+.over .way { display: grid; align-content: start; row-gap: var(--space-xs); min-width: 0; }
+.over .way :is(h4, p) { width: fit-content; margin: 0; background: var(--leaf); box-shadow: 0 0 0 var(--space-xs) var(--leaf); }
+.over .way h4 { font: var(--type-group); letter-spacing: var(--track-head); }
+.over .way h4 .slash { opacity: .5; }
+.over .way p { font: var(--type-small); color: var(--on-leaf-3); }
+.over .way .run { display: grid; row-gap: var(--space-sm); justify-items: start; min-width: 0; margin-top: var(--space-sm); }
+.over .way .run :is(pre, .install) { box-sizing: border-box; max-width: 100%; margin: 0; padding: var(--space-ms) var(--space-md); overflow-x: auto; border: 0; border-radius: var(--radius-sm); background: var(--dark); color: var(--ink); font: var(--type-code); font-size: var(--text-xs); white-space: pre; text-align: left; }
+.over .way .run .prompt { color: var(--ink-3); }
+@media (max-width: 1100px) {
+  .over .shelf > .ways { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .over .shelf { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-ms); }
+  .over .all { justify-self: start; }
+}
+</style>
+</head>
+<body>
+  <header class="site-bar on-dark wordless">
+    <div class="site-load wait" aria-hidden="true" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67"><i style="--p: 0.0021; --f: 1;"></i><i style="--p: 0.0064; --f: 1;"></i><i style="--p: 0.0106; --f: 1;"></i><i style="--p: 0.0149; --f: 1;"></i><i style="--p: 0.0191; --f: 1;"></i><i style="--p: 0.0234; --f: 1;"></i><i style="--p: 0.0277; --f: 1;"></i><i style="--p: 0.0319; --f: 1;"></i><i style="--p: 0.0362; --f: 1;"></i><i style="--p: 0.0404; --f: 1;"></i><i style="--p: 0.0447; --f: 1;"></i><i style="--p: 0.0489; --f: 1;"></i><i style="--p: 0.0532; --f: 1;"></i><i style="--p: 0.0574; --f: 1;"></i><i style="--p: 0.0617; --f: 1;"></i><i style="--p: 0.066; --f: 1;"></i><i style="--p: 0.0702; --f: 1;"></i><i style="--p: 0.0745; --f: 1;"></i><i style="--p: 0.0787; --f: 1;"></i><i style="--p: 0.083; --f: 1;"></i><i style="--p: 0.0872; --f: 1;"></i><i style="--p: 0.0915; --f: 1;"></i><i style="--p: 0.0957; --f: 1;"></i><i style="--p: 0.1; --f: 1;"></i><i style="--p: 0.1043; --f: 1;"></i><i style="--p: 0.1085; --f: 1;"></i><i style="--p: 0.1128; --f: 1;"></i><i style="--p: 0.117; --f: 1;"></i><i style="--p: 0.1213; --f: 1;"></i><i style="--p: 0.1255; --f: 1;"></i><i style="--p: 0.1298; --f: 1;"></i><i style="--p: 0.134; --f: 1;"></i><i style="--p: 0.1383; --f: 1;"></i><i style="--p: 0.1426; --f: 1;"></i><i style="--p: 0.1468; --f: 1;"></i><i style="--p: 0.1511; --f: 1;"></i><i style="--p: 0.1553; --f: 1;"></i><i style="--p: 0.1596; --f: 1;"></i><i style="--p: 0.1638; --f: 1;"></i><i style="--p: 0.1681; --f: 1;"></i><i style="--p: 0.1723; --f: 1;"></i><i style="--p: 0.1766; --f: 1;"></i><i style="--p: 0.1809; --f: 1;"></i><i style="--p: 0.1851; --f: 1;"></i><i style="--p: 0.1894; --f: 1;"></i><i style="--p: 0.1936; --f: 1;"></i><i style="--p: 0.1979; --f: 1;"></i><i style="--p: 0.2021; --f: 1;"></i><i style="--p: 0.2064; --f: 1;"></i><i style="--p: 0.2106; --f: 1;"></i><i style="--p: 0.2149; --f: 1;"></i><i style="--p: 0.2191; --f: 1;"></i><i style="--p: 0.2234; --f: 1;"></i><i style="--p: 0.2277; --f: 1;"></i><i style="--p: 0.2319; --f: 1;"></i><i style="--p: 0.2362; --f: 1;"></i><i style="--p: 0.2404; --f: 1;"></i><i style="--p: 0.2447; --f: 1;"></i><i style="--p: 0.2489; --f: 1;"></i><i style="--p: 0.2532; --f: 1;"></i><i style="--p: 0.2574; --f: 1;"></i><i style="--p: 0.2617; --f: 1;"></i><i style="--p: 0.266; --f: 1;"></i><i style="--p: 0.2702; --f: 1;"></i><i style="--p: 0.2745; --f: 1;"></i><i style="--p: 0.2787; --f: 1;"></i><i style="--p: 0.283; --f: 1;"></i><i style="--p: 0.2872; --f: 1;"></i><i style="--p: 0.2915; --f: 1;"></i><i style="--p: 0.2957; --f: 1;"></i><i style="--p: 0.3; --f: 1;"></i><i style="--p: 0.3043; --f: 1;"></i><i style="--p: 0.3085; --f: 1;"></i><i style="--p: 0.3128; --f: 1;"></i><i style="--p: 0.317; --f: 1;"></i><i style="--p: 0.3213; --f: 1;"></i><i style="--p: 0.3255; --f: 1;"></i><i style="--p: 0.3298; --f: 1;"></i><i style="--p: 0.334; --f: 1;"></i><i style="--p: 0.3383; --f: 1;"></i><i style="--p: 0.3426; --f: 1;"></i><i style="--p: 0.3468; --f: 1;"></i><i style="--p: 0.3511; --f: 1;"></i><i style="--p: 0.3553; --f: 1;"></i><i style="--p: 0.3596; --f: 1;"></i><i style="--p: 0.3638; --f: 1;"></i><i style="--p: 0.3681; --f: 1;"></i><i style="--p: 0.3723; --f: 1;"></i><i style="--p: 0.3766; --f: 1;"></i><i style="--p: 0.3809; --f: 1;"></i><i style="--p: 0.3851; --f: 1;"></i><i style="--p: 0.3894; --f: 1;"></i><i style="--p: 0.3936; --f: 1;"></i><i style="--p: 0.3979; --f: 1;"></i><i style="--p: 0.4021; --f: 1;"></i><i style="--p: 0.4064; --f: 1;"></i><i style="--p: 0.4106; --f: 1;"></i><i style="--p: 0.4149; --f: 1;"></i><i style="--p: 0.4191; --f: 1;"></i><i style="--p: 0.4234; --f: 1;"></i><i style="--p: 0.4277; --f: 1;"></i><i style="--p: 0.4319; --f: 1;"></i><i style="--p: 0.4362; --f: 1;"></i><i style="--p: 0.4404; --f: 1;"></i><i style="--p: 0.4447; --f: 1;"></i><i style="--p: 0.4489; --f: 1;"></i><i style="--p: 0.4532; --f: 1;"></i><i style="--p: 0.4574; --f: 1;"></i><i style="--p: 0.4617; --f: 1;"></i><i style="--p: 0.466; --f: 1;"></i><i style="--p: 0.4702; --f: 1;"></i><i style="--p: 0.4745; --f: 1;"></i><i style="--p: 0.4787; --f: 1;"></i><i style="--p: 0.483; --f: 1;"></i><i style="--p: 0.4872; --f: 1;"></i><i style="--p: 0.4915; --f: 1;"></i><i style="--p: 0.4957; --f: 1;"></i><i style="--p: 0.5; --f: 1;"></i><i style="--p: 0.5043; --f: 1;"></i><i style="--p: 0.5085; --f: 1;"></i><i style="--p: 0.5128; --f: 1;"></i><i style="--p: 0.517; --f: 1;"></i><i style="--p: 0.5213; --f: 1;"></i><i style="--p: 0.5255; --f: 1;"></i><i style="--p: 0.5298; --f: 1;"></i><i style="--p: 0.534; --f: 1;"></i><i style="--p: 0.5383; --f: 1;"></i><i style="--p: 0.5426; --f: 1;"></i><i style="--p: 0.5468; --f: 1;"></i><i style="--p: 0.5511; --f: 1;"></i><i style="--p: 0.5553; --f: 1;"></i><i style="--p: 0.5596; --f: 1;"></i><i style="--p: 0.5638; --f: 1;"></i><i style="--p: 0.5681; --f: 1;"></i><i style="--p: 0.5723; --f: 1;"></i><i style="--p: 0.5766; --f: 1;"></i><i style="--p: 0.5809; --f: 1;"></i><i style="--p: 0.5851; --f: 1;"></i><i style="--p: 0.5894; --f: 1;"></i><i style="--p: 0.5936; --f: 1;"></i><i style="--p: 0.5979; --f: 1;"></i><i style="--p: 0.6021; --f: 1;"></i><i style="--p: 0.6064; --f: 1;"></i><i style="--p: 0.6106; --f: 1;"></i><i style="--p: 0.6149; --f: 1;"></i><i style="--p: 0.6191; --f: 1;"></i><i style="--p: 0.6234; --f: 1;"></i><i style="--p: 0.6277; --f: 1;"></i><i style="--p: 0.6319; --f: 1;"></i><i style="--p: 0.6362; --f: 1;"></i><i style="--p: 0.6404; --f: 1;"></i><i style="--p: 0.6447; --f: 1;"></i><i style="--p: 0.6489; --f: 1;"></i><i style="--p: 0.6532; --f: 1;"></i><i style="--p: 0.6574; --f: 1;"></i><i style="--p: 0.6617; --f: 1;"></i><i style="--p: 0.666; --f: 0.6666666666666572;"></i><i style="--p: 0.6702; --f: 0;"></i><i style="--p: 0.6745; --f: 0;"></i><i style="--p: 0.6787; --f: 0;"></i><i style="--p: 0.683; --f: 0;"></i><i style="--p: 0.6872; --f: 0;"></i><i style="--p: 0.6915; --f: 0;"></i><i style="--p: 0.6957; --f: 0;"></i><i style="--p: 0.7; --f: 0;"></i><i style="--p: 0.7043; --f: 0;"></i><i style="--p: 0.7085; --f: 0;"></i><i style="--p: 0.7128; --f: 0;"></i><i style="--p: 0.717; --f: 0;"></i><i style="--p: 0.7213; --f: 0;"></i><i style="--p: 0.7255; --f: 0;"></i><i style="--p: 0.7298; --f: 0;"></i><i style="--p: 0.734; --f: 0;"></i><i style="--p: 0.7383; --f: 0;"></i><i style="--p: 0.7426; --f: 0;"></i><i style="--p: 0.7468; --f: 0;"></i><i style="--p: 0.7511; --f: 0;"></i><i style="--p: 0.7553; --f: 0;"></i><i style="--p: 0.7596; --f: 0;"></i><i style="--p: 0.7638; --f: 0;"></i><i style="--p: 0.7681; --f: 0;"></i><i style="--p: 0.7723; --f: 0;"></i><i style="--p: 0.7766; --f: 0;"></i><i style="--p: 0.7809; --f: 0;"></i><i style="--p: 0.7851; --f: 0;"></i><i style="--p: 0.7894; --f: 0;"></i><i style="--p: 0.7936; --f: 0;"></i><i style="--p: 0.7979; --f: 0;"></i><i style="--p: 0.8021; --f: 0;"></i><i style="--p: 0.8064; --f: 0;"></i><i style="--p: 0.8106; --f: 0;"></i><i style="--p: 0.8149; --f: 0;"></i><i style="--p: 0.8191; --f: 0;"></i><i style="--p: 0.8234; --f: 0;"></i><i style="--p: 0.8277; --f: 0;"></i><i style="--p: 0.8319; --f: 0;"></i><i style="--p: 0.8362; --f: 0;"></i><i style="--p: 0.8404; --f: 0;"></i><i style="--p: 0.8447; --f: 0;"></i><i style="--p: 0.8489; --f: 0;"></i><i style="--p: 0.8532; --f: 0;"></i><i style="--p: 0.8574; --f: 0;"></i><i style="--p: 0.8617; --f: 0;"></i><i style="--p: 0.866; --f: 0;"></i><i style="--p: 0.8702; --f: 0;"></i><i style="--p: 0.8745; --f: 0;"></i><i style="--p: 0.8787; --f: 0;"></i><i style="--p: 0.883; --f: 0;"></i><i style="--p: 0.8872; --f: 0;"></i><i style="--p: 0.8915; --f: 0;"></i><i style="--p: 0.8957; --f: 0;"></i><i style="--p: 0.9; --f: 0;"></i><i style="--p: 0.9043; --f: 0;"></i><i style="--p: 0.9085; --f: 0;"></i><i style="--p: 0.9128; --f: 0;"></i><i style="--p: 0.917; --f: 0;"></i><i style="--p: 0.9213; --f: 0;"></i><i style="--p: 0.9255; --f: 0;"></i><i style="--p: 0.9298; --f: 0;"></i><i style="--p: 0.934; --f: 0;"></i><i style="--p: 0.9383; --f: 0;"></i><i style="--p: 0.9426; --f: 0;"></i><i style="--p: 0.9468; --f: 0;"></i><i style="--p: 0.9511; --f: 0;"></i><i style="--p: 0.9553; --f: 0;"></i><i style="--p: 0.9596; --f: 0;"></i><i style="--p: 0.9638; --f: 0;"></i><i style="--p: 0.9681; --f: 0;"></i><i style="--p: 0.9723; --f: 0;"></i><i style="--p: 0.9766; --f: 0;"></i><i style="--p: 0.9809; --f: 0;"></i><i style="--p: 0.9851; --f: 0;"></i><i style="--p: 0.9894; --f: 0;"></i><i style="--p: 0.9936; --f: 0;"></i><i style="--p: 0.9979; --f: 0;"></i></div>
+    <div class="site-top">
+      <a class="site-brand" href="/" aria-label="audiojs home" aria-current="page" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"></use></svg><canvas hidden=""></canvas></span><span class="word">audio</span></a>
+      <div class="site-menu">
+        <nav aria-label="Sections"><a class="ticked" href="#modules">modules</a><a class="ticked" href="#tools">tools</a><a class="ticked" href="#lab">articles</a><a class="ticked" href="/audio/playground/">editor</a></nav>
+        <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"></path></svg></a>
+      </div>
+    </div>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"></path><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"></path></g></svg>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="title">
+        <!-- the opening's words, set as a poster's: the title; under it what audiojs does, one sentence, each word
+             of it the way to those packages (a family's page, or the catalogue at its tag) and, pointed at or
+             focused, a few rows of what is there, over the word (home/index.js: a row a module of the category it
+             names, data-of, its packages a list; a row of the tools on the shelves it names, data-tools; under
+             edit, process and repair, data-edits, the editor's own edits by kind, each making it on the sound); at the page's right, its first line on the title's own baseline, a
+             technical note of what audiojs is, three lines in one face (the owner's words, 2026-11-15), the words
+             that can be checked each the way to where: open, the licence; fast, the timings; modular, the modules -->
+        <!-- the title begins with Audio, the page's name said once, large: the header's name is the mark alone here
+             (the owner, 17 Nov: "main page can hide the audio from the logo, and keep the title starting from Audio").
+             The title the logo itself, large (the owner, 17 Nov: "I think it must be v1, but we need to lowcase
+             audio"): its mark drawn live (.title-mark, home/index.js), as tall as the face's ascenders and
+             descenders run, and the word, audio, as the header's name is set (home/index.css); the other forms tried,
+             poster and mark, are the workshop's (.work/home/hero-forms/) -->
+        <div class="wrap" id="slogan">
+          <span class="title-mark" aria-hidden="true"><span class="logo"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"></use></svg><canvas hidden=""></canvas></span></span>
+          <h1 id="title"><span class="t logo">audio</span></h1>
+          <p class="lead"><a href="/modules/decode/" interestfor="does-decode" data-of="codecs" data-tools="convert">Decode</a>, <a href="/modules/audio/" interestfor="does-edit" data-edits="Silence|Time &amp; pitch" data-of="time-pitch" data-tools="edit">edit</a>, <a href="/modules/?tag=effects" interestfor="does-process" data-edits="" data-of="effects">process</a>, <a href="/modules/?tag=repair" interestfor="does-repair" data-edits="Repair" data-of="repair">repair</a>, <a href="/modules/?tag=analysis" interestfor="does-analyze" data-of="analysis" data-tools="analyze">analyze</a>, <a href="/modules/?tag=synthesis" interestfor="does-synthesize" data-of="synthesis" data-tools="make">synthesize</a>, <a href="/modules/speaker/" interestfor="does-play" data-of="platform">play</a> sound and <a href="/modules/" interestfor="does-more" data-of="build render dsp">more</a>.</p>
+          <p class="more"><span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md" title="MIT licence">Open</a> audio layer for JS/WASM. <a href="#faq" title="Its own processing, none of it Web Audio; a page’s speakers and microphone are reached through Web Audio">No WAA</a>.</span> <span>Works in browser, Node, Deno, Bun.</span> <span><a href="/comparison/#performance" title="Timed against FFmpeg, SoX and librosa: every figure">Fast</a>, <a href="/modules/" title="Every package works alone">modular</a>, <a href="#runtimes" title="The same code in browsers, Node, Deno and Bun, tested in CI">portable</a> DSP.</span></p>
+        <div id="does-decode" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="5"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/decode/">decode</a></th><td><a href="/modules/audio-decode/">audio-decode</a>, <a href="/modules/decode-aac/">aac</a>, <a href="/modules/decode-ac3/">ac3</a>, <a href="/modules/decode-aiff/">aiff</a>, <a href="/modules/decode-amr/">amr</a> <a href="/modules/decode/" class="rest">+20</a></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/encode/">encode</a></th><td><a href="/modules/encode-aac/">aac</a>, <a href="/modules/encode-aac-fdk/">aac-fdk</a>, <a href="/modules/encode-aiff/">aiff</a>, <a href="/modules/encode-alac/">alac</a>, <a href="/modules/encode-caf/">caf</a> <a href="/modules/encode/" class="rest">+10</a></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/midi/">midi</a></th><td><a href="/modules/midi-parse/">parse</a>, <a href="/modules/midi-render/">render</a>, <a href="/modules/midi-write/">write</a>, <a href="/modules/musicxml/">musicxml</a>, <a href="/modules/subtitle/">subtitle</a></td></tr><tr data-group="modules"><th scope="row">more</th><td><a href="/modules/audio-type/">audio-type</a>, <a href="/modules/pcm-convert/">pcm-convert</a></td></tr><tr data-group="tools"><th scope="row"><a href="/util/">tools</a></th><td><a href="/util/convert-audio/">Audio converter</a>, <a href="/util/extract-audio/">Extract audio from video</a> <a href="/util/" class="rest">+3</a></td></tr></tbody></table></div><div id="does-edit" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="5"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/?tag=time-pitch">modules</a></th><td><a href="/modules/stretch/">stretch</a>, <a href="/modules/shift/">shift</a>, <a href="/modules/tune/">tune</a>, <a href="/modules/scrub/">scrub</a>, <a href="/modules/sinusoidal/">sinusoidal</a></td></tr><tr data-group="tools"><th scope="row"><a href="/util/">tools</a></th><td><a href="/util/denoise/">Noise remover</a>, <a href="/util/dewow/">Wow and flutter fixer</a> <a href="/util/" class="rest">+5</a></td></tr></tbody></table></div><div id="does-process" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="5"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/?tag=effects">modules</a></th><td><a href="/modules/filter/">filter</a>, <a href="/modules/eq/">eq</a>, <a href="/modules/dynamics/">dynamics</a>, <a href="/modules/effect/">effect</a>, <a href="/modules/saturate/">saturate</a> <a href="/modules/?tag=effects" class="rest">+3</a></td></tr></tbody></table></div><div id="does-repair" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="5"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/?tag=repair">modules</a></th><td><a href="/modules/denoise/">denoise</a>, <a href="/modules/defeedback/">defeedback</a>, <a href="/modules/vocals/">vocals</a>, <a href="/modules/chain/">chain</a></td></tr></tbody></table></div><div id="does-analyze" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="5"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/loudness/">loudness</a></th><td><a href="/modules/loudness-contrast/">contrast</a>, <a href="/modules/loudness-dr/">dr</a>, <a href="/modules/loudness-lra/">lra</a>, <a href="/modules/loudness-lufs/">lufs</a>, <a href="/modules/loudness-replaygain/">replaygain</a> <a href="/modules/loudness/" class="rest">+2</a></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/measure/">measure</a></th><td><a href="/modules/measure-align/">align</a>, <a href="/modules/measure-correct/">correct</a>, <a href="/modules/measure-ir/">ir</a>, <a href="/modules/measure-latency/">latency</a>, <a href="/modules/measure-lossy/">lossy</a> <a href="/modules/measure/" class="rest">+2</a></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/spectral/">spectral</a></th><td><a href="/modules/spectral-centroid/">centroid</a>, <a href="/modules/spectral-contrast/">contrast</a>, <a href="/modules/spectral-cqt/">cqt</a>, <a href="/modules/spectral-crest/">crest</a>, <a href="/modules/spectral-edit/">edit</a> <a href="/modules/spectral/" class="rest">+12</a></td></tr><tr data-group="modules"><th scope="row">more</th><td><a href="/modules/pitch/">pitch</a>, <a href="/modules/beat/">beat</a>, <a href="/modules/mir/">mir</a>, <a href="/modules/auditory/">auditory</a>, <a href="/modules/weighting/">weighting</a></td></tr><tr data-group="tools"><th scope="row"><a href="/util/">tools</a></th><td><a href="/util/loudness/">Loudness meter and normalizer</a>, <a href="/util/lossless-check/">Lossless audio checker</a> <a href="/util/" class="rest">+7</a></td></tr></tbody></table></div><div id="does-synthesize" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="7"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/synth/">synth</a></th><td><a href="/modules/synth-chirp/">chirp</a>, <a href="/modules/synth-drum/">drum</a>, <a href="/modules/synth-dtmf/">dtmf</a>, <a href="/modules/synth-dx7/">dx7</a>, <a href="/modules/synth-envelope/">envelope</a> <a href="/modules/synth/" class="rest">+15</a></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/voice/">voice</a></th><td><a href="/modules/voice-glottis/">glottis</a>, <a href="/modules/voice-tract/">tract</a>, <a href="/modules/voice-voder/">voder</a></td></tr><tr data-group="tools"><th scope="row"><a href="/util/">tools</a></th><td><a href="/util/metronome/">Metronome</a>, <a href="/util/recorder/">Audio recorder</a> <a href="/util/" class="rest">+1</a></td></tr></tbody></table></div><div id="does-play" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="7"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/web-audio-api/">web-audio-api</a></th><td><span class="line">Web Audio API outside browsers</span></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/audio-buffer/">audio-buffer</a></th><td><span class="line">AudioBuffer ponyfill and utils</span></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/mic/">mic</a></th><td><span class="line">Capture audio from microphone</span></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/speaker/">speaker</a></th><td><a href="/modules/audio-speaker/">audio-speaker</a></td></tr></tbody></table></div><div id="does-more" class="does" popover="auto" role="tooltip" data-place="top center" data-rows="7"><table><tbody><tr data-group="modules"><th scope="row"><a href="/modules/?tag=build">build</a></th><td><a href="/modules/compile/">compile</a>, <a href="/modules/assert/">assert</a>, <a href="/modules/test/">test</a></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/?tag=render">render</a></th><td><a href="/modules/wavearea/">wavearea</a>, <a href="/modules/gl-waveform/">gl-waveform</a>, <a href="/modules/gl-spectrogram/">gl-spectrogram</a>, <a href="/modules/wavefont/">wavefont</a>, <a href="/modules/linefont/">linefont</a></td></tr><tr data-group="modules"><th scope="row"><a href="/modules/?tag=dsp">dsp</a></th><td><a href="/modules/digital-filter/">digital-filter</a>, <a href="/modules/fourier-transform/">fourier-transform</a>, <a href="/modules/window-function/">window-function</a>, <a href="/modules/periodic-function/">periodic-function</a>, <a href="/modules/a-weighting/">a-weighting</a> <a href="/modules/?tag=dsp" class="rest">+4</a></td></tr></tbody></table></div></div>
+        <figure class="scope">
+          <audio-repl panel="none" display="wave" controls="sound play clock loop before history save code link loudness rate channels view" ops="trim(-40) normalize(-1) fade(1, 1) stretch(1.25) pitch(-2) reverse" background="page" ui="{&quot;zoom&quot;:{&quot;out&quot;:1},&quot;overshoot&quot;:0,&quot;scroll&quot;:&quot;hover&quot;,&quot;grid&quot;:&quot;paper&quot;,&quot;axis&quot;:&quot;inside&quot;,&quot;edits&quot;:&quot;chain&quot;,&quot;kind&quot;:&quot;speech&quot;,&quot;about&quot;:&quot;The Gettysburg Address, 1863, read aloud\nJohn Greenman, LibriVox, public domain&quot;,&quot;font&quot;:&quot;sans&quot;,&quot;wave&quot;:{&quot;fill&quot;:&quot;rms&quot;},&quot;foot&quot;:&quot;var(--opening-foot)&quot;,&quot;inset&quot;:[&quot;calc(var(--edge, 0px) + var(--lattice-left))&quot;,&quot;calc(var(--edge, 0px) - var(--bar, 0px) + var(--lattice-right))&quot;]}" height="320" title="audio editor: the Gettysburg Address, read aloud, to play and edit" style="--audio-repl-height: 320px;">
+<pre><code>// "Gettysburg Address" by John Greenman, LibriVox, Public domain, archive.org/details/gettysburg_johng_librivox
+audio('/samples/speech/gettysburg-address.mp3')</code></pre>
+          <div class="wait" aria-hidden="true"><i style="left:79px;top:13px;width:140px;height:12px;border-radius:4px"></i><i style="left:1170px;top:14px;width:146px;height:10px;border-radius:4px"></i><i style="left:1332px;top:14px;width:28px;height:10px;border-radius:4px"></i><i style="left:245px;top:14px;width:420px;height:10px;border-radius:4px"></i><i class="area" style="left:0px;top:46px;width:1425px;height:520px;border-radius:0px"></i><i style="left:79px;top:595px;width:24px;height:24px;border-radius:12px"></i><i style="left:119px;top:594px;width:150px;height:26px;border-radius:4px"></i><i style="left:283px;top:601px;width:56px;height:12px;border-radius:4px"></i><i style="left:1236px;top:602px;width:124px;height:10px;border-radius:4px"></i></div></audio-repl>
+        </figure>
+      </section>
+    <div class="sheet">
+    <section class="part" id="over" aria-labelledby="over-title">
+      <div class="over wrap">
+        <header class="head">
+          <h2 id="over-title">Overview</h2>
+          <p>Each a page of its own; here, what it holds and the way to it.</p>
+        </header>
+        <div class="shelves">
+        <div class="shelf" id="over-library">
+          <div class="words"><h3><a href="/modules/audio/">library</a></h3></div>
+          <p class="line">One package, <code>audio</code>: in a script, in the terminal, handed to an agent.</p>
+          <ul class="some"></ul>
+          <a class="all" href="/modules/audio/"><span>The library</span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg></a>
+          <ul class="ways">
+            <li class="way"><h4><span class="slash">/</span>audio</h4><p>Work with audio files</p><div class="run">
+              <button class="install first" type="button" data-says="sh" aria-label="Copy npm i audio" style="--chars: 13; --snap: 4px;"><span class="prompt" aria-hidden="true">$</span> npm i audio</button>
+              <pre class="first" data-says="js" style="--chars: 70;" data-lines="1
+2"><code>import audio from 'audio'
+await audio('voice.wav').trim().normalize('podcast').save('clean.mp3')</code></pre>
+            </div></li>
+            <li class="way"><h4><span class="slash">/</span>cli</h4><p>Audio in the terminal</p><div class="run">
+              <pre class="first" data-says="sh" style="--chars: 57;"><code>npx audio voice.wav trim normalize podcast save clean.mp3</code></pre>
+            </div></li>
+            <li class="way"><h4><span class="slash">/</span>mcp</h4><p>Audio tools for agents</p><div class="run">
+              <pre class="first" data-says="mcp" style="--chars: 32;"><code>npx add-mcp "npx -y audio --mcp"</code></pre>
+            </div></li>
+          </ul>
+        </div>
+        <div class="shelf" id="over-editor">
+          <div class="words"><h3><a href="/audio/playground/">editor</a></h3></div>
+          <p class="line">Playground, editor: a sound, its edits as a chain, the code they are. Mac app, not released.</p>
+          <ul class="some"><li><a href="/audio/playground/">in the browser</a></li></ul>
+          <a class="all" href="/audio/playground/"><span>Open the editor</span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg></a>
+        </div>
+        <div class="shelf" id="over-plugins">
+          <div class="words"><h3><a href="/modules/">plugins</a><small>150+</small></h3></div>
+          <p class="line">What plugs into <code>audio</code>: effects, repairs, instruments. In a script, in the editor; as a VST3 or CLAP plugin on macOS, experimentally.</p>
+          <ul class="some"><li><a href="/modules/?tag=effects">effects</a><small>103</small></li><li><a href="/modules/?tag=repair">repair</a><small>28</small></li><li><a href="/modules/?tag=time-pitch">time &amp; pitch</a><small>36</small></li><li><a href="/modules/?tag=synthesis">synthesis</a><small>25</small></li></ul>
+          <a class="all" href="/modules/"><span>All plugins</span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg></a>
+        </div>
+        <div class="shelf" id="over-articles">
+          <div class="words"><h3><a href="/lab/">articles</a><small>9</small></h3></div>
+          <p class="line">How audio is drawn, heard and edited in a page, worked through.</p>
+          <ul class="some"><li><a href="/lab/words-under-the-waveform/">Words under a waveform</a></li><li><a href="/lab/waveform/">Drawing a waveform</a></li><li><a href="/lab/spectrogram/">Seeing sound</a></li></ul>
+          <a class="all" href="/lab/"><span>All articles</span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg></a>
+        </div>
+        <div class="shelf" id="over-utils">
+          <div class="words"><h3><a href="/util/">utils</a><small>24</small></h3></div>
+          <p class="line">Audio utilities that run in your browser, nothing uploaded. Built with audio packages.</p>
+          <ul class="some"><li><a href="/util/#convert">Convert</a><small>5</small></li><li><a href="/util/#analyze">Analyze</a><small>9</small></li><li><a href="/util/#edit">Edit</a><small>7</small></li><li><a href="/util/#make">Make</a><small>3</small></li></ul>
+          <a class="all" href="/util/"><span>All 24 utils</span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg></a>
+        </div>
+        <div class="shelf" id="over-modules">
+          <div class="words"><h3><a href="/modules/">modules</a><small>350</small></h3></div>
+          <p class="line">Low-level audio packages, the units everything above is made of, by what they are for.</p>
+          <ul class="some"><li><a href="/modules/?tag=codecs">codecs</a><small>50</small></li><li><a href="/modules/?tag=analysis">analysis</a><small>80</small></li><li><a href="/modules/?tag=effects">effects</a><small>103</small></li><li><a href="/modules/?tag=repair">repair</a><small>28</small></li><li><a href="/modules/?tag=time-pitch">time &amp; pitch</a><small>36</small></li><li><a href="/modules/?tag=synthesis">synthesis</a><small>25</small></li><li><a href="/modules/?tag=render">render</a><small>5</small></li><li><a href="/modules/?tag=platform">platform</a><small>5</small></li><li><a href="/modules/?tag=build">build</a><small>5</small></li><li><a href="/modules/?tag=dsp">dsp</a><small>12</small></li></ul>
+          <a class="all" href="/modules/"><span>All modules</span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg></a>
+        </div>
+        </div>
+      </div>
+    </section>
+<section class="part" id="about" aria-labelledby="about-title">
+      <div class="why wrap">
+      <header class="head" style="--snap: 0.484375px;">
+        <h2 id="about-title">About</h2>
+        <p class="aim">A platform-independent, efficient audio layer for JavaScript.</p>
+      </header>
+      <div class="features">
+      <ol>
+        <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 16v16M14 11v26M19 16v16M24 6v36M29 13v22M34 9v30M39 16v16"></path></svg><div style="--snap: 1.5px;"><h3 class="t-name">Performance first</h3><p>Plays while it decodes. Every figure is <a href="/comparison/#performance">timed against FFmpeg and SoX</a>, in the open.</p></div></li>
+        <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path class="dots" d="M7 9h34M7 15h34M7 21h34M7 27h34M7 33h34M7 39h34"></path></svg><div style="--snap: 1.5px;"><h3 class="t-name">Composable</h3><p><a href="/modules/">300+ packages</a>, one job each. Use one alone, or all of them through <a href="/modules/audio/">audio</a>.</p></div></li>
+        <li id="runtimes"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"></circle><path d="M24 4v12M24 32v12M4 24h12M32 24h12"></path><circle class="dot" cx="24" cy="24" r="1.6"></circle></svg><div style="--snap: 7.5px;"><h3 class="t-name">Cross-runtime</h3><p>Browsers, Node, Deno and Bun, <a href="https://github.com/audiojs/audio/actions/workflows/test.yml">tested in CI</a>. Nothing to compile.</p><p class="marks"><img src="/home/runtimes/browser.svg" alt="Browsers" title="Browsers" width="18" height="18"><img src="/home/runtimes/node.png" alt="Node" title="Node" width="18" height="18"><img src="/home/runtimes/deno.svg" alt="Deno" title="Deno" width="18" height="18"><img src="/home/runtimes/bun.svg" alt="Bun" title="Bun" width="18" height="18"><a class="part-of" href="/web-audio-api/" aria-label="In part: LLRT, workerd, Porffor, JZ"><img src="/home/runtimes/llrt.png" alt="LLRT" title="LLRT: web-audio-api renders offline" width="18" height="18"><img src="/home/runtimes/workerd.png" alt="workerd" title="workerd: web-audio-api renders offline" width="18" height="18"><img src="/home/runtimes/porffor.svg" alt="Porffor" title="Porffor: compiles and runs, unverified" width="18" height="18"><img src="/home/runtimes/jz.svg" alt="JZ" title="JZ: compiles and runs, unverified" width="18" height="18"></a></p></div></li>
+        <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v32H8zM8 18.7h32M8 29.3h32M18.7 8v32M29.3 8v32"></path></svg><div style="--snap: 9.5px;"><h3 class="t-name">Tested &amp; verified</h3><p>web-audio-api passes <a href="https://github.com/audiojs/web-audio-api/actions/workflows/wpt.yml">100% of its W3C tests</a>; audio is checked <a href="/test/">against 14 other tools</a>, feature by feature.</p></div></li>
+        <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"></circle><circle cx="24" cy="24" r="14.5"></circle><circle cx="24" cy="24" r="10"></circle><circle cx="24" cy="24" r="5.5"></circle><circle class="dot" cx="24" cy="24" r="2.2"></circle></svg><div style="--snap: 9.5px;"><h3 class="t-name">Open &amp; trusted</h3><p>MIT licensed. <a href="https://github.com/audiojs">Source, tests and timings are public</a>; <a href="https://api.npmjs.org/downloads/point/2026-10-18:2026-11-16/audio-type" data-downloads="">1,564,209 npm downloads of audio-type, 18 Oct – 16 Nov 2026</a>.</p></div></li>
+        <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17V8h9M31 8h9v9M40 31v9h-9M17 40H8v-9"></path></svg><div style="--snap: 1.5px;"><h3 class="t-name">Designed for builders</h3><p>One chain from file to file, the same in a script, the <a href="/modules/audio/#cli">CLI</a>, the <a href="/audio/playground/">editor</a> and <a href="https://github.com/audiojs/audio#mcp">MCP</a>.</p></div></li>
+      </ol>
+      </div>
+      <!-- in numbers, under them: four on a line, each a link to where it can be checked -->
+      <div class="numbers">
+      <ul>
+        <li><a href="https://api.npmjs.org/downloads/point/2026-10-18:2026-11-16/audio-type" data-downloads="" style="--snap: 10.8125px;"><b>1,564,209</b><span>npm downloads of <span class="whole">audio-type</span>, <span class="whole">18 Oct – 16 Nov 2026</span></span></a></li>
+        <li><a href="https://www.npmjs.com/org/audio" style="--snap: 2.8125px;"><b>300+</b><span>packages</span></a></li>
+        <li><a href="/modules/" style="--snap: 2.8125px;"><b>150+</b><span>plugins in audio</span></a></li>
+        <li><a href="https://github.com/audiojs/web-audio-api/actions/workflows/wpt.yml" title="web-audio-api passes every checked-in W3C Web Platform Test: the CI run" style="--snap: 10.8125px;"><b>100%</b><span>W3C web platform tests, <span class="whole">web-audio-api</span></span></a></li>
+      </ul>
+      </div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <!-- acknowledgements, the foot's first (the owner, 17 Nov: "it can be the footer, black part", after a club
+           night's poster): what audiojs is made from and held against, each name one a package's own README
+           credits, in the READMEs' own terms: ported, built in, run, modelled on or measured against (none of them
+           says "inspired by", so neither does this; read 2026-11-17). Its name and its line on one row, a rule
+           under them; four lists across the page's four columns, their names large, their labels small capitals;
+           then, small, a line on web-audio-api and on the papers and standards the packages' pages name -->
+      <section class="thanks" aria-labelledby="thanks-title">
+      <h2 id="thanks-title">Acknowledgements</h2>
+      <p>audiojs is built on other people's work. The packages' <a href="https://github.com/audiojs">own READMEs</a> say what each one ports, builds in, runs or is held against; among them:</p>
+      <dl>
+        <div><dt>Ported to JavaScript</dt><dd>RNNoise</dd><dd>Music Synthesizer for Android, Raph Levien</dd><dd>Apple's ALAC reference</dd><dd>the TTA reference decoder</dd><dd>Basic Pitch, Spotify</dd><dd>dsp.js and FXT</dd></div>
+        <div><dt>Built in</dt><dd>FAAD2, liba52, libdca</dd><dd>FFmpeg's libavcodec</dd><dd>libopus, libmpg123, libopenmpt</dd><dd>WavPack, libmpcdec, opencore-amr, libgsm</dd><dd>wasm-audio-decoders, FDK AAC</dd><dd>miniaudio</dd></div>
+        <div><dt>Models it runs</dt><dd>Whisper, wav2vec 2.0, WavLM</dd><dd>YAMNet, inaSpeechSegmenter</dd><dd>Open-Unmix, Demucs, SCNet</dd><dd>DeepFilterNet</dd><dd>Vocos, SpeechT5</dd></div>
+        <div><dt>Modelled on, measured against</dt><dd>FFmpeg, SoX, Audacity</dd><dd>librosa, Essentia</dd><dd>Pedalboard, Tone.js</dd><dd>pyloudnorm, libebur128</dd><dd>Rubber Band, SoundTouch, PESTO</dd><dd>iZotope RX</dd></div>
+      </dl>
+      <p>web-audio-api continues the project Sébastien Piquemal began in 2013. And the papers and standards each package names: ITU-R BS.1770, EBU R 128 and IEC 61672; Martin, Ephraim and Malah, Cohen on noise; de Cheveigné and Kawahara, Mauch and Dixon on pitch; Verhelst and Roelands, Laroche and Dolson on time; Bristow-Johnson and Zavalishin on filters. <a href="/modules/">Each package's page</a> lists its own.</p>
+      </section>
+      <div class="cards">
+      <div class="card">
+        <p>Maintenance is funded by sponsorship</p>
+        <ul><li><a href="https://github.com/sponsors/audiojs">become a sponsor</a></li><li><a href="/funding.json">funding details</a></li></ul>
+      </div>
+      <nav class="card" aria-label="Elsewhere">
+        <p>Elsewhere</p>
+        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="/archive/2026/">Archive</a></li></ul>
+      </nav>
+      <!-- (who it is by, the licence, MIT, and the sign of the dedication the work is offered under:
+           github.com/krishnized/license, which leaves the licence's terms as they are) -->
+      <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      </div>
+    </div>
+  </footer>
+  <svg class="site-sprite" aria-hidden="true"><symbol id="i-out" viewBox="0 0 12 12"><path d="M3 9l6-6M4.5 3H9v4.5"></path></symbol><symbol id="i-go" viewBox="0 0 12 12"><path d="M1.5 6h9M7 2.5L10.5 6 7 9.5"></path></symbol><symbol id="p-web" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"></circle><ellipse cx="8" cy="8" rx="2.8" ry="6.2"></ellipse><path d="M1.8 8h12.4"></path></symbol><symbol id="p-js" viewBox="0 0 16 16"><path d="M8 1.6l5.5 3.2v6.4L8 14.4l-5.5-3.2V4.8z"></path><path d="M8 5.2v3.6a1.4 1.4 0 0 1-2.4 1"></path></symbol><symbol id="p-py" viewBox="0 0 16 16"><path d="M5.2 2.4h3.2a2 2 0 0 1 2 2v1.8a1.8 1.8 0 0 1-1.8 1.8H7.4a1.8 1.8 0 0 0-1.8 1.8v1.8a2 2 0 0 0 2 2h3.2"></path><path d="M5.2 2.4a2 2 0 0 0-2 2v1.6M10.8 13.6a2 2 0 0 0 2-2V10"></path></symbol><symbol id="p-cli" viewBox="0 0 16 16"><path d="M2.4 4.4l4 3.6-4 3.6M8.4 12h5.2"></path></symbol><symbol id="p-app" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.2"></rect><path d="M1.8 6h12.4"></path></symbol></svg>
+  <script type="module">
+    // the title's mark, as the home draws it
+    import('/audio/logo/mark.js').then(({ mark, sways }) => { const at = document.querySelector('.title-mark'), it = at && mark(at, { favicon: false, area: document.querySelector('#title') }); if (it) document.addEventListener('mark', ({ detail: { mode, turn } }) => { if (mode) it.set({ ...(sways[mode] ?? sways.rest), axis: 0 }); if (turn) it.turn(turn) }, true) }, () => {})
+  </script>
+</body>
+</html>

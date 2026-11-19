@@ -1,0 +1,173 @@
+/* panel.css as it stood 17 Nov 17:22, beside panel-device-13.js: the thirteenth devices and their motion */
+/* Pictures, "panel" (home/pictures/panel.js, its system at its head): each tool a device, a black panel (the page's
+ * dark), its corners the small radius, its cast set where it stands (home/index.css). In it each figure's own grid, in
+ * its plot area only (.gd: a hairline in white at .07, 1 px at any size, plain, simply stopping; .st a piano roll's
+ * stripe, a band in white at .05, plain as well); on it white and one grey
+ * (.g), and two flat steps under the white for a spectrogram's runs as they die, flush (.l1, .l2); the cyan once at
+ * most, on what is lit, set or found; red on the recorder alone. A shape's tone is its class (none: the white); .fn a
+ * line that is read (1 unit: the divider, white), .ln a line that is the subject (1.5), .wv a wave's bars (1 unit
+ * wide), .bd a spectrum's body, bars from its floor (1 unit wide), .hl a hairline in its tone (an axis); .cut the
+ * panel's own dark, cut out of what lies under it (and a pass's ground); .sh a shaded stretch; .dash a line dashed;
+ * .sq an outline's corners square (a film's frames); .dotted a line dotted each 2 units; .specks dots alone (lines of
+ * no length: a dash would lose them in Chromium); .span an empty box, the field's, for a group to be clipped by. A
+ * readout is real text in Geist, the page's sans, its figures tabular, in two sizes: 9 units (.g: the grey, every word
+ * of the head line), and the large value, at 600, 30 units (.big); it is the drawing's, out of the page's words and
+ * their floor, and the head that holds the readouts (.chrome) goes whole where the device is too small to hold them at
+ * 8 px (a tile under 192 px wide: a phone's two across). Every rule under the block that names the set (data-pics).
+ * What moves, pointed at, is listed under Motion, below */
+[data-pics="panel"] .pic {
+  --tone: var(--on-dark);
+  --g: color-mix(in oklch, var(--on-dark) 46%, var(--dark));
+  border-radius: var(--radius-sm); background: var(--dark);
+}
+[data-pics="panel"] .pic path { fill: var(--tone); }
+[data-pics="panel"] .pic .g { --tone: var(--g); }
+[data-pics="panel"] .pic .l1 { --tone: color-mix(in oklch, var(--on-dark) 62%, var(--dark)); }
+[data-pics="panel"] .pic .l2 { --tone: color-mix(in oklch, var(--on-dark) 32%, var(--dark)); }
+[data-pics="panel"] .pic .hot { --tone: var(--hot); }
+[data-pics="panel"] .pic .rec { --tone: var(--warn); }
+[data-pics="panel"] .pic .cut { --tone: var(--dark); }
+[data-pics="panel"] .pic :is(.fn, .ln, .wv, .bd, .hl, .gd) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+[data-pics="panel"] .pic :is(.fn, .wv, .bd) { stroke-width: 1; }
+[data-pics="panel"] .pic :is(.wv, .bd) { stroke-linecap: butt; }
+[data-pics="panel"] .pic .ln { stroke-width: 1.5; }
+[data-pics="panel"] .pic :is(.hl, .gd) { stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+[data-pics="panel"] .pic .gd { stroke: rgb(255 255 255 / .07); }
+[data-pics="panel"] .pic .st { fill: rgb(255 255 255 / .05); }
+[data-pics="panel"] .pic .sh { fill: rgb(255 255 255 / .06); }
+[data-pics="panel"] .pic .dash { stroke-dasharray: 2 2; }
+[data-pics="panel"] .pic .sq { stroke-linejoin: miter; }
+[data-pics="panel"] .pic :is(.dotted, .specks) { fill: none; stroke: var(--tone); stroke-width: 1; stroke-linecap: round; }
+[data-pics="panel"] .pic .dotted { stroke-dasharray: 0 2; }
+[data-pics="panel"] .pic .span { fill: none; }
+[data-pics="panel"] .pic text { font: 400 9px/1 var(--font-display); font-variant-numeric: tabular-nums; fill: var(--on-dark); }
+[data-pics="panel"] .pic text.g { fill: var(--g); }
+[data-pics="panel"] .pic text.hot { fill: var(--hot); }
+[data-pics="panel"] .pic text.big { font: 600 30px/1 var(--font-display); letter-spacing: -.03em; }
+/* Motion, pointed at or reached by the keys (the tile's link), never at rest and never where motion is reduced. The
+ * picture at rest is the one drawn and the first frame of every motion; pointed at, something in it moves within a
+ * tenth of a second, and nothing is taken back to a start, faded or emptied to be drawn again: the motion runs on
+ * the picture as it stands, what the tool does as it goes on working, in a loop, as long as it is pointed at. What
+ * moves are groups, each its own class. The kinds:
+ *   stream   .flow: the caret devices (panel.js, THE PASS), as written: the caret still at the middle, the source's
+ *            strip and the result's running on to the right at one pace, 24 units a second, a period (--P) in --T,
+ *            without end or seam, what passes the caret coming out converted; a strip of a wave's bars or dots
+ *            (.flow.bars) by whole bars (--n steps a period), so its bars never stand between two columns of
+ *            pixels. The other kind, swipe, is a variant of the tools' part (home/variants/tools-swipe.css)
+ *   read     .cursor: a reading passing along a figure as the tool works on it, again and again (--read; --span):
+ *            the lossless check's spectrum, the spectrogram's time, the sweep and its reply, the latency's clock,
+ *            the speech the transcriber reads
+ *   try      .try with .steps.ahead: four values in turn (--beat each), moving to the next at once, its readout
+ *            naming it as it moves (--lag in), the rest value last (the prosody's syllable); a readout is on one
+ *            running timeline with the others, set ahead of it (a delay before it would leave none shown at a
+ *            step's edge in Firefox); the metronome's count and the recorder's time step with their own --beat,
+ *            the meter's large value with the meter (.steps.ahead)
+ *   glide    .glide: the tone gliding at once to its second value (--t0, --t1), held, gliding back, held, its
+ *            readout ahead, the glide's two notes or the value held
+ *   waver    .waver: the tuner's needle swinging smoothly about its reading, from its first moment
+ *   key      .tried, .lit: the notes tried as the key in turn (--key each), lit on the wheel, then their row (a
+ *            moment later); the round begun as the found key's turn ends, so it gives way at once
+ *   level    .level: the meter's bar measuring again, the momentary loudness of three blocks in turn (--m1…--m3),
+ *            back on the reading at the end, the large value with it (the integrated loudness so far)
+ *   shift    .rise, .tight, .swap: the tune's pitch lowered to where it was, then its tempo, then its pitch raised,
+ *            then its tempo, each alone, each with its readout (.by-pitch, .by-tempo: was, now)
+ *   close    .piece, .close path: the pauses closing to what is kept of them (--dx, --to), then opening, again
+ *   take     .take: the recording running on under the head, a phrase a period (--P, 56 units: 4 s at 14 units a
+ *            second), by whole bars; the record key blinking
+ *   light    .beat path, .beats path: the beats lit in turn, at the metronome's 120 (each a pulse, longer a moment)
+ *            and the BPM finder's 128 (--k a beat's place)
+ * The page's eases, the moves easing out, so each starts at once; a loop's own pace where it is time */
+[data-pics="panel"] .pic .res { clip-path: inset(0 0 0 50%); }
+[data-pics="panel"] .pic :is(.cursor, .steps > :not(:first-child), .swap > :not(:last-child), .tried > :not(:last-child), .lit > :not(:last-child)) { opacity: 0; }
+[data-pics="panel"] .pic :is(.level, .tight, .try, .glide, .close path) { transform-box: fill-box; transform-origin: left; }
+[data-pics="panel"] .pic .beat path { transform-box: fill-box; transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-pics="panel"] .pic { --loop: 3.6s; --read: 3s; --beat: 1.2s; --key: 1.4s; --shift: 4.8s; --lag: 0s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .flow { animation: panel-flow var(--T) linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .flow.bars { animation-timing-function: steps(var(--n)); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .cursor { animation: panel-read var(--read) linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .try { animation: panel-try calc(var(--beat) * 4) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .glide { animation: panel-glide calc(var(--beat) * 4) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps > * { animation: panel-step calc(var(--beat) * 4) step-end infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps > :nth-child(2) { animation-delay: calc(var(--beat) * -3); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps > :nth-child(3) { animation-delay: calc(var(--beat) * -2); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps > :nth-child(4) { animation-delay: calc(var(--beat) * -1); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps.ahead > :nth-child(1) { animation-delay: calc(var(--lag) - var(--beat)); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps.ahead > :nth-child(2) { animation-delay: calc(var(--lag) - var(--beat) * 4); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps.ahead > :nth-child(3) { animation-delay: calc(var(--lag) - var(--beat) * 3); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .steps.ahead > :nth-child(4) { animation-delay: calc(var(--lag) - var(--beat) * 2); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .waver { animation: panel-waver 1.9s var(--ease-in-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic :is(.tried, .lit) > * { animation: panel-turn calc(var(--key) * 4) var(--ease-in-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .tried > :nth-child(1) { animation-delay: calc(var(--key) * -3.84); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .tried > :nth-child(2) { animation-delay: calc(var(--key) * -2.84); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .tried > :nth-child(3) { animation-delay: calc(var(--key) * -1.84); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .tried > :nth-child(4) { animation-delay: calc(var(--key) * -.84); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .lit > :nth-child(1) { animation-delay: calc(var(--key) * -3.84 + .3s); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .lit > :nth-child(2) { animation-delay: calc(var(--key) * -2.84 + .3s); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .lit > :nth-child(3) { animation-delay: calc(var(--key) * -1.84 + .3s); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .lit > :nth-child(4) { animation-delay: calc(var(--key) * -.84 + .3s); }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .level { animation: panel-level calc(var(--beat) * 4) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .rise { animation: panel-rise var(--shift) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .tight { animation: panel-tight var(--shift) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .by-pitch > :first-child { animation: panel-was-pitch var(--shift) step-end infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .by-pitch > :last-child { animation: panel-now-pitch var(--shift) step-end infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .by-tempo > :first-child { animation: panel-was-tempo var(--shift) step-end infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .by-tempo > :last-child { animation: panel-now-tempo var(--shift) step-end infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .piece { animation: panel-gather var(--loop) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .close path { animation: panel-shorten var(--loop) var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .take { animation: panel-take 4s steps(var(--n)) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .chrome > .rec { animation: panel-blink 1s linear infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path { animation: panel-light 2s step-end infinite, panel-pulse 2s var(--ease-out) infinite; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(2) { animation-delay: .5s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(3) { animation-delay: 1s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(4) { animation-delay: 1.5s; }
+  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beats path { animation: panel-click calc(8 * 60s / 128) step-end calc(var(--k) * 60s / 128) infinite; }
+}
+/* (stream: a strip moved on by its period from where it stands at rest, so its first frame is the picture and its last
+ * the same again) */
+@keyframes panel-flow { from { transform: none; } to { transform: translateX(var(--P)); } }
+/* (read: coming in at the figure's start in a moment, passing along it, gone at its end) */
+@keyframes panel-read { 0% { transform: none; opacity: 0; } 3%, 97% { opacity: 1; } 100% { transform: translateX(var(--span)); opacity: 0; } }
+/* (try: a step each quarter, the move first) */
+@keyframes panel-try {
+  0% { transform: var(--t0); }
+  7%, 25% { transform: var(--t1); }
+  32%, 50% { transform: var(--t2); }
+  57%, 75% { transform: var(--t3); }
+  82%, 100% { transform: var(--t0); }
+}
+@keyframes panel-step { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+/* (glide: gliding, held, gliding back, held, a quarter each) */
+@keyframes panel-glide { 0% { transform: var(--t0); } 25%, 50% { transform: var(--t1); } 75%, 100% { transform: var(--t0); } }
+/* (the needle about +3 cents: some 3 cents either way, 1.72 units a cent; its first swing easing out, so it goes at
+ * once) */
+@keyframes panel-waver {
+  /* the design system's --ease-out written out: a keyframe's timing does not read a variable */
+  0% { transform: none; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+  22% { transform: translateX(5px); } 47% { transform: translateX(-4.5px); } 70% { transform: translateX(3px); } 88% { transform: translateX(-1.5px); }
+  100% { transform: none; }
+}
+/* (key: lit a quarter of the round, fading into the next) */
+@keyframes panel-turn { 0%, 21% { opacity: 1; } 25%, 96% { opacity: 0; } 100% { opacity: 1; } }
+/* (the meter measuring again: each block's momentary loudness a quarter each, then back on the reading: the large
+ * value steps with it, its --lag in) */
+@keyframes panel-level { 0% { transform: none; } 6%, 25% { transform: var(--m1); } 31%, 50% { transform: var(--m2); } 56%, 75% { transform: var(--m3); } 81%, 100% { transform: none; } }
+/* (the tempo changer's round: the pitch lowered alone (0 to 15 %), the tempo widened alone (25 to 40 %), the pitch
+ * raised (50 to 65 %), the tempo drawn together (75 to 90 %); each readout as its own begins to move) */
+@keyframes panel-rise { 0% { transform: none; } 15%, 50% { transform: translateY(var(--dy)); } 65%, 100% { transform: none; } }
+@keyframes panel-tight { 0%, 25% { transform: none; } 40%, 75% { transform: scaleX(var(--s)); } 90%, 100% { transform: none; } }
+@keyframes panel-was-pitch { 0% { opacity: 0; } 2% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes panel-now-pitch { 0% { opacity: 1; } 2% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@keyframes panel-was-tempo { 0% { opacity: 0; } 27% { opacity: 1; } 77%, 100% { opacity: 0; } }
+@keyframes panel-now-tempo { 0% { opacity: 1; } 27% { opacity: 0; } 77%, 100% { opacity: 1; } }
+@keyframes panel-gather { 0% { transform: none; } 28%, 60% { transform: translateX(var(--dx)); } 88%, 100% { transform: none; } }
+@keyframes panel-shorten { 0% { transform: none; } 28%, 60% { transform: translateX(var(--dx)) scaleX(var(--to)); } 88%, 100% { transform: none; } }
+@keyframes panel-take { to { transform: translateX(calc(var(--P) * -1)); } }
+@keyframes panel-blink { 0%, 4% { opacity: 1; } 10%, 50% { opacity: .3; } 56%, 100% { opacity: 1; } }
+@keyframes panel-light { 0% { stroke: var(--hot); } 25%, 100% { stroke: var(--on-dark); } }
+@keyframes panel-pulse { 0% { transform: none; } 6% { transform: scaleY(1.2); } 25%, 100% { transform: none; } }
+@keyframes panel-click { 0% { stroke: var(--tone); } .5% { stroke: var(--hot); } 12.5%, 100% { stroke: var(--tone); } }
+/* (where a device is too small to hold its head line, the line goes and the device with it is as much lower: cut at
+ * its top by the line's room, 18 units, the picture kept to its foot (its preserveAspectRatio), so no empty strip stands
+ * over the figure) */
+@container (max-width: 191px) { [data-pics="panel"] .pic .chrome { display: none; } [data-pics="panel"] .pic { aspect-ratio: 216 / 118; } }

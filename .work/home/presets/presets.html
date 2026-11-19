@@ -1,0 +1,40 @@
+<!-- The opening's row of presets, as it stood on the home on 17 Nov 2026, kept for a trial without it (the owner,
+     17 Nov: "the presets are a bit noisy and we could just remove them from the bottom ... These are just recipes in
+     Edit... menu - should come as a separate section after Suggested"). To bring it back:
+     - this markup into index.html, in .hero after figure.scope (the measurements of each preset are in its comment);
+     - presets.css into home/index.css after the .scope rules (its two media rules into the 1100 and 720 px queries);
+     - presets.js into home/index.js where the presets stood (it needs `still` and `repl`, defined there);
+     - recipes.js back to home/pictures/ and its set into scripts/util-previews.mjs SETS (import recipes ...,
+       [recipes.name]: recipes.pictures), then npm run build;
+     - the checks in presets-checks.mjs back into scripts/home-test.mjs (the opening's title check, the alignment check
+       at the widths and the picture classes' list named the row too: 'recipes' in the list, '#recipes .preset .icon'
+       in the lefts, the row's overflow and its one row of icons);
+     - agents.txt, its sentences, back into AGENTS.md's Home. -->
+        <!-- under the playground, on its dark, one row of presets (the owner, 2026-11-17: "a single list of presets
+             (row) that's it"): each one press that shows what audiojs does, its sound (one of the site's own,
+             samples/index.json, by the catalogue's name) opened in the playground and its edits made on it, the
+             playground's Before at the chain's end to hear it as it was (home/index.js: the element's open(), then its
+             edit() a call each, each a step of its history). A preset a button: its icon (home/pictures/recipes.js,
+             written in by npm run build from the set the block names, data-pics), what it does, and quieter the sound it
+             does it to; its value the sound's file, data-edits the editor's own calls, parted by bars, each one its
+             list holds (edits()). The one whose sound is open marked (the page asks the element: sound()); none for
+             another sound. Each measured 2026-11-17 in Node through the library's own edits and analysers (loudness and
+             true peak, ITU-R BS.1770; the floor, ACX's quietest 0.4 s; for speech DNSMOS P.835 at the take's own
+             loudness and the voice's time by @audio/vad; for the rest the energy under 250 Hz, from 250 Hz to 4 kHz and
+             over 4 kHz, in the loud and the quiet frames), and its press timed in the playground: podcast loudness, the
+             Gettysburg Address, -23.7 to -16.0 LUFS, true peak -2.1 to -1.0 dBTP, DNSMOS SIG 3.71 to 3.70 (0.2 s);
+             clean the birdsong, the dawn chorus, a high-pass at 200 Hz and OM-LSA: the floor 31.6 to 42.0 dB under, the
+             wind's band 29.4 dB down, the birds' within 0.5 dB (0.7 s); master for streaming, Chopin's Nocturne, Op. 9
+             No. 2 (Musopen, CC0), auto('music'): a 20 Hz high-pass, +5.0 dB and a true-peak limiter, -19.0 to -14.0
+             LUFS, -2.0 to -1.0 dBTP, its range 5.1 to 4.4 LU, the limiter at work in 1.1 % of 10 ms frames by more
+             than 1 dB, 4.0 dB at the most, the three bands raised alike within 0.6 dB (1.2 s); restore a cylinder, Florence Nightingale's of 1890, DeepFilterNet
+             10 dB down with no floor: the floor 10 dB down, SIG 2.77 to 2.84, OVRL 1.90 to 2.21, her speech's time
+             kept (7.4 s, its 8 MB model the first time); take the hiss off, the heartbeat, a low-pass at 300 Hz: over
+             4 kHz 38.9 dB down, the beat's band as it was (0.2 s) -->
+        <ol class="recipes" id="recipes" aria-label="Presets" data-pics="recipe">
+          <li><button class="preset" type="button" value="speech/gettysburg-address.mp3" data-edits="normalize('podcast')" aria-pressed="true"><svg class="icon" data-pic="voice" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4.5" width="8" height="13.5" rx="4"/><path d="M3 15a8 8 0 0 0 16 0M11 23v4.5M7 27.5h8"/><path d="M23 22v5.5M26.5 16v11.5M30 9.5v18"/></svg><span class="name">podcast loudness</span><span class="line">Gettysburg Address</span></button></li>
+          <li><button class="preset" type="button" value="animals/dawn-chorus.mp3" data-edits="highpass(200)|omlsa" aria-pressed="false"><svg class="icon" data-pic="noise" viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 16l2-5.5 2.2 11 2.2-9 2 6 1.6-2.5"/><path d="M13.5 16c2 0 2.6-7 4.4-7s2.4 14 4.4 14 2.6-7 4.4-7h2"/></svg><span class="name">clean the birdsong</span><span class="line">Dawn chorus</span></button></li>
+          <li><button class="preset" type="button" value="music/classical/nocturne-in-e-flat.mp3" data-edits="auto('music')" aria-pressed="false"><svg class="icon" data-pic="meter" viewBox="0 0 32 32" aria-hidden="true"><path d="M4.5 22.5a11.5 11.5 0 0 1 23 0"/><path d="M8.2 14.8l1.5 1.3M16 11v2M23.8 14.8l-1.5 1.3"/><path d="M16 22.5l6.5-6.5"/><circle cx="16" cy="22.5" r="1.5" fill="currentColor" stroke="none"/><path d="M4.5 27h23"/></svg><span class="name">master for streaming</span><span class="line">Nocturne in E-flat major</span></button></li>
+          <li><button class="preset" type="button" value="historic/florence-nightingale.mp3" data-edits="deepfilter(10, { floor: 0 })" aria-pressed="false"><svg class="icon" data-pic="cylinder" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="7" rx="9" ry="3"/><path d="M7 7v18c0 1.7 4 3 9 3s9-1.3 9-3V7"/><path d="M7 13c0 1.7 4 3 9 3s9-1.3 9-3M7 19c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span class="name">restore a cylinder</span><span class="line">Florence Nightingale, 1890</span></button></li>
+          <li><button class="preset" type="button" value="medical/heartbeat.mp3" data-edits="lowpass(300)" aria-pressed="false"><svg class="icon" data-pic="lowpass" viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 11H15c4 0 6 3 8 7s3 6.5 5.5 7.5"/><path d="M3.5 28h25"/></svg><span class="name">take the hiss off</span><span class="line">Heartbeat</span></button></li>
+        </ol>

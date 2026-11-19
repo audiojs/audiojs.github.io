@@ -1,0 +1,5 @@
+/* The frame's sides alone 24 px thick (home/variants.js, ?border=sides; bar.css --edge, --edge-top): the left bar and
+ * the right side, the scrollbar's track and a band of the dark past it, a step of the space scale, where a scrollbar
+ * takes room; the top bar as it is, the scrollbar's width. The owner, 18 Nov: "I think we can enlarge the side border
+ * a bit", the side's, where the frame has been one width on its three sides */
+#border[data-variant="sides"] { --edge-want: var(--space-lg); --edge-top: var(--bar, 0px); }

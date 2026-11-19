@@ -1,0 +1,6 @@
+/* (the page's own key, its frame's size (#border, the root's): kept in sight along the window's foot, in the middle of
+ * the sheet (the window's, the scrollbar's room outside what is fixed), clear of the frame, so nothing of the dark is
+ * laid beside the bars being judged; its name, after what it chooses, then its keys, on one line) */
+body > .pick { position: fixed; top: auto; bottom: var(--space-md); left: calc(50% + var(--bar, 0px) / 2); grid-auto-flow: column; align-items: center; column-gap: 3px; width: auto; padding: 2px 2px 2px var(--space-sm); translate: -50% 0; }
+body > .pick .pick-name { margin: 0 var(--space-sm) 0 0; writing-mode: horizontal-tb; }
+body > .pick .pick-name::before { content: 'border '; }

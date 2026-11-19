@@ -1,0 +1,35 @@
+/* Signs: each tool a pictogram of a few solid shapes on one lattice (scripts/pictures/sign.mjs): the sheet's ink, one
+ * part the cyan, the record dot red, where a part was a faint ink. Each part that moves is drawn where it stands best:
+ * the metronome's rod at the right of its swing, the note just sharp of the reference, the syllable moved up, the
+ * last line written */
+.utils[data-pics="sign"] .pic { fill: var(--on-leaf); }
+.utils[data-pics="sign"] .pic .h { fill: var(--leaf-hot); }
+.utils[data-pics="sign"] .pic .r { fill: var(--warn); }
+.utils[data-pics="sign"] .pic .g { fill: oklch(0% 0 0 / .14); }
+.utils[data-pics="sign"] .pic .rod { transform-origin: 24px 64px; }
+.utils[data-pics="sign"] .pic :is(.lv, .dot) { transform-box: fill-box; transform-origin: center; }
+
+/* Under the hand or the focus: the rod swings out of the body, a beat each way at 120; the note slides onto the
+ * reference and holds there; the syllable steps down to where it was said and up again; the levels fall into the
+ * dot, which swells; the specks go out, the column nearest the clean side first, and come back; the square rounds
+ * into a circle; the last line is written word by word; the slices part */
+@media (prefers-reduced-motion: no-preference) {
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .rod { animation: sign-swing 1s ease-in-out infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .nt { animation: sign-tune 2.8s var(--ease-out) infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .up { animation: sign-step 2.4s ease-in-out infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .lv { animation: sign-level 1.1s ease-in-out infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .dot { animation: sign-swell 1.1s ease-in-out infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .sp { animation: sign-clear 2.8s ease-in-out calc((5 - var(--k)) * 120ms) infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .sq { animation: sign-round 2.4s ease-in-out infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .ln { animation: sign-write 1.6s steps(4, jump-none) infinite; }
+  .utils[data-pics="sign"] a:is(:hover, :focus-visible) .pic .sl { animation: sign-part 2.4s ease-in-out infinite; }
+}
+@keyframes sign-swing { 0%, 100% { rotate: 0deg; } 50% { rotate: -48deg; } }
+@keyframes sign-tune { 0%, 100% { translate: 0 0; } 30%, 80% { translate: -7px 0; } }
+@keyframes sign-step { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 56px; } }
+@keyframes sign-level { 50% { scale: 1 .45; } }
+@keyframes sign-swell { 50% { scale: 1.1; } }
+@keyframes sign-clear { 0%, 10%, 100% { opacity: 1; } 35%, 70% { opacity: 0; } }
+@keyframes sign-round { 0%, 15%, 100% { clip-path: inset(0 round 0); } 45%, 75% { clip-path: inset(0 round 50%); } }
+@keyframes sign-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sign-part { 0%, 15%, 100% { translate: 0 0; } 45%, 75% { translate: 0 calc(var(--k) * 4px); } }

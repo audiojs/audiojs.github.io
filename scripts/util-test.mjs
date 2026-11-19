@@ -62,6 +62,44 @@ try {
     return { size: bytes.length, title: m?.title ?? null }
   })
   check(plain.size > 1000 && plain.title === null, `untagged wav → mp3 without tags (${plain.size} B)`)
+  // the progress bar (util.js ticks(), util.css .bar), the shell's own and one made on a 600 px bar of the page: a cell
+  // in each 6 px; the solid share the value given; the cells a step crosses filling in turn, never past the value, then
+  // settled; a status line between two figures not emptying it; busy claiming no value, its ticks thickening in a wave;
+  // a figure touching only the cells whose share changes; with motion reduced the share at once and nothing running
+  check(await page.$eval('#panel .bar', b => !!b.ticks && b.getAttribute('role') === 'progressbar'), 'the shell\'s bar is the ticks, a progressbar')
+  const probe = async (pg, steps) => pg.evaluate(async steps => {
+    const { ticks } = await import(document.querySelector('link[rel=modulepreload]').href)
+    const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = '600px'; document.body.append(bar)
+    const m = ticks(bar), wait = ms => new Promise(r => setTimeout(r, ms)), frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+    await frame()
+    const fills = () => [...bar.children].map(c => +getComputedStyle(c, '::after').scale.split(' ')[0] || 0)
+    const read = () => { const f = fills(), w = bar.getBoundingClientRect().width; return { cells: f.length, share: +([...bar.children].reduce((s, c, i) => s + f[i] * c.getBoundingClientRect().width, 0) / w).toFixed(4), mid: f.filter(v => v > .02 && v < .98).length, past: f.findLastIndex(v => v > .001), busy: bar.classList.contains('busy'), now: bar.getAttribute('aria-valuenow'), running: bar.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length } }
+    const out = {}
+    for (const [name, p, ms] of steps) {
+      if (name === 'touched') { const seen = new Set(), mo = new MutationObserver(rs => rs.forEach(r => seen.add(r.target))); mo.observe(bar, { attributes: true, subtree: true }); m.set(p); mo.takeRecords().forEach(r => seen.add(r.target)); mo.disconnect(); out[name] = seen.size; continue }
+      if (p !== undefined) m.set(p)
+      ms ? await wait(ms) : await frame()
+      out[name] = read()
+    }
+    bar.remove()
+    return out
+  }, steps)
+  const b = await probe(page, [['busy0'], ['half', .5, 1000], ['step', .3, 1000], ['stepping', .6, 150], ['settled', null, 0], ['between', .6, 1000], ['partial', .605, 600], ['touched', .61], ['busy', null, 400]])
+  check(b.busy0.cells === 100 && b.busy0.busy && b.busy0.now === null, `a 600 px bar, ${b.busy0.cells} cells, busy as it is made, no value claimed`)
+  check(Math.abs(b.half.share - .5) < .002 && b.half.mid === 0 && b.half.now === '50', `set(0.5): solid ${b.half.share} of it, every cell settled, aria-valuenow ${b.half.now}`)
+  check(Math.abs(b.step.share - .3) < .002 && b.step.mid === 0 && b.step.past === 29, `back to 0.3: solid ${b.step.share}, the last cell filled the 30th`)
+  check(b.stepping.mid >= 2 && b.stepping.past <= 59 && b.stepping.share < .6, `on to 0.6, 150 ms in: ${b.stepping.mid} cells mid-way, none past the 60th, solid ${b.stepping.share} (under the value, never over it)`)
+  check(!b.settled.busy, 'a status line between two figures: the bar not emptied')
+  check(Math.abs(b.between.share - .6) < .002 && b.between.mid === 0, `settled at 0.6: solid ${b.between.share}, no cell mid-way`)
+  check(Math.abs(b.partial.share - .605) < .002 && b.partial.mid === 1 && b.partial.now === '61', `0.605: solid ${b.partial.share}, the 61st cell half filled, aria-valuenow ${b.partial.now}`)
+  check(b.touched <= 2, `a figure touches only the cells whose share changes: ${b.touched} for 0.605 → 0.61`)
+  check(b.busy.busy && b.busy.now === null && b.busy.share === 0 && b.busy.running > 0, `busy: no value claimed, nothing filled, ${b.busy.running} ticks thickening in a wave`)
+  const still = await browser.newPage({ reducedMotion: 'reduce' })
+  await still.goto(base + '/util/convert-audio/')
+  const r = await probe(still, [['at', .62], ['busy', null, 400]])
+  check(Math.abs(r.at.share - .62) < .002 && r.at.mid === 0 && r.at.running === 0, `motion reduced: 0.62 at once (solid ${r.at.share} the next frame), nothing running`)
+  check(r.busy.busy && r.busy.running === 0, 'motion reduced, busy: the ticks stand')
+  await still.close()
   check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.join('; ') : ''))
 } finally {
   await browser.close()

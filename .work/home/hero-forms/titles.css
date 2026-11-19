@@ -1,0 +1,55 @@
+h1 { margin-bottom: var(--space-md); font: var(--type-title); white-space: nowrap; }
+/* (the title's words, while they are being chosen (home/variants.js, the title's own key, ?title=…): one longer than
+ * its line wraps, balanced; its key a row under the header, ending on the content's right edge, clear of the
+ * opening's own key at the window's edge and of the playground) */
+#title { white-space: normal; text-wrap: balance; }
+#title + .pick { grid-area: auto; position: absolute; top: var(--space-ms); right: calc(var(--gutter) + var(--frame-r)); display: flex; align-items: center; gap: var(--space-xs); width: auto; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); }
+#title + .pick .pick-name { margin: 0 var(--space-xs) 0 0; writing-mode: horizontal-tb; }
+@media (max-width: 720px) { #title + .pick { display: none; } }
+/* The title, on the title's key while it is chosen (index.html; the owner, 17 Nov), its words in .t, the form its class,
+ * the article (.the) and what follows Audio (.rest) marked; Geist and Geist Mono, the scale's two weights. The header's
+ * name is the mark alone here (bar.css .wordless): the page says its name once */
+#title .t { letter-spacing: var(--track-display); }
+/* (poster, as written: "make THE vertical at the left like notch, also it occupies too much space and weight, lift it
+ * up - focus must be on waveform". Audio Layer in one weight, as large as the title's column lets the two words stand
+ * on one line (--em, their width at 1em, written on them), at most 8% of the window's height: 72 px at 1440 × 900 (it
+ * was 115), 86 at 1920 × 1080, the waveform under it leading; at the least a block's name's size. The scale has no step
+ * between a part's name's and the title's: its top is the fit. The article a notch at its left, in the room the margin
+ * leaves: upright as a key's label is, the scale's tiny capitals turned on their side, reading up (the owner, 17 Nov:
+ * "THE - write from the bottom-up"), its top on the
+ * A's capitals, the words themselves on the content's edge; the opening's room over them the less. The heading's own
+ * line none (its leading 0), so the line is the words', and the note's first line meets their capitals) */
+#title:has(> .t.poster) { container-type: inline-size; white-space: nowrap; line-height: 0; }
+#title .t.poster { position: relative; display: inline-block; font-size: max(var(--text-2xl), min(100cqw / var(--em), 8svh)); line-height: var(--leading-tight); }
+#title .t.poster .the { position: absolute; top: calc(var(--rise-tight) / var(--leading-tight) * 100%); right: calc(100% + var(--space-xs)); font: var(--type-tiny); letter-spacing: var(--track-caps); text-transform: uppercase; writing-mode: vertical-rl; rotate: 180deg; }
+.hero:has(#title > .t.poster) { padding-top: clamp(var(--space-md), 3vh, var(--space-xl)); }
+/* (logo, as written, and mark: the logo itself, large, the title: the mark drawn live and Audio after it set as the
+ * header's name is set, the mark as tall against the word, as far before it, its top as far over the word's baseline;
+ * logo the lockup alone, mark with Layer after it. The sentence's last line on the note's last line; the header's own
+ * mark out of sight, the title being the logo. logo with the poster's rooms over it and under its sentence (below);
+ * mark, "place lower ... (text block of logo, audio and the slogan centered vertically on the top part of the
+ * screen)": the block, the title and the sentence, as far under the window's top as over the playground (--room: 11%
+ * of the window's height, at the least the header's height and a cell). On a phone the title under the header, its
+ * words beside the mark) */
+.title-mark { display: none; }
+#slogan:has(#title > .t.mark) .title-mark { display: block; float: left; width: .92em; margin: .077em .38em 0 calc(-1 * var(--face-bearing)); font: var(--type-title); }
+.title-mark .logo { position: relative; display: block; width: 100%; aspect-ratio: 96 / 101; }
+.title-mark .logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.title-mark .logo canvas { position: absolute; top: 50%; left: 0; width: 100%; height: 168%; translate: 0 -50%; pointer-events: none; }
+body:has(#title > .t.mark) .site-top .site-brand { visibility: hidden; }
+@media (min-width: 900px) {
+  /* (the note's first line's capitals at the poster line's: lowered for its size where the window's height sets it, as
+   * at 1440 × 900 and 1920 × 1080; where the width does, narrower, within 2 px) */
+  #slogan:has(#title > .t.poster) .more { margin-top: calc(var(--rise-tight) * max(var(--text-2xl), 8svh) - var(--rise-text) * 1em); }
+  #slogan:has(#title > .t.mark) .title-mark { grid-area: 1 / 1; float: none; align-self: start; }
+  #title:has(> .t.mark) { padding-left: calc(1.3 * var(--text-title)); }
+  #title .t.mark { letter-spacing: -.05em; }
+  .hero:has(#title > .t.mark:not(.logo)) { --room: max(calc(var(--head) + var(--bar, 0px) + var(--space-md)), 11svh); padding-top: calc(var(--room) - var(--head) - var(--bar, 0px)); }
+  .hero:has(#title > .t.mark:not(.logo)) .scope { margin-top: var(--room); }
+  /* (logo, as written: the poster's rooms, over it and under its sentence, so the waveform is as tall as under the
+   * poster; the owner, 17 Nov: "v3 looks most iconic, although less compact - maybe we can make gaps around it less,
+   * like in the v1") */
+  .hero:has(#title > .t.logo) { padding-top: clamp(var(--space-md), 3vh, var(--space-xl)); }
+  #slogan:has(#title > .t.mark) .more { grid-area: 1 / 2 / span 2; align-self: last baseline; margin-top: 0; }
+  #slogan:has(#title > .t.mark) .lead { align-self: last baseline; }
+}
