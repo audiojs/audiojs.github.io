@@ -1,0 +1,2047 @@
+{
+ "categories": [
+  {
+   "tag": "codecs",
+   "name": "codecs",
+   "n": 49
+  },
+  {
+   "tag": "analysis",
+   "name": "analysis",
+   "n": 80
+  },
+  {
+   "tag": "effects",
+   "name": "effects",
+   "n": 103
+  },
+  {
+   "tag": "repair",
+   "name": "repair",
+   "n": 28
+  },
+  {
+   "tag": "time-pitch",
+   "name": "time & pitch",
+   "n": 36
+  },
+  {
+   "tag": "synthesis",
+   "name": "synthesis",
+   "n": 25
+  },
+  {
+   "tag": "render",
+   "name": "render",
+   "n": 5
+  },
+  {
+   "tag": "platform",
+   "name": "platform",
+   "n": 5
+  },
+  {
+   "tag": "build",
+   "name": "build",
+   "n": 5
+  },
+  {
+   "tag": "dsp",
+   "name": "dsp",
+   "n": 12
+  }
+ ],
+ "units": [
+  {
+   "id": "audio",
+   "href": "/package/audio/",
+   "tag": "",
+   "npm": "audio",
+   "ver": "2.19.1",
+   "description": "High-level audio manipulations: loading, playback, analysis and editing. 140+ plugins: denoise, dynamics, EQ, filters, effects, reverb, time and pitch, spatial, synthesis, music analysis.",
+   "kin": []
+  },
+  {
+   "id": "a-weighting",
+   "href": "/package/a-weighting/",
+   "tag": "dsp",
+   "npm": "a-weighting",
+   "ver": "2.0.1",
+   "description": "A/B/C/D/Z/M weighting curves",
+   "kin": []
+  },
+  {
+   "id": "amp",
+   "href": "/package/amp/",
+   "tag": "effects",
+   "npm": "@audio/amp",
+   "ver": "1.3.0",
+   "description": "Guitar/bass amp and cabinet",
+   "kin": [
+    {
+     "href": "/package/amp-cabinet/",
+     "name": "cabinet",
+     "description": "Cabinet simulation — measured-IR convolution (pair with @audio/measure-ir) or classical speaker-sim biquads"
+    },
+    {
+     "href": "/package/amp-tube/",
+     "name": "tube",
+     "description": "Tube amp stage — highpass → oversampled tube saturation → bass/mid/treble tone stack → level"
+    }
+   ]
+  },
+  {
+   "id": "assert",
+   "href": "/package/assert/",
+   "tag": "build",
+   "npm": "@audio/assert",
+   "ver": "0.2.0",
+   "description": "Audio assertions for CI",
+   "kin": []
+  },
+  {
+   "id": "audio-buffer",
+   "href": "/package/audio-buffer/",
+   "tag": "platform",
+   "npm": "audio-buffer",
+   "ver": "7.3.2",
+   "description": "AudioBuffer ponyfill and utils",
+   "kin": []
+  },
+  {
+   "id": "audio-type",
+   "href": "/package/audio-type/",
+   "tag": "codecs",
+   "npm": "audio-type",
+   "ver": "2.8.0",
+   "description": "Detect a buffer's audio type",
+   "kin": []
+  },
+  {
+   "id": "auditory",
+   "href": "/package/auditory/",
+   "tag": "analysis",
+   "npm": "@audio/auditory",
+   "ver": "1.0.2",
+   "description": "Auditory filterbanks — umbrella for @audio/auditory-* atoms (bark, ERB, mel, gammatone, octave)",
+   "kin": [
+    {
+     "href": "/package/auditory-bark/",
+     "name": "bark",
+     "description": "Bark-scale filter bank"
+    },
+    {
+     "href": "/package/auditory-erb/",
+     "name": "erb",
+     "description": "ERB-scale band centers and bandwidths (Glasberg & Moore) — pair with @audio/auditory-gammatone for actual filtering"
+    },
+    {
+     "href": "/package/auditory-gammatone/",
+     "name": "gammatone",
+     "description": "Gammatone auditory filter (cochlear model)"
+    },
+    {
+     "href": "/package/auditory-mel/",
+     "name": "mel",
+     "description": "Mel-frequency triangular filter bank"
+    },
+    {
+     "href": "/package/auditory-octave/",
+     "name": "octave",
+     "description": "IEC 61260 fractional-octave filter bank"
+    }
+   ]
+  },
+  {
+   "id": "beat",
+   "href": "/package/beat/",
+   "tag": "analysis",
+   "npm": "@audio/beat",
+   "ver": "3.1.0",
+   "description": "Beat detection — umbrella for @audio/beat-* atoms (onset detection, tempo estimation, beat tracking)",
+   "kin": [
+    {
+     "href": "/package/beat-detect/",
+     "name": "detect",
+     "description": "Full beat detection pipeline: onset detection → tempo estimation → beat grid"
+    },
+    {
+     "href": "/package/beat-onset/",
+     "name": "beat-onset",
+     "description": "Spectral flux onset detection"
+    },
+    {
+     "href": "/package/beat-tempo/",
+     "name": "tempo",
+     "description": "Tempo estimation via autocorrelation of onset detection function"
+    },
+    {
+     "href": "/package/beat-track/",
+     "name": "track",
+     "description": "Dynamic programming beat tracker"
+    },
+    {
+     "href": "/package/onset/",
+     "name": "onset",
+     "description": "Onset detection — spectral-flux and energy-flux onset detection functions (ODFs) + adaptive peak picking"
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "href": "/package/chain/",
+   "tag": "repair",
+   "npm": "@audio/chain",
+   "ver": "0.7.1",
+   "description": "Analysis-driven audio chain",
+   "kin": []
+  },
+  {
+   "id": "compile",
+   "href": "/package/compile/",
+   "tag": "build",
+   "npm": "@audio/compile",
+   "ver": "0.1.4",
+   "description": "JavaScript audio processors to AudioWorklet nodes and experimental macOS VST3 plugins",
+   "kin": [
+    {
+     "href": "/package/compile-vst/",
+     "name": "vst",
+     "description": "Compile audio.js processors to native VST3 and CLAP plugins with JZ"
+    },
+    {
+     "href": "/package/compile-wam/",
+     "name": "wam",
+     "description": "Run audio.js atoms as Web Audio Modules / AudioWorklet nodes"
+    }
+   ]
+  },
+  {
+   "id": "decode",
+   "href": "/package/decode/",
+   "tag": "codecs",
+   "npm": "@audio/decode",
+   "ver": "4.4.0",
+   "description": "Decode audio data in node or browser",
+   "kin": [
+    {
+     "href": "/package/decode-aac/",
+     "name": "aac",
+     "description": "Decode AAC/M4A (FFmpeg's aac decoder, WASM) and ALAC/Apple Lossless (pure JS) to PCM samples"
+    },
+    {
+     "href": "/package/decode-ac3/",
+     "name": "ac3",
+     "description": "Decode AC-3 (Dolby Digital) audio with liba52 WASM"
+    },
+    {
+     "href": "/package/decode-aiff/",
+     "name": "aiff",
+     "description": "Decode AIFF/AIFF-C audio to PCM samples"
+    },
+    {
+     "href": "/package/decode-amr/",
+     "name": "amr",
+     "description": "Decode AMR-NB/WB audio via opencore-amr WASM"
+    },
+    {
+     "href": "/package/decode-ape/",
+     "name": "ape",
+     "description": "Decode Monkey's Audio (APE) with FFmpeg's ape decoder, WASM"
+    },
+    {
+     "href": "/package/decode-avi/",
+     "name": "avi",
+     "description": "Decode the audio stream of AVI files (PCM, MP3, AAC, µ-law, A-law) to PCM samples"
+    },
+    {
+     "href": "/package/decode-caf/",
+     "name": "caf",
+     "description": "Decode CAF (Core Audio Format) audio to PCM samples"
+    },
+    {
+     "href": "/package/decode-dsd/",
+     "name": "dsd",
+     "description": "Decode DSD (DSF, DFF) audio to PCM samples"
+    },
+    {
+     "href": "/package/decode-dts/",
+     "name": "dts",
+     "description": "Decode DTS (DTS Coherent Acoustics core) audio with FFmpeg's dca decoder, WASM"
+    },
+    {
+     "href": "/package/decode-eac3/",
+     "name": "eac3",
+     "description": "Decode E-AC-3 (Dolby Digital Plus) and AC-3 with FFmpeg's eac3 decoder, WASM"
+    },
+    {
+     "href": "/package/decode-flac/",
+     "name": "flac",
+     "description": "Decode FLAC audio with libFLAC WASM"
+    },
+    {
+     "href": "/package/decode-gsm/",
+     "name": "gsm",
+     "description": "Decode GSM 06.10 full rate audio (libgsm WASM)"
+    },
+    {
+     "href": "/package/decode-mod/",
+     "name": "mod",
+     "description": "Decode tracker modules — MOD, XM, S3M, IT, MPTM and more — with libopenmpt WASM"
+    },
+    {
+     "href": "/package/decode-mp3/",
+     "name": "mp3",
+     "description": "Decode MP3 audio with mpg123 WASM"
+    },
+    {
+     "href": "/package/decode-mp4/",
+     "name": "mp4",
+     "description": "Decode the audio track of MP4, MOV, M4A, M4V and 3GP files (AAC, ALAC, MP3, FLAC, Opus, AMR, PCM) to PCM samples"
+    },
+    {
+     "href": "/package/decode-mpc/",
+     "name": "mpc",
+     "description": "Decode Musepack (MPC, SV7 and SV8) audio with libmpcdec WASM"
+    },
+    {
+     "href": "/package/decode-opus/",
+     "name": "opus",
+     "description": "Decode Ogg Opus audio with local libopus WASM"
+    },
+    {
+     "href": "/package/decode-qoa/",
+     "name": "qoa",
+     "description": "Decode QOA audio to PCM samples"
+    },
+    {
+     "href": "/package/decode-tta/",
+     "name": "tta",
+     "description": "Decode TTA (True Audio) lossless audio to PCM samples"
+    },
+    {
+     "href": "/package/decode-vorbis/",
+     "name": "vorbis",
+     "description": "Decode Ogg Vorbis audio with libvorbis WASM"
+    },
+    {
+     "href": "/package/decode-wav/",
+     "name": "wav",
+     "description": "Decode WAV audio to PCM samples"
+    },
+    {
+     "href": "/package/decode-wavpack/",
+     "name": "wavpack",
+     "description": "Decode WavPack (.wv) audio with libwavpack WASM"
+    },
+    {
+     "href": "/package/decode-webm/",
+     "name": "webm",
+     "description": "Decode WebM / Matroska audio (Opus, Vorbis, AAC, MP3, FLAC, ALAC, PCM) to PCM samples"
+    },
+    {
+     "href": "/package/decode-wma/",
+     "name": "wma",
+     "description": "Decode WMA audio (v1, v2, Pro, Lossless) with FFmpeg's decoders, WASM"
+    }
+   ]
+  },
+  {
+   "id": "defeedback",
+   "href": "/package/defeedback/",
+   "tag": "repair",
+   "npm": "@audio/defeedback",
+   "ver": "1.4.0",
+   "description": "Adaptive feedback suppression — umbrella for @audio/defeedback-* atoms (analyzer, tracker, notch bank)",
+   "kin": [
+    {
+     "href": "/package/defeedback-analyzer/",
+     "name": "analyzer",
+     "description": "Feedback candidate detection — spectral peaks with PNPR/PHPR howl criteria (Waterschoot & Moonen 2011)"
+    },
+    {
+     "href": "/package/defeedback-notchbank/",
+     "name": "notchbank",
+     "description": "Adaptive notch bank — pooled narrow IIR cuts, click-free coefficient morphing, deepen-on-redeploy"
+    },
+    {
+     "href": "/package/defeedback-tracker/",
+     "name": "tracker",
+     "description": "Howl trajectory tracking — persistence + stability + narrowness gates; music discriminator"
+    }
+   ]
+  },
+  {
+   "id": "denoise",
+   "href": "/package/denoise/",
+   "tag": "repair",
+   "npm": "@audio/denoise",
+   "ver": "0.12.2",
+   "description": "Noise reduction and restoration: gate, spectral subtraction, Wiener, OM-LSA, dehum, declick, decrackle, declip, dewind, deplosive, deesser, debreath, dereverb, debleed, dewow, desqueak",
+   "kin": [
+    {
+     "href": "/package/denoise-debleed/",
+     "name": "debleed",
+     "description": "De-bleed: a source's spill taken out of another microphone, given that source's own track. A Kalman filter cancels it through the room path it learns, a Wiener gain takes the residual it predicts"
+    },
+    {
+     "href": "/package/denoise-debreath/",
+     "name": "debreath",
+     "description": "De-breath: breaths between phrases taken down, told by their length, level and the pauses either side; the room and the speech stay"
+    },
+    {
+     "href": "/package/denoise-declick/",
+     "name": "declick",
+     "description": "De-click: clicks found as outliers of the AR prediction error, each taken for a gap or a damped resonance by BIC, the resonance taken off, the gap rebuilt as its posterior mean under AR interpolation, everywhere or in given regions"
+    },
+    {
+     "href": "/package/denoise-declip/",
+     "name": "declip",
+     "description": "De-clip: each side's rail found where the sound was cut flat, or where lossy coding spread the cut into a band, or soft saturation's curve fitted blind by maximum likelihood and inverted, every clipped sample rebuilt three times, AR (Janssen) and sparse (A-SPADE) over 93 and 186 ms, the three blended by weights cross-validated region by region; unclipped sound untouched"
+    },
+    {
+     "href": "/package/denoise-decrackle/",
+     "name": "decrackle",
+     "description": "De-crackle: dense small impulses found as outliers of both the AR prediction error and the two-sided error, all of a window rebuilt at once by least-squares AR interpolation, looked for again until none is new, each event kept only where an impulse added to the sound explains it better than the sound's own excitation, the sound around them made robust by EM under impulsive noise"
+    },
+    {
+     "href": "/package/denoise-deecho/",
+     "name": "deecho",
+     "description": "De-echo: a delayed copy of the sound (a slap-back, a delay left on a take, one strong reflection) found by its cepstral peak, its delay to a fraction of a sample, its gain and its repeats, and undone by its inverse filter; no echo, no change"
+    },
+    {
+     "href": "/package/denoise-dehum/",
+     "name": "dehum",
+     "description": "Mains hum, buzz and steady tone removal: the mains phase tracked, every line subtracted along it, then each tone held through the take (a whine, a test tone) found and subtracted; nothing found, no change"
+    },
+    {
+     "href": "/package/denoise-deplosive/",
+     "name": "deplosive",
+     "description": "De-plosive: close-mic 'p', 'b' pops found as sudden aperiodic bursts under 80 Hz and taken out as a linear-phase low band, ~14 ms look-ahead"
+    },
+    {
+     "href": "/package/denoise-dereverb/",
+     "name": "dereverb",
+     "description": "De-reverb: late reverberation off a voice, one channel: weighted prediction error (WPE, Nakatani et al. 2010) fitted over the take, then the late power the past carries, scaled by the take's own decays, taken by a gain; a dry take or music passes untouched"
+    },
+    {
+     "href": "/package/denoise-desilence/",
+     "name": "desilence",
+     "description": "De-silence — VAD-driven silence handling for speech: remove, shorten (Smart Speed), split, trim"
+    },
+    {
+     "href": "/package/denoise-desqueak/",
+     "name": "desqueak",
+     "description": "Guitar de-noise: string squeaks taken down where a finger slides on a wound string, the notes left as they ring; a pick's harsh attack softened, the amp's hiss and buzz taken down, on request"
+    },
+    {
+     "href": "/package/denoise-detect/",
+     "name": "detect",
+     "description": "denoise — content-aware auto-selector: finds the defect a recording carries, if any, and routes to its method"
+    },
+    {
+     "href": "/package/denoise-dewind/",
+     "name": "dewind",
+     "description": "De-wind / de-rumble — per STFT bin, the wind between and under the harmonics taken, the harmonics kept"
+    },
+    {
+     "href": "/package/denoise-dewow/",
+     "name": "dewow",
+     "description": "Wow & flutter correction — pitch-drift removal for tape/vinyl/cassette transfers"
+    },
+    {
+     "href": "/package/denoise-omlsa/",
+     "name": "omlsa",
+     "description": "OM-LSA: Optimally Modified Log-Spectral Amplitude (Cohen & Berdugo 2001), with IMCRA noise (Cohen 2003) or a noise learned where it plays alone"
+    },
+    {
+     "href": "/package/denoise-repair/",
+     "name": "repair",
+     "description": "Spectral repair: rebuild dropouts and damaged time×frequency regions by AR interpolation, a sinusoidal bridge or a similarity transplant, routed by length and content (iZotope RX class)"
+    },
+    {
+     "href": "/package/denoise-spectral/",
+     "name": "spectral",
+     "description": "Spectral subtraction (Boll 1979) with Berouti over-subtraction + spectral floor"
+    },
+    {
+     "href": "/package/denoise-wiener/",
+     "name": "wiener",
+     "description": "Wiener filter / MMSE-LSA denoise with decision-directed a-priori SNR"
+    },
+    {
+     "href": "/package/lpc/",
+     "name": "lpc",
+     "description": "Linear predictive coding — Levinson-Durbin AR analysis, prediction, forward extrapolation, and least-squares gap interpolation"
+    },
+    {
+     "href": "/package/noise-estimate/",
+     "name": "noise-estimate",
+     "description": "Noise PSD estimation — minimum statistics (Martin 2001), IMCRA (Cohen 2003), and quiet-segment profiling for spectral denoisers"
+    },
+    {
+     "href": "/package/vad/",
+     "name": "vad",
+     "description": "Voice activity detection — frame-level speech decision (likelihood ratio over a minimum-statistics noise floor, anchored on voicing) plus per-bin speech-presence probability and decision-directed a-priori SNR"
+    }
+   ]
+  },
+  {
+   "id": "digital-filter",
+   "href": "/package/digital-filter/",
+   "tag": "dsp",
+   "npm": "digital-filter",
+   "ver": "2.4.3",
+   "description": "IIR and FIR filter design",
+   "kin": []
+  },
+  {
+   "id": "dynamics",
+   "href": "/package/dynamics/",
+   "tag": "effects",
+   "npm": "@audio/dynamics",
+   "ver": "0.6.1",
+   "description": "Compressor, limiter, gate",
+   "kin": [
+    {
+     "href": "/package/dynamics-compand/",
+     "name": "compand",
+     "description": "Multi-segment compander (SoX `compand`). Arbitrary piecewise-linear transfer"
+    },
+    {
+     "href": "/package/dynamics-compressor/",
+     "name": "compressor",
+     "description": "Feed-forward soft-knee compressor, gain reduction smoothed in the log domain (Giannoulis, Massberg & Reiss 2012)"
+    },
+    {
+     "href": "/package/dynamics-deesser/",
+     "name": "deesser",
+     "description": "De-esser: the sibilance band's level over the voice body's drives a cut held within a range, read 5 ms ahead, on the band over 3.5 kHz (linear phase), a band, or broadband; the same at any recording level"
+    },
+    {
+     "href": "/package/dynamics-ducker/",
+     "name": "ducker",
+     "description": "External-sidechain compressor: main signal's gain is reduced in proportion"
+    },
+    {
+     "href": "/package/dynamics-envelope/",
+     "name": "envelope",
+     "description": "Branching one-pole envelope follower. Returns a stateful per-sample detector"
+    },
+    {
+     "href": "/package/dynamics-expander/",
+     "name": "expander",
+     "description": "Downward expander: reduces gain below threshold by (T-L)·(ratio-1) dB,"
+    },
+    {
+     "href": "/package/dynamics-fet/",
+     "name": "fet",
+     "description": "FET compressor model — 0.2 ms peak attack, high ratios, firm knee (1176 class)"
+    },
+    {
+     "href": "/package/dynamics-gate/",
+     "name": "gate",
+     "description": "Noise gate with hold-then-close logic and smoothed gain transitions"
+    },
+    {
+     "href": "/package/dynamics-leveler/",
+     "name": "leveler",
+     "description": "Gain riding / dialogue leveler — framewise smoothed loudness normalization (dynaudnorm / Vocal Rider class)"
+    },
+    {
+     "href": "/package/dynamics-limiter/",
+     "name": "limiter",
+     "description": "Lookahead brickwall limiter. A sliding-window maximum (monotonic deque) over"
+    },
+    {
+     "href": "/package/dynamics-multiband/",
+     "name": "multiband",
+     "description": "Multiband compressor — Linkwitz-Riley split + per-band soft-knee compression, flat sum (SoX mcompand class)"
+    },
+    {
+     "href": "/package/dynamics-opto/",
+     "name": "opto",
+     "description": "Optical compressor model — RMS detector, wide knee, T4 program-dependent release (LA-2A class)"
+    },
+    {
+     "href": "/package/dynamics-softclip/",
+     "name": "softclip",
+     "description": "Static waveshaping — no envelope, no time state. Deterministic per-sample"
+    },
+    {
+     "href": "/package/dynamics-transient-shaper/",
+     "name": "transient-shaper",
+     "description": "Transient shaper — independently boosts/cuts attack and sustain portions"
+    },
+    {
+     "href": "/package/dynamics-unlimit/",
+     "name": "unlimit",
+     "description": "Classical de-limiter: transient-gated upward expansion restoring crest a brickwall limiter flattened"
+    },
+    {
+     "href": "/package/dynamics-varimu/",
+     "name": "varimu",
+     "description": "Vari-Mu compressor model — feedback detection, drive-dependent ratio, soft wide knee (Fairchild class)"
+    },
+    {
+     "href": "/package/dynamics-vca/",
+     "name": "vca",
+     "description": "VCA compressor model — clean feed-forward, near-hard knee (dbx/SSL bus class)"
+    }
+   ]
+  },
+  {
+   "id": "effect",
+   "href": "/package/effect/",
+   "tag": "effects",
+   "npm": "@audio/effect",
+   "ver": "2.4.0",
+   "description": "Modulation, delay, distortion",
+   "kin": [
+    {
+     "href": "/package/effect-autowah/",
+     "name": "autowah",
+     "description": "Auto-wah — envelope follower drives resonant bandpass cutoff"
+    },
+    {
+     "href": "/package/effect-bitcrusher/",
+     "name": "bitcrusher",
+     "description": "Bitcrusher — sample-rate reduction + bit-depth quantization"
+    },
+    {
+     "href": "/package/effect-chorus/",
+     "name": "chorus",
+     "description": "Chorus — multiple detuned delay lines for ensemble thickening"
+    },
+    {
+     "href": "/package/effect-delay/",
+     "name": "delay",
+     "description": "Simple delay — mix of dry signal with delayed copy"
+    },
+    {
+     "href": "/package/effect-distortion/",
+     "name": "distortion",
+     "description": "Distortion / saturation — non-linear waveshaping"
+    },
+    {
+     "href": "/package/effect-exciter/",
+     "name": "exciter",
+     "description": "Exciter — psychoacoustic harmonic synthesis for presence/air"
+    },
+    {
+     "href": "/package/effect-flanger/",
+     "name": "flanger",
+     "description": "Flanger — modulated short delay with feedback"
+    },
+    {
+     "href": "/package/effect-freqshift/",
+     "name": "freqshift",
+     "description": "Frequency shifter — single-sideband shift via Hilbert transform"
+    },
+    {
+     "href": "/package/effect-gain/",
+     "name": "gain",
+     "description": "Gain — simple level adjustment in dB"
+    },
+    {
+     "href": "/package/effect-graindelay/",
+     "name": "graindelay",
+     "description": "Granular delay — per-grain pitch/time scatter (Ableton Grain Delay class)"
+    },
+    {
+     "href": "/package/effect-lofi/",
+     "name": "lofi",
+     "description": "Lo-fi character — wow/flutter, vinyl noise, crackle, bandwidth ceiling (RC-20 class)"
+    },
+    {
+     "href": "/package/effect-mixer/",
+     "name": "mixer",
+     "description": "Mixer — sums multiple buffers with gains"
+    },
+    {
+     "href": "/package/effect-multitap/",
+     "name": "multitap",
+     "description": "Multi-tap delay — multiple delay taps at different times and gains"
+    },
+    {
+     "href": "/package/effect-noiseshaper/",
+     "name": "noiseshaper",
+     "description": "Noise shaping — error-feedback dithering for bit-depth reduction"
+    },
+    {
+     "href": "/package/effect-phaser/",
+     "name": "phaser",
+     "description": "Phaser — cascade of swept first-order allpass filters creating moving notches/peaks"
+    },
+    {
+     "href": "/package/effect-pingpong/",
+     "name": "pingpong",
+     "description": "Ping-pong delay — stereo: left and right delays alternate"
+    },
+    {
+     "href": "/package/effect-ringmod/",
+     "name": "ringmod",
+     "description": "Ring modulator — multiplies signal by a carrier oscillator"
+    },
+    {
+     "href": "/package/effect-rotary/",
+     "name": "rotary",
+     "description": "Rotary speaker (Leslie) simulation — split horn/drum rotors, Doppler + directivity AM"
+    },
+    {
+     "href": "/package/effect-sbr/",
+     "name": "sbr",
+     "description": "Spectral band replication — extend HF from midband harmonics (aural exciter family; De-Slop bandwidth recovery)"
+    },
+    {
+     "href": "/package/effect-slew/",
+     "name": "slew",
+     "description": "Rate-of-change limiter"
+    },
+    {
+     "href": "/package/effect-stutter/",
+     "name": "stutter",
+     "description": "Stutter / beat-repeat — sliced buffer retrigger (Ableton Beat Repeat class)"
+    },
+    {
+     "href": "/package/effect-subbass/",
+     "name": "subbass",
+     "description": "Psychoacoustic bass enhancer — harmonic synthesis below cutoff (MaxxBass/RBass class)"
+    },
+    {
+     "href": "/package/effect-tapestop/",
+     "name": "tapestop",
+     "description": "Tape-stop / spin-down — variable-rate playback with a decelerating read pointer"
+    },
+    {
+     "href": "/package/effect-tremolo/",
+     "name": "tremolo",
+     "description": "Tremolo — amplitude modulation via LFO"
+    },
+    {
+     "href": "/package/effect-vibrato/",
+     "name": "vibrato",
+     "description": "Vibrato — pitch modulation via modulated delay line"
+    },
+    {
+     "href": "/package/effect-wah/",
+     "name": "wah",
+     "description": "Wah-wah — swept resonant bandpass filter"
+    }
+   ]
+  },
+  {
+   "id": "encode",
+   "href": "/package/encode/",
+   "tag": "codecs",
+   "npm": "@audio/encode",
+   "ver": "1.12.0",
+   "description": "Encode audio data in node or browser",
+   "kin": [
+    {
+     "href": "/package/encode-aac/",
+     "name": "aac",
+     "description": "Encode PCM audio samples to AAC (ADTS): WebCodecs, else FFmpeg's native AAC encoder (WASM)"
+    },
+    {
+     "href": "/package/encode-aac-fdk/",
+     "name": "aac-fdk",
+     "description": "Encode PCM audio samples to AAC and HE-AAC (ADTS): WebCodecs, else the Fraunhofer FDK encoder (WASM). Opt-in alternative to @audio/encode-aac"
+    },
+    {
+     "href": "/package/encode-aiff/",
+     "name": "aiff",
+     "description": "Encode PCM audio samples to AIFF format"
+    },
+    {
+     "href": "/package/encode-alac/",
+     "name": "alac",
+     "description": "Encode PCM audio to Apple Lossless (ALAC) — pure JS port of Apple's reference encoder"
+    },
+    {
+     "href": "/package/encode-caf/",
+     "name": "caf",
+     "description": "Encode PCM audio samples to CAF (Core Audio Format) LPCM"
+    },
+    {
+     "href": "/package/encode-flac/",
+     "name": "flac",
+     "description": "Encode PCM audio samples to FLAC format via WASM"
+    },
+    {
+     "href": "/package/encode-gsm/",
+     "name": "gsm",
+     "description": "Encode PCM audio to GSM 06.10 full rate (libgsm WASM)"
+    },
+    {
+     "href": "/package/encode-mp3/",
+     "name": "mp3",
+     "description": "Encode PCM audio samples to MP3 format via WASM"
+    },
+    {
+     "href": "/package/encode-mp4/",
+     "name": "mp4",
+     "description": "Encode PCM audio samples to MP4/M4A (ISO BMFF) — pure JS muxer, remuxer and iTunes-tag writer"
+    },
+    {
+     "href": "/package/encode-ogg/",
+     "name": "ogg",
+     "description": "Encode PCM audio samples to OGG Vorbis format via WASM"
+    },
+    {
+     "href": "/package/encode-opus/",
+     "name": "opus",
+     "description": "Encode PCM audio samples to Ogg Opus (libopus WASM)"
+    },
+    {
+     "href": "/package/encode-qoa/",
+     "name": "qoa",
+     "description": "Encode PCM audio samples to QOA (Quite OK Audio) format"
+    },
+    {
+     "href": "/package/encode-wav/",
+     "name": "wav",
+     "description": "Encode PCM audio samples to WAV format"
+    },
+    {
+     "href": "/package/encode-wavpack/",
+     "name": "wavpack",
+     "description": "Encode PCM audio samples to WavPack (.wv) with libwavpack WASM"
+    },
+    {
+     "href": "/package/encode-webm/",
+     "name": "webm",
+     "description": "Encode PCM audio samples to WebM (Opus, libopus WASM)"
+    }
+   ]
+  },
+  {
+   "id": "eq",
+   "href": "/package/eq/",
+   "tag": "effects",
+   "npm": "@audio/eq",
+   "ver": "1.3.0",
+   "description": "Shelf, parametric, graphic EQ",
+   "kin": [
+    {
+     "href": "/package/eq-baxandall/",
+     "name": "baxandall",
+     "description": "Baxandall tone control — bass/treble shelving with reciprocal characteristics"
+    },
+    {
+     "href": "/package/eq-crossover/",
+     "name": "crossover",
+     "description": "N-way crossover network using Linkwitz-Riley filters"
+    },
+    {
+     "href": "/package/eq-dynamic/",
+     "name": "dynamic",
+     "description": "Dynamic EQ — per-band peaking gain driven by band energy (Pro-Q3/soothe class, generalized de-esser)"
+    },
+    {
+     "href": "/package/eq-fir/",
+     "name": "fir",
+     "description": "FIR convolution EQ — linear-phase, arbitrary magnitude response (frequency-sampling design; firequalizer / match-EQ class)"
+    },
+    {
+     "href": "/package/eq-fit/",
+     "name": "fit",
+     "description": "Fit an N-band parametric EQ (RBJ peaking + shelves) to a target magnitude curve — greedy init + Levenberg–Marquardt refinement"
+    },
+    {
+     "href": "/package/eq-graphic/",
+     "name": "graphic",
+     "description": "Graphic equalizer using ISO octave-band center frequencies"
+    },
+    {
+     "href": "/package/eq-highshelf/",
+     "name": "highshelf",
+     "description": "High-shelf filter — boost or cut above a corner frequency"
+    },
+    {
+     "href": "/package/eq-lowshelf/",
+     "name": "lowshelf",
+     "description": "Low-shelf filter — boost or cut below a corner frequency"
+    },
+    {
+     "href": "/package/eq-parametric/",
+     "name": "parametric",
+     "description": "N-band parametric EQ"
+    },
+    {
+     "href": "/package/eq-tilt/",
+     "name": "tilt",
+     "description": "Tilt EQ — see-saw around a pivot frequency"
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "href": "/package/filter/",
+   "tag": "effects",
+   "npm": "@audio/filter",
+   "ver": "3.6.0",
+   "description": "Biquad, comb, ladder filters",
+   "kin": [
+    {
+     "href": "/package/biquad/",
+     "name": "biquad",
+     "description": "The audio-side biquad — RBJ cookbook coefficients (Web Audio conventions) + stateful SOS kernel (process/step/cascade/filter)"
+    },
+    {
+     "href": "/package/filter-biquad/",
+     "name": "filter-biquad",
+     "description": "Audio-facing biquad filters — highpass, lowpass, bandpass, notch, allpass (Hz/Q params, per-channel state)"
+    },
+    {
+     "href": "/package/filter-comb/",
+     "name": "comb",
+     "description": "Comb filter — feedforward (FIR) and feedback (IIR)"
+    },
+    {
+     "href": "/package/filter-dcblocker/",
+     "name": "dcblocker",
+     "description": "DC blocking filter"
+    },
+    {
+     "href": "/package/filter-derivative/",
+     "name": "derivative",
+     "description": "Derivative / integral — FFmpeg aderivative/aintegral first-difference & running-sum pair"
+    },
+    {
+     "href": "/package/filter-diode-ladder/",
+     "name": "diode-ladder",
+     "description": "Diode ladder filter (Roland TB-303 / EMS VCS3 style)"
+    },
+    {
+     "href": "/package/filter-korg35/",
+     "name": "korg35",
+     "description": "Korg MS-20 style filter (Korg35)"
+    },
+    {
+     "href": "/package/filter-moog-ladder/",
+     "name": "moog-ladder",
+     "description": "Moog 4-pole transistor ladder filter (-24 dB/oct lowpass with resonance; highpass, bandpass, 2-pole modes)"
+    },
+    {
+     "href": "/package/filter-oberheim/",
+     "name": "oberheim",
+     "description": "Oberheim SEM state-variable filter (–12 dB/oct multimode)"
+    },
+    {
+     "href": "/package/filter-preemphasis/",
+     "name": "preemphasis",
+     "description": "Pre-emphasis / de-emphasis filter"
+    },
+    {
+     "href": "/package/filter-resonator/",
+     "name": "resonator",
+     "description": "Constant-peak-gain resonator (JOS two-zero form)"
+    },
+    {
+     "href": "/package/filter-spectral-tilt/",
+     "name": "spectral-tilt",
+     "description": "Spectral tilt filter: apply a constant dB/octave slope to the spectrum"
+    },
+    {
+     "href": "/package/filter-variable/",
+     "name": "variable",
+     "description": "Variable-bandwidth filter with per-sample smoothed coefficient trajectory"
+    },
+    {
+     "href": "/package/speech-formant/",
+     "name": "speech-formant",
+     "description": "Parallel formant filter bank"
+    },
+    {
+     "href": "/package/speech-lpc/",
+     "name": "speech-lpc",
+     "description": "Linear Predictive Coding analysis/synthesis"
+    },
+    {
+     "href": "/package/speech-vocoder/",
+     "name": "speech-vocoder",
+     "description": "Channel vocoder"
+    }
+   ]
+  },
+  {
+   "id": "fourier-transform",
+   "href": "/package/fourier-transform/",
+   "tag": "dsp",
+   "npm": "fourier-transform",
+   "ver": "2.8.0",
+   "description": "Real and complex FFT",
+   "kin": []
+  },
+  {
+   "id": "gl-spectrogram",
+   "href": "/package/gl-spectrogram/",
+   "tag": "render",
+   "npm": "gl-spectrogram",
+   "ver": "2.4.0",
+   "description": "WebGL2 spectrogram renderer: FFT on the GPU, reassigned to one-pixel lines, sharp at every zoom",
+   "kin": []
+  },
+  {
+   "id": "gl-waveform",
+   "href": "/package/gl-waveform/",
+   "tag": "render",
+   "npm": "gl-waveform",
+   "ver": "5.3.0",
+   "description": "WebGL2 renderer for time series",
+   "kin": []
+  },
+  {
+   "id": "linefont",
+   "href": "/package/linefont/",
+   "tag": "render",
+   "npm": "linefont",
+   "ver": "3.4.2",
+   "description": "Typeface for visualizing line chart",
+   "kin": []
+  },
+  {
+   "id": "loudness",
+   "href": "/package/loudness/",
+   "tag": "analysis",
+   "npm": "@audio/loudness",
+   "ver": "1.3.0",
+   "description": "Loudness metering — umbrella for @audio/loudness-* atoms (BS.1770-4 LUFS, true peak, LRA, ReplayGain, DR, speech contrast, sound labeling)",
+   "kin": [
+    {
+     "href": "/package/loudness-contrast/",
+     "name": "contrast",
+     "description": "Speech contrast — foreground/background RMS difference, WCAG 2.0 SC 1.4.7 (Audacity Contrast)"
+    },
+    {
+     "href": "/package/loudness-dr/",
+     "name": "dr",
+     "description": "DR value — TT/dr14 crest-factor dynamic range meter"
+    },
+    {
+     "href": "/package/loudness-lra/",
+     "name": "lra",
+     "description": "Loudness range (LRA) — EBU Tech 3342 short-term distribution, P95−P10 after gating"
+    },
+    {
+     "href": "/package/loudness-lufs/",
+     "name": "lufs",
+     "description": "Integrated loudness (LUFS) — ITU-R BS.1770-4 K-weighted gated measurement, EBU Tech 3341-verified"
+    },
+    {
+     "href": "/package/loudness-replaygain/",
+     "name": "replaygain",
+     "description": "ReplayGain 2.0 — track gain to the −18 LUFS reference"
+    },
+    {
+     "href": "/package/loudness-sounds/",
+     "name": "sounds",
+     "description": "Sound labeling — level-threshold region detection (Audacity Label Sounds)"
+    },
+    {
+     "href": "/package/loudness-truepeak/",
+     "name": "truepeak",
+     "description": "True peak (dBTP) — 4× sinc-oversampled inter-sample peak (BS.1770-5 Annex 2 methodology)"
+    }
+   ]
+  },
+  {
+   "id": "measure",
+   "href": "/package/measure/",
+   "tag": "analysis",
+   "npm": "@audio/measure",
+   "ver": "1.1.5",
+   "description": "Acoustic & system measurement — umbrella for @audio/measure-* atoms (IR capture, response, latency)",
+   "kin": [
+    {
+     "href": "/package/measure-align/",
+     "name": "align",
+     "description": "Multi-mic phase/time alignment — signed cross-correlation delay + polarity (Auto-Align class)"
+    },
+    {
+     "href": "/package/measure-correct/",
+     "name": "correct",
+     "description": "Response correction design — measured response + target curve → FIR and/or parametric correction EQ (REW/Dirac/Acourate class)"
+    },
+    {
+     "href": "/package/measure-ir/",
+     "name": "ir",
+     "description": "Impulse-response capture — exponential sine sweep deconvolution (Farina 2000), self-calibrated"
+    },
+    {
+     "href": "/package/measure-latency/",
+     "name": "latency",
+     "description": "Round-trip latency — FFT cross-correlation peak between reference and loopback"
+    },
+    {
+     "href": "/package/measure-lossy/",
+     "name": "lossy",
+     "description": "Lossy-transcode detection — spectral-cutoff estimation + source classification (Spek / aucdtect class)"
+    },
+    {
+     "href": "/package/measure-response/",
+     "name": "response",
+     "description": "Frequency response from an impulse response — zero-padded FFT magnitude"
+    },
+    {
+     "href": "/package/quality/",
+     "name": "quality",
+     "description": "Objective audio quality metrics — SNR, segmental SNR, log-spectral distance, spectral similarity, noise-reduction ratio, per-partial modulation depth"
+    }
+   ]
+  },
+  {
+   "id": "mic",
+   "href": "/package/mic/",
+   "tag": "platform",
+   "npm": "@audio/mic",
+   "ver": "2.0.0",
+   "description": "Capture audio from microphone in browser/node",
+   "kin": []
+  },
+  {
+   "id": "midi",
+   "href": "/package/midi/",
+   "tag": "codecs",
+   "npm": "@audio/midi",
+   "ver": "1.0.4",
+   "description": "MIDI, notation, subtitles",
+   "kin": [
+    {
+     "href": "/package/midi-parse/",
+     "name": "parse",
+     "description": "Standard MIDI file parser — tracks, tempo map, note events"
+    },
+    {
+     "href": "/package/midi-render/",
+     "name": "render",
+     "description": "MIDI → PCM — GM-mapped synth render, no soundfont, no samples"
+    },
+    {
+     "href": "/package/midi-write/",
+     "name": "write",
+     "description": "Standard MIDI file writer — note events → SMF (mir-transcribe output target)"
+    },
+    {
+     "href": "/package/musicxml/",
+     "name": "musicxml",
+     "description": "MusicXML 4.0 writer/parser and ABC writer — note events ↔ notation"
+    },
+    {
+     "href": "/package/subtitle/",
+     "name": "subtitle",
+     "description": "Timed-text subtitle formats — SRT, WebVTT, LRC (+ enhanced word-level), TTML: parse and write"
+    }
+   ]
+  },
+  {
+   "id": "mir",
+   "href": "/package/mir/",
+   "tag": "analysis",
+   "npm": "@audio/mir",
+   "ver": "1.2.0",
+   "description": "Music information retrieval — umbrella for @audio/mir-* atoms (chroma, chord, key; MIREX-parity roadmap)",
+   "kin": [
+    {
+     "href": "/package/mir-chord/",
+     "name": "chord",
+     "description": "24 binary chord templates: C, C#, … B (major) then C, C#, … B (minor)"
+    },
+    {
+     "href": "/package/mir-chordino/",
+     "name": "chordino",
+     "description": "Chordino (Mauch 2010): chord sequence from NNLS chroma, as the reference Vamp plugin"
+    },
+    {
+     "href": "/package/mir-chroma/",
+     "name": "chroma",
+     "description": "Chroma (pitch-class profile) feature — a 12-D vector where each bin holds"
+    },
+    {
+     "href": "/package/mir-coversong/",
+     "name": "coversong",
+     "description": "Cover song identification — recognize the same composition across performances"
+    },
+    {
+     "href": "/package/mir-downbeat/",
+     "name": "downbeat",
+     "description": "Downbeat estimation — locate the bar-level \"1\" within a beat grid"
+    },
+    {
+     "href": "/package/mir-drums/",
+     "name": "drums",
+     "description": "Drum transcription — kick/snare/hihat onset detection and classification"
+    },
+    {
+     "href": "/package/mir-fingerprint/",
+     "name": "fingerprint",
+     "description": "Landmark fingerprinting — spectral peak constellation hashes + offset-vote matching (Wang 2003 class)"
+    },
+    {
+     "href": "/package/mir-key/",
+     "name": "key",
+     "description": "Krumhansl–Kessler major and minor key profiles"
+    },
+    {
+     "href": "/package/mir-melody/",
+     "name": "melody",
+     "description": "Melody contour — frame-level F0 track via YIN with voicing (MIREX melody shape)"
+    },
+    {
+     "href": "/package/mir-multif0/",
+     "name": "multif0",
+     "description": "Multiple F0 estimation — all simultaneous pitches per frame (polyphonic)"
+    },
+    {
+     "href": "/package/mir-nnls-chroma/",
+     "name": "nnls-chroma",
+     "description": "NNLS Chroma (Mauch & Dixon 2010): treble and bass chromagram with tuning, as the reference Vamp plugin"
+    },
+    {
+     "href": "/package/mir-similarity/",
+     "name": "similarity",
+     "description": "Audio similarity — distance metric between recordings"
+    },
+    {
+     "href": "/package/mir-structure/",
+     "name": "structure",
+     "description": "Structural segmentation — Foote checkerboard novelty over MFCC self-similarity (Foote 2000)"
+    },
+    {
+     "href": "/package/mir-tempogram/",
+     "name": "tempogram",
+     "description": "Tempogram — local tempo over time via onset-envelope autocorrelation"
+    },
+    {
+     "href": "/package/mir-tonnetz/",
+     "name": "tonnetz",
+     "description": "Tonal centroid (Tonnetz) — 6-dim interval-circle projection of chroma (Harte 2006)"
+    },
+    {
+     "href": "/package/mir-transcribe/",
+     "name": "transcribe",
+     "description": "Polyphonic transcription — audio → MIDI note events (onset, offset, pitch, velocity)"
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "href": "/package/note/",
+   "tag": "dsp",
+   "npm": "@audio/note",
+   "ver": "1.1.0",
+   "description": "Hz, MIDI, note names",
+   "kin": []
+  },
+  {
+   "id": "pcm-convert",
+   "href": "/package/pcm-convert/",
+   "tag": "codecs",
+   "npm": "pcm-convert",
+   "ver": "3.3.0",
+   "description": "Convert PCM between formats",
+   "kin": []
+  },
+  {
+   "id": "periodic-function",
+   "href": "/package/periodic-function/",
+   "tag": "dsp",
+   "npm": "periodic-function",
+   "ver": "2.1.2",
+   "description": "Periodic waveform functions — phase normalized to [0,1]",
+   "kin": []
+  },
+  {
+   "id": "pitch",
+   "href": "/package/pitch/",
+   "tag": "analysis",
+   "npm": "@audio/pitch",
+   "ver": "2.3.0",
+   "description": "Pitch detection — umbrella for @audio/pitch-* atoms (YIN, pYIN, McLeod, HPS, cepstrum, SWIPE, autocorrelation, AMDF)",
+   "kin": [
+    {
+     "href": "/package/pitch-amdf/",
+     "name": "amdf",
+     "description": "AMDF (Average Magnitude Difference Function) pitch detection"
+    },
+    {
+     "href": "/package/pitch-autocorrelation/",
+     "name": "autocorrelation",
+     "description": "Normalized autocorrelation pitch detection (baseline)"
+    },
+    {
+     "href": "/package/pitch-cepstrum/",
+     "name": "cepstrum",
+     "description": "Cepstrum pitch detection (Noll, 1967)"
+    },
+    {
+     "href": "/package/pitch-hps/",
+     "name": "hps",
+     "description": "Harmonic Product Spectrum (Schroeder, 1968)"
+    },
+    {
+     "href": "/package/pitch-mcleod/",
+     "name": "mcleod",
+     "description": "McLeod Pitch Method (McLeod & Wyvill, 2005)"
+    },
+    {
+     "href": "/package/pitch-pyin/",
+     "name": "pyin",
+     "description": "pYIN — probabilistic YIN (Mauch & Dixon, 2014)"
+    },
+    {
+     "href": "/package/pitch-swipe/",
+     "name": "swipe",
+     "description": "SWIPE′ — Sawtooth Waveform Inspired Pitch Estimator with prime harmonics"
+    },
+    {
+     "href": "/package/pitch-yin/",
+     "name": "yin",
+     "description": "YIN pitch detection (de Cheveigné & Kawahara, 2002)"
+    }
+   ]
+  },
+  {
+   "id": "resample",
+   "href": "/package/resample/",
+   "tag": "dsp",
+   "npm": "@audio/resample",
+   "ver": "1.2.5",
+   "description": "Sample-rate conversion — umbrella for @audio/resample-* atoms (sinc, linear, polyphase)",
+   "kin": [
+    {
+     "href": "/package/resample-linear/",
+     "name": "linear",
+     "description": "Linear-interpolation resampling — cheap, real-time (no anti-alias; use resample-sinc for downsampling)"
+    },
+    {
+     "href": "/package/resample-polyphase/",
+     "name": "polyphase",
+     "description": "Polyphase FIR resampling — streaming-friendly rational rate conversion (48↔16/24 kHz voice-agent path)"
+    },
+    {
+     "href": "/package/resample-sinc/",
+     "name": "sinc",
+     "description": "Windowed-sinc (Lanczos, 32-tap) resampling with anti-alias kernel widening on downsample"
+    }
+   ]
+  },
+  {
+   "id": "reverb",
+   "href": "/package/reverb/",
+   "tag": "effects",
+   "npm": "@audio/reverb",
+   "ver": "1.3.0",
+   "description": "Plate, spring, convolution reverb",
+   "kin": [
+    {
+     "href": "/package/reverb-convolution/",
+     "name": "convolution",
+     "description": "Convolution reverb — impulse-response convolution (rooms, plates, cabinets)"
+    },
+    {
+     "href": "/package/reverb-dattorro/",
+     "name": "dattorro",
+     "description": "Dattorro plate reverb — input diffusers + figure-eight tank (JAES 1997 topology and taps)"
+    },
+    {
+     "href": "/package/reverb-fdn/",
+     "name": "fdn",
+     "description": "FDN reverb — 8 mutually-prime delays, O(N) Householder feedback, per-line damping (Jot topology)"
+    },
+    {
+     "href": "/package/reverb-freeverb/",
+     "name": "freeverb",
+     "description": "Freeverb — Schroeder-Moorer 8-comb + 4-allpass reverb, Jezar public-domain tuning, stereo spread"
+    },
+    {
+     "href": "/package/reverb-schroeder/",
+     "name": "schroeder",
+     "description": "Schroeder reverb — 4 parallel feedback combs with LP damping + 2 series allpass diffusers"
+    },
+    {
+     "href": "/package/reverb-shimmer/",
+     "name": "shimmer",
+     "description": "Shimmer reverb — octave-up pitch-shifted feedback tail (Valhalla/Eno-Lanois class)"
+    },
+    {
+     "href": "/package/reverb-spring/",
+     "name": "spring",
+     "description": "Spring reverb — dispersive allpass-chain loop (Parker-Välimäki class simplified model)"
+    }
+   ]
+  },
+  {
+   "id": "saturate",
+   "href": "/package/saturate/",
+   "tag": "effects",
+   "npm": "@audio/saturate",
+   "ver": "1.3.0",
+   "description": "Tape, tube, transistor saturation",
+   "kin": [
+    {
+     "href": "/package/saturate-multiband/",
+     "name": "multiband",
+     "description": "Multiband saturation — LR split + per-band tube drive (Saturn class)"
+    },
+    {
+     "href": "/package/saturate-tape/",
+     "name": "tape",
+     "description": "Tape saturation — tanh transfer + playback HF rolloff (simplified machine model)"
+    },
+    {
+     "href": "/package/saturate-transistor/",
+     "name": "transistor",
+     "description": "Transistor/console saturation — odd-symmetric cubic, 3rd-harmonic dominant"
+    },
+    {
+     "href": "/package/saturate-tube/",
+     "name": "tube",
+     "description": "Tube saturation — asymmetric biased tanh, even-harmonic signature"
+    },
+    {
+     "href": "/package/saturate-waveshaper/",
+     "name": "waveshaper",
+     "description": "Waveshaper — normalized tanh or custom curve, oversampled"
+    }
+   ]
+  },
+  {
+   "id": "scrub",
+   "href": "/package/scrub/",
+   "tag": "time-pitch",
+   "npm": "@audio/scrub",
+   "ver": "1.0.0",
+   "description": "Sound under a dragged caret",
+   "kin": []
+  },
+  {
+   "id": "shift",
+   "href": "/package/shift/",
+   "tag": "time-pitch",
+   "npm": "@audio/shift",
+   "ver": "1.3.0",
+   "description": "Canonical pitch-shifting algorithms: phase vocoder, peak-locked, transient-aware, PSOLA, WSOLA, granular, PaulStretch, SMS, HPSS, formant, sampler, hybrid",
+   "kin": [
+    {
+     "href": "/package/shift-delay/",
+     "name": "delay",
+     "description": "Delay-line (harmonizer) pitch shift — dual crossfading taps sweeping a modulated delay window"
+    },
+    {
+     "href": "/package/shift-formant/",
+     "name": "formant",
+     "description": "Formant-preserving pitch shift via cepstral envelope re-imposition"
+    },
+    {
+     "href": "/package/shift-granular/",
+     "name": "granular",
+     "description": "Granular pitch shift — direct grain-read synthesis for signature textural sound"
+    },
+    {
+     "href": "/package/shift-hpss/",
+     "name": "hpss",
+     "description": "Harmonic/Percussive Source Separation pitch shift — shifts harmonics, preserves transients"
+    },
+    {
+     "href": "/package/shift-hybrid/",
+     "name": "hybrid",
+     "description": "Hybrid pitch shift — runs phase-lock + WSOLA in parallel, crossfades by transient confidence"
+    },
+    {
+     "href": "/package/shift-lpc/",
+     "name": "lpc",
+     "description": "LPC source-filter pitch shift — repitched excitation residual through the unmodified all-pole vocal-tract filter"
+    },
+    {
+     "href": "/package/shift-ola/",
+     "name": "ola",
+     "description": "OLA (Overlap-Add) pitch shift — simplest stretch+resample baseline"
+    },
+    {
+     "href": "/package/shift-paulstretch/",
+     "name": "paulstretch",
+     "description": "Paulstretch-style randomized-phase pitch shift for textural blur"
+    },
+    {
+     "href": "/package/shift-psola/",
+     "name": "psola",
+     "description": "PSOLA (Pitch-Synchronous Overlap-Add) pitch shift — pitch-synchronous grains for monophonic voice"
+    },
+    {
+     "href": "/package/shift-pvoc/",
+     "name": "pvoc",
+     "description": "Canonical phase vocoder (Bernsee/SMB) pitch shift"
+    },
+    {
+     "href": "/package/shift-pvoc-lock/",
+     "name": "pvoc-lock",
+     "description": "Peak-locked phase vocoder (Laroche-Dolson) pitch shift"
+    },
+    {
+     "href": "/package/shift-sample/",
+     "name": "sample",
+     "description": "Sampler-style pitch shift — sinc-interpolated fractional-stride resample (no time preservation)"
+    },
+    {
+     "href": "/package/shift-sms/",
+     "name": "sms",
+     "description": "Spectral Modeling Synthesis (Serra/Smith) sinusoidal+residual pitch shift"
+    },
+    {
+     "href": "/package/shift-transient/",
+     "name": "transient",
+     "description": "Transient-aware phase vocoder pitch shift with attack preservation"
+    },
+    {
+     "href": "/package/shift-wsola/",
+     "name": "wsola",
+     "description": "WSOLA (Waveform-Similarity Overlap-Add) pitch shift — similarity-search OLA variant"
+    }
+   ]
+  },
+  {
+   "id": "sinusoidal",
+   "href": "/package/sinusoidal/",
+   "tag": "time-pitch",
+   "npm": "@audio/sinusoidal",
+   "ver": "1.0.2",
+   "description": "Sinusoidal modeling — umbrella for @audio/sinusoidal-* atoms (partial tracking, additive resynthesis, residual)",
+   "kin": [
+    {
+     "href": "/package/sinusoidal-residual/",
+     "name": "residual",
+     "description": "Residual noise layer — spectral subtraction of tracked partials with input phase (Serra SMS)"
+    },
+    {
+     "href": "/package/sinusoidal-synth/",
+     "name": "synth",
+     "description": "Additive resynthesis from partial trajectories — interpolated freq/amp, integrated phase"
+    },
+    {
+     "href": "/package/sinusoidal-track/",
+     "name": "track",
+     "description": "Sinusoidal analysis — STFT peaks (parabolic) + nearest-frequency partial tracking (McAulay-Quatieri 1986)"
+    }
+   ]
+  },
+  {
+   "id": "spatial",
+   "href": "/package/spatial/",
+   "tag": "effects",
+   "npm": "@audio/spatial",
+   "ver": "1.3.0",
+   "description": "Panner, widener, crossfeed",
+   "kin": [
+    {
+     "href": "/package/spatial-ambisonic/",
+     "name": "ambisonic",
+     "description": "Ambisonics — encode/rotate/decode, 1st-3rd order (HOA), ACN/SN3D (AmbiX), FuMa conversion"
+    },
+    {
+     "href": "/package/spatial-autopan/",
+     "name": "autopan",
+     "description": "Auto-panner — LFO-driven stereo panning. Constant-power cos/sin law"
+    },
+    {
+     "href": "/package/spatial-binaural/",
+     "name": "binaural",
+     "description": "Structural binaural panner — Brown-Duda spherical-head ITD + head-shadow ILD (no HRIR data)"
+    },
+    {
+     "href": "/package/spatial-channelsplit/",
+     "name": "channelsplit",
+     "description": "Channel split/combine — multichannel ↔ mono planes (FFmpeg channelsplit)"
+    },
+    {
+     "href": "/package/spatial-crossfeed/",
+     "name": "crossfeed",
+     "description": "Headphone crossfeed filter"
+    },
+    {
+     "href": "/package/spatial-delay/",
+     "name": "delay",
+     "description": "Per-channel delay in ms/samples (FFmpeg adelay)"
+    },
+    {
+     "href": "/package/spatial-haas/",
+     "name": "haas",
+     "description": "Haas effect — delays one channel by 1–35 ms to create phantom stereo image"
+    },
+    {
+     "href": "/package/spatial-microshift/",
+     "name": "microshift",
+     "description": "Micro-pitch stereo widener — ±cents detuned copies (H3000 MicroShift class)"
+    },
+    {
+     "href": "/package/spatial-midside/",
+     "name": "midside",
+     "description": "Mid/side encode-decode — L/R ↔ M/S matrix with width control"
+    },
+    {
+     "href": "/package/spatial-panner/",
+     "name": "panner",
+     "description": "Stereo panner — constant-power panning"
+    },
+    {
+     "href": "/package/spatial-surround/",
+     "name": "surround",
+     "description": "Stereo → 5.1 matrix upmix — C/LFE/Ls/Rs derivation (documented simple matrix)"
+    },
+    {
+     "href": "/package/spatial-widener/",
+     "name": "widener",
+     "description": "Stereo widener — mid/side processing to adjust stereo width"
+    }
+   ]
+  },
+  {
+   "id": "speaker",
+   "href": "/package/speaker/",
+   "tag": "platform",
+   "npm": "@audio/speaker",
+   "ver": "2.5.1",
+   "description": "Output audio to speaker",
+   "kin": [
+    {
+     "href": "/package/audio-speaker/",
+     "name": "audio-speaker",
+     "description": "Output audio data to speaker in browser/node — unscoped alias of @audio/speaker"
+    }
+   ]
+  },
+  {
+   "id": "spectral",
+   "href": "/package/spectral/",
+   "tag": "analysis",
+   "npm": "@audio/spectral",
+   "ver": "1.3.1",
+   "description": "Spectral features — umbrella for @audio/spectral-* atoms (centroid, spread, flatness, rolloff, flux, slope, crest, zcr)",
+   "kin": [
+    {
+     "href": "/package/spectral-centroid/",
+     "name": "centroid",
+     "description": "Spectral centroid — magnitude-weighted mean frequency (Hz). Peeters 2004 §6.1."
+    },
+    {
+     "href": "/package/spectral-contrast/",
+     "name": "contrast",
+     "description": "Spectral contrast — per-octave peak/valley difference (Jiang 2002, librosa parity)"
+    },
+    {
+     "href": "/package/spectral-cqt/",
+     "name": "cqt",
+     "description": "Constant-Q transform — log-frequency spectrum, Q-scaled windows (Brown 1991)"
+    },
+    {
+     "href": "/package/spectral-crest/",
+     "name": "crest",
+     "description": "Spectral crest — peak-to-mean ratio of the POWER spectrum (≥1; high = peaky/tonal)."
+    },
+    {
+     "href": "/package/spectral-edit/",
+     "name": "edit",
+     "description": "Spectral editing — gain on time×frequency regions via COLA-normalized STFT (Audacity/afftfilt class)"
+    },
+    {
+     "href": "/package/spectral-flatness/",
+     "name": "flatness",
+     "description": "Spectral flatness — geometric/arithmetic mean ratio of the POWER spectrum, 0 (tonal) … 1 (noise)."
+    },
+    {
+     "href": "/package/spectral-flux/",
+     "name": "flux",
+     "description": "Spectral flux — frame-to-frame magnitude change. Euclidean by default (FFmpeg aspectralstats);"
+    },
+    {
+     "href": "/package/spectral-freeze/",
+     "name": "freeze",
+     "description": "Spectral freeze — sustain a spectral frame with phase dispersion (Spectral Time class)"
+    },
+    {
+     "href": "/package/spectral-harmonics/",
+     "name": "harmonics",
+     "description": "Harmonic descriptors — inharmonicity, tristimulus, odd/even ratio from f0 (essentia parity)"
+    },
+    {
+     "href": "/package/spectral-ltas/",
+     "name": "ltas",
+     "description": "LTAS — long-term average spectrum via Welch's method (adaptive-EQ / match-EQ substrate)"
+    },
+    {
+     "href": "/package/spectral-mfcc/",
+     "name": "mfcc",
+     "description": "MFCC — mel-frequency cepstral coefficients (FFT → mel triangles → log → DCT-II)"
+    },
+    {
+     "href": "/package/spectral-pvoc/",
+     "name": "pvoc",
+     "description": "Phase-vocoder engine — peak-gated and peak-locked spectral bin scatter (Bernsee, Laroche-Dolson), phase locking, peak finding; powers @audio/shift-pvoc* and @audio/stretch-pvoc*"
+    },
+    {
+     "href": "/package/spectral-rolloff/",
+     "name": "rolloff",
+     "description": "Spectral rolloff — frequency below which \\`p\\` of total spectral energy lies (default 85%)."
+    },
+    {
+     "href": "/package/spectral-slope/",
+     "name": "slope",
+     "description": "Spectral slope — least-squares linear regression of magnitude over frequency. Peeters 2004 §6.6."
+    },
+    {
+     "href": "/package/spectral-spread/",
+     "name": "spread",
+     "description": "Spectral spread — magnitude-weighted standard deviation around the centroid (Hz). Peeters 2004 §6.1."
+    },
+    {
+     "href": "/package/spectral-target/",
+     "name": "target",
+     "description": "Target-curve library — per-content-type LTAS targets (speech/music/pink/voice-music) + deviation math for adaptive/match EQ"
+    },
+    {
+     "href": "/package/spectral-zcr/",
+     "name": "zcr",
+     "description": "Zero-crossing rate — per-frame sign-change fraction (librosa zero_crossing_rate class)"
+    }
+   ]
+  },
+  {
+   "id": "stft",
+   "href": "/package/stft/",
+   "tag": "dsp",
+   "npm": "@audio/stft",
+   "ver": "2.1.0",
+   "description": "Batch and streaming STFT",
+   "kin": []
+  },
+  {
+   "id": "stretch",
+   "href": "/package/stretch/",
+   "tag": "time-pitch",
+   "npm": "@audio/stretch",
+   "ver": "2.5.2",
+   "description": "Time stretching — umbrella for @audio/stretch-* atoms (WSOLA, phase vocoder variants, PaulStretch, PSOLA, SMS)",
+   "kin": [
+    {
+     "href": "/package/stretch-hybrid/",
+     "name": "hybrid",
+     "description": "Hybrid harmonic/percussive time stretch (Driedger) — HPSS split, phase-locked vocoder + OLA per layer"
+    },
+    {
+     "href": "/package/stretch-paulstretch/",
+     "name": "paulstretch",
+     "description": "Paulstretch — Paul Nasca's extreme stretch (8×+) for ambient/drone material"
+    },
+    {
+     "href": "/package/stretch-pghi/",
+     "name": "pghi",
+     "description": "Phase Gradient Heap Integration vocoder (Průša & Holighaus \"Phase Vocoder Done Right\") — no peak picking, no transient heuristics"
+    },
+    {
+     "href": "/package/stretch-psola/",
+     "name": "psola",
+     "description": "Pitch-Synchronous Overlap-Add — time-domain stretch for speech and monophonic instruments"
+    },
+    {
+     "href": "/package/stretch-pvoc/",
+     "name": "pvoc",
+     "description": "Phase vocoder time stretching — educational baseline without phase locking"
+    },
+    {
+     "href": "/package/stretch-pvoc-lock/",
+     "name": "pvoc-lock",
+     "description": "Phase-locked vocoder (Laroche & Dolson 1999) — eliminates phasiness of plain pvoc"
+    },
+    {
+     "href": "/package/stretch-pvsola/",
+     "name": "pvsola",
+     "description": "PVSOLA time stretching: a phase-locked vocoder reset to the input's own waveform where it fits; speech slowed without flanging or phasiness"
+    },
+    {
+     "href": "/package/stretch-sms/",
+     "name": "sms",
+     "description": "Sinusoidal Modeling Synthesis time stretching — harmonic/tonal material"
+    },
+    {
+     "href": "/package/stretch-transient/",
+     "name": "transient",
+     "description": "Transient-aware phase-locked vocoder (Röbel 2003) — preserves attacks on drums and plucks"
+    },
+    {
+     "href": "/package/stretch-wsola/",
+     "name": "wsola",
+     "description": "WSOLA time stretching — time-domain: speech and solo voices keep their pulse shape and attacks"
+    }
+   ]
+  },
+  {
+   "id": "synth",
+   "href": "/package/synth/",
+   "tag": "synthesis",
+   "npm": "@audio/synth",
+   "ver": "1.7.0",
+   "description": "Synthesis & signal generators — umbrella for @audio/synth-* atoms (noise colors, oscillator, chirp, DTMF, pluck, risset drum, rhythm track, envelope, LFO)",
+   "kin": [
+    {
+     "href": "/package/synth-chirp/",
+     "name": "chirp",
+     "description": "Chirp — linear/exponential frequency sweep (ESS measurement signal, Farina 2000)"
+    },
+    {
+     "href": "/package/synth-drum/",
+     "name": "drum",
+     "description": "Drum synthesis — membrane kick, metal cymbal, noise snare (Tone.js class)"
+    },
+    {
+     "href": "/package/synth-dtmf/",
+     "name": "dtmf",
+     "description": "DTMF dial tones — ITU-T Q.23 row/column pairs per digit"
+    },
+    {
+     "href": "/package/synth-dx7/",
+     "name": "dx7",
+     "description": "Yamaha DX7 FM engine: a bit-exact JavaScript port of the Music Synthesizer for Android core (6 operators, 32 algorithms, DX7 envelopes, LFO, pitch EG), with DX7 sysex loading"
+    },
+    {
+     "href": "/package/synth-envelope/",
+     "name": "envelope",
+     "description": "ADSR envelope generator — gain contour for amplitude/filter modulation"
+    },
+    {
+     "href": "/package/synth-fm/",
+     "name": "fm",
+     "description": "FM synthesis — Chowning phase modulation, single-op or serial op stack, bell/epiano presets"
+    },
+    {
+     "href": "/package/synth-lfo/",
+     "name": "lfo",
+     "description": "LFO — low-frequency control signal, bipolar/unipolar"
+    },
+    {
+     "href": "/package/synth-modal/",
+     "name": "modal",
+     "description": "Modal synthesis — two-pole resonator bank (string/bar/membrane/plate/tube), impulse or noise excited"
+    },
+    {
+     "href": "/package/synth-modal-fit/",
+     "name": "modal-fit",
+     "description": "Modal snapshot from audio: one strike → synth-modal's { freq, amp, modes: [{ ratio, gain, t60 }] } (subband matrix pencil, least-squares amplitudes)"
+    },
+    {
+     "href": "/package/synth-noise/",
+     "name": "noise",
+     "description": "Colors of noise — white, pink (Kellet), brown, blue, violet; seeded, slope-verified"
+    },
+    {
+     "href": "/package/synth-osc/",
+     "name": "osc",
+     "description": "Oscillator — band-limited sine/square/sawtooth/triangle with detune"
+    },
+    {
+     "href": "/package/synth-pluck/",
+     "name": "pluck",
+     "description": "Karplus-Strong plucked string synthesis"
+    },
+    {
+     "href": "/package/synth-poly/",
+     "name": "poly",
+     "description": "Polyphonic voice allocator — wrap any voice with N-voice polyphony"
+    },
+    {
+     "href": "/package/synth-rhythm/",
+     "name": "rhythm",
+     "description": "Rhythm / click track — BPM grid with accented downbeats"
+    },
+    {
+     "href": "/package/synth-risset/",
+     "name": "risset",
+     "description": "Risset drum — inharmonic partial set with exponential decay"
+    },
+    {
+     "href": "/package/synth-sfx/",
+     "name": "sfx",
+     "description": "Game/UI sound effects generator — ZZFX / ChipTone class parameterized synthesis"
+    },
+    {
+     "href": "/package/synth-tonewheel/",
+     "name": "tonewheel",
+     "description": "Tonewheel organ (Hammond B-3 upper manual): 91 geared tonewheels, nine drawbars, foldback, single-trigger percussion, key click, vibrato/chorus scanner"
+    },
+    {
+     "href": "/package/synth-tonewheel-fit/",
+     "name": "tonewheel-fit",
+     "description": "Tonewheel registration from audio: sustained organ note or chord → nine drawbars 0..8, percussion guess, score (NNLS against the tonewheel model)"
+    },
+    {
+     "href": "/package/synth-voice/",
+     "name": "voice",
+     "description": "Synth voice — osc × ADSR through envelope-scaled lowpass (Tone.js Synth class)"
+    },
+    {
+     "href": "/package/synth-wavetable/",
+     "name": "wavetable",
+     "description": "Morphing wavetable oscillator — scan a bank of single-cycle tables (WaveEdit class)"
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "href": "/package/test/",
+   "tag": "build",
+   "npm": "@audio/test",
+   "ver": "0.1.0",
+   "description": "Audio tool conformance tests",
+   "kin": []
+  },
+  {
+   "id": "tune",
+   "href": "/package/tune/",
+   "tag": "time-pitch",
+   "npm": "@audio/tune",
+   "ver": "0.6.1",
+   "description": "Pitch correction: umbrella for @audio/tune-* atoms (scale snap, MIDI-target, drawn curve)",
+   "kin": [
+    {
+     "href": "/package/tune-curve/",
+     "name": "curve",
+     "description": "Retune a voice along a pitch curve, its own glottal cycles re-spaced (TD-PSOLA): formants and consonants kept, streaming (Melodyne class)"
+    },
+    {
+     "href": "/package/tune-midi/",
+     "name": "midi",
+     "description": "Note-target pitch correction — align melody to reference MIDI/notes (Melodyne class)"
+    },
+    {
+     "href": "/package/tune-snap/",
+     "name": "snap",
+     "description": "Pitch correction to a scale: each note's centre moved onto its note, its slow drift flattened, the voice's own cycles re-spaced along one pitch curve (Auto-Tune / Melodyne class)"
+    }
+   ]
+  },
+  {
+   "id": "vocals",
+   "href": "/package/vocals/",
+   "tag": "repair",
+   "npm": "@audio/vocals",
+   "ver": "1.0.5",
+   "description": "Center vocal isolation & removal",
+   "kin": []
+  },
+  {
+   "id": "voice",
+   "href": "/package/voice/",
+   "tag": "synthesis",
+   "npm": "@audio/voice",
+   "ver": "1.0.3",
+   "description": "Voice synthesis — umbrella for @audio/voice-* atoms (vocal tract, voder, glottal source)",
+   "kin": [
+    {
+     "href": "/package/voice-glottis/",
+     "name": "glottis",
+     "description": "Glottal source models — LF model, Rosenberg pulse (excitation for tract/formant synthesis)"
+    },
+    {
+     "href": "/package/voice-tract/",
+     "name": "tract",
+     "description": "Articulatory vocal-tract synthesis — Kelly-Lochbaum waveguide (Pink Trombone class)"
+    },
+    {
+     "href": "/package/voice-voder/",
+     "name": "voder",
+     "description": "Voder — manual formant/channel speech synthesis (Dudley 1939 recreation)"
+    }
+   ]
+  },
+  {
+   "id": "wavearea",
+   "href": "/package/wavearea/",
+   "tag": "render",
+   "npm": "wavearea",
+   "ver": "1.1.0",
+   "description": "Edit audio in textarea",
+   "kin": []
+  },
+  {
+   "id": "wavefont",
+   "href": "/package/wavefont/",
+   "tag": "render",
+   "npm": "wavefont",
+   "ver": "3.8.2",
+   "description": "Typeface for visualizing waveform",
+   "kin": []
+  },
+  {
+   "id": "web-audio-api",
+   "href": "/package/web-audio-api/",
+   "tag": "platform",
+   "npm": "web-audio-api",
+   "ver": "1.6.0",
+   "description": "Web Audio API outside browsers",
+   "kin": []
+  },
+  {
+   "id": "weighting",
+   "href": "/package/weighting/",
+   "tag": "analysis",
+   "npm": "@audio/weighting",
+   "ver": "1.4.0",
+   "description": "Frequency weighting filters — umbrella for @audio/weighting-* atoms (A, B, C, D, K/BS.1770, ITU-R 468, RIAA)",
+   "kin": [
+    {
+     "href": "/package/weighting-a/",
+     "name": "a",
+     "description": "IEC 61672-1:2013 analog prototype frequencies"
+    },
+    {
+     "href": "/package/weighting-b/",
+     "name": "b",
+     "description": "IEC 61672-1:2013 / ANSI S1.42 B-weighting filter — moderate-loudness frequency response"
+    },
+    {
+     "href": "/package/weighting-c/",
+     "name": "c",
+     "description": "IEC 61672-1:2013 C-weighting: H(s) = K·s² / ((s+w1)²(s+w4)²)"
+    },
+    {
+     "href": "/package/weighting-d/",
+     "name": "d",
+     "description": "IEC 537 D-weighting filter — aircraft-noise frequency response (resonant hump near 4 kHz)"
+    },
+    {
+     "href": "/package/weighting-itu468/",
+     "name": "itu468",
+     "description": "ITU-R BS.468-4 noise weighting, exact matched-z realization: peaked at"
+    },
+    {
+     "href": "/package/weighting-k/",
+     "name": "k",
+     "description": "ITU-R BS.1770-4 K-weighting: high-shelf + RLB highpass"
+    },
+    {
+     "href": "/package/weighting-riaa/",
+     "name": "riaa",
+     "description": "RIAA playback (de-emphasis): H(s) = (1 + s*T2) / ((1 + s*T1) * (1 + s*T3))"
+    }
+   ]
+  },
+  {
+   "id": "window",
+   "href": "/package/window/",
+   "tag": "dsp",
+   "npm": "@audio/window",
+   "ver": "1.0.4",
+   "description": "STFT windows and COLA check",
+   "kin": []
+  },
+  {
+   "id": "window-function",
+   "href": "/package/window-function/",
+   "tag": "dsp",
+   "npm": "window-function",
+   "ver": "3.0.3",
+   "description": "Windows for spectral analysis",
+   "kin": []
+  }
+ ]
+}

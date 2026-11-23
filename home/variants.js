@@ -7,6 +7,7 @@
 // its other variants go, with its data-variants; with the last of them, this file
 
 const said = s => s[0].toUpperCase() + s.slice(1)
+const GROUNDS = ['light', 'dark']
 // a stylesheet in the head, once: resolved as it has loaded (or failed: the page goes on without it)
 const sheets = new Map()
 const sheet = href => sheets.get(href) ?? sheets.set(href, new Promise(done => {
@@ -30,13 +31,16 @@ function say(part, name, first) {
 // an embedded playground reads once as its frame loads)
 async function show(part, name, first) {
   if (part.querySelector(':scope > template[data-variant]')) say(part, name, first)
-  else if (name !== first) await sheet(`/home/variants/${part.id}-${name}.css`)
+  // (a ground, light or dark, is no layout: home/index.css lays a part on either by its data-variant, no stylesheet of its own)
+  else if (name !== first && !GROUNDS.includes(name)) await sheet(`/home/variants/${part.id}-${name}.css`)
   if (name === first) delete part.dataset.variant
   else part.dataset.variant = name
   dispatchEvent(new Event('resize'))
 }
 
+// (a block not shown has no key: home/blocks.js, whose line in the head comes first, has said which stand)
 for (const part of document.querySelectorAll('[data-variants]')) {
+  if (part.closest('[hidden]')) continue
   const names = part.dataset.variants.split(/\s+/).filter(Boolean), key = part.id, [first] = names
   const notch = Object.assign(document.createElement('div'), { className: 'pick', role: 'group', ariaLabel: `${said(key)}: its variants` })
   const label = notch.appendChild(Object.assign(document.createElement('span'), { className: 'pick-name', ariaHidden: 'true' }))

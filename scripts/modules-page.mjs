@@ -13,9 +13,10 @@ import { pathToFileURL } from 'url'
 import { Marked } from 'marked'
 import katex from 'katex'
 import { ROOT, esc, between } from './page-helpers.mjs'
+import { write as section, sprite, foot } from './section-pages.mjs'
 import { bar, chrome } from './bar.mjs'
 import { AUDIO } from './serve.mjs'
-import { number, counted, writeDownloads } from './trust.mjs'
+import { number, counted, writeDownloads, days, years, starred } from './trust.mjs'
 import drawn from '../home/pictures/modules.js'
 
 const FAMILIES = resolve(process.env.AUDIO_ROOT || join(homedir(), 'projects/@audio')), PROJECTS = resolve(process.env.PROJECTS || join(homedir(), 'projects'))
@@ -118,7 +119,8 @@ const picture = (dir, src) => /shields\.io|badge|actions\/workflows|nodei\.co/.t
 
 // A README as a dossier shows it: its title line (name and badges) and its install block left to the dossier's head;
 // a link to another package of the family to its dossier, a relative link elsewhere to its words, badges and pictures
-// kept beside the README out; headings a level under the dossier's, given ids for the README's own contents links
+// kept beside the README out; its headings under the page's name (a part an h2: the page's contents list them), given
+// ids for the README's own contents links
 const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&\w+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 // its maths ($…$ in a line, $$…$$ set apart) as MathML, which the browser sets with no script or font of ours
 const math = { name: 'math', level: 'inline', start: src => src.indexOf('$'),
@@ -126,16 +128,17 @@ const math = { name: 'math', level: 'inline', start: src => src.indexOf('$'),
   renderer: t => katex.renderToString(t.tex, { output: 'mathml', displayMode: t.display, throwOnError: false }) }
 // each heading's id its own in the page, as GitHub numbers a README's repeats (-1, -2), so its contents links land
 let ids, reading
-const reserved = () => new Set()
+let taken = []
+const reserved = () => new Set(['main', 'pkg-title', 'facts', 'listen', 'licences', 'readme', ...taken])
 const unique = base => { let id = base; for (let k = 1; ids.has(id); k++) id = `${base}-${k}`; ids.add(id); return id }
 const md = new Marked({
   extensions: [math],
   renderer: {
-    heading({ tokens, depth }) { const html = this.parser.parseInline(tokens); return `<h${Math.min(6, depth + 1)} id="${unique(slug(html))}">${html}</h${Math.min(6, depth + 1)}>\n` },
+    heading({ tokens, depth }) { const html = this.parser.parseInline(tokens), level = Math.min(6, Math.max(2, depth)); return `<h${level} id="${unique(slug(html))}">${html}</h${level}>\n` },
     link({ href, tokens }) {
       const text = this.parser.parseInline(tokens), sibling = href.match(/^(?:\.\.?\/)*(?:packages\/)?([\w-]+)\/?(?:README\.md)?$/i)?.[1]
       if (/^(https?:|mailto:|#)/.test(href)) return `<a href="${esc(href)}">${text}</a>`
-      if (sibling && byName.has(sibling)) return `<a href="/modules/${sibling}/">${text}</a>`
+      if (sibling && byName.has(sibling)) return `<a href="/package/${sibling}/">${text}</a>`
       return text
     },
     image({ href, text }) { const src = picture(reading.dir, href); return src ? `<img src="${esc(src)}" alt="${esc(text)}" loading="lazy">` : '' }
@@ -165,26 +168,14 @@ const standards = text => {
 // when it last changed (git); its name as a title, its scope apart, a line free to break after a slash or a dash
 const changed = p => git(p.dir, 'log', '-1', '--format=%cs', '--', '.')
 const wbr = s => s.replace(/[/-]/g, '$&<wbr>')
-const titled = p => { const scope = p.name.match(/^@[\w-]+\//)?.[0] ?? ''; return `${scope ? `<span class="scope">${wbr(scope)}</span>` : ''}${wbr(p.name.slice(scope.length))}` }
+const titled = p => { const scope = p.name.match(/^@[\w-]+\//)?.[0] ?? ''; return `${scope ? `<span class="ns">${wbr(scope)}</span>` : ''}${wbr(p.name.slice(scope.length))}` }
 
-// The rails. The catalog's: its categories (each a tag of the address, ?tag=), how many packages each holds, the one
-// shown marked (modules/index.js filters by it). A dossier's: every unit, the one it is in open to its packages, its
-// own marked
+// (no list of packages beside a dossier: the owner, 20 Nov, "the list of modules on the left makes no sense, it can be
+// thousands. Main packages search page is enough"; what stands in its first column is the page's own contents)
 const tagged = c => all.filter(p => categoryOf(p) === c).length
-const tagRail = () => `<nav class="site-rail" aria-label="Categories">
-      <h2>Categories</h2>
-      <ul>
-        <li><a href="/modules/" data-tag="" aria-current="true"><span class="ticked">all</span><small>${all.length}</small></a></li>${Object.keys(CATEGORIES).map(c => `
-        <li><a href="/modules/?tag=${slug(c)}" data-tag="${slug(c)}"><span class="ticked">${esc(c)}</span><small>${tagged(c)}</small></a></li>`).join('')}
-      </ul>
-    </nav>`
-const link = (p, here) => `<a href="/modules/${p.short}/"${p === here ? ' aria-current="page"' : ''}><span class="ticked">${esc(p.label)}</span></a>`
-const directory = p => `<nav class="site-rail directory" aria-label="Modules">
-      <h2>Modules</h2>
-      <ul>${units.map(u => `
-        <li>${link(u.head, p)}${unitOf.get(p) === u && u.kin.length ? `<ul>${u.kin.map(q => `<li>${link(q, p)}</li>`).join('')}</ul>` : ''}</li>`).join('')}
-      </ul>
-    </nav>`
+const HOME = readFileSync(`${ROOT}index.html`, 'utf8'), SPRITE = sprite(HOME), FOOT = foot(HOME)
+// (the ids the page's chrome holds, its signs', the header's and the foot's, kept from a README's headings)
+taken = [...`${SPRITE}${bar('/package/')}${FOOT}`.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
 const head = ({ path, name, description }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -204,28 +195,54 @@ const head = ({ path, name, description }) => `<!DOCTYPE html>
   <meta property="og:site_name" content="audiojs">
   <meta property="og:image" content="https://audio.js.org/icon-512.png">
 ${chrome()}  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/modules/modules.css">
-  <script type="module" src="/modules/index.js"></script>
+  <link rel="stylesheet" href="/home/index.css">
+  <link rel="stylesheet" href="/package/package.css">
+  <script type="module" src="/home/index.js"></script>
+  <script type="module" src="/package/package.js"></script>
 </head>
-<body>
+<body class="under">
   <!-- Generated by scripts/modules-page.mjs from the checkouts of audiojs/audio and the @audio families: edit the script, not this file -->
-  ${bar(path)}`
+  <a class="skip" href="#main">Skip to content</a>
+${SPRITE}  ${bar(path)}`
 
-// What a reader can check of each package, as npm run trust last gathered it (modules/trust.json, scripts/trust.mjs):
+// What a reader can check of each package, as npm run trust last gathered it (package/trust.json, scripts/trust.mjs):
 // its licences and its install's, its downloads, its repository's tests in CI. A package the file holds nothing on is
 // named as the page is made, its rows left out
-const TRUST = `${ROOT}modules/trust.json`, trust = existsSync(TRUST) ? JSON.parse(readFileSync(TRUST, 'utf8')) : null
+const TRUST = `${ROOT}package/trust.json`, trust = existsSync(TRUST) ? JSON.parse(readFileSync(TRUST, 'utf8')) : null
 const untrusted = trust ? all.filter(p => !trust.packages[p.name]) : all
-if (untrusted.length) console.warn(`modules: ${trust ? `${untrusted.length} packages not in modules/trust.json (${untrusted.slice(0, 5).map(p => p.name).join(', ')}${untrusted.length > 5 ? ', …' : ''})` : 'no modules/trust.json'}: npm run trust`)
+if (untrusted.length) console.warn(`modules: ${trust ? `${untrusted.length} packages not in package/trust.json (${untrusted.slice(0, 5).map(p => p.name).join(', ')}${untrusted.length > 5 ? ', …' : ''})` : 'no package/trust.json'}: npm run trust`)
 // (a licence as stated, each SPDX id in it whole: none broken at its hyphens, LGPL-3.0-or-later on one line)
 const spdx = l => esc(l).replace(/[^\s()]+-[^\s()]+/g, '<span class="spdx">$&</span>')
 // (a package of an install by its key, name@version: its dossier where it has one, else npm's page)
-const pkgLink = k => { const [, name, v] = k.match(/^(.+)@([^@]+)$/), q = byName.get(name.replace(/^@audio\//, '')); return `<a href="${q?.name === name ? `/modules/${q.short}/` : `https://www.npmjs.com/package/${name}`}" title="${esc(`${name} ${v}`)}">${esc(name)}</a>` }
+const pkgLink = k => { const [, name, v] = k.match(/^(.+)@([^@]+)$/), q = byName.get(name.replace(/^@audio\//, '')); return `<a href="${q?.name === name ? `/package/${q.short}/` : `https://www.npmjs.com/package/${name}`}" title="${esc(`${name} ${v}`)}">${esc(name)}</a>` }
 // The home's figure: the most downloaded package, its count and its window, wherever the home says them
 // (data-downloads, writeDownloads), so it is written anew with every run and cannot go stale
+// And the home's first number (data-downloaded; the owner, 20 Nov: "the number of downloads write as X.XM -
+// accumulate across audio-type, decode and others meaningful, the tooltip can give a little breakdown"): every
+// package's downloads in the file's month, added, in millions; how many packages that is; in its tooltip the three
+// most downloaded, the rest and the month. A count of downloads, package by package: one install of a family counts
+// each package it brings
+const millions = n => `${(n / 1e6).toFixed(1)}M`
 const downloaded = home => {
-  const [name, r] = Object.entries(trust?.packages ?? {}).filter(([, r]) => r.downloads).sort(([, a], [, b]) => b.downloads.count - a.downloads.count)[0] ?? []
-  return r ? writeDownloads(home, name, r.downloads) : home
+  const counts = Object.entries(trust?.packages ?? {}).filter(([, r]) => r.downloads).sort(([, a], [, b]) => b.downloads.count - a.downloads.count)
+  const [name, r] = counts[0] ?? []
+  if (!r) return home
+  const sum = counts.reduce((s, [, r]) => s + r.downloads.count, 0), top = counts.slice(0, 3), rest = sum - top.reduce((s, [, r]) => s + r.downloads.count, 0)
+  const tip = `${top.map(([n, r]) => `${n} ${millions(r.downloads.count)}`).join(', ')}&#10;${counts.length - top.length} more packages ${millions(rest)}, ${days(r.downloads)}`
+  if (!/<a\b[^>]*\sdata-downloaded\b/.test(home)) throw Error('index.html: no number of all the downloads (data-downloaded)')
+  return writeDownloads(home, name, r.downloads).replace(/(<a\b[^>]*\sdata-downloaded) title="[^"]*"><b>[^<]*<\/b><span>[\s\S]*?<\/span><\/a>/, (all, a) => `${a} title="${tip}"><b>${millions(sum)}</b><span>npm downloads a month, <span class="whole">${counts.length} packages</span></span></a>`)
+}
+// The home's years and its stars (data-since, data-stars; the owner, 21 Nov: "10 years is good, 2.5k stars - maybe, if
+// live-updated"): the organisation's record in the trust file, as GitHub gave it that day (scripts/trust.mjs
+// organisation), written anew with every run; the page asks GitHub again as it is read (home/index.js)
+const day = d => new Date(`${d}T00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const organised = home => {
+  const o = trust?.org
+  if (!o) return home
+  if (!/<a\b[^>]*\sdata-since=/.test(home) || !/<a\b[^>]*\sdata-stars\b/.test(home)) throw Error('index.html: no number of the years (data-since) or of the stars (data-stars)')
+  return home
+    .replace(/(<a\b[^>]*\sdata-since=")[^"]*(" title=")[^"]*("><b>)[^<]*(<\/b><span>)[\s\S]*?(<\/span><\/a>)/, (all, a, b, c, d, e) => `${a}${o.since}${b}${o.name} on GitHub since ${day(o.since)}${c}${years(o.since, new Date(`${o.date}T00:00Z`))}${d}years in the open, <span class="whole">since ${o.since.slice(0, 4)}</span>${e}`)
+    .replace(/(<a\b[^>]*\sdata-stars title=")[^"]*("><b>)[^<]*(<\/b><span>)[\s\S]*?(<\/span><\/a>)/, (all, a, b, c, d) => `${a}${number(o.stars)} stars over ${o.repos} repositories&#10;${day(o.date)}${b}${starred(o.stars)}${c}GitHub stars, <span class="whole">${o.repos} repositories</span>${d}`)
 }
 const VERDICT = { success: 'passed', failure: 'failed' }
 // A dossier's rows of them, each where its fact is: its licence as stated; the libraries it bundles, each its licence
@@ -264,7 +281,7 @@ const breakdown = p => {
   const rows = [...by].sort(([a, x], [b, y]) => held.has(b) - held.has(a) || y.length - x.length || a.localeCompare(b))
   const list = ks => ks.length > 12 ? `<details><summary>${number(ks.length)} packages</summary>${ks.map(pkgLink).join(', ')}</details>` : ks.map(pkgLink).join(', ')
   return `
-        <section class="licences" aria-label="Licences of its install">
+        <section class="licences" id="licences" aria-label="Licences of its install">
           <h2>Licences</h2>
           <p>npm i ${esc(p.name)} installs ${number(r.installs.length)} packages besides it${optional ? `, ${number(optional)} of them only as optional dependencies` : ''}${r.unread ? `, and ${r.unread.length} not read here (${r.unread.map(esc).join(', ')})` : ''}. By licence, ${held.size ? 'those not permissive first' : 'all permissive'}:</p>
           <table>
@@ -330,6 +347,7 @@ for (const p of all) {
   const m = await manifest(p).catch(e => ({ failed: e.message }))
   if (!m) { p.unheard = 'no manifest'; continue }
   if (m.failed) { p.unheard = 'a manifest Node could not load'; console.warn(`modules: ${p.name}'s manifest: ${m.failed}`); continue }
+  p.plugin = m.ops.length > 0
   const why = o => !registry.includes(o.id) ? 'not in the registry' : !/^[\w$]+$/.test(o.id) ? 'a name with dashes' : NEEDS_KEY.includes(o.id) ? 'needs a second sound' : o.notes ? 'needs notes' : ''
   const ops = m.ops.filter(o => !why(o)).sort((a, b) => registry.indexOf(a.id) - registry.indexOf(b.id))
   if (ops.length) { const [o] = ops; p.heard = { id: o.id, gen: o.gen, recording: o.gen ? null : recording(o.id, categoryOf(p)) }; continue }
@@ -357,7 +375,7 @@ const listen = p => {
   const r = h.recording, label = labelOf(h.id), what = r ? `${r.name} with ${label}` : label, said = r && credit(r), page = r?.page.replace(/^https?:\/\//, '')
   const script = r ? `${said}\naudio('/samples/${r.file}').${h.id}()` : `audio.from(${LONG[h.id] ?? 2}).${h.id}()`
   return `
-        <section class="listen" aria-label="Listen">
+        <section class="listen" id="listen" aria-label="Listen">
           <h2>Listen</h2>
           <div class="player" tabindex="-1">
             <audio-repl panel="none" display="wave" controls="sound play clock loop history save link loudness view" background="page" ui='${quoted(JSON.stringify({ ...PLAYER, ...r && { kind: r.kind, about: r.about } }))}' height="320" title="audio editor: ${esc(what)}, to play and edit">
@@ -369,117 +387,112 @@ const listen = p => {
         </section>`
 }
 
-// A dossier, a page set as a technical file. Its head: where it is (a breadcrumb up to the catalog through its family),
-// the packages before and after it in the catalog, its name; under the rule its standing, its npm version and licence;
-// what it does. Its overview: how to install it, when it last changed, its family, its category, the standards it
-// names (down its edge too), then what trust.json holds of it (trusted); beside them its README's picture when it has
-// one alone; then what it does to a sound, to hear and to set (listen); an umbrella's licences (breakdown). Then its
-// README, its parts numbered; then the packages before and after it again
+// A dossier, a package's page: npm's view of it and more, in the site's own make (the owner, 20 Nov: "we provide an
+// upgrade over npm view for package specific ecosystem"; a technical file in the mono, a rail of every package beside
+// it, before). Its head a part's, a band of the dark: its name, its scope quieter, and its version on a tag; what it
+// does; the line that installs it, pressed to copy. Under it, in the page's first column, the page's own contents;
+// in the other three its facts (its standing, when it last changed, its family, its category, the standards it names,
+// then what trust.json holds of it, trusted), its README's picture beside them when it has one alone; what it does to
+// a sound, to hear and to set (listen); an umbrella's licences (breakdown); its README
 const dossier = p => {
-  const u = unitOf.get(p), at = all.indexOf(p), prev = all[at - 1], next = all[at + 1]
+  const u = unitOf.get(p)
   const [state, meaning] = standing(p), cites = standards(p.readme), updated = changed(p)
   let text = body(p), lead = ''
   const figures = text.match(/<figure\b[\s\S]*?<\/figure>/g) ?? []
   if (figures.length === 1) text = text.replace(figures[0], ''), lead = figures[0]
   const facts = [
-    ['Install', `<button class="copy" type="button" data-copy="npm i ${p.name}"><code>npm i ${p.name}</code></button>`],
+    ['Status', `<span title="${esc(meaning)}">${state}</span>`],
     updated && ['Updated', `<time datetime="${updated}">${updated}</time>`],
-    p !== u.head ? ['Family', `<a href="/modules/${u.head.short}/">${esc(u.head.short)}</a>, ${under(u)}`] : u.kin.length && ['Family', under(u)],
-    u.category && ['Category', `<a href="/modules/?tag=${slug(u.category)}">${esc(u.category)}</a>`],
+    p !== u.head ? ['Family', `<a href="/package/${u.head.short}/">${esc(u.head.short)}</a>, ${under(u)}`] : u.kin.length && ['Family', under(u)],
+    u.category && ['Category', `<a href="/package/?tag=${slug(u.category)}">${esc(u.category)}</a>`],
     cites.length && ['Standards', cites.join(', ')],
     ...trusted(p)
   ].filter(Boolean)
-  const step =(q, rel) => q ? `<a class="${rel}" href="/modules/${q.short}/" rel="${rel}"><small>${rel === 'prev' ? 'Previous' : 'Next'}</small><span class="ticked">${esc(q.short)}</span></a>` : '<span></span>'
-  const pace = (q, rel) => q ? `<a href="/modules/${q.short}/" rel="${rel}" title="${rel === 'prev' ? 'Previous' : 'Next'}: ${esc(q.name)}">${rel === 'prev' ? '← ' : ''}<span class="ticked">${esc(q.short)}</span>${rel === 'next' ? ' →' : ''}</a>` : ''
-  return `<article class="dossier" data-family="${p.family}">${cites.length ? `
-        <p class="edge" aria-hidden="true">${cites.join(' // ')}</p>` : ''}
-        <header class="file">
-          <nav class="trail" aria-label="Breadcrumb"><a class="ticked" href="/modules/">modules</a> / ${p !== u.head ? `<a class="ticked" href="/modules/${u.head.short}/">${esc(u.head.short)}</a> / ` : ''}<span aria-current="page">${esc(p.label)}</span></nav>
-          <nav class="pace" aria-label="Previous and next">${pace(prev, 'prev')}${pace(next, 'next')}</nav>
-          <h1>${titled(p)}</h1>
-          <div class="marks">
-            <p class="standing" title="${esc(meaning)}"><small>Status</small> ${state}</p>
-            <p class="badges"><a href="https://www.npmjs.com/package/${p.name}"><span>npm</span><span>${esc(p.version)}</span></a>${p.license ? `<span><span>license</span><span>${esc(p.license)}</span></span>` : ''}</p>
-          </div>
-          <p class="lead">${esc(p.description)}</p>
-        </header>
-        <section class="overview${lead ? ' pictured' : ''}" aria-label="Overview">
-          <div>
-            <h2>Overview</h2>
-            <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-          </div>${lead}
-        </section>${listen(p)}${breakdown(p)}
-        <div class="readme">
+  const hear = listen(p), held = breakdown(p)
+  // (in its head what it does in a line, what stands before a description's first dash or colon; a longer one whole
+  // over its facts)
+  const said = p.description.split(/\s[\u2014\u2013]\s|:\s|;\s|\s\(/)[0], whole = said !== p.description
+  const parts = [['facts', 'Facts'], hear && ['listen', 'Listen'], held && ['licences', 'Licences'], ...[...text.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(m => [m[1], m[2].replace(/<[^>]+>/g, '')])].filter(Boolean)
+  return `<section class="part" aria-labelledby="pkg-title">
+      <div class="pkg wrap" data-family="${p.family}">
+      <header class="head">
+        <h1 id="pkg-title">${titled(p)}<small><a href="https://www.npmjs.com/package/${p.name}" title="${esc(p.name)} ${esc(p.version)} on npm">${esc(p.version)}</a></small></h1>
+        <p>${esc(said)}</p>
+        <button class="install" type="button" aria-label="Copy npm i ${p.name}"><span class="prompt" aria-hidden="true">$</span> npm i ${p.name}</button>
+      </header>
+      <div class="file">
+        <nav class="contents" aria-label="On this page">
+          <a class="up" href="/package/"><svg class="i" aria-hidden="true"><use href="#i-go"/></svg><span>All packages</span></a>
+          <ul>${parts.map(([id, name]) => `
+            <li><a href="#${id}">${name}</a></li>`).join('')}
+          </ul>
+        </nav>
+        <article class="dossier">${whole ? `
+        <p class="whole">${esc(p.description)}</p>` : ''}
+        <section class="facts${lead ? ' pictured' : ''}" id="facts" aria-label="Facts">
+          <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${lead}
+        </section>${hear}${held}
+        <div class="readme" id="readme">
 ${text}
         </div>
-        <nav class="steps" aria-label="Modules">${step(prev, 'prev')}${step(next, 'next')}</nav>
-      </article>`
+        </article>
+      </div>
+      </div>
+    </section>`
 }
 
-// The catalog: a unit a row, its category under what it does, a family's others folded under its own (their names in
-// the fold; a find in the page, or a search, opens it); a library a unit alone; a dossier a press away. Each row
-// carries its category, for the rail's (modules/index.js reads it as data-tags)
-const row = (p, shown = false) => { const c = categoryOf(p) ?? ''; return `
-          <li data-tags="${slug(c)}"><a href="/modules/${p.short}/" data-search="${esc([p.name, p.description, ...p.keywords, c].join(' ').toLowerCase())}"><span class="name"><span class="ticked">${esc(p.label)}</span></span><span class="desc">${esc(p.description)}</span>${shown && c ? `<span class="tags">${esc(c)}</span>` : ''}<span class="ver">${esc(p.version)}</span></a></li>` }
-const unit = u => `
-      <section class="unit" id="${u.id}" aria-label="${esc(u.head.name)}">
-        <ul>${row(u.head, true)}
-        </ul>${u.kin.length ? `
-        <details class="kin">
-          <summary><span class="count">${u.kin.length} ${u.kin.length > 1 ? 'packages' : 'package'}</span><span class="names">${u.kin.map(p => esc(p.label)).join(', ')}</span></summary>
-          <ul>${u.kin.map(p => row(p)).join('')}
-          </ul>
-        </details>` : ''}
-      </section>`
 const count = all.length
-const description = `Every package of audiojs, by what it is for: ${count} modules, from decoding and loudness to filters, time stretching and synthesis, each its own install, each with its dossier.`
 
 // the dossiers made afresh: a package gone from the checkouts leaves no page behind (index.js and modules.css, written
 // by hand, stay)
-mkdirSync(`${ROOT}modules`, { recursive: true })
-for (const d of readdirSync(`${ROOT}modules`, { withFileTypes: true })) if (d.isDirectory()) rmSync(`${ROOT}modules/${d.name}`, { recursive: true })
-writeFileSync(`${ROOT}modules/index.html`, `${head({ path: '/modules/', name: 'Modules', description })}
-  <div class="site-page">
-    ${tagRail()}
-    <main class="site-main catalog">
-      <h1>Modules</h1>
-      <p class="lead">${count} packages of audio work, each installed on its own: what decodes, measures, shapes, repairs, stretches and makes a sound. <a href="/modules/audio/">audio</a> loads them by name.</p>
-      <div class="find">
-        <input type="search" id="q" placeholder="Search by name or by what it does" aria-label="Search the modules" autocomplete="off" spellcheck="false">
-        <output id="n" for="q" aria-live="polite">${count} modules</output>
-      </div>
-      <p class="none" id="none" hidden>No module by that name or for that. Try fewer words.</p>
-      <div class="units">${units.map(unit).join('')}
-      </div>
-    </main>
-  </div>
-</body>
-</html>
-`)
+mkdirSync(`${ROOT}package`, { recursive: true })
+for (const d of readdirSync(`${ROOT}package`, { withFileTypes: true })) if (d.isDirectory()) rmSync(`${ROOT}package/${d.name}`, { recursive: true })
+// (the catalogue, /package/, is the home's modules part on a page of its own: scripts/section-pages.mjs writes it once
+// the home holds the part, below)
 for (const p of all) {
-  mkdirSync(`${ROOT}modules/${p.short}`, { recursive: true })
-  const page = `${head({ path: `/modules/${p.short}/`, name: p.name, description: p.description })}
-  <div class="site-page">
-    ${directory(p)}
-    <main class="site-main">
-      ${dossier(p)}
-    </main>
-  </div>
+  mkdirSync(`${ROOT}package/${p.short}`, { recursive: true })
+  const page = `${head({ path: `/package/${p.short}/`, name: p.name, description: p.description })}
+
+  <main id="main">
+    <div class="sheet">
+    ${dossier(p)}
+    </div>
+  </main>
+
+${FOOT}
 </body>
 </html>
 `
   const pageIds = [...page.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]), twice = pageIds.filter((id, i) => pageIds.indexOf(id) !== i)
-  if (twice.length) throw Error(`modules/${p.short}: ids used twice: ${[...new Set(twice)].join(', ')}`)
-  writeFileSync(`${ROOT}modules/${p.short}/index.html`, page)
+  if (twice.length) throw Error(`package/${p.short}: ids used twice: ${[...new Set(twice)].join(', ')}`)
+  writeFileSync(`${ROOT}package/${p.short}/index.html`, page)
 }
+// The old addresses, /modules/ and /modules/<name>/ (till 20 Nov; indexed, linked from the packages' own pages, and
+// Pages cannot redirect): each a page that forwards to the new one, its ?query and #part kept, as playground.html
+// forwards the editor's; made afresh, so a package gone leaves none
+const moved = to => `<!doctype html>
+<meta charset="utf-8">
+<title>audiojs packages</title>
+<link rel="canonical" href="https://audio.js.org${to}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${to}">
+<!-- moved to /package/, as npm names a package's page (the owner, 20 Nov): the path forwarded, its ?query and #part kept -->
+<script>location.replace('${to}' + location.search + location.hash)</script>
+<p>Moved to <a href="${to}">audio.js.org${to}</a>
+`
+rmSync(`${ROOT}modules`, { recursive: true, force: true })
+mkdirSync(`${ROOT}modules`, { recursive: true })
+writeFileSync(`${ROOT}modules/index.html`, moved('/package/'))
+for (const p of all) mkdirSync(`${ROOT}modules/${p.short}`, { recursive: true }), writeFileSync(`${ROOT}modules/${p.short}/index.html`, moved(`/package/${p.short}/`))
 // how many dossiers a reader can listen in, and why the others cannot: a processor the editor cannot hold is named
 {
   const none = Object.groupBy(all.filter(p => !p.heard), p => p.unheard)
+  console.log(`modules: ${all.filter(p => p.plugin).length} plugins (packages whose manifest holds a processor)`)
   console.log(`modules: Listen on ${all.length - Object.values(none).flat().length} dossiers; none on ${Object.entries(none).map(([why, ps]) => `${ps.length} (${why})`).join(', ')}`)
   for (const [why, ps] of Object.entries(none)) if (ps.some(p => p.ids?.length)) console.log(`  ${why}: ${ps.map(p => `${p.short} (${p.ids.join(', ')})`).join(', ')}`)
 }
 // The home's modules part (#modules), between its markers, on the sheet's dots: its head, the part's name and how
-// many packages there are, the catalogue's search (a GET to /modules/ in ?q=, as modules/index.js reads one; typed
+// many packages there are, the catalogue's search (a GET to /package/ in ?q=, as modules/index.js reads one; typed
 // into, home/index.js narrows the part in place) and the way to the catalogue; then every family and library but
 // audio (the home's own part is audio's), by category in CATEGORIES' order, a category a row of the part as a tool
 // shelf is (.shelves > .shelf, the tools' own make): its words, its name, the way to it in the catalogue, and how many
@@ -530,11 +543,15 @@ const drawing = id => `<svg class="pic" viewBox="${drawn.pictures[id].viewBox}" 
   if (!home.includes(SHEET)) throw Error(`index.html: no stylesheet of the modules' pictures in its head (${SHEET})`)
   // (what it does: its line first, the rest after it)
   const does = p => { const what = gist(p), line = brief(p); return `<span class="line">${esc(line)}</span>${esc(what.slice(line.length))}` }
-  const kin = q => `<li><a href="/modules/${q.short}/" data-what="${esc(gist(q))}">${esc(q.label)}</a></li>`
+  // (a package that is a plugin, its manifest holding a processor: data-plugin, which the packages' page narrows to at
+  // /package/?plugins, home/index.js; an umbrella is one where a package of its own or under it is, data-own where
+  // its own is)
+  const plays = q => q.plugin
+  const kin = q => `<li><a href="/package/${q.short}/" data-what="${esc(gist(q))}"${plays(q) ? ' data-plugin' : ''}>${esc(q.label)}</a></li>`
   // (the chevron, in the site's line hand: the arrow's head of #i-go turned down, home/index.css .i)
   const chevron = '<svg class="i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>'
   const item = u => { const p = u.head, n = u.kin.length, use = usage(p), called = `${esc(p.short)}: ${many(n)}`; return `
-          <li data-module="${u.id}" data-category="${slug(u.category)}"><a href="/modules/${p.short}/" aria-describedby="mod-${u.id}-about">${drawing(u.id)}<span class="name">${esc(p.short)}</span></a>
+          <li data-module="${u.id}" data-category="${slug(u.category)}"${members(u).some(plays) ? ' data-plugin' : ''}${plays(p) ? ' data-own' : ''}><a href="/package/${p.short}/" aria-describedby="mod-${u.id}-about">${drawing(u.id)}<span class="name">${esc(p.short)}</span></a>
             <p class="what">${esc(LINES[u.id] ?? brief(p))}</p>${n ? `
             <details class="fold"><summary>${chevron}<span class="vh">${called}</span></summary><ul class="kin" aria-label="${called}">${u.kin.map(kin).join(' ')}</ul></details>` : ''}
             <div class="floater" id="mod-${u.id}" hidden><p class="of">${esc(p.version)}${n ? `, ${many(n)}` : ''}</p><p id="mod-${u.id}-about">${does(p)}</p><p class="get"><code>npm i ${p.name}</code></p>${use ? `<pre class="use"><code>${use.map(said).join('\n')}</code></pre>` : ''}</div></li>` }
@@ -545,7 +562,7 @@ const drawing = id => `<svg class="pic" viewBox="${drawn.pictures[id].viewBox}" 
   const category = ([c, ids]) => { const us = ids.map(id => byId.get(id)), at = cut(us); return `
         <div class="shelf" data-category="${slug(c)}">
           <div class="words">
-            <h3><a href="/modules/?tag=${slug(c)}">${esc(c)}</a><small>${tagged(c)}<span class="vh"> packages</span></small></h3>
+            <h3><a href="/package/?tag=${slug(c)}">${esc(c)}</a><small>${tagged(c)}<span class="vh"> packages</span></small></h3>
           </div>
           <div class="cols">${[us.slice(0, at), us.slice(at)].map(col => `
             <ul class="list">${col.map(item).join('')}
@@ -554,14 +571,24 @@ const drawing = id => `<svg class="pic" viewBox="${drawn.pictures[id].viewBox}" 
         </div>` }
   const field = `
       <header class="head">
-        <h2 id="modules-title">Modules<span class="tag"><b data-modules>${count}</b><span class="vh"> packages</span></span></h2>
-        <form class="find" action="/modules/" role="search"><input type="search" name="q" placeholder="Search by name or what it does" aria-label="Search the modules" autocomplete="off" spellcheck="false"><button type="submit"><span>Search</span>${go}</button></form>
-        <a class="all" href="/modules/"><span>All modules</span>${go}</a>
+        <h2 id="modules-title">Packages<span class="tag"><b data-modules>${count}</b><span class="vh"> in all</span></span></h2>
+        <form class="find" action="/package/" role="search"><input type="search" name="q" placeholder="Search by name or what it does" aria-label="Search the packages" autocomplete="off" spellcheck="false"><button type="submit"><span>Search</span>${go}</button></form>
+        <a class="all" href="/package/"><span>All packages</span>${go}</a>
       </header>
-      <p class="nothing" hidden>No module by that name or for that. Try fewer words.</p>
+      <p class="nothing" hidden>No package by that name or for that. Try fewer words.</p>
       <div class="shelves mods" data-pics="${drawn.name}">${categories.map(category).join('')}
       </div>
       `
-  writeFileSync(f, downloaded(between(home, 'modules', field).replace(/(<b data-modules>)\d+(<\/b>)/g, `$1${count}$2`)))
+  // (and audio's version, the badge by the overview's library: the checkout's)
+  writeFileSync(f, organised(downloaded(between(home, 'modules', field).replace(/(<b data-modules>)\d+(<\/b>)/g, `$1${count}$2`).replace(/(<b data-version>)[^<]*(<\/b>)/g, `$1${byName.get('audio').version}$2`).replace(/(title=")\d+( packages" data-modules-tip)/g, `$1${count}$2`))))
 }
+// The catalogue as data, /package/catalog.json: every category and how many packages it holds, every unit (a family's
+// own package or a library) with its category, its npm name and version, what it does and its family's other packages:
+// what the page that listed them held, for a script or an agent to read; scripts/home-test.mjs holds the home's
+// modules part to it
+writeFileSync(`${ROOT}package/catalog.json`, JSON.stringify({
+  categories: Object.keys(CATEGORIES).map(c => ({ tag: slug(c), name: c, n: tagged(c) })),
+  units: units.map(u => ({ id: u.id, href: `/package/${u.head.short}/`, tag: slug(u.category ?? ''), npm: u.head.name, ver: u.head.version, description: u.head.description, kin: u.kin.map(q => ({ href: `/package/${q.short}/`, name: q.label, description: q.description })) })),
+}, null, 1) + '\n')
+section('package')
 console.log(`modules: ${count} packages in ${units.length} units, ${Object.keys(CATEGORIES).length} categories`)

@@ -1,0 +1,175 @@
+/* audiojs home, prototype 3: the black. Graphite, its type and lines in dimmed white, on four columns whose rules
+ * run down the page between them; the mark engraved beside the title (home/index3.js), the playground in a well the
+ * page's width, the sections a table whose row turns to plate under the hand, the foot a plate. Geist Sans, light,
+ * for what is read; Geist Mono for code and readings. Space and motion are the audio design system's tokens
+ * (/audio/assets/tokens.css), the header and the links' ticks the site's chrome (/bar.css); the tones are here. */
+:root {
+  color-scheme: dark;
+  /* the ground, a well sunk in it, a rule drawn on it, the columns' rules down the page */
+  --ground: oklch(17.5% 0 0); --well: oklch(10% 0 0); --rule: oklch(29% 0 0); --line: oklch(100% 0 0 / .05);
+  /* dimmed white, and its two fainter */
+  --ink: oklch(87% 0 0); --ink-2: oklch(72% 0 0); --ink-3: oklch(61% 0 0); --lit: oklch(97% 0 0);
+  /* the plate: the ink's tone as a ground, and what is printed on it */
+  --plate: oklch(87% 0 0); --on-plate: oklch(15% 0 0); --on-plate-2: oklch(32% 0 0); --on-plate-3: oklch(43% 0 0); --plate-rule: oklch(70% 0 0);
+  /* between the four columns */
+  --gap: clamp(var(--space-lg), 3.6vw, 56px);
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); scrollbar-color: var(--rule) var(--ground); }
+body { margin: 0; color: var(--ink); font: 400 16px/1.55 var(--font-display); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* the columns' rules: one down the middle of each gap, the page's height, under everything */
+body::before { content: ''; position: fixed; z-index: -1; inset: 0; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); background: linear-gradient(90deg, var(--line) 1px, var(--color-transparent) 1px) calc(var(--gap) / -2) 0 / calc((100% + var(--gap)) / 4) 100% content-box; pointer-events: none; }
+::selection { background: var(--ink); color: var(--ground); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+code { font-family: var(--font-mono); }
+:focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
+/* (a row of the sections' table turns to plate from one edge of the screen to the other: what it lays past them cut off) */
+main { overflow-x: clip; }
+.wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: var(--space-sm); top: -48px; padding: var(--space-sm) 12px; background: var(--ink); color: var(--ground); z-index: var(--z-focus); }
+.skip:focus { top: var(--space-sm); }
+
+/* The header, on the ground */
+.site-bar { --field: var(--color-transparent); --on-field: var(--ink); --on-field-2: var(--ink-2); --on-field-3: var(--ink-3); --field-rule: var(--rule); }
+
+/* A link out or onward: its word, ticked, and an arrow drawn after it */
+.i { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: translate var(--dur-short) var(--ease-out); }
+:is(.out, .all) { display: inline-flex; align-items: center; gap: 7px; font: 500 15px/1.2 var(--font-display); }
+.out:hover .i { translate: 1.5px -1.5px; }
+.all:hover .i { translate: 3px 0; }
+
+/* The opening: the title, large and light, what it is, the way in; beside them the mark, engraved, moving with the
+ * sound (clipped at the opening's edges, where its crest turns past them) */
+.hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; padding-block: clamp(var(--space-2xl), 9vh, 88px) clamp(var(--space-2xl), 8vh, 80px); overflow-y: clip; }
+.intro { grid-column: span 2; }
+h1 { margin: 0 0 var(--space-xl); font: 300 clamp(44px, 5.8vw, 88px)/.98 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+.lead { margin: 0; max-width: 31em; font: 400 18px/1.5 var(--font-display); color: var(--ink-2); text-wrap: pretty; }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) 36px; margin-top: 36px; }
+.install { padding: 17px 24px; border: 1px solid var(--ink); background: var(--ink); color: var(--ground); font: 500 14px/1 var(--font-mono); cursor: copy; transition: background var(--dur-micro), color var(--dur-micro); }
+.install span { opacity: .5; }
+.install:hover { background: transparent; color: var(--ink); }
+.emblem { grid-column: span 2; justify-self: center; width: min(100%, 440px); color: var(--ink); cursor: ew-resize; touch-action: pan-y; }
+.emblem .logo { position: relative; display: block; aspect-ratio: 2 / 1.88; }
+.emblem .logo svg { display: block; width: 100%; height: 100%; }
+/* the live mark: taller than the still one, for the room its motion takes (as the header's, bar.css) */
+.emblem .logo canvas { position: absolute; top: 50%; left: 0; width: 100%; height: 168%; translate: 0 -50%; pointer-events: none; }
+
+/* The playground, the page's width, in a well */
+.scope { margin: 0; background: var(--well); border-block: 1px solid var(--rule); }
+.scope .wrap { padding-block: var(--space-md); }
+.scope audio-repl { margin: 0; }
+
+/* In numbers, a line of readings under the well: each links to where it can be checked */
+.data { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px var(--space-xl); margin-block: 0; padding-block: 18px; list-style: none; font: 400 12.5px/1.5 var(--font-mono); color: var(--ink-3); }
+.data a { transition: color var(--dur-micro); }
+.data a:hover { color: var(--ink); }
+.data b { font-weight: 500; color: var(--ink); }
+
+/* The sections, a table: the name, what is behind it, its sign. A row under the hand turns to plate, edge to edge */
+.doors { margin-top: clamp(var(--space-3xl), 11vh, 128px); }
+.door { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; padding-block: 30px 32px; border-top: 1px solid var(--rule); transition: color var(--dur-micro); }
+.door:last-child { border-bottom: 1px solid var(--rule); }
+.door::before { content: ''; position: absolute; z-index: -1; inset: -1px -100vw; background: var(--plate); opacity: 0; transition: opacity var(--dur-micro); }
+.door:is(:hover, :focus-visible) { color: var(--on-plate); outline: 0; }
+.door:is(:hover, :focus-visible)::before { opacity: 1; }
+.door h2 { margin: 0; font: 300 clamp(30px, 3.4vw, 50px)/1.05 var(--font-display); letter-spacing: -.04em; }
+.door p { grid-column: span 2; max-width: 52ch; margin: 0; color: var(--ink-2); text-wrap: pretty; transition: color var(--dur-micro); }
+.door p b { font-weight: 400; }
+.door code { display: block; margin-top: var(--space-sm); font-size: 13px; color: var(--ink-3); transition: color var(--dur-micro); }
+.door:is(:hover, :focus-visible) p { color: var(--on-plate-2); }
+.door:is(:hover, :focus-visible) code { color: var(--on-plate-3); }
+.door svg { justify-self: end; width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1.25; }
+
+/* A part of the page: its name, a word on it, the way to the rest */
+:is(.utils, .desktop, .lab) { margin-top: clamp(var(--space-4xl), 14vh, 152px); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; padding-bottom: var(--space-xl); }
+.head h2, .desktop h2 { margin: 0; font: 300 clamp(34px, 4vw, 58px)/1.05 var(--font-display); letter-spacing: -.04em; }
+.head p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.head .all { margin-left: auto; }
+.all b { font-weight: inherit; }
+
+/* Utils: those a reader comes looking for, a bank of small screens, each its figure, its name and its shelf under it */
+.utils ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap); margin: 0; padding: 0; list-style: none; }
+.utils li a { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "fig" "name" "desc" "shelf"; height: 100%; }
+.fig { grid-area: fig; width: 100%; height: auto; margin-bottom: 18px; padding: 28px 26px; background: var(--well); box-shadow: inset 0 0 0 1px var(--rule); overflow: visible; fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; transition: stroke var(--dur-short), box-shadow var(--dur-short); }
+.fig :is(.lit, .fill) { stroke: var(--lit); }
+.fig .fill { fill: var(--lit); stroke: none; }
+.fig .faint { stroke: var(--rule); }
+.fig text { fill: var(--ink-3); stroke: none; font: 400 9.5px var(--font-mono); letter-spacing: .04em; }
+.utils li a:hover .fig { stroke: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-3); }
+.t-name { grid-area: name; justify-self: start; font: 500 16px/1.35 var(--font-display); letter-spacing: -.012em; }
+.t-desc { grid-area: desc; margin-top: 5px; font: 400 14px/1.5 var(--font-display); color: var(--ink-2); text-wrap: pretty; }
+.utils small { grid-area: shelf; margin-top: 14px; font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* The desktop app, coming: what it is, and the window it opens */
+.desktop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: var(--space-2xl) var(--gap); }
+.desktop > * { grid-column: span 2; }
+.desktop h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px var(--space-md); margin-bottom: 20px; }
+.desktop h2 small { padding: 6px 9px 5px; border: 1px solid var(--rule); font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.desktop p { max-width: 34em; margin: 0 0 12px; color: var(--ink-2); text-wrap: pretty; }
+.desktop .facts { font: 500 11px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.desktop .links { display: flex; gap: 28px; margin: 26px 0 0; color: var(--ink); }
+.window { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-linecap: round; }
+.window rect { fill: var(--well); stroke: var(--rule); }
+.window path:first-of-type { stroke: var(--rule); }
+.window circle { stroke: var(--ink-3); }
+.window .wave { stroke: var(--ink-2); stroke-width: 1.5; }
+.window .faint { stroke: var(--rule); }
+.window .fill { fill: var(--ink); stroke: none; }
+
+/* The lab's articles, in two columns, a rule over each */
+.lab ol { columns: 2; column-gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.lab li { break-inside: avoid; border-top: 1px solid var(--rule); }
+.lab li a { display: grid; grid-template-areas: "name" "desc"; padding: 18px 0 21px; }
+.lab .t-name { font: 400 21px/1.3 var(--font-display); letter-spacing: -.02em; }
+.lab .t-desc { margin-top: 6px; }
+
+/* The foot, a plate: the name as large as it goes; who pays for it, the blackbird's credit, elsewhere */
+.foot { margin-top: clamp(var(--space-4xl), 15vh, 168px); background: var(--plate); color: var(--on-plate); color-scheme: light; --on-field: var(--on-plate); }
+.foot ::selection { background: var(--on-plate); color: var(--plate); }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2xl) var(--gap); padding-block: clamp(var(--space-3xl), 9vh, 104px) clamp(var(--space-2xl), 6vh, 64px); }
+.foot .site-brand { font-size: clamp(56px, 12.5vw, 184px); line-height: .82; }
+.foot .site-brand .logo { width: .8em; margin-right: .26em; }
+.colophon { max-width: 320px; }
+.colophon p { margin: 0 0 20px; font-size: 14px; line-height: 1.65; color: var(--on-plate-2); }
+.colophon p a { color: var(--on-plate); }
+.colophon .credit { font-size: var(--text-sm); color: var(--on-plate-3); }
+.colophon .credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--plate-rule); text-underline-offset: 3px; }
+.colophon nav { display: flex; flex-wrap: wrap; gap: 12px 24px; font: 500 15px/1 var(--font-display); }
+
+/* Between the prototypes: 1 the home as it is, 2, 3 and 4 */
+.proto { position: fixed; z-index: var(--z-focus); right: var(--space-md); bottom: var(--space-md); display: flex; padding: 3px; border-radius: var(--radius-pill); background: oklch(10% 0 0 / .86); backdrop-filter: blur(8px); font: 500 11px/1 var(--font-mono); color: var(--ink-2); box-shadow: 0 0 0 1px oklch(100% 0 0 / .14), 0 4px 12px oklch(0% 0 0 / .3); }
+.proto a { padding: 7px 11px; border-radius: var(--radius-pill); }
+.proto a:hover { color: var(--ink); }
+.proto a[aria-current] { background: var(--ink); color: var(--ground); }
+
+@media (max-width: 1100px) {
+  body::before { background-size: calc((100% + var(--gap)) / 2) 100%; }
+  .hero { align-items: start; }
+  .intro { grid-column: 1 / -1; }
+  .emblem { grid-column: 1 / -1; grid-row: 1; justify-self: start; width: min(46%, 240px); margin-bottom: var(--space-xl); }
+  .data { justify-content: flex-start; }
+  .door { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 52px; }
+  .door p { grid-column: auto; }
+  .utils ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .desktop > * { grid-column: 1 / -1; }
+  .window { max-width: 580px; }
+}
+@media (max-width: 720px) {
+  body::before { display: none; }
+  .hero { padding-block: var(--space-xl) var(--space-2xl); }
+  /* (the header's mark, a hand above, says it) */
+  .emblem { display: none; }
+  .lead { font-size: 17px; }
+  .data { gap: 6px var(--space-lg); }
+  .door { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 10px; padding-block: 22px 24px; }
+  .door p { grid-column: 1; grid-row: 2; }
+  .door svg { grid-column: 2; grid-row: 1 / span 2; width: 36px; height: 36px; align-self: start; margin-top: 4px; }
+  .head .all { margin-left: 0; }
+  .utils ol { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .lab ol { columns: 1; }
+  .lab .t-name { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .i, .door, .door::before, .door p, .door code, .install { transition: none; } }
+

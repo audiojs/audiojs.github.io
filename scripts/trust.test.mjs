@@ -3,7 +3,7 @@
 // Run: node --test scripts/trust.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { spdx, permissive, stated, satisfies, closure, workflow, testWorkflow, shell, imports, calls, reach, CORRECTIONS, writeDownloads, days, number } from './trust.mjs'
+import { spdx, permissive, stated, satisfies, closure, workflow, testWorkflow, shell, imports, calls, reach, CORRECTIONS, writeDownloads, days, number, years, starred, organisation } from './trust.mjs'
 
 // SPDX 2.3, Annex D (SPDX license expressions): WITH binds tighter than AND, AND tighter than OR, brackets first; a
 // LicenseRef- names a licence of one's own; anything else is no expression
@@ -178,4 +178,16 @@ test('writeDownloads: a page\'s downloads written anew where it marks them, a me
 <li><a href="https://www.npmjs.com/org/audio"><b>300+</b><span>packages</span></a></li>`, 'what is unmarked untouched')
   assert.equal(writeDownloads(once, 'audio-type', d), once, 'written again, the same')
   assert.throws(() => writeDownloads('<meta name="description" content="9M+ npm downloads/month" data-downloads>', 'audio-type', d), /a meta marked data-downloads says no downloads/)
+})
+
+test('the organisation: whole years since its day, its stars in thousands, its record from GitHub\'s two answers', async () => {
+  const at = day => new Date(`${day}T00:00Z`)
+  assert.equal(years('2016-05-28', at('2026-11-22')), 10)
+  assert.equal(years('2016-05-28', at('2026-05-27')), 9, 'the day before its day')
+  assert.equal(years('2016-05-28', at('2026-05-28')), 10, 'on its day')
+  assert.deepEqual([starred(999), starred(2529), starred(12040)], ['999', '2.5k', '12.0k'])
+  const github = async path => path === 'orgs/audiojs' ? { created_at: '2016-05-28T06:56:37Z' } : [{ stargazers_count: 7 }, { stargazers_count: 35 }, {}]
+  const org = await organisation(github)
+  assert.deepEqual({ ...org, date: null }, { name: 'audiojs', since: '2016-05-28', repos: 3, stars: 42, date: null })
+  assert.equal(await organisation(async () => null), null, 'GitHub silent: no record')
 })

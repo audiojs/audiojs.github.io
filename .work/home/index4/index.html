@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Hear a time stretch, see the JavaScript that makes it, and explore the audiojs ecosystem.">
+  <title>Audio for JavaScript — hear the edit</title>
+  <link rel="icon" href="/favicon.ico">
+  <script>(root => { const theme = new URLSearchParams(location.search).get('theme'); if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
+  <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css?v=04e1192c">
+  <script type="module" src="/bar.js?v=b2681c93"></script>
+  <link rel="stylesheet" href="/home/index.css">
+  <link rel="stylesheet" href="index4.css">
+  <script type="module" src="/audio/playground/embed.js"></script>
+  <script type="module" src="/home/index.js"></script>
+  <script type="module" src="index4.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="site-bar on-dark wordless">
+    <div class="site-load" aria-hidden="true"></div>
+    <div class="site-top">
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
+      <div class="site-menu">
+        <nav aria-label="Sections"><a class="ticked" href="/library/">library</a><a class="ticked" href="/package/?plugins">plugins</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/">packages</a></nav>
+        <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
+      </div>
+    </div>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"/><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"/></g></svg>
+  </header>
+  <main id="main">
+    <div class="board">
+      <section class="hero" id="hero" aria-labelledby="title">
+        <div class="wrap" id="slogan">
+          <span class="title-mark" aria-hidden="true"><span class="logo"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span></span>
+          <h1 id="title"><span class="t logo">audio</span></h1>
+          <p class="lead"><a href="/package/decode/" interestfor="does-decoding">Decoding</a>, <a href="/package/?tag=analysis" interestfor="does-analysis">analysis</a>, <a href="/package/audio/" interestfor="does-editing">editing</a>, <a href="/package/speaker/" interestfor="does-playback">playback</a>, <a href="/package/?tag=effects" interestfor="does-processing">processing</a>, <a href="/package/?tag=synthesis" interestfor="does-synthesis">synthesis</a>, <a href="/package/?tag=repair" interestfor="does-restoration">restoration</a> and <a href="/package/" interestfor="does-more">more</a>.</p>
+          <div class="does" id="does-decoding" popover="auto" role="tooltip" data-place="top center"><p><a href="/package/decode/">Decoders</a> for <b data-n="decoders">24</b> formats (wav, mp3, flac, ogg, video), <a href="/package/encode/">encoders</a> for 14, <a href="/package/midi/">MIDI</a>.</p></div>
+          <div class="does" id="does-analysis" popover="auto" role="tooltip" data-place="top center"><p><a href="/package/loudness/">Loudness</a>, <a href="/package/spectral/">spectrum</a>, <a href="/package/pitch/">pitch</a>, <a href="/package/beat/">beats</a>, <a href="/package/mir/">chords and key</a>: <a href="/package/?tag=analysis"><b data-n="analysis">80</b> packages</a>.</p></div>
+          <div class="does" id="does-editing" popover="auto" role="tooltip" data-place="top center"><p>Non-destructive: trim, fade, crossfade, <a href="/package/stretch/">stretch</a>, <a href="/package/shift/">pitch</a>, with undo. In a <a href="/package/audio/">script</a> or the <a href="/audio/playground/">editor</a>.</p></div>
+          <div class="does" id="does-playback" popover="auto" role="tooltip" data-place="top center"><p>Plays while it decodes. <a href="/package/speaker/">Speaker</a> and <a href="/package/mic/">microphone</a> in Node, <a href="/package/web-audio-api/">Web Audio</a> outside the browser.</p></div>
+          <div class="does" id="does-processing" popover="auto" role="tooltip" data-place="top center"><p><a href="/package/filter/">Filters</a>, <a href="/package/eq/">EQ</a>, <a href="/package/dynamics/">dynamics</a>, <a href="/package/reverb/">reverb</a>, <a href="/package/spatial/">spatial</a>, <a href="/package/saturate/">saturation</a>: <a href="/package/?tag=effects"><b data-n="effects">103</b> packages</a>.</p></div>
+          <div class="does" id="does-synthesis" popover="auto" role="tooltip" data-place="top center"><p><a href="/package/synth/">Oscillators, FM, wavetable, drums</a>, <a href="/package/voice/">voice</a>: <a href="/package/?tag=synthesis"><b data-n="synthesis">25</b> packages</a>.</p></div>
+          <div class="does" id="does-restoration" popover="auto" role="tooltip" data-place="top center"><p><a href="/package/denoise/">Denoise, declick, declip, dehum, dereverb</a>, <a href="/package/vocals/">vocal removal</a>, <a href="/package/chain/">automatic repair</a>: <a href="/package/?tag=repair"><b data-n="repair">28</b> packages</a>.</p></div>
+          <div class="does" id="does-more" popover="auto" role="tooltip" data-place="top center"><p><a href="/package/?tag=render">Waveform and spectrogram renderers</a>, <a href="/package/?tag=dsp">FFT, windows, filter design</a>, <a href="/package/?tag=build">plugin and CI tooling</a>.</p></div>
+          <p class="more"><span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md" title="MIT licence">Open</a> audio layer for <a href="/about/#runtimes" title="Browsers, Node.js, Deno and Bun">JavaScript</a>.</span> <span><a href="/comparison/#performance" title="Ahead of SoX in 4 of 5 timings&#10;Aiming to beat FFmpeg">Fast</a>, <a href="/about/#runtimes" title="JavaScript and WebAssembly&#10;Nothing compiles at install">portable</a>, <a href="/package/" title="350 packages" data-modules-tip>modular</a> DSP.</span> <span><a href="/library/#faq-web-audio" title="Its own DSP on files and streams&#10;Web Audio is not needed">No Web Audio</a>, <a href="/library/#faq-ffmpeg" title="Codecs and processing are&#10;JavaScript and WebAssembly">no FFmpeg</a>.</span></p>
+        </div>
+        <div class="listening wrap">
+          <div class="compare" role="group" aria-label="Compare voice speeds">
+            <span class="listen-label">Slow the voice</span>
+            <div class="speed-pair" hidden>
+              <button type="button" data-speed="original" aria-label="Hear the original reading" aria-pressed="true">Original</button>
+              <button type="button" data-speed="slow" aria-label="Hear the reading at 0.8× speed" aria-pressed="false">0.8× speed</button>
+            </div>
+          </div>
+          <a class="to-code" href="#recipes">See the code <i aria-hidden="true">↓</i></a>
+        </div>
+        <figure class="scope">
+          <audio-repl panel="none" display="wave" controls="sound play clock loop before history save code link loudness rate channels view" ops="stretch(1.25)" background="page" ui='{"zoom":{"out":1},"overshoot":0,"scroll":"hover","grid":"paper","axis":"inside","edits":"chain","kind":"speech","about":"The Gettysburg Address, 1863, read aloud\nJohn Greenman, LibriVox, public domain","font":"sans","wave":{"fill":"rms"},"foot":"var(--opening-foot)","inset":["calc(var(--edge, 0px) + var(--lattice-left))","calc(var(--edge, 0px) - var(--bar, 0px) + var(--lattice-right))"]}' height="320" title="audio editor: the Gettysburg Address, read aloud, to play and edit">
+<pre><code>// "Gettysburg Address" by John Greenman, LibriVox, Public domain, archive.org/details/gettysburg_johng_librivox
+audio('/samples/speech/gettysburg-address.mp3')</code></pre>
+          </audio-repl><noscript>
+            <figcaption>The Gettysburg Address, read by John Greenman, LibriVox. Public domain.</figcaption>
+            <audio controls preload="none" src="/samples/speech/gettysburg-address.mp3" aria-label="Original reading"></audio>
+          </noscript>
+        </figure>
+      </section>
+    </div>
+    <section id="recipes" class="sheet examples" aria-label="Library examples">
+      <div class="wrap">
+        <div class="recipe-head">
+          <a class="library-link" href="/library/">Library ↗</a>
+          <fieldset class="language"><legend class="vh">Code language</legend>
+            <label><input type="radio" name="language" value="js" checked><span>JavaScript</span></label>
+            <label><input type="radio" name="language" value="sh"><span>Terminal</span></label>
+          </fieldset>
+        </div>
+        <article class="example" data-case="voice" aria-label="Slow a voice">
+          <div class="intent"><h2>Slow speech without changing pitch.</h2><p>The reading lasts 15 seconds. Stretch it to 18.75 seconds and each word takes a little longer.</p><a class="sample" download="speech.mp3" href="/samples/speech/gettysburg-address.mp3">Download speech.mp3 ↓</a></div>
+          <div class="source">
+            <pre class="js"><code>import audio from 'audio'
+
+await audio('speech.mp3')
+  .<b>stretch</b>(1.25)
+  .save('slower.wav')</code></pre>
+            <pre class="sh"><code>npx audio speech.mp3 stretch 1.25 \
+  save slower.wav</code></pre>
+          </div>
+        </article>
+        <article class="example" data-case="podcast" aria-label="Prepare a podcast take">
+          <div class="intent"><h2>Prepare a podcast take.</h2><p>Trim silence from both ends, set the loudness for a podcast, and export the episode.</p></div>
+          <div class="source">
+            <pre class="js"><code>import audio from 'audio'
+
+await audio('voice.wav')
+  .<b>trim</b>().<b>normalize</b>('podcast')
+  .save('episode.mp3')</code></pre>
+            <pre class="sh"><code>npx audio voice.wav trim normalize podcast \
+  save episode.mp3</code></pre>
+          </div>
+        </article>
+        <article class="example" data-case="master" aria-label="Master to a reference">
+          <div class="intent"><h2>Master to a reference.</h2><p>Use a reference track to match the tone, stereo width, and loudness of a mix.</p></div>
+          <div class="source">
+            <pre class="js"><code>import audio from 'audio'
+
+await audio('mix.wav')
+  .<b>master</b>(await audio('reference.wav'))
+  .save('master.wav')</code></pre>
+            <pre class="sh"><code>npx audio mix.wav master reference.wav \
+  save master.wav</code></pre>
+          </div>
+        </article>
+        <div class="next">
+          <fieldset class="cases"><legend class="vh">Choose a library example</legend>
+            <label><input type="radio" name="example" value="voice" checked><span>Slow a voice</span></label>
+            <label><input type="radio" name="example" value="podcast"><span>Prepare a podcast take</span></label>
+            <label><input type="radio" name="example" value="master"><span>Master to a reference</span></label>
+          </fieldset>
+          <a href="#ecosystem">Explore the ecosystem <i aria-hidden="true">↓</i></a>
+        </div>
+      </div>
+    </section>
+    <nav id="ecosystem" class="ecosystem wrap" aria-labelledby="ecosystem-title">
+      <h2 id="ecosystem-title">Explore audiojs</h2>
+      <ul class="doors"><li><a class="door-name" href="/library/">Library <i aria-hidden="true">↗</i></a><ul><li><a href="/package/audio/#api">JavaScript API</a></li><li><a href="/library/#use-sh">Command line</a></li><li><a href="/library/#use-mcp">MCP</a></li></ul></li>
+        <li><a class="door-name" href="/audio/playground/">Editor <i aria-hidden="true">↗</i></a><ul><li><a href="/audio/playground/#code=TY5BCsIwEADvvmLppS3UBBUf4KkgHjx5LZtkSSJJU7KptL-3IojnYYaREqqeSllZzdnCxZhMzBWoFa7JjdBnojHi2MHNq-wfaengPqvgNZgU0W8As3b-RSJlKw0V9IGl_SWH55axQ_jYr7TscDY-NbVkjFMgljwRafcn7PH7IOJ0qlvBJVPRrjmI47l9Aw">Edit the slowed reading</a></li><li><a href="/library/#use-html">Embed it on a page</a></li></ul></li>
+        <li><a class="door-name" href="/package/?plugins">Plugins <i aria-hidden="true">↗</i></a><ul><li><a href="/package/reverb/">Reverb</a></li><li><a href="/package/stretch/">Time stretch</a></li><li><a href="/package/eq/">EQ</a></li></ul></li>
+        <li><a class="door-name" href="/lab/">Articles <i aria-hidden="true">↗</i></a><ul><li><a href="/lab/waveform/">Drawing a waveform</a></li><li><a href="/lab/spectrogram/">Seeing sound</a></li></ul></li>
+        <li><a class="door-name" href="/util/">Browser tools <i aria-hidden="true">↗</i></a><ul><li><a href="/util/key-bpm/">Find a key</a></li><li><a href="/util/loudness/">Measure loudness</a></li><li><a href="/util/denoise/">Remove noise</a></li></ul></li>
+        <li><a class="door-name" href="/package/">Packages <i aria-hidden="true">↗</i></a><ul><li><a href="/package/decode/">Decode audio</a></li><li><a href="/package/pitch/">Detect pitch</a></li><li><a href="/package/stft/">Compute a spectrum</a></li></ul></li></ul>
+    </nav>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cards">
+      <div class="card">
+        <p>Maintenance is funded by sponsorship</p>
+        <ul><li><a href="https://github.com/sponsors/audiojs">become a sponsor</a></li><li><a href="/funding.json">funding details</a></li></ul>
+      </div>
+      <nav class="card" aria-label="Elsewhere">
+        <p>Elsewhere</p>
+        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="/archive/2026/">Archive</a></li></ul>
+      </nav>
+      <!-- (who it is by, the licence, MIT, and the sign of the dedication the work is offered under:
+           github.com/krishnized/license, which leaves the licence's terms as they are) -->
+      <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

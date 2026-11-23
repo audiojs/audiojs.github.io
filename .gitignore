@@ -5,3 +5,7 @@
 .DS_Store
 /.scratch
 /.hallmark
+
+# the deslop bench: downloaded recordings and what it renders from them
+/.work/deslop/cache
+/.work/deslop/listen/audio

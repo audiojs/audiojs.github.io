@@ -153,6 +153,17 @@
   "page": "https://opengameart.org/node/145040"
  },
  {
+  "file": "music/generated/two-planets.mp3",
+  "name": "Two Planets",
+  "category": "music",
+  "group": "generated",
+  "kind": "music",
+  "about": "A song generated with Suno in 2024: calm psychedelic rock\nWikimedia Commons, public domain, an excerpt",
+  "by": "Suno, prompted by a Wikimedia Commons user",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Two_Planets.mp3"
+ },
+ {
   "file": "sacred/song-celestial-12.mp3",
   "name": "The Song Celestial, chapter 12",
   "category": "sacred",

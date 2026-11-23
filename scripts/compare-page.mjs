@@ -14,6 +14,7 @@ import { join, resolve } from 'path'
 import { homedir } from 'os'
 import { Marked } from 'marked'
 import { ROOT, esc, between } from './page-helpers.mjs'
+import { write as section } from './section-pages.mjs'
 import { bar, chrome, STILL } from './bar.mjs'
 import { AUDIO } from './serve.mjs'
 
@@ -204,6 +205,8 @@ const home = () => {
 {
   const f = `${ROOT}index.html`
   writeFileSync(f, between(readFileSync(f, 'utf8'), 'compared', home() + '\n      '))
+  // (and the page that shows it, /about/: the home's own blocks on a page, scripts/section-pages.mjs)
+  section('about')
   console.log(`compare: the home's chart, audio beside ${row.length - 1} tools measured by the suite ${when}`)
   // (what the document leaves unsaid of a tool the suite measured: a dash in its column, to be written there)
   const gaps = row.map(c => [c.name, [!c.scope && 'Scope', !c.where && 'Platform', !c.packaging && 'Packaging', ...c.edits.filter(([, , w]) => !w).map(([n]) => n), !c.licence && 'License', !c.own && !c.median && 'Performance'].filter(Boolean)]).filter(([, g]) => g.length)
@@ -237,7 +240,7 @@ const home = () => {
   <meta property="og:site_name" content="audiojs">
   <meta property="og:image" content="https://audio.js.org/icon-512.png">
 ${chrome()}  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/modules/modules.css">
+  <link rel="stylesheet" href="/comparison/comparison.css">
 </head>
 <body>
   ${bar('/comparison/')}

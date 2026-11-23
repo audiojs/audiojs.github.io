@@ -41,6 +41,14 @@ Licences as their pages state them, read on 17 November 2026. Public domain: Lib
 | `8-bit/chiptune-adventures-stage-1.mp3` | Chiptune Adventures, Stage 1: A looping stage theme for a retro game | Juhani Junkala | [opengameart.org/node/74001](https://opengameart.org/node/74001) | CC0. OpenGameArt post by SubspaceAudio: "License(s): CC0"; the archive's INFO.txt: "Hi, I'm Juhani Junkala, the author of this music collection ... released under CC0" | None asked; Juhani Junkala, OpenGameArt | 24.9–38.65 of 41.14 (13.75 s) | -16.4 LUFS, -4.6 dBFS, 277 KB |
 | `8-bit/beat-em-up-canyon.mp3` | Level 1 Canyon: From an 8-bit beat 'em up soundtrack, in LSDj | wyver9 | [opengameart.org/node/145040](https://opengameart.org/node/145040) | CC BY 3.0. The author's OpenGameArt post: "License(s): CC-BY 3.0, CC-BY-SA 4.0, OGA-BY 3.0" (any; CC BY 3.0 taken); "credit me as @wyver9" | @wyver9, 8-bit Beat'em Up Soundtrack, OpenGameArt | 40.7–53.95 of 55.79 (13.25 s) | -16.5 LUFS, -6.8 dBFS, 267 KB |
 
+## Music · Generated
+
+One track a model made, for the editor's case of a generated track remastered (`deslop()`). Its page is its file's on Wikimedia Commons, read on 22 November 2026: "This file is in the public domain because it is the work of a computer algorithm or artificial intelligence and does not contain sufficient human authorship to support a copyright claim. The United Kingdom and Hong Kong provide a limited term of copyright protection for computer-generated works of 50 years from creation." The page carries Commons' own disclaimer too: a model's output may hold elements of the works it was trained on. Its uploader gives no name; Suno's terms claim what its free plan makes for Suno. It is taken out on request.
+
+| File | Piece | Made by | Page | Licence, as the page states it | Credit | Cut | Loudness, peak, size |
+|---|---|---|---|---|---|---|---|
+| `generated/two-planets.mp3` | Two Planets: A song generated with Suno in 2024: calm psychedelic rock | Suno, prompted by ChatGPT, prompted by a Commons user "who prefers to remain anonymous" | [commons.wikimedia.org/wiki/File:Two_Planets.mp3](https://commons.wikimedia.org/wiki/File:Two_Planets.mp3) | Public domain. The file's page on Wikimedia Commons, its licence the template PD-algorithm, as quoted above | None asked; Two Planets, generated with Suno, Wikimedia Commons | 41.84–57.81 of 120.00 (15.97 s) | -16.4 LUFS, -5.9 dBFS, 251 KB |
+
 ## Sacred
 
 | File | Piece | Made by | Page | Licence, as the page states it | Credit | Cut | Loudness, peak, size |
@@ -89,4 +97,4 @@ Licences as their pages state them, read on 17 November 2026. Public domain: Lib
 | `heartbeat.mp3` | Heartbeat: A heartbeat after a workout, by stethoscope | kathol | [freesound.org/people/kathol/sounds/43621/](https://freesound.org/people/kathol/sounds/43621/) | CC0. Freesound: CC0 (its link: publicdomain/zero/1.0). File: Freesound's own preview, MP3 (its WAV asks to sign in) | None asked; kathol, Freesound | whole (14.53 s) | -18.1 LUFS, -1.9 dBFS, 175 KB |
 | `fetal-heartbeat.mp3` | Fetal heartbeat: A fetal heartbeat at 16 weeks, by Doppler | wjoojoo | [freesound.org/people/wjoojoo/sounds/204339/](https://freesound.org/people/wjoojoo/sounds/204339/) | CC0. Freesound: CC0 (its link: publicdomain/zero/1.0). File: Freesound's own preview, MP3 (its WAV asks to sign in) | None asked; wjoojoo, Freesound | whole (16.16 s) | -16.4 LUFS, -9.2 dBFS, 260 KB |
 
-32 files, 7.1 MB. No category of signals yet: none of the research's machines and signals had a licence read on its publisher's own page.
+33 files, 7.4 MB. No category of signals yet: none of the research's machines and signals had a licence read on its publisher's own page.

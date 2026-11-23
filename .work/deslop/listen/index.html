@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deslop: listening bench</title>
+<!-- The workshop's listening bench for deslop (.work/deslop/): each generated track's loudest 20 s as it came and
+     through each remaster (bench.mjs writes audio/ and data.json; neither is in git). Every version of a track plays
+     in step, one heard at a time, so a press switches without a gap; level-matched, the louder ones are turned down to
+     the quietest, so a remaster is judged by its sound and not its loudness. Blind hides which is which. -->
+<style>
+  @font-face { font-family: Geist; src: url(/audio/assets/geist.woff2) format('woff2'); font-weight: 100 900; }
+  :root { --ground: #181818; --panel: #202020; --rule: #333; --ink: #ebebeb; --ink-2: #a8a8a8; --ink-3: #7c7c7c; --hot: #5fd0e6; --warn: #ff6b5e; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 14px/1.5 Geist, system-ui, sans-serif; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 1.5px solid var(--hot); outline-offset: 2px; }
+  a { color: inherit; text-underline-offset: 3px; }
+  .frame { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+  nav { border-right: 1px solid var(--rule); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  nav h1 { margin: 0 20px 4px; font-size: 16px; font-weight: 600; }
+  nav p { margin: 0 20px 16px; color: var(--ink-3); font-size: 12px; }
+  nav button { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; padding: 8px 20px; text-align: left; border-left: 2px solid transparent; }
+  nav button:hover { background: var(--panel); }
+  nav button[aria-current] { border-left-color: var(--hot); background: var(--panel); }
+  nav button b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  nav button span { grid-column: 1; color: var(--ink-3); font-size: 12px; }
+  nav button i { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-size: 11px; color: var(--hot); }
+  main { padding: 28px 32px 64px; max-width: 1040px; }
+  header h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+  header p { margin: 4px 0 0; color: var(--ink-2); }
+  .deck { display: flex; align-items: center; gap: 16px; margin: 24px 0 12px; }
+  .play { width: 44px; height: 44px; border-radius: 22px; background: var(--ink); color: var(--ground); display: grid; place-items: center; flex: none; }
+  .play svg { width: 18px; height: 18px; }
+  .bar { position: relative; flex: 1; height: 44px; background: var(--panel); border-radius: 4px; overflow: hidden; cursor: pointer; }
+  .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: #2c2c2c; border-right: 1.5px solid var(--hot); }
+  .time { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 84px; text-align: right; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink-2); font-size: 13px; }
+  .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .opts input { accent-color: var(--hot); }
+  .takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 20px 0 8px; }
+  .take { display: grid; gap: 2px; padding: 12px 14px; text-align: left; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; min-height: 72px; align-content: start; }
+  .take[aria-pressed="true"] { border-color: var(--hot); box-shadow: inset 0 0 0 1px var(--hot); }
+  .take kbd { font: 11px/1 Geist, sans-serif; color: var(--ink-3); }
+  .take b { font-weight: 600; }
+  .take small { color: var(--ink-3); font-size: 12px; }
+  .take .best { color: var(--hot); font-size: 12px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 28px; color: var(--ink-2); font-size: 13px; }
+  .verdict button { padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px; }
+  .verdict button[aria-pressed="true"] { border-color: var(--hot); color: var(--hot); }
+  textarea { display: block; width: 100%; min-height: 56px; margin-top: 8px; padding: 8px 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; font: inherit; resize: vertical; }
+  h3 { margin: 28px 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+  th, td { padding: 6px 12px 6px 0; text-align: right; border-top: 1px solid var(--rule); white-space: nowrap; }
+  th { color: var(--ink-3); font-weight: 400; border-top: 0; }
+  th:first-child, td:first-child { text-align: left; }
+  td.moved { color: var(--hot); }
+  .stages { margin: 0; padding: 0; list-style: none; }
+  .stages li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 16px; padding: 8px 0; border-top: 1px solid var(--rule); }
+  .stages li b { font-weight: 600; }
+  .stages code { font: 12px/1.5 ui-monospace, monospace; color: var(--hot); }
+  .stages p { margin: 0; color: var(--ink-2); grid-column: 2; }
+  .hidden-note { color: var(--ink-3); }
+  .out { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13px; }
+  .out button { padding: 6px 12px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); }
+  .state { color: var(--ink-3); font-size: 13px; min-height: 20px; }
+  .state[data-error] { color: var(--warn); }
+  @media (max-width: 760px) { .frame { grid-template-columns: 1fr; } nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); } main { padding: 20px 16px 48px; } .stages li { grid-template-columns: 1fr; } .stages p { grid-column: 1; } }
+</style>
+<div class="frame">
+  <nav aria-label="Tracks"><h1>Deslop bench</h1><p>Generated tracks, 20 s each, as they came and remastered</p><div id="list"></div></nav>
+  <main>
+    <header><h2 id="title">Loading</h2><p id="about"></p></header>
+    <div class="deck">
+      <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i></i></div>
+      <div class="time" id="time">0:00 / 0:20</div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="match" checked> Level-matched</label>
+      <label><input type="checkbox" id="blind"> Blind</label>
+      <span>Keys: 1 to 7 switch, Space plays, arrows seek</span>
+    </div>
+    <p class="state" id="state" role="status"></p>
+    <div class="takes" id="takes"></div>
+    <div class="verdict" id="picks"></div>
+    <div id="detail"></div>
+    <div class="out">
+      <p>Your picks and notes stay in this browser. Copy them and paste them back into the session.</p>
+      <button id="copy">Copy my picks</button> <span id="copied" role="status"></span>
+    </div>
+  </main>
+</div>
+<script type="module">
+const $ = id => document.getElementById(id)
+const data = await (await fetch('data.json', { cache: 'no-store' })).json(), ids = Object.keys(data)
+const ORDER = ['original', 'deslop', 'dehaze', 'crisp', 'auto', 'brizm', 'sunofix']
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)) } catch { return null } }
+let picks = store('deslop-picks') || {}, notes = store('deslop-notes') || {}
+let ctx, current = null, takes = [], heard = 0, started = 0, offset = 0, playing = false, token = 0
+const LEN = () => current ? current.seconds : 20
+
+// a track's versions in a blind order of its own, kept for the visit
+function shuffled(id, keys) {
+  let order = null
+  try { order = JSON.parse(sessionStorage.getItem('deslop-order-' + id) || 'null') } catch {}
+  if (!order || order.length !== keys.length || keys.some(k => !order.includes(k))) { order = [...keys]; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[order[i], order[j]] = [order[j], order[i]] } try { sessionStorage.setItem('deslop-order-' + id, JSON.stringify(order)) } catch {} }
+  return order
+}
+const f = (v, d = 1) => v == null ? '' : v.toFixed(d)
+
+function list() {
+  $('list').replaceChildren(...ids.map(id => {
+    const s = data[id], b = document.createElement('button')
+    b.innerHTML = `<b></b><span></span><i></i>`
+    b.children[0].textContent = s.title; b.children[1].textContent = `${s.style} · ${s.made}`; b.children[2].textContent = picks[id] ? 'picked' : ''
+    if (current && current.id === id) b.setAttribute('aria-current', 'true')
+    b.onclick = () => open(id)
+    return b
+  }))
+}
+
+async function open(id) {
+  stop(); const mine = ++token
+  current = data[id]; heard = 0; offset = 0
+  const keys = ORDER.filter(k => current.variants[k] && !current.variants[k].failed)
+  const order = $('blind').checked ? shuffled(id, keys) : keys
+  takes = order.map(k => ({ key: k, ...current.variants[k], buffer: null }))
+  $('title').textContent = current.title
+  $('about').innerHTML = ''
+  const about = $('about'); about.append(`${current.style}, ${current.made}. From ${Math.floor(current.at / 60)}:${String(Math.round(current.at % 60)).padStart(2, '0')} of the track. `)
+  if (current.page) { const a = document.createElement('a'); a.href = current.page; a.textContent = current.by ? `${current.by.replace(/&amp;/g, '&')}` : 'source'; about.append(a, `, ${current.licence}`) }
+  list(); render(); history.replaceState(null, '', '#' + id)
+  $('state').textContent = 'Loading its versions'; $('state').removeAttribute('data-error')
+  ctx ??= new AudioContext()
+  try {
+    await Promise.all(takes.map(async t => { const r = await fetch(`audio/${id}/${t.key}.flac`); if (!r.ok) throw new Error(`${t.key}.flac: ${r.status}`); t.buffer = await ctx.decodeAudioData(await r.arrayBuffer()) }))
+    if (mine === token) $('state').textContent = ''
+  } catch (e) { if (mine === token) { $('state').textContent = `Could not load: ${e.message}. Run node .work/deslop/bench.mjs.`; $('state').setAttribute('data-error', '') } }
+}
+
+// every version's gain: level-matched, each turned down to the quietest of them
+function gains() {
+  const quiet = Math.min(...takes.map(t => t.figures.loudness))
+  return takes.map(t => $('match').checked ? 10 ** ((quiet - t.figures.loudness) / 20) : 1)
+}
+function start() {
+  if (!takes.every(t => t.buffer)) return
+  ctx.resume(); const g = gains(), at = ctx.currentTime + 0.03
+  takes.forEach((t, i) => {
+    t.node = new AudioBufferSourceNode(ctx, { buffer: t.buffer, loop: true }); t.gain = new GainNode(ctx, { gain: i === heard ? g[i] : 0 })
+    t.node.connect(t.gain).connect(ctx.destination); t.node.start(at, offset % t.buffer.duration)
+  })
+  started = at; playing = true; tick(); $('play').setAttribute('aria-label', 'Pause'); $('play').firstElementChild.innerHTML = '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'
+}
+function stop() {
+  if (playing) offset = position()
+  for (const t of takes) { try { t.node?.stop() } catch {} t.node = t.gain = null }
+  playing = false; $('play').setAttribute('aria-label', 'Play'); $('play').firstElementChild.innerHTML = '<path d="M8 5v14l11-7z"/>'
+}
+const position = () => playing ? (offset + Math.max(0, ctx.currentTime - started)) % LEN() : offset
+function hear(i) {
+  if (i < 0 || i >= takes.length) return
+  heard = i
+  if (playing) { const g = gains(), now = ctx.currentTime; takes.forEach((t, j) => { t.gain.gain.cancelScheduledValues(now); t.gain.gain.setValueAtTime(t.gain.gain.value, now); t.gain.gain.linearRampToValueAtTime(j === i ? g[j] : 0, now + 0.02) }) }
+  render()
+}
+function seek(t) { const was = playing; stop(); offset = Math.max(0, Math.min(LEN() - 0.01, t)); if (was) start(); paint() }
+function paint() { const p = position(), L = LEN(); $('bar').firstElementChild.style.width = `${100 * p / L}%`; $('bar').setAttribute('aria-valuenow', p.toFixed(1)); $('time').textContent = `0:${String(Math.floor(p)).padStart(2, '0')} / 0:${String(Math.round(L)).padStart(2, '0')}` }
+function tick() { paint(); if (playing) requestAnimationFrame(tick) }
+
+function render() {
+  const blind = $('blind').checked, id = current.id
+  $('takes').replaceChildren(...takes.map((t, i) => {
+    const b = document.createElement('button'); b.className = 'take'; b.setAttribute('aria-pressed', i === heard)
+    b.innerHTML = `<kbd></kbd><b></b><small></small><span class="best"></span>`
+    b.children[0].textContent = i + 1
+    b.children[1].textContent = blind ? `Version ${'ABCDEFG'[i]}` : t.label
+    b.children[2].textContent = blind ? '' : `${f(t.figures.loudness)} LUFS, ${f(t.figures.truepeak)} dBTP`
+    b.children[3].textContent = picks[id] === t.key ? 'your pick' : ''
+    b.onclick = () => hear(i)
+    return b
+  }))
+  const v = $('picks'); v.replaceChildren('Best of these: ')
+  takes.forEach((t, i) => { const b = document.createElement('button'); b.textContent = blind ? 'ABCDEFG'[i] : t.label; b.setAttribute('aria-pressed', picks[id] === t.key); b.onclick = () => { picks[id] = picks[id] === t.key ? undefined : t.key; store('deslop-picks', picks); list(); render() }; v.append(b) })
+  const note = document.createElement('textarea'); note.placeholder = 'What you hear: what is better, what is worse'; note.value = notes[id] || ''; note.setAttribute('aria-label', 'Notes on this track'); note.oninput = () => { notes[id] = note.value; store('deslop-notes', notes) }
+  v.append(note)
+  const d = $('detail')
+  if (blind) { d.innerHTML = '<p class="hidden-note">Blind: which is which, the stages and the figures are hidden. Untick Blind to see them.</p>'; return }
+  const base = takes.find(t => t.key === 'original').figures
+  const cols = [['loudness', 'LUFS', 1], ['truepeak', 'dBTP', 1], ['lra', 'LRA', 1], ['pres', '2-6 kHz', 1], ['high', '6-12 kHz', 1], ['air', '12-16 kHz', 1], ['flat10', 'flatness', 2], ['width', 'side/mid', 1]]
+  d.innerHTML = `<h3>Measured</h3><table><thead><tr><th>Version</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody></tbody></table><p class="hidden-note">Bands are dB over the 0.5 to 2 kHz band. Flatness: 5 to 10 kHz, the 10th percentile of the louder frames (white noise reads 0.56).</p><h3>What each did, and why</h3>`
+  const body = d.querySelector('tbody')
+  for (const t of takes) { const tr = document.createElement('tr'); tr.innerHTML = `<td></td>` + cols.map(([k, , dg]) => `<td class="${t.key !== 'original' && t.figures[k] != null && Math.abs(t.figures[k] - base[k]) >= (k === 'flat10' ? 0.02 : 1) ? 'moved' : ''}">${f(t.figures[k], dg)}</td>`).join(''); tr.firstChild.textContent = t.label; body.append(tr) }
+  for (const t of takes) {
+    if (t.key === 'original') continue
+    const ul = document.createElement('ul'); ul.className = 'stages'
+    const stages = t.stages || []
+    if (!stages.length) { const li = document.createElement('li'); li.innerHTML = '<b></b><p>Made elsewhere: its stages are not published.</p>'; li.firstChild.textContent = t.label; ul.append(li) }
+    stages.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = `<b></b><code></code><p></p>`; li.children[0].textContent = i ? '' : t.label; li.children[1].textContent = s.call || s.name; li.children[2].textContent = s.why; ul.append(li) })
+    d.append(ul)
+  }
+}
+
+$('play').onclick = () => playing ? stop() : start()
+$('bar').onpointerdown = e => { const r = $('bar').getBoundingClientRect(); seek(LEN() * (e.clientX - r.left) / r.width) }
+$('bar').onkeydown = e => { if (e.key === 'ArrowLeft') seek(position() - 2); if (e.key === 'ArrowRight') seek(position() + 2) }
+$('match').onchange = () => { if (playing) hear(heard); render() }
+$('blind').onchange = () => { const was = takes[heard]?.key; open(current.id).then(() => { const i = takes.findIndex(t => t.key === was); if (i >= 0) hear(i) }) }
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' || e.metaKey || e.ctrlKey || e.altKey) return
+  // (the play button takes its own Space, as any button; the bar its own arrows)
+  if (e.key === ' ' && e.target !== $('play')) { e.preventDefault(); playing ? stop() : start() }
+  if (/^[1-7]$/.test(e.key)) hear(+e.key - 1)
+  if (e.target !== $('bar') && e.key === 'ArrowLeft') seek(position() - 2)
+  if (e.target !== $('bar') && e.key === 'ArrowRight') seek(position() + 2)
+})
+$('copy').onclick = async () => {
+  const lines = ids.filter(id => picks[id] || notes[id]).map(id => `${id}: ${picks[id] || 'no pick'}${notes[id] ? ` | ${notes[id].replace(/\s+/g, ' ')}` : ''}`)
+  const text = lines.join('\n') || 'no picks yet'
+  try { await navigator.clipboard.writeText(text); $('copied').textContent = `Copied ${lines.length} tracks` } catch { $('copied').textContent = text }
+}
+list(); open(ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0])
+</script>
+</html>

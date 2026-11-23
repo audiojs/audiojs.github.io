@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/util-pages.mjs && node scripts/lab-pages.mjs && node scripts/bar.mjs",
+    "build": "node scripts/util-pages.mjs && node scripts/lab-pages.mjs && node scripts/section-pages.mjs && node scripts/bar.mjs",
     "dev": "node scripts/serve.mjs",
     "vendor": "node scripts/vendor.mjs",
     "modules": "node scripts/modules-page.mjs",
@@ -15,7 +15,7 @@
     "test:home": "node scripts/home-test.mjs",
     "test:modules": "node scripts/modules-test.mjs",
     "test:lab": "node --test 'lab/**/*.test.mjs' && node scripts/lab-test.mjs",
-    "test:docs": "node --test scripts/atomdocs.test.mjs scripts/package-baseline.test.mjs scripts/page-helpers.test.mjs scripts/bar.test.mjs scripts/trust.test.mjs",
+    "test:docs": "node --test scripts/atomdocs.test.mjs scripts/package-baseline.test.mjs scripts/page-helpers.test.mjs scripts/bar.test.mjs scripts/section-pages.test.mjs scripts/trust.test.mjs",
     "test:prosody": "node --test scripts/prosody.test.mjs",
     "test:types": "node scripts/umbrella-types.mjs",
     "check:packages": "node scripts/package-baseline.mjs",

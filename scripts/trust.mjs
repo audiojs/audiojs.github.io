@@ -1,5 +1,5 @@
 // Gathers what the site says of each package of the catalogue that a reader can check, into one dated file,
-// modules/trust.json, which scripts/modules-page.mjs sets in each dossier and on the home: its licence, as its
+// package/trust.json, which scripts/modules-page.mjs sets in each dossier and on the home: its licence, as its
 // package.json states it (an SPDX expression); the libraries it bundles, a LICENSE.<library> file each in the package;
 // what its install pulls in, each package of it under its licence, those not permissive named apart; its npm downloads
 // of the last month, with the window's dates (api.npmjs.org); how many tests its repository's CI runs, the test calls
@@ -286,6 +286,29 @@ export const counted = (name, d) => `https://api.npmjs.org/downloads/point/${d.s
 // meta's words; in a link, its words, or a figure (<b>) and its line, the link npm's answer for those days. A meta
 // whose words no longer say them stops it
 export const DOWNLOADS = /[\d,]+ npm downloads of [\w@./-]+, \d{1,2} [A-Z][a-z]{2,3}(?: \d{4})? – \d{1,2} [A-Z][a-z]{2,3} \d{4}/
+// The organisation as GitHub has it (api.github.com orgs/<name>, orgs/<name>/repos): since when, how many public
+// repositories, and their stars added: { name, since, repos, stars, date } (the home's years and stars,
+// scripts/modules-page.mjs; the page asks GitHub again as it is read, home/index.js). `github(path)` → the reply's
+// JSON, or null; null where either is not had
+export const ORG = 'audiojs'
+export const starred = n => n < 1000 ? String(n) : `${(n / 1000).toFixed(1)}k`
+export const years = (since, now = new Date()) => { const from = new Date(`${since}T00:00Z`); let n = now.getUTCFullYear() - from.getUTCFullYear(); if (now.getUTCMonth() < from.getUTCMonth() || now.getUTCMonth() === from.getUTCMonth() && now.getUTCDate() < from.getUTCDate()) n--; return n }
+export const organisation = async (github, name = ORG) => {
+  const [org, repos] = await Promise.all([github(`orgs/${name}`), github(`orgs/${name}/repos?per_page=100&type=public`)])
+  if (!org?.created_at || !Array.isArray(repos)) return null
+  if (repos.length === 100) console.warn(`GitHub: ${name} has 100 repositories or more, its stars counted over the first 100`)
+  return { name, since: org.created_at.slice(0, 10), repos: repos.length, stars: repos.reduce((n, r) => n + (r.stargazers_count ?? 0), 0), date: new Date().toISOString().slice(0, 10) }
+}
+const asking = () => {
+  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
+  let spent = false
+  return async path => {
+    if (spent) return null
+    const res = await fetch(`https://api.github.com/${path}`, { headers: { accept: 'application/vnd.github+json', ...token && { authorization: `Bearer ${token}` } } }).catch(e => (console.warn(`GitHub ${path}: ${e.message}`), null))
+    if (res && (res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0') return spent = true, console.warn(`GitHub: no requests left till ${new Date(res.headers.get('x-ratelimit-reset') * 1000).toISOString()}, the rest left out (set GH_TOKEN)`), null
+    return res?.ok ? res.json() : (res && console.warn(`GitHub ${path}: ${res.status}`), null)
+  }
+}
 export const writeDownloads = (page, name, d) => {
   const said = `${number(d.count)} npm downloads of ${name}, ${days(d)}`
   return page.replace(/<meta\b[^>]*\sdata-downloads\b[^>]*>/g, tag => { if (!DOWNLOADS.test(tag)) throw Error(`a meta marked data-downloads says no downloads as the page writes them: ${tag}`); return tag.replace(DOWNLOADS, esc(said)) })
@@ -370,14 +393,7 @@ const run = async () => {
 
   // CI, a repository at a time: the commit GitHub has at its head (git ls-remote, no request spent), its test
   // workflow and the tests that reaches, read at that commit where the checkout holds it, and GitHub's runs for it
-  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
-  let spent = false
-  const github = async path => {
-    if (spent) return null
-    const res = await fetch(`https://api.github.com/${path}`, { headers: { accept: 'application/vnd.github+json', ...token && { authorization: `Bearer ${token}` } } }).catch(e => (console.warn(`GitHub ${path}: ${e.message}`), null))
-    if (res && (res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0') return spent = true, console.warn(`GitHub: no requests left till ${new Date(res.headers.get('x-ratelimit-reset') * 1000).toISOString()}, the rest left out (set GH_TOKEN)`), null
-    return res?.ok ? res.json() : (res && console.warn(`GitHub ${path}: ${res.status}`), null)
-  }
+  const github = asking()
   // (a repository as a package.json or a remote names it: owner/name)
   const nameOf = s => String(s ?? '').match(/github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/)?.[1] ?? String(s ?? '').match(/^(?:github:)?([\w.-]+\/[\w.-]+)$/)?.[1]
   const repos = {}
@@ -420,12 +436,22 @@ const run = async () => {
     r.ci = { verdict: last.status === 'completed' ? last.conclusion : last.status, run: last.html_url, date: (last.run_started_at ?? last.created_at).slice(0, 10) }
   }
 
-  const out = { date: new Date().toISOString().slice(0, 10), permissive: [...PERMISSIVE], corrections: CORRECTIONS,
+  // (the organisation's record as GitHub answers now; where it does not, the one the file had)
+  const was = existsSync(join(ROOT, 'package/trust.json')) ? JSON.parse(readFileSync(join(ROOT, 'package/trust.json'), 'utf8')).org : undefined, org = await organisation(github) ?? was
+  const out = { date: new Date().toISOString().slice(0, 10), permissive: [...PERMISSIVE], corrections: CORRECTIONS, ...org && { org },
     packages: Object.fromEntries(Object.entries(records).sort(([a], [b]) => a.localeCompare(b))), licences: Object.fromEntries(Object.entries(licences).sort(([a], [b]) => a.localeCompare(b))),
     repos: Object.fromEntries(Object.entries(repos).sort(([a], [b]) => a.localeCompare(b))) }
-  writeFileSync(join(ROOT, 'modules/trust.json'), JSON.stringify(out, null, 1) + '\n')
+  writeFileSync(join(ROOT, 'package/trust.json'), JSON.stringify(out, null, 1) + '\n')
   const counted = Object.values(records).filter(r => r.downloads).length, judged = Object.values(repos).filter(r => r.ci).length
   console.log(`trust: ${packages.length} packages, ${counted} with their downloads; ${Object.keys(repos).length} repositories, ${judged} with CI's verdict`)
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run()
+// node scripts/trust.mjs --org: the organisation's record alone, written into the file as it is (two requests)
+const orgAlone = async () => {
+  const f = join(ROOT, 'package/trust.json'), file = JSON.parse(readFileSync(f, 'utf8')), org = await organisation(asking())
+  if (!org) throw Error('GitHub did not say: the file left as it was')
+  const { date, permissive, corrections, org: _, ...rest } = file
+  writeFileSync(f, JSON.stringify({ date, permissive, corrections, org, ...rest }, null, 1) + '\n')
+  console.log(`trust: ${org.name} on GitHub since ${org.since}, ${org.repos} repositories, ${org.stars} stars`)
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await (process.argv.includes('--org') ? orgAlone() : run())

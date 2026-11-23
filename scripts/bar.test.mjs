@@ -9,14 +9,13 @@ import { ROOT } from './page-helpers.mjs'
 
 const classes = path => bar(path).match(/<header class="([^"]*)">/)[1]
 
-test('the header lies on the dark for the home and the logo\'s stage, on the sheet for every other page; the home\'s name the mark alone (its word out of sight: the title says it)', () => {
+test('the header lies on the dark on every page; the home\'s name the mark alone (its word out of sight: the title says it)', () => {
   assert.equal(classes('/'), 'site-bar on-dark wordless')
-  assert.equal(classes('/lab/logo/'), 'site-bar on-dark')
-  for (const path of ['/lab/', '/lab/waveform/', '/modules/', '/modules/biquad/', '/util/', '/util/loudness/', '/comparison/']) assert.equal(classes(path), 'site-bar', path)
+  for (const path of ['/lab/logo/', '/lab/', '/lab/waveform/', '/package/', '/package/biquad/', '/util/', '/util/loudness/', '/comparison/', '/about/']) assert.equal(classes(path), 'site-bar on-dark', path)
 })
 
 test('the header is the name, then the menu: the sections and GitHub; no words of where the page is', () => {
-  for (const path of ['/', '/util/', '/util/loudness/', '/modules/biquad/', '/lab/logo/', '/comparison/']) {
+  for (const path of ['/', '/util/', '/util/loudness/', '/package/biquad/', '/lab/logo/', '/comparison/']) {
     const parts = [...bar(path).matchAll(/class="(site-brand|site-menu|site-gh|site-at)"|<(nav) /g)].map(m => m[1] ?? m[2])
     assert.deepEqual(parts, ['site-brand', 'site-menu', 'nav', 'site-gh'], path)
     // (along its top edge first, the page's loading and its work: bar.js lays its ticks, then its border)
@@ -127,6 +126,6 @@ test('the chrome and the home set their type, their space and their corners by t
   // (and the scale itself: the sizes, the leadings, the trackings and the styles the tokens are)
   const bar = readFileSync(ROOT + 'bar.css', 'utf8')
   assert.deepEqual([...bar.matchAll(/--type-(\w+):/g)].map(m => m[1]), ['title', 'name', 'block', 'group', 'label', 'lead', 'body', 'strong', 'ui', 'small', 'tiny', 'code'])
-  assert.deepEqual([...new Set([...bar.matchAll(/--(text|leading|track|space|radius)-(\w+):/g)].map(m => `${m[1]}-${m[2]}`))], ['text-xs', 'text-xl', 'text-2xl', 'leading-flat', 'leading-tight', 'leading-snug', 'leading-text', 'track-display', 'track-head', 'track-caps', 'space-ms'])
+  assert.deepEqual([...new Set([...bar.matchAll(/--(text|leading|track|space|radius)-(\w+):/g)].map(m => `${m[1]}-${m[2]}`))], ['text-xs', 'text-xl', 'text-2xl', 'text-title', 'leading-flat', 'leading-tight', 'leading-snug', 'leading-text', 'track-display', 'track-head', 'track-caps', 'space-ms'])
 })
 

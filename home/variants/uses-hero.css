@@ -1,0 +1,31 @@
+/* The cases in the opening (the owner, 22 Nov: "the \"Prepare a podcast take\" etc switch can actually be part of the
+ * main page, because it gets tightly related to hero. I think we can try making it narrower for bigger screens and fit
+ * so that the hero ends with the bottom tabs switching the example. I think main parts that can get thinner in desktop
+ * screens are - the wavearea (too tall now on desktops), secondary description of example (like matchering etc - this
+ * can go in (i) icon tooltip)"). On a desktop (a window 1100 px wide and 700 tall, or more) the first screen is the
+ * opening and the cases together: the opening as much lower as the cases are tall (--cases, whole cells), so the
+ * editor's picture, which takes what the words leave, is that much lower; no rule and no room between the two; the
+ * cases a fixed height, their names' row on the window's foot. A case's second lines, the tools it does the work of
+ * and its recording's credit, are an (i) after its name, said in its tooltip (home/index.js); its name a block's, not
+ * a part's; a terminal's printout longer than its room scrolls in it. Narrower or lower, the cases as written.
+ * (Its rules take every form whose name begins with hero, [data-variant|="hero"]: uses-hero-beside.css is this form
+ * and one thing more, and takes this sheet whole.) */
+@media (min-width: 1100px) and (min-height: 700px) {
+  /* (19 cells in a window 900 px tall, a third of a taller window's height up to 26: so a tall window's picture is
+   * lower too, 34svh in whole cells) */
+  body:has(#uses[data-variant|="hero"]) { --cases: clamp(19 * var(--dot), round(34svh, var(--dot)), 26 * var(--dot)); }
+  body:has(#uses[data-variant|="hero"]) .hero { min-height: calc(var(--tall) - var(--head) - var(--edge-top) - var(--cases)); grid-template-rows: auto minmax(calc(20 * var(--dot)), 1fr); }
+  .sheet.night:has(> #uses[data-variant|="hero"]) { padding-top: 0; }
+  .sheet.night:has(> #uses[data-variant|="hero"])::after { content: none; }
+  #uses[data-variant|="hero"] .scenes, #uses[data-variant|="hero"] .scenes:has(#lang-sh:checked) { box-sizing: border-box; height: var(--cases); padding-top: var(--space-lg); grid-template-rows: auto minmax(0, 1fr) auto; }
+  #uses[data-variant|="hero"] .scenes .what { min-height: 0; overflow: hidden; }
+  #uses[data-variant|="hero"] .scenes .what h3 { display: inline; margin-bottom: 0; font: var(--type-block); letter-spacing: var(--track-head); }
+  #uses[data-variant|="hero"] .scenes .what h3 + .info { display: inline-grid; place-items: center; width: var(--space-lg); height: var(--space-lg); margin-left: var(--space-xs); padding: 0; border: 0; border-radius: var(--radius-pill); background: none; color: var(--on-leaf-3); vertical-align: 2px; cursor: help; }
+  #uses[data-variant|="hero"] .scenes .what .info:is(:hover, :focus-visible) { color: var(--leaf-hot); }
+  #uses[data-variant|="hero"] .scenes .what .info .i { width: var(--space-md); height: var(--space-md); stroke-width: 1.1; }
+  #uses[data-variant|="hero"] .scenes .what p { margin-top: var(--space-ms); }
+  #uses[data-variant|="hero"] .scenes .what :is(.like, .heard) { display: none; }
+  #uses[data-variant|="hero"] .scenes .lang { padding-bottom: var(--space-md); }
+  #uses[data-variant|="hero"] .scenes .how { min-height: 0; overflow: hidden auto; scrollbar-width: thin; }
+  #uses[data-variant|="hero"] .scenes .cases { margin-top: var(--space-md); padding-bottom: var(--space-ms); }
+}

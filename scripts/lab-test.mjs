@@ -4,7 +4,7 @@
 import { createServer } from 'http'
 import { site } from './serve.mjs'
 
-const PAGES = ['/lab/', '/lab/words-under-the-waveform/', '/lab/waveform/', '/lab/spectrogram/', '/lab/scrub/', '/lab/layout/', '/lab/audio-in-javascript/', '/lab/recording/', '/lab/auditory-illusions/', '/lab/naming-a-sound/']
+const PAGES = ['/lab/', '/lab/words-under-the-waveform/', '/lab/waveform/', '/lab/spectrogram/', '/lab/scrub/', '/lab/layout/', '/lab/audio-in-javascript/', '/lab/recording/', '/lab/auditory-illusions/', '/lab/naming-a-sound/', '/lab/deslop/']
 
 let chromium
 try { ({ chromium } = await import('playwright')) } catch { console.error('playwright is not installed: npm i -D playwright'); process.exit(2) }

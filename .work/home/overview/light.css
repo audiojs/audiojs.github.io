@@ -1,0 +1,35 @@
+/* The overview's first form, on the sheet's light (19 Nov, till the owner chose the dark: "The black menu intro is what
+ * we need 100%"): home/index.css's rules as they were. Its hover on the dark as first tried, a plate of the sheet's
+ * light across the page ("full-size white is too flashy"), is plate.css beside this */
+/* ── The overview: a row a part of audiojs (its name and count, a line on it, a few of what it holds, the way to its
+ * page), the library's three ways under its row. A first hand, from the landing prototype: on the page's columns and
+ * its scale, its words on a ground of the sheet's, not yet set on the lattice's cells as the other parts are */
+#over .line code { font: var(--type-code); }
+.over .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding-block: var(--space-xl); }
+.over .shelf { position: relative; }
+.over .shelf + .shelf { border-top: 1px solid var(--leaf-rule); }
+.over .shelf > * { background: var(--leaf); box-shadow: 0 0 0 var(--space-sm) var(--leaf); width: fit-content; }
+.over .words h3 { margin: 0; font: var(--type-block); letter-spacing: var(--track-display); }
+.over .words h3 small { display: inline-block; vertical-align: middle; margin-left: var(--space-sm); padding: 3px var(--space-sm); border-radius: var(--radius-sm); background: oklch(0% 0 0 / .07); font: var(--type-tiny); letter-spacing: 0; color: var(--on-leaf-2); font-variant-numeric: tabular-nums; }
+.over .line { margin: 0; max-width: 40ch; font: var(--type-body); color: var(--on-leaf-2); text-wrap: pretty; }
+.over .some { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); margin: 0; padding: 0; list-style: none; font: var(--type-ui); }
+.over .some small { margin-left: var(--space-xs); font: var(--type-tiny); color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+.over .some a:hover, .over .words a:hover { color: var(--leaf-hot); }
+.over .all { grid-column: 4; justify-self: end; display: inline-flex; align-items: center; gap: var(--space-sm); font: var(--type-label); white-space: nowrap; }
+.over .all .i { width: 14px; height: 14px; }
+/* (the library's three ways under its row, from the second column on: its name, a line, its least use on a black panel) */
+.over .shelf > .ways { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); width: auto; margin: var(--space-lg) 0 0; padding: 0; list-style: none; background: none; box-shadow: none; }
+.over .way { display: grid; align-content: start; row-gap: var(--space-xs); min-width: 0; }
+.over .way :is(h4, p) { width: fit-content; margin: 0; background: var(--leaf); box-shadow: 0 0 0 var(--space-xs) var(--leaf); }
+.over .way h4 { font: var(--type-group); letter-spacing: var(--track-head); }
+.over .way h4 .slash { opacity: .5; }
+.over .way p { font: var(--type-small); color: var(--on-leaf-3); }
+.over .way .run { display: grid; row-gap: var(--space-sm); justify-items: start; min-width: 0; margin-top: var(--space-sm); }
+.over .way .run :is(pre, .install) { box-sizing: border-box; max-width: 100%; margin: 0; padding: var(--space-ms) var(--space-md); overflow-x: auto; border: 0; border-radius: var(--radius-sm); background: var(--dark); color: var(--ink); font: var(--type-code); font-size: var(--text-xs); white-space: pre; text-align: left; }
+.over .way .run .prompt { color: var(--ink-3); }
+@media (max-width: 1100px) {
+  .over .shelf > .ways { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .over .shelf { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-ms); }
+  .over .all { grid-column: auto; justify-self: start; }
+}
+

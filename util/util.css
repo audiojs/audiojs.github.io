@@ -60,7 +60,7 @@ code { font-family: var(--f-mono); font-size: .92em; }
 .file .m { margin-top: 3px; font-size: var(--fs-xs); font-weight: 500; color: var(--c-mute); }
 .status { font-size: var(--fs-sm); font-weight: 500; flex: 1; }
 .status.err { color: var(--c-err); }
-/* The progress bar (util.js ticks()): a row of cells, one in each 6 px of it or a little more, the links' stripes' and
+/* The progress bar (util.js ticks()): a row of cells, one in each 8 px of it (--pulse, bar.css: the site's one step), the links' stripes' and
  * the road's pitch (/bar.css, /home/index.css); in each a tick of the sheet's rule, 2 px, at its left, as the road's
  * plain ticks. What is done fills its cells with the sheet's cyan, each from its left (--f, its share, 0 to 1), a cell
  * taking --dur-short to fill on the stripe's sine ease, so the fill advances as a few ticks thickening in turn; a step of many cells sweeps on
@@ -68,7 +68,7 @@ code { font-family: var(--f-mono); font-size: .92em; }
  * right. Busy with no figure, no cell fills: a slow sine of thickening runs along the bare ticks, the links' stripe's
  * turn and ease, quieter, claiming nothing. Where motion is reduced the share stands at once and nothing runs */
 .bar { display: flex; width: 100%; height: var(--space-sm); }
-.bar i { position: relative; flex: 1; }
+.bar i { position: relative; flex: none; width: var(--pulse, 8px); }
 .bar i::before, .bar i::after { content: ''; position: absolute; inset: 0 auto 0 0; transform-origin: left; }
 .bar i::before { width: 2px; background: var(--c-rule); }
 .bar i::after { width: 100%; background: var(--leaf-hot); scale: var(--f, 0) 1; transition: scale var(--dur-short) cubic-bezier(.37, 0, .63, 1) calc(var(--d, 0) * var(--dur-short)); }

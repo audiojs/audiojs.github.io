@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What a generated track carries – audiojs lab</title>
+  <meta name="description" content="Sixteen songs from Suno, Udio and their kind measured beside twenty-three made by people: where they differ, where they do not, what the tools that promise to clean them do, and a remaster planned from the measurements.">
+  <link rel="canonical" href="https://audio.js.org/lab/deslop/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://audio.js.org/lab/deslop/">
+  <meta property="og:title" content="What a generated track carries">
+  <meta property="og:description" content="Songs from music generators are called metallic, hazy, harsh. Measured beside tracks made by people: what is there, what is not, and what can be done about it.">
+  <meta property="og:site_name" content="audiojs">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What a generated track carries",
+    "description": "Songs from music generators are called metallic, hazy, harsh. Measured beside tracks made by people: what is there, what is not, and what can be done about it.",
+    "datePublished": "2026-11-22",
+    "url": "https://audio.js.org/lab/deslop/",
+    "author": { "@type": "Organization", "name": "audiojs", "url": "https://audio.js.org/" }
+  }
+  </script>
+  <script>(root => { let theme = new URLSearchParams(location.search).get('theme'); try { theme ??= localStorage.getItem('audiojs-theme') } catch {} if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
+  <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/audio/assets/tokens.css">
+  <link rel="stylesheet" href="/bar.css?v=04e1192c">
+  <script type="module" src="/bar.js?v=b2681c93"></script>
+  <link rel="stylesheet" href="/lab/lab.css">
+  <link rel="stylesheet" href="article.css">
+  <script type="module" src="figures.js"></script>
+</head>
+<body>
+  <header class="site-bar on-dark">
+    <div class="site-load" aria-hidden="true"></div>
+    <div class="site-top">
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
+      <div class="site-menu">
+        <nav aria-label="Sections"><a class="ticked" href="/library/">library</a><a class="ticked" href="/package/?plugins">plugins</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/">packages</a></nav>
+        <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
+      </div>
+    </div>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"/><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"/></g></svg>
+  </header>
+<div class="site-page">
+<nav class="site-rail" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul><li><a href="#what-is-said-what-was-measured"><span class="ticked">What is said, what was measured</span><small>1</small></a></li><li><a href="#where-the-two-sets-do-not-differ"><span class="ticked">Where the two sets do not differ</span><small>2</small></a></li><li><a href="#what-the-top-is-made-of"><span class="ticked">What the top is made of</span><small>3</small></a></li><li><a href="#the-lines-nobody-hears"><span class="ticked">The lines nobody hears</span><small>4</small></a></li><li><a href="#what-the-tools-do"><span class="ticked">What the tools do</span><small>5</small></a></li><li><a href="#a-remaster-planned-from-the-measurements"><span class="ticked">A remaster planned from the measurements</span><small>6</small></a></li><li><a href="#what-is-not-known"><span class="ticked">What is not known</span><small>7</small></a></li></ul>
+</nav>
+<main class="site-main article">
+  <nav class="top"><span class="crumb"><a href="/lab/">Lab</a></span><a href="https://github.com/audiojs/audiojs.github.io/tree/main/lab/deslop">Source</a></nav>
+  <h1>What a generated track carries</h1>
+  <p class="lead">Songs from Suno, Udio and their kind are called metallic, hazy, harsh: slop. Sixteen of them measured beside twenty-three tracks made by people: where they differ, where they do not, what the tools that promise to clean them do, and a remaster planned from the measurements.</p>
+  <p class="meta"><span>November 2026</span><span>7 min read</span><span>From the <a href="/library/">library</a></span><span>Readings made 22 November 2026</span><span>Measured, not yet judged by ear</span></p>
+
+  <h2 id="what-is-said-what-was-measured"><span class="n">01</span>What is said, what was measured</h2>
+  <p>A small trade has grown around cleaning generated music. Its pages name the trouble in the same words: “metallic shimmer”, “harsh highs”, “robotic vocals”, a “fine digital haze”,<sup><a href="#r5">5</a></sup> “the sand”,<sup><a href="#r6">6</a></sup> a top that is “muffled or metallic”.<sup><a href="#r7">7</a></sup> Two of them also say what cannot be done. Brizm: “no tool can strip the warble out of a finished mix.”<sup><a href="#r7">7</a></sup> Tembrica, of the sand: “no method removes it separately”; it tried neural restoration, stems and denoising the voice alone, and “the sand only went away together with the top end.”<sup><a href="#r6">6</a></sup></p>
+  <p>None of those pages shows a measurement of what is there. So: sixteen generated tracks in fourteen styles, from an art song to hip hop. Six are Suno's by their pages, two are a cleaner's own demos and one comes from aimusic.so, all three carrying Suno's lines (below); two are from Udio's 2024 beta, one from Treblo, one from Tencent's song model, and three name no generator. Fourteen are files on Wikimedia Commons, each under the licence its page states.<sup><a href="#r9">9</a></sup> Beside them, twenty-three finished tracks by people, under Creative Commons licences, from the Internet Archive.<sup><a href="#r10">10</a></sup> The middle 120&nbsp;s of each was read. The sets are small and the second is four makers' work, mostly acoustic and electronic: what follows is what these files show, not a law.</p>
+
+  <h2 id="where-the-two-sets-do-not-differ"><span class="n">02</span>Where the two sets do not differ</h2>
+  <p>Most of what a mastering preset moves does not tell them apart. The level of each band over the body of the sound, the stereo width, the loudness range: the generated tracks lie inside the spread of the others. One seller's page says the 8 to 16&nbsp;kHz band of generated tracks is 5 to 6&nbsp;dB louder than real mixes.<sup><a href="#r6">6</a></sup> Here the two sets' middles at 6 to 12&nbsp;kHz are the same within 0.1&nbsp;dB. Both directions occur: Suno of 2025 and 2026 runs bright, Udio's beta and Suno of 2024 run dull.</p>
+  <figure id="fig-2-1">
+    <div class="plate" data-fig="sets"></div>
+    <figcaption><b>2.1</b>Each track a point: filled, generated; ringed, by people. The line is each set's median. Six measures to choose from; the first is the one that parts the sets.</figcaption>
+  </figure>
+  <p>The generated tracks are quieter, −15.1 against −12.7&nbsp;LUFS in the middle of each set, and more of them are flat in level from start to end: a loudness range under 2&nbsp;LU in four of the sixteen, one of the twenty-three.</p>
+
+  <h2 id="what-the-top-is-made-of"><span class="n">03</span>What the top is made of</h2>
+  <p>What parts them is not how loud the top is but what is in it. Split each track into what holds a pitch, what strikes, and what is neither (median filters over time and over frequency, the library's <code>deconstruct()</code>),<sup><a href="#r2">2</a></sup> and read the power over 4.5&nbsp;kHz in each part. In fourteen of the generated tracks the noise holds <b data-reading="noise-generated">75 %</b> of it in the middle of the set; in the tracks by people, <b data-reading="noise-real">45 %</b>.</p>
+  <figure id="fig-3-1">
+    <div class="plate" data-fig="top"></div>
+    <figcaption><b>3.1</b>Each track's power over 4.5&nbsp;kHz in three parts: fourteen of the generated ones, 20&nbsp;s at their loudest, and the twenty-three by people, their middle 20&nbsp;s.</figcaption>
+  </figure>
+  <p>The same shows in a cheaper measure, the spectral flatness of 5 to 10&nbsp;kHz, frame by frame: 1 for a flat spectrum, about 0.56 for white noise, low where a few bins hold the power.<sup><a href="#r3">3</a></sup> Music with notes and silences in its top falls low in some of its frames. Take the 10th percentile over the louder frames: in 7 of the 16 generated tracks it stays over 0.25, the band noise in nearly every frame; in 2 of the 23 others. This is the haze. It is not proof of a generator: one of those two, a dense rock mix, reads as the haziest generated ones do. The measure says what a top is made of, not who made it.</p>
+  <p>It also says why the haze will not come out alone. Where the noise is three quarters of the band, lowering it 6&nbsp;dB lowers the band 3.5&nbsp;dB. Measurement agrees with the seller who tried: the sand goes with the top. What the split adds over a shelf filter is that the notes and the attacks in that band stay where they were.</p>
+
+  <h2 id="the-lines-nobody-hears"><span class="n">04</span>The lines nobody hears</h2>
+  <p>A generator's decoder upsamples in steps, and each step leaves a faint comb in the spectrum: small steady peaks at multiples of its frame rates. Afchar, Meseguer-Brocal, Akesbi and Hennequin proved it for the layers these models use, and built a detector on the peaks.<sup><a href="#r1">1</a></sup> Average a file's spectrum over minutes and take off its lower hull, and they stand out.</p>
+  <figure id="fig-4-1">
+    <div class="plate" data-fig="lines"></div>
+    <figcaption><b>4.1</b>Peaks of the averaged spectrum over its lower hull, by the paper's own method. Suno's file carries a line at multiples of 200&nbsp;Hz; Udio's and the track by a person carry none.</figcaption>
+  </figure>
+  <p>Suno's files here carry them every 200&nbsp;Hz, 3 to 10&nbsp;dB tall in that average, with finer ones every 25&nbsp;Hz. In power they are small. The tallest in this file stands at −80&nbsp;dBFS in a critical band<sup><a href="#r4">4</a></sup> that holds −59&nbsp;dBFS of music; in a louder track, −56 against −36. Twenty decibels under their own masker, nobody hears them. Taking them out would change nothing in the sound and take off the mark a streaming service reads the file by, so a remaster has no reason to touch them.</p>
+  <p>A claim met on the way: a “19.5&nbsp;kHz carrier” said to be Suno's. Lines near 18 and 19.5&nbsp;kHz, 17 to 28&nbsp;dB over their surroundings, are in this site's own recordings of an orchestra and a jazz band too: stray bins a low-bitrate MP3 encoder leaves above its lowpass.</p>
+
+  <h2 id="what-the-tools-do"><span class="n">05</span>What the tools do</h2>
+  <div class="table words">
+    <table>
+      <thead><tr><th>Tool</th><th>How it works</th><th>Known from</th></tr></thead>
+      <tbody>
+        <tr><td>Sunofix<sup><a href="#r5">5</a></sup></td><td>A broad dip, 5&nbsp;dB at 5 to 6&nbsp;kHz against the lows; above 6&nbsp;kHz the output is no longer a filtered copy of the input, so the top is made again. Nothing moves in time</td><td>Measured on its two demos, before and after</td></tr>
+        <tr><td>Tembrica<sup><a href="#r6">6</a></sup></td><td>A cut or lift round 10&nbsp;kHz, its advice for generated tracks −4 to −6&nbsp;dB; a dynamic EQ over 2 to 12&nbsp;kHz; a neural restorer only where the top is cut off</td><td>Its page</td></tr>
+        <tr><td>Brizm<sup><a href="#r7">7</a></sup></td><td>A spectral gate, a declip, a transient shaper, an exciter, in the browser. As its page opens: 6 to 12&nbsp;kHz up 2.3&nbsp;dB, the file 2.1&nbsp;LU quieter</td><td>Its script, and the fourteen run through it</td></tr>
+        <tr><td>OtoMastering<sup><a href="#r8">8</a></sup></td><td>Ten mastering presets, three loudness modes, an A/B at matched loudness. It claims no repair</td><td>Its manual</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The first cuts the top and makes it again, the second cuts it, the third lifts it. One thing to carry from the list: Sunofix's cleaned demos are 4.5 and 5.4&nbsp;LU louder than its originals, on a page that asks the listener to judge “whether the vocal sounds cleaner, not simply louder”. Louder is heard as better. A comparison is worth something only at one level.</p>
+  <p>A fifth kind sells something else: to pass a platform's detection, stripping “generator-identifying tags” on the way. That is not a remaster, and nothing here is built for it.</p>
+
+  <h2 id="a-remaster-planned-from-the-measurements"><span class="n">06</span>A remaster planned from the measurements</h2>
+  <p>If the sets overlap, a preset is the wrong tool: it would cut a top that is already dull and brighten one that is already hot. The library's <code>deslop()</code> plans each stage from a measurement of the track in front of it, and runs none without its evidence.</p>
+<pre class="code"><code>import audio from 'audio'
+
+let song = audio('song.mp3')
+console.log((await song.stat('slop')).code)   <i>// the plan, as calls: nothing changed yet</i>
+await song.deslop().save('remaster.wav')</code></pre>
+  <p>Four stages, each one of the library's own edits: <code>declip()</code> where samples pile at full scale in runs; the noise part of the top lowered, over 4&nbsp;kHz, where the flatness says the band is noise in nearly every frame, up to 6&nbsp;dB; a cut of a band that stands over what the tracks by people keep, 4&nbsp;dB at most; then streaming loudness, −14&nbsp;LUFS under −1&nbsp;dBTP. The plan comes back with each stage's reason, and as calls to paste and change.</p>
+  <div class="table words">
+    <table>
+      <thead><tr><th>Track</th><th>Style, made with</th><th>Flatness</th><th>Planned before the level</th></tr></thead>
+      <tbody data-rows="plans"></tbody>
+    </table>
+  </div>
+  <p>For seven of the fourteen the plan is the level alone. By these measurements they carry nothing this chain can treat, and that is the finding, not a gap to fill.</p>
+  <figure id="fig-6-1">
+    <div class="plate" data-fig="hear"></div>
+    <figcaption><b>6.1</b>One of the fourteen, as it came and through <code>deslop()</code>, both at one level.</figcaption>
+  </figure>
+
+  <h2 id="what-is-not-known"><span class="n">07</span>What is not known</h2>
+  <p>Whether it sounds better. Every figure here is a measurement; the depths, the thresholds and the 4&nbsp;kHz edge are a first hand's and wait for ears. Sixteen generated tracks, most of them one maker's, and twenty-three by four people are small sets. No restorer that makes the top again was run beside it. And the test that would score any of them is not built: real music through an open neural codec and back, a damaged copy whose truth is known.</p>
+
+  <ol class="refs">
+    <li id="r1">D. Afchar, G. Meseguer-Brocal, K. Akesbi, R. Hennequin, “<a href="https://arxiv.org/abs/2506.19108">A Fourier Explanation of AI-music Artifacts</a>,” ISMIR 2025; its code, <a href="https://github.com/deezer/ismir25-ai-music-detector">deezer/ismir25-ai-music-detector</a>, whose method reads the files here.</li>
+    <li id="r2">D. Fitzgerald, “Harmonic/percussive separation using median filtering,” DAFx 2010; J. Driedger, M. Müller, S. Disch, “Extending harmonic-percussive separation of audio signals,” ISMIR 2014: the three parts of <code>deconstruct()</code>.</li>
+    <li id="r3">J. D. Johnston, “Transform coding of audio signals using perceptual noise criteria,” IEEE JSAC 6(2), 1988: the spectral flatness measure.</li>
+    <li id="r4">B. R. Glasberg, B. C. J. Moore, “Derivation of auditory filter shapes from notched-noise data,” Hearing Research 47, 1990: the critical band's width.</li>
+    <li id="r5"><a href="https://sunofix-3uc.pages.dev/">Sunofix</a>, its page and the two demos it offers for download, read 22 November 2026.</li>
+    <li id="r6"><a href="https://tembrica.com/en/ai-music-cleaner">Tembrica AI Music Cleaner</a>, its page, read 22 November 2026.</li>
+    <li id="r7"><a href="https://bpmscan.pages.dev/fix-ai-audio/">Brizm, Fix AI Audio</a>, its page and the script it runs in the browser, read 22 November 2026.</li>
+    <li id="r8"><a href="https://otomastering.pages.dev/en/manual.html">OtoMastering</a>, its manual.</li>
+    <li id="r9">The generated tracks: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/Category:AI-generated_audio_files_of_music">AI-generated audio files of music</a>; each file's page, licence and address in <a href="https://github.com/audiojs/audiojs.github.io/blob/main/.work/deslop/sources.json"><code>sources.json</code></a>.</li>
+    <li id="r10">The tracks by people: Josh Woodward, Chris Zabriskie, Scott Holmes and Tours, CC BY, the Internet Archive's copies; each item in <a href="https://github.com/audiojs/audiojs.github.io/blob/main/.work/deslop/reference.json"><code>reference.json</code></a>.</li>
+  </ol>
+  <footer><a href="/lab/">Audio Lab</a>, experiments from <a href="/">audiojs</a>. The readings: <a href="readings.mjs"><code>readings.mjs</code></a> wrote <a href="readings.json"><code>readings.json</code></a> on <span data-reading="made">22 November 2026</span> with audio <span data-reading="audio">2.19.2</span>, from the bench in <a href="https://github.com/audiojs/audiojs.github.io/tree/main/.work/deslop"><code>.work/deslop</code></a>.</footer>
+</main>
+</div>
+</body>
+</html>

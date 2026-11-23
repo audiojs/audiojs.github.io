@@ -20,31 +20,35 @@ import('/audio/logo/mark.js').then(({ mark, sways }) => {
 // middle is (--p, 0 to 1, on through the lines): bar.css runs a sine along them, and brings them in and takes them
 // back a tick after another. A row gone back (its link let go, its ticks thinned to nothing, the first of them last:
 // bar.css) is taken out, so none of its ticks stays on a layer of its own, held, under every link once pointed at
-const PITCH = 6
+const PITCH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pulse')) || 8
 const ticked = e => {
-  const at = e.target.closest?.('a, button, label'), label = at && (at.matches('.ticked') ? at : at.querySelector('.ticked'))
+  // (a link's own label, else that of the row it stands in: [data-ticks], the home's overview's rows, a row its stripe)
+  const within = q => { const at = e.target.closest?.(q); return at && (at.matches('.ticked') ? at : at.querySelector('.ticked')) }
+  const label = within('a, button, label') ?? within('[data-ticks]')
   if (!label) return
   const lines = [...label.getClientRects()], counts = lines.map(r => Math.max(1, Math.floor(r.width / PITCH))), rows = [...label.querySelectorAll(':scope > .ticks')]
   // (a wrapped label is no one box for bar.css to hang a row from: each row under its own line, from the first line's corner)
   const places = lines.map(r => lines.length > 1 ? `left:${r.left - lines[0].left}px;top:${r.bottom - lines[0].top}px;width:${r.width}px` : '')
   if (rows.length === lines.length && rows.every((row, k) => row.childElementCount === counts[k] && row.place === places[k])) return
-  const all = lines.reduce((sum, r) => sum + r.width, 0) || 1
+  // (a tick's place along the row, 0 to 1, by the steps it holds, on through its lines)
+  const all = counts.reduce((sum, n) => sum + n, 0) * PITCH
   let done = 0
   const made = lines.map((r, k) => {
-    const row = Object.assign(document.createElement('span'), { className: 'ticks', place: places[k], innerHTML: Array.from({ length: counts[k] }, (_, i) => `<i style="--p:${+((done + (i + .5) / counts[k] * r.width) / all).toFixed(3)}"></i>`).join('') })
+    const row = Object.assign(document.createElement('span'), { className: 'ticks', place: places[k], innerHTML: Array.from({ length: counts[k] }, (_, i) => `<i style="--p:${+((done + (i + .5) * PITCH) / all).toFixed(3)}"></i>`).join('') })
     row.ariaHidden = 'true'
     row.style.cssText = places[k]
-    done += r.width
+    done += counts[k] * PITCH
     return row
   })
   for (const row of rows) row.remove()
   label.append(...made)
 }
 for (const type of ['pointerover', 'focusin']) addEventListener(type, ticked)
-// (a row's first tick is the last to go: back at nothing, its link let go, the row is out. Let go before that tick had
-// begun to come in, a pointer only passing over, its wait is called off and the row goes the same)
+// (a row's last tick is the last to go, as it was the last to come: back at nothing, its link let go, the row is out.
+// Let go before that tick had begun to come in, a pointer only passing over, its wait is called off and the row goes
+// the same. Not the page's top edge's: that row is its own to keep)
 const gone = e => {
-  if (e.propertyName !== 'scale' || !e.target.matches?.('.ticks > i:first-child')) return
+  if (e.propertyName !== 'scale' || !e.target.matches?.('.ticked > .ticks > i:last-child')) return
   const tick = getComputedStyle(e.target)
   if (tick.animationPlayState === 'paused' && !parseFloat(tick.scale)) e.target.parentNode.remove()
 }
@@ -81,54 +85,62 @@ if (parts.length) {
 // page with a thing run past it)
 addEventListener('resize', () => { const root = document.documentElement, box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })
 
-// The page's top edge (bar.css .site-load, the header's first thing): a row of ticks while the page loads or works, the
-// tools' progress bar's own (util/util.js ticks(), the one there is), light on the dark and dark on the sheet; then,
-// done, a plain darker border along the page's top, as it stays. Loading, its share is the stages a page can tell, done
-// out of all: the document read and its scripts run (this one runs once that is so), its fonts, all it asks for (the
-// window's load), and on the home the embedded playground's sound in (audio-repl's data-ready); a page done within a
-// moment (SHOW) never shows a tick, only the border. Later, the work the page reports: progress(p), a share; busy(),
-// work with no figure, the ticks' slow wave, which claims none; done(). On the home the playground says its work (its
-// progress event; its mark, working, where it says no figure): its share, busy, then done. Where motion is reduced: no wave and no
-// sweep, the border at once; where the bar's script can't load, the border all the same
+// The page's top edge (bar.css .site-load, the header's first thing): while the page loads or works, a stripe along its
+// very top, the links' own (.ticks), as far along as the work is done; done, it goes off to its right as a link's does
+// and the plain bar stays. Loading is one sweep (the owner, 20 Nov: "it loads strangely in 3 parts - can we make it
+// load in 1 part? Also the first part (left) is loaded too quickly always"): no share is known of a page's load, so
+// the stripe comes on from nothing at an even pace that slows as it nears its end (it never gets there on its own),
+// and is whole when all the page waits for is in: its fonts, all it asks for (the window's load) and on the home the
+// embedded playground's sound (audio-repl's data-ready). A page done within a moment (SHOW) never shows it. Later, the
+// work the page reports: on the home the playground's (its progress event: { p } a share, { p: null } busy, { done:
+// true }; its mark, working, where it says no figure). Where motion is reduced, or no script runs: the plain bar
 const strip = document.querySelector('.site-bar .site-load')
-// (the module as the page has it, the one its head preloads: the tools' own, so a tool's page holds one of it)
-if (strip) import(document.querySelector('link[rel="modulepreload"][href^="/util/util.js"]')?.getAttribute('href') ?? '/util/util.js').then(({ ticks }) => {
-  // (SHOW: the moment a page loading waits, from when it was asked for, before its ticks are in sight; bar.css shows the
-  // bare ticks then too, painted, while this script and its cells are still to come. WAIT: work's, before it shows)
-  const SHOW = 400, WAIT = 200, still = matchMedia('(prefers-reduced-motion: reduce)').matches, list = strip.classList
+if (strip && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // (SHOW: how long a page loading waits, from when it was asked for, before its stripe is in sight. WAIT: work's.
+  // NEAR: how far a load with no figure comes on its own; PACE: the time in which it comes two thirds of that)
+  const SHOW = 400, WAIT = 200, NEAR = .9, PACE = 1800
   const turn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-short')) || 240
-  let settle = 0, reveal = 0
-  if (still) list.add('done')
-  else if (performance.now() < SHOW) { list.add('wait'); reveal = setTimeout(() => { reveal = 0; list.remove('wait') }, SHOW - performance.now()) }
-  const meter = ticks(strip)
-  const begin = () => { clearTimeout(settle); if (!reveal && (list.contains('wait') || list.contains('done'))) reveal = setTimeout(() => { reveal = 0; list.remove('wait', 'done') }, WAIT) }
-  const progress = p => { begin(); meter.set(p) }
-  const busy = () => progress(null)
-  // (the share filled, then, once its ticks have filled, the border; never shown, the border at once)
-  const done = () => {
-    clearTimeout(reveal); reveal = 0
-    meter.set(1)
-    if (list.contains('wait')) return list.replace('wait', 'done')
-    if (!list.contains('done')) settle = setTimeout(() => list.add('done'), still ? 0 : 3 * turn)
+  const row = strip.appendChild(Object.assign(document.createElement('span'), { className: 'ticks', ariaHidden: 'true' }))
+  let n = 0, share = 0, shown = false, creep = 0, began = 0, wait = 0, out = 0, rest = 0
+  // (a tick each whole step of the row, made again where the window's width changes; only while there is work: at
+  // rest the row holds none, so no tick of it stays on a layer of its own)
+  const lay = () => {
+    const m = began || shown ? Math.max(1, Math.floor(row.clientWidth / PITCH)) : 0
+    if (m === n) return
+    n = m
+    row.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--p:${+((i + .5) / n).toFixed(4)}"></i>`).join('')
+    paint()
   }
+  const paint = () => { const on = shown ? Math.round(share * n) : 0; for (let i = 0; i < n; i++) row.children[i].classList.toggle('on', i < on) }
+  const set = p => { share = Math.min(1, Math.max(share, p)); paint() }
+  // (with no figure: from where it stands toward NEAR, never there)
+  const drift = () => { const from = share, at = performance.now(); cancelAnimationFrame(creep); const step = () => { set(from + (NEAR - from) * (1 - Math.exp(-(performance.now() - at) / PACE))); creep = requestAnimationFrame(step) }; if (from < NEAR) creep = requestAnimationFrame(step) }
+  const begin = busy => { clearTimeout(out); clearTimeout(rest); if (!began) began = performance.now(), share = 0, lay(), wait = setTimeout(() => { shown = true; paint() }, WAIT); if (busy) drift(); else cancelAnimationFrame(creep) }
+  // (whole, then off to the right: a tick after the one at its left, bar.css; never shown, nothing to take away)
+  const done = () => {
+    cancelAnimationFrame(creep); clearTimeout(wait)
+    if (!began) return
+    began = 0
+    if (!shown) return lay()
+    share = 1; paint()
+    out = setTimeout(() => { shown = false; share = 0; paint(); rest = setTimeout(lay, 5 * turn) }, 2 * turn)
+  }
+  new ResizeObserver(lay).observe(row)
+  // the page's own load, in sight from SHOW after it was asked for
+  began = 1; wait = setTimeout(() => { shown = true; paint() }, Math.max(0, SHOW - performance.now())); drift()
   const repl = document.querySelector('audio-repl')
-  const stages = [
+  let loading = true
+  Promise.all([
     document.fonts?.ready,
     document.readyState === 'complete' ? null : new Promise(r => addEventListener('load', r, { once: true })),
     repl && !('ready' in repl.dataset) && new Promise(r => new MutationObserver((_, o) => { if ('ready' in repl.dataset) { o.disconnect(); r() } }).observe(repl, { attributes: true, attributeFilter: ['data-ready'] }))
-  ].filter(Boolean)
-  // (the load's own share, in sight as SHOW says, or never where motion is reduced: the border stands from the start)
-  const all = stages.length + 1
-  let told = 1
-  meter.set(told / all)
-  if (told === all) done()
-  for (const stage of stages) stage.then(() => { told++; told < all ? meter.set(told / all) : done() })
-  // (the playground's work: its own figures where it says them, a progress event on the element (repl/embed.js: { p } a
-  // share, { p: null } busy, { done: true }; sent once work has gone on 200 ms); its sound arriving while the page loads
-  // filling the load's last stage by its share. Where a playground says none, its mark: working, busy; then done)
+  ]).then(() => { loading = false; done() })
+  // (the playground's work after that: its figures where it says them, busy where it says none)
   repl?.addEventListener('progress', ({ detail: d = {} }) => {
-    if (told < all) { if (Number.isFinite(d.p)) meter.set((told + d.p) / all); return }
-    d.done ? done() : Number.isFinite(d.p) ? progress(d.p) : busy()
+    if (loading) return
+    if (d.done) return done()
+    begin(!Number.isFinite(d.p))
+    if (Number.isFinite(d.p)) share = 0, set(d.p)
   })
-  document.addEventListener('mark', ({ detail: { mode } }) => { if (told < all || !mode) return; mode === 'work' ? busy() : done() }, true)
-}, () => strip.classList.add('done'))
+  document.addEventListener('mark', ({ detail: { mode } }) => { if (loading || !mode) return; mode === 'work' ? begin(true) : done() }, true)
+}

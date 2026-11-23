@@ -1,0 +1,21 @@
+/* The overview on the dark (#over, ?over=dark; the owner, 19 Nov: "I think we need to create dark variant of it, can be
+ * cool. I remember we had index3 dark version ... what was the transition there? I think it's our most natural best
+ * bet"). As the black prototype's sections were (index3, 10 Nov): no transition, the opening's dark run on into the
+ * rows, a hairline of the dark's over each, and the row under the hand or the keys a plate of the
+ * sheet's light from the sheet's left edge to its right, its words in the sheet's inks. The part's ground from the
+ * sheet's very top (the dot of the sheet's own over its first part with it) to the head of the part after it, whose
+ * band runs on from it. A row at rest is given the dark's tokens, so the row pointed at is the sheet's own again */
+#over[data-variant="dark"] { position: relative; isolation: isolate; margin-top: calc(-1 * var(--dot)); margin-bottom: calc(-1 * var(--part)); color-scheme: dark; }
+#over[data-variant="dark"]::before { content: ''; position: absolute; z-index: -2; inset: 0; background: var(--dark); }
+#over[data-variant="dark"] .shelf { border-top: 1px solid var(--dark-rule); transition: color var(--dur-micro); }
+#over[data-variant="dark"] .shelf:not(:hover, :focus-within) { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-hot: var(--hot); color: var(--on-dark); }
+#over[data-variant="dark"] .shelf:is(:hover, :focus-within) { color: var(--on-leaf); color-scheme: light; }
+/* (the plate, a pixel over the row's rules, so they are its edges) */
+#over[data-variant="dark"] .shelf::before { content: ''; position: absolute; z-index: -1; inset: -1px calc(-1 * var(--frame-r)) -1px calc(-1 * var(--frame)); background: var(--leaf); opacity: 0; transition: opacity var(--dur-micro); }
+#over[data-variant="dark"] .shelf:is(:hover, :focus-within)::before { opacity: 1; }
+/* (nothing to clear on the dark, which has no dots: a row's words stand on it bare) */
+#over[data-variant="dark"] .shelf > *, #over[data-variant="dark"] .way :is(h4, p) { background: none; box-shadow: none; }
+#over[data-variant="dark"] .shelf:not(:hover, :focus-within) .words h3 small { background: oklch(100% 0 0 / .12); }
+/* (the code's panels, the dark's own ground on the dark: outlined at rest, whole on the plate) */
+#over[data-variant="dark"] .shelf:not(:hover, :focus-within) .run :is(pre, .install) { box-shadow: inset 0 0 0 1px var(--dark-rule); }
+@media (prefers-reduced-motion: reduce) { #over[data-variant="dark"] .shelf, #over[data-variant="dark"] .shelf::before { transition: none; } }

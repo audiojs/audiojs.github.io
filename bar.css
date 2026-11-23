@@ -33,7 +33,7 @@
   /* the name's ink, the sheet's (on the dark, the home's header and every foot set their own) */
   --on-field: var(--on-leaf);
   /* a row of the names in the header, and the header, one of them under its top (four on a phone, the names a table) */
-  --row: 28px; --head-top: var(--space-xl); --head: calc(var(--head-top) + var(--row));
+  --pulse: 8px; --row: 28px; --head-top: var(--space-xl); --head: calc(var(--head-top) + var(--row));
   /* Type. Its sizes are the design system's (--text-sm 13 px, --text-md 16, --text-lg 18, --text-heading, a part's
    * name, --text-title, the page's) and three it has none for: a count's, a group's name's, a block's name's. Two
    * weights, 400 and 600. Four leadings: a control's line, a name's, a label's, what is read. Three trackings:
@@ -42,6 +42,9 @@
    * size, which is as large as its card lets its longest line be, between two of these. The name's word beside
    * the mark is the logo's, not a style */
   --text-xs: .6875rem; --text-xl: 1.375rem; --text-2xl: clamp(1.5rem, 2.4vw, 2rem);
+  /* (the page's name's, the design system's --text-title, smaller here: 64 px at the most where the tokens have 88;
+   * the owner, 19 Nov, after a part's name's 44 px read too small: "Maybe 64px indeed") */
+  --text-title: clamp(2.9rem, 4.5vw, 4rem);
   --leading-flat: 1; --leading-tight: 1.1; --leading-snug: 1.25; --leading-text: 1.5;
   --track-display: -.035em; --track-head: -.02em; --track-caps: .1em;
   --type-title: 600 var(--text-title)/var(--leading-tight) var(--font-display);
@@ -166,6 +169,16 @@ html { container-type: inline-size; padding-left: var(--edge); padding-right: ca
 .site-bar a { color: inherit; text-decoration: none; }
 .site-bar :focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
 .site-top { display: flex; align-items: flex-start; box-sizing: border-box; height: var(--head); padding: var(--head-top) var(--frame-r) 0 var(--frame); }
+/* (on every page under the home the same header (the owner, 20 Nov: "We would also need to normalize the header for all
+ * our pages"; a section's page had the name's row with no room under it, a rail's page the room over it under it too):
+ * under the name the room that is over it, and at its foot a rule of the dark's own, as wide as the content, parting
+ * it from what the page begins with ("make a divider for it, to separate from, say, \"Packages\" header. Line of
+ * content width should be enough"). The home's, the mark alone over its title (.wordless), has neither: the opening
+ * runs on under it) */
+.site-bar:not(.wordless) .site-top { position: relative; height: calc(var(--head) + var(--head-top)); }
+.site-bar:not(.wordless) .site-top::after { content: ''; position: absolute; inset: auto var(--frame-r) 0 var(--frame); height: 1px; background: var(--menu-rule); }
+/* (none over a page's light sheet, a tool's or an article's: the sheet's own top edge parts it) */
+.site-bar:has(+ .site-page) .site-top::after { display: none; }
 .site-menu { display: flex; align-items: flex-start; margin-left: auto; color: var(--menu); }
 /* (GitHub two steps of the scale past the menu's last word, further than the words stand from each other, so it reads
  * as a mark of its own and not part of the word: the owner, 17 Nov, "Distance from the editor to github must be more") */
@@ -199,32 +212,22 @@ audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320p
  * loaded - display top darker border", then "I meant same width as scrollbar and sidebar. It gives special CIA
  * charm"): a bar of the page's dark along its top, the frame's top (--edge-top), as thick as the bar at its left and
  * the right side (--edge), so the page stands in a frame of one width on three sides; it takes its room, the header
- * under it on every page alike. Where a scrollbar takes no room (a Mac with a trackpad, a phone: --bar 0) there is no frame, and it
- * is a thin strip of that dark instead, 3 px, laid over the page's top, taking none. In it, while the page loads or
- * works, the tools' progress bar's ticks (util/util.js ticks(), util/util.css .bar: a cell each 6 px, its tick at its
- * left, its fill its share, a step sweeping on from the left), as tall as the bar, in the dark's inks: its rule and the
- * light; busy with no figure, the bare ticks' slow wave. Done, the plain dark bar. Its ticks out of sight while the
- * page waits a moment (.wait); the plain bar where no script runs */
-.site-load { --tick: var(--dark-rule); --fill: var(--lit); position: relative; z-index: 2; display: flex; height: max(var(--edge-top), 3px); margin-bottom: calc(min(var(--edge-top), 3px) - 3px); background: var(--dark); pointer-events: none; }
-.site-load i { position: relative; flex: 1; transition: opacity var(--dur-short); }
-.site-load i::before, .site-load i::after { content: ''; position: absolute; inset: 0 auto 0 0; transform-origin: left; }
-.site-load i::before { width: 2px; background: var(--tick); }
-.site-load i::after { width: 100%; background: var(--fill); scale: var(--f, 0) 1; transition: scale var(--dur-short) cubic-bezier(.37, 0, .63, 1) calc(var(--d, 0) * var(--dur-short)); }
-.site-load.busy i::after { scale: 0 1; transition: none; }
-.site-load.busy i::before { animation: site-load 1.8s cubic-bezier(.37, 0, .63, 1) calc((var(--p) / 2 - 1.5) * 1.8s) infinite; }
-@keyframes site-load { 0%, 100% { transform: none; } 50% { transform: scaleX(2); } }
-.site-load:is(.wait, .done) i { opacity: 0; }
-/* (before the script has laid its cells, from a moment after the page was asked for (bar.js SHOW): the bare ticks,
- * painted, standing still, claiming nothing; none where the strip is done or no script will come) */
-.site-load:empty { background: repeating-linear-gradient(90deg, var(--tick) 0 2px, var(--color-transparent) 2px 6px), var(--dark); background-size: 100% 100%; }
-.site-load:empty { animation: site-load-in var(--dur-short) .4s both; }
-.site-load.done:empty { background: var(--dark); animation: none; }
-@keyframes site-load-in { from { background-size: 0 100%, 100% 100%; } }
-@media (scripting: none) { .site-load:empty { background: var(--dark); animation: none; } }
-@media (prefers-reduced-motion: reduce) { .site-load i, .site-load i::after { transition: none; } .site-load.busy i::before { animation: none; } .site-load:empty { background: var(--dark); animation: none; } }
+ * under it on every page alike. Where a scrollbar takes no room (a Mac with a trackpad, a phone: --bar 0) there is no
+ * frame, and it is a thin strip of that dark instead, 4 px, laid over the page's top, taking none. Along its very top,
+ * while the page loads or works, a stripe (the owner, 20 Nov: "make it thinner, the size and style of the link
+ * underlines ... Can we make it cover the border-left of the page, to be full-width? Also when it fades out, it must
+ * not fade out, it must reduce pulse width gradually to make visual effect \"disappearing to the right\""): the
+ * links' own stripe (.ticks, below), 4 px as the menu's, in the lit ink, from the window's left edge, over the bar at
+ * the page's left, to the page's right side; as far along as the work is done (a tick .on), one sweep; done, it goes
+ * as a link's does, its pulses thinning from the left on, and the plain dark bar stays. The plain bar where no script
+ * runs, and where motion is reduced */
+.site-load { position: relative; z-index: 2; height: max(var(--edge-top), var(--space-xs)); margin-bottom: calc(min(var(--edge-top), var(--space-xs)) - var(--space-xs)); background: var(--dark); pointer-events: none; }
+.site-load .ticks { inset: 0 calc(var(--bar, 0px) - var(--edge)) auto calc(-1 * var(--edge)); height: var(--space-xs); margin: 0; overflow: hidden; color: var(--lit); --waves: 5; --sweep: 3; }
+.site-load .ticks i.on { scale: 1; transition-delay: 0s; animation-play-state: running; }
 
 @media (max-width: 720px) {
-  :root { --head-top: var(--space-md); --head: calc(var(--head-top) + 4 * var(--row)); }
+  /* (the menu a table: a row a section, four) */
+  :root { --head-top: var(--space-md); --head: calc(var(--head-top) + 5 * var(--row)); }
   .site-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-xl); align-items: baseline; }
   .site-menu { display: grid; margin: 0; }
   .site-bar nav { grid-area: 1 / 1; display: grid; grid-auto-rows: var(--row); justify-items: start; gap: 0; margin: 0; background: linear-gradient(var(--color-transparent) calc(100% - 1px), var(--menu-rule) 0) 0 0 / 100% var(--row); }
@@ -270,15 +273,22 @@ audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320p
  * move. The row comes in and goes by its pulses alone, nothing slid over it or off it: a tick's width is the sine's
  * (its transform, the animation) times how far the tick has come in (its scale: 0 let go, 1 pointed at), and that
  * runs along the row, a tick after the one at its left, so the pulses grow from the left on; let go, the sine holds
- * as it was and they thin from the right back, the left one last (bar.js then takes the row out). Where motion is
- * reduced it stands, heavy at its left, light at its right. */
+ * as it was and they thin from the left on, the right one last, so the row goes off to its right as it came from its
+ * left (the owner, 20 Nov: "links disappear to the left - we need to make them disappear to the right as well"; bar.js
+ * then takes the row out). Where motion is reduced it stands, heavy at its left, light at its right.
+ * One step for every stripe of the site, --pulse, 8 px, half a cell of the dots, whatever its row's width (the owner,
+ * 20 Nov: "Make sure these pwms have same pulse step, not that some pwm are wider than the others or say they get
+ * changed depending on element width - each pulse is either fixed number of px (ideally aligned with the dotgrid)"): a
+ * row holds the whole steps its width does, from its left edge, what is left over at its right empty. The scripts that
+ * lay a row read the step here (bar.js, util/util.js, home/index.js) */
 .ticked { position: relative; }
-.ticks { position: absolute; left: 0; right: 0; top: 100%; display: flex; height: 1px; margin-top: var(--space-xs); pointer-events: none; }
-.ticks i { flex: 1; background: currentColor; scale: 0 1; transition: scale var(--dur-short) var(--ease-out) calc((1 - var(--p)) * var(--dur-short)); animation: stripe var(--stripe, 1.8s) cubic-bezier(.37, 0, .63, 1) calc((var(--p) / 2 - 1.5) * var(--stripe, 1.8s)) infinite paused; }
+.ticks { position: absolute; left: 0; right: 0; top: 100%; display: flex; height: 1px; margin-top: var(--space-xs); overflow: clip; pointer-events: none; }
+.ticks i { flex: none; width: var(--pulse); background: currentColor; scale: 0 1; transition: scale var(--dur-short) var(--ease-out) calc(var(--p) * var(--sweep, 1) * var(--dur-short)); animation: stripe var(--stripe, 1.8s) cubic-bezier(.37, 0, .63, 1) calc((var(--p) * var(--waves, .5) - var(--waves, .5) - 1) * var(--stripe, 1.8s)) infinite paused; }
 @keyframes stripe { 0%, 100% { transform: scaleX(.1); } 50% { transform: scaleX(.92); } }
-:is(a, button, label):is(:hover, :focus-visible) .ticks i, .ticked:is(:hover, :focus-visible, :focus-within) .ticks i { scale: 1; transition-delay: calc(var(--p) * var(--dur-short)); animation-play-state: running; }
+:is(a, button, label):is(:hover, :focus-visible) .ticks i, .ticked:is(:hover, :focus-visible, :focus-within) .ticks i { scale: 1; animation-play-state: running; }
 /* a row made as the pointer arrives comes in as one made before does */
 @starting-style { :is(a, button, label):is(:hover, :focus-visible) .ticks i, .ticked:is(:hover, :focus-visible, :focus-within) .ticks i { scale: 0 1; } }
 @media (prefers-reduced-motion: reduce) {
   .ticks i { transition: none; animation: none; transform: scaleX(calc(.92 - .82 * var(--p))); }
+  .site-load .ticks { display: none; }
 }

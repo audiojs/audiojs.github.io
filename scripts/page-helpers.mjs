@@ -28,7 +28,7 @@ export const drop = (text, accept = 'audio/*,video/*,.mkv,.m4a,.flac,.opus,.ac3,
 const SOURCE = { '@audio/neural-asr': 'https://github.com/audiojs/neural/tree/main/packages/neural-asr' }
 export const pkg = n => {
   const short = n.replace(/^@audio\//, '')
-  return existsSync(`${ROOT}modules/${short}/index.html`) ? `<a href="/modules/${short}/"><code>${n}</code></a>` : `<a href="${SOURCE[n] ?? `https://www.npmjs.com/package/${n}`}" target="_blank" rel="noopener"><code>${n}</code></a>`
+  return existsSync(`${ROOT}package/${short}/index.html`) ? `<a href="/package/${short}/"><code>${n}</code></a>` : `<a href="${SOURCE[n] ?? `https://www.npmjs.com/package/${n}`}" target="_blank" rel="noopener"><code>${n}</code></a>`
 }
 // foldable FAQ: native <details>, answers stay in the document for search engines (the FAQPage JSON-LD is emitted separately)
 export const faq = (items, title = 'Questions') => items.length ? `

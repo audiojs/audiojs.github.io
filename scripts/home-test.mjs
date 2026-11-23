@@ -37,6 +37,8 @@ await new Promise(r => server.listen(0, r))
 const base = `http://127.0.0.1:${server.address().port}`
 
 let failed = 0
+// (the decode family's packages, as the catalogue lists them: what its row on the home opens)
+const decoded = JSON.parse(readFileSync(new URL('../package/catalog.json', import.meta.url), 'utf8')).units.find(u => u.id === 'decode').kin.length
 const check = (ok, msg) => { console.log((ok ? '  ok ' : '  FAIL ') + msg); if (!ok) failed++ }
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
 // where a header's parts stand in the window: the name's left and top, the first section's left and top, GitHub's
@@ -57,6 +59,9 @@ const rules = () => { window.ruled = (e, side = 'top') => {
   }
   return { width: '0px', color: 'rgba(0, 0, 0, 0)' }
 } }
+// The opening's editor at rest: its sound in and what its script asks made (its first edit, auto(), takes seconds,
+// the recording as it is drawn meanwhile): its length said and no work for eight looks running
+const settled = p => p.waitForFunction(() => { const s = document.querySelector('.hero audio-repl')?.state; if (!s?.duration || s.working) return (window.__idle = 0, false); return (window.__idle = (window.__idle ?? 0) + 1) > 8 }, null, { timeout: 120000, polling: 100 }).catch(() => {})
 const open = async (path, viewport = { width: 1440, height: 900 }) => {
   const context = await browser.newContext({ viewport, acceptDownloads: true })
   await context.addInitScript(rules)
@@ -71,14 +76,13 @@ const open = async (path, viewport = { width: 1440, height: 900 }) => {
 try {
   console.log('/')
   {
-    const { page, errors, missing, context } = await open('/')
+    const { page, errors, missing, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
     // the embed's text (for where scripts don't run) never in sight: hidden before its script comes, then its skeleton
     check(await page.$eval('audio-repl pre', p => !p.checkVisibility({ visibilityProperty: true })), 'the embed\'s code text out of sight while it loads')
     const nav = await page.$$eval('.site-bar nav a', as => as.map(a => a.textContent + ' ' + a.getAttribute('href')).join(', '))
-    // (on the home the menu is the page's own: a section's name leads to the part of that name, there and in sight;
-    // the editor, which has no part here, to its own address)
-    const there = await page.$$eval('.site-bar nav a[href^="#"]', as => as.every(a => { const p = document.querySelector(a.getAttribute('href')); return p?.matches('.sheet > .part') && !p.hidden }))
-    check(nav === 'modules #modules, tools #tools, articles #lab, editor /audio/playground/' && there, `the menu, the home's own parts: ${nav}`)
+    // (on the home the menu leads to the sections' pages, as on every page: the parts of those names are not shown
+    // there now, home/blocks.js)
+    check(nav === 'library /library/, plugins /package/?plugins, editor /audio/playground/, utils /util/, packages /package/', `the menu, the sections' pages: ${nav}`)
     // its header on the dark the poster lies on (bar.css .on-dark), one line as tall as --head, no notch about its
     // menu; where its parts stand, kept: every other page's stand there too (placed, below)
     const top = await page.$eval('.site-bar', b => [b.classList.contains('on-dark'), getComputedStyle(b).backgroundColor, Math.round(b.querySelector('.site-top').getBoundingClientRect().height), getComputedStyle(b.querySelector('.site-menu')).backgroundColor])
@@ -87,11 +91,13 @@ try {
     // set in Geist, the header's own face; its code in Geist Mono
     const type = await page.evaluate(async () => { await document.fonts.ready; const face = q => getComputedStyle(document.querySelector(q)).fontFamily.split(',')[0].replace(/"/g, ''); return { faces: ['body', 'h1', '.lead', '.lab h3', '.site-bar nav a'].map(face), code: face('#start .first code'), loaded: document.fonts.check('16px Geist') && document.fonts.check('15px "Geist Mono"') } })
     check(type.faces.every(f => f === 'Geist') && type.code === 'Geist Mono' && type.loaded, `the home in Geist, its code in Geist Mono (${[...new Set(type.faces)].join(', ')}; ${type.code})`)
-    // a link's stripe: a row of ticks under its label, as wide as it, one in each 6 px of it or a little more. Pointed
+    // a link's stripe: a row of ticks under its label, one in each 8 px of it from its left edge, the site's one step
+    // (bar.css --pulse, half a cell of the dots: the owner, 20 Nov, "each pulse is either fixed number of px (ideally
+    // aligned with the dotgrid)"), whatever the label's width. Pointed
     // at, each tick as wide as a sine makes it, from a hairline to all but its room; half of the sine across the label,
     // so the row is heavy at one end and light at the other, and the weight runs left to right, the ticks staying where
     // they are, the same wherever in the link the pointer is
-    const link = page.locator('.site-bar nav a[href="#modules"]'), width = await link.evaluate(a => a.getBoundingClientRect().width)
+    const link = page.locator('.site-bar nav a[href="/package/"]'), width = await link.evaluate(a => a.getBoundingClientRect().width)
     const ticks = (at = link) => at.evaluate(a => { const b = a.getBoundingClientRect(); return [...a.querySelectorAll('.ticks i')].map(i => { const r = i.getBoundingClientRect(); return { x: Math.round((r.x + r.width / 2 - b.x) * 10) / 10, w: r.width } }) })
     // (a row: where it lies by its link; `hidden`, how far it is from in whole, the mean of what each tick still lacks
     // of its sine's width, in %; `clip`, anything slid over it)
@@ -100,8 +106,8 @@ try {
     const watch = async (at = link, n = 14) => { const seen = []; for (let k = 0; k < n; k++) seen.push(await ticks(at)), await page.waitForTimeout(150); return seen }
     const lb = await link.boundingBox(), my = lb.y + lb.height / 2
     await page.mouse.move(lb.x + 4, my), await page.waitForTimeout(700)
-    const under = await row(), seen = await watch(), n = seen[0].length, room = width / n, of = i => seen.map(r => r[i].w)
-    check(n === Math.floor(width / 6) && Math.abs(under.left) < .5 && Math.abs(under.right) < .5 && under.hidden === 0 && under.clip === 'none', `a stripe under the label, as wide as it, in whole, nothing slid over it: ${n} ticks over ${width.toFixed(1)} px`)
+    const under = await row(), seen = await watch(), n = seen[0].length, room = 8, of = i => seen.map(r => r[i].w)
+    check(n === Math.floor(width / 8) && seen[0].every((t, i) => Math.abs(t.x - (8 * i + 4)) < .15) && Math.abs(under.left) < .5 && Math.abs(under.right) < .5 && under.hidden === 0 && under.clip === 'none', `a stripe under the label, a tick each 8 px of it from its left, in whole, nothing slid over it: ${n} ticks over ${width.toFixed(1)} px`)
     check(seen[0].every((_, i) => Math.min(...of(i)) < room * .25 && Math.max(...of(i)) > room * .8 && Math.max(...of(i)) <= room + .01), `each tick from a hairline to all but its room (${of(0).map(w => w.toFixed(1)).join(' ')})`)
     check(seen.every(r => Math.max(...r.map(t => t.w)) - Math.min(...r.map(t => t.w)) > room * .3), 'the row heavy at one end, light at the other, all the while')
     // the heaviest tick's place, sample to sample: on to the right, but where it leaves the row's end and the next comes in
@@ -111,13 +117,15 @@ try {
     await link.evaluate(a => a.querySelector('.ticks').dataset.kept = '1')
     await page.mouse.move(lb.x + lb.width - 4, my), await page.waitForTimeout(200)
     check(await link.evaluate(a => a.querySelector('.ticks').dataset.kept === '1') && (await row()).running, 'the pointer at the link\'s other end: the same row, running on')
-    // let go, the sine holds as it was and the pulses thin to nothing from the right back, the left one last; the row
+    // let go, the sine holds as it was and the pulses thin to nothing from the left on, the right one last, so the row
+    // goes off to its right (the owner, 20 Nov: "links disappear to the left - we need to make them disappear to the
+    // right as well"); the row
     // is then taken out (each frame it is held in: how far in each tick is, and where its sine stands)
-    await page.evaluate(() => { window.went = []; const a = document.querySelector('.site-bar nav a[href="#modules"]'), frame = () => { const t = a.querySelector('.ticks'); if (!t) return; if (getComputedStyle(t.firstChild).animationPlayState === 'paused') went.push([...t.children].map(i => [parseFloat(getComputedStyle(i).scale), i.getAnimations().find(m => m.animationName === 'stripe')?.currentTime])); requestAnimationFrame(frame) }; requestAnimationFrame(frame) })
+    await page.evaluate(() => { window.went = []; const a = document.querySelector('.site-bar nav a[href="/package/"]'), frame = () => { const t = a.querySelector('.ticks'); if (!t) return; if (getComputedStyle(t.firstChild).animationPlayState === 'paused') went.push([...t.children].map(i => [parseFloat(getComputedStyle(i).scale), i.getAnimations().find(m => m.animationName === 'stripe')?.currentTime])); requestAnimationFrame(frame) }; requestAnimationFrame(frame) })
     await page.mouse.move(0, 600), await page.waitForTimeout(900)
     const went = await page.evaluate(() => went)
-    const thins = went.every((f, k) => !k || f.every(([c], i) => c <= went[k - 1][i][0] + .001)), held = went.every(f => f.every(([, at], i) => at != null && at === went[0][i][1])), fromRight = went.every(f => f[0][0] >= f.at(-1)[0] - .001) && went.some(f => f[0][0] > f.at(-1)[0] + .2)
-    check(went.length > 3 && thins && held && fromRight && await link.evaluate(a => !a.querySelector('.ticks')) && await page.evaluate(() => !document.getAnimations().some(m => m.animationName === 'stripe')), `let go, the sine holds and its pulses thin to nothing, the right ones first (${went.length} frames${thins ? '' : '; one grew'}${held ? '' : '; the sine ran on'}${fromRight ? '' : '; not from the right'}), then the row is taken out, no tick of it kept`)
+    const thins = went.every((f, k) => !k || f.every(([c], i) => c <= went[k - 1][i][0] + .001)), held = went.every(f => f.every(([, at], i) => at != null && at === went[0][i][1])), fromRight = went.every(f => f.at(-1)[0] >= f[0][0] - .001) && went.some(f => f.at(-1)[0] > f[0][0] + .2)
+    check(went.length > 3 && thins && held && fromRight && await link.evaluate(a => !a.querySelector('.ticks')) && await page.evaluate(() => !document.getAnimations().some(m => m.animationName === 'stripe' && !m.effect?.target?.closest('.site-load'))), `let go, the sine holds and its pulses thin to nothing, the left ones first, off to the right (${went.length} frames${thins ? '' : '; one grew'}${held ? '' : '; the sine ran on'}${fromRight ? '' : '; not from the left'}), then the row is taken out, no tick of it kept`)
     // let go and pointed at again before it has gone back (its going slowed, to be caught on its way): the row it had
     // stays, back in whole and running, and is not taken out. (A tick turned round comes back in the time of the part
     // of it that had gone, CSS Transitions 1 §3.1, after its own wait along the row: waited a turn of both and a little)
@@ -137,17 +145,17 @@ try {
     await page.keyboard.press('Escape'), await link.evaluate(a => a.blur())
     // a link pointed at the first time: its stripe comes in by its pulses alone, growing from its left on, as one made
     // before does (each frame: how far in each tick is)
-    const fresh = page.locator('.site-bar nav a[href="#tools"]'), fb = await fresh.boundingBox()
-    await page.evaluate(() => { window.grown = []; const tick = () => { const t = document.querySelector('.site-bar nav a[href="#tools"] .ticks'); if (t) grown.push([...t.children].map(i => parseFloat(getComputedStyle(i).scale))); if (grown.length < 60) requestAnimationFrame(tick) }; requestAnimationFrame(tick) })
+    const fresh = page.locator('.site-bar nav a[href="/util/"]'), fb = await fresh.boundingBox()
+    await page.evaluate(() => { window.grown = []; const tick = () => { const t = document.querySelector('.site-bar nav a[href="/util/"] .ticks'); if (t) grown.push([...t.children].map(i => parseFloat(getComputedStyle(i).scale))); if (grown.length < 60) requestAnimationFrame(tick) }; requestAnimationFrame(tick) })
     await page.mouse.move(fb.x + fb.width / 2, fb.y + fb.height / 2), await page.waitForTimeout(1300)
     const grown = await page.evaluate(() => grown), share = f => f.reduce((sum, c) => sum + c, 0) / f.length
     check(grown.length > 5 && share(grown[0]) < .4 && share(grown.at(-1)) === 1 && grown.every((f, k) => !k || share(f) >= share(grown[k - 1]) - .001) && grown.every(f => f[0] >= f.at(-1) - .001) && grown.some(f => f[0] > f.at(-1) + .2), `pointed at the first time, its stripe comes in by its pulses, growing from its left on (in: ${grown.slice(0, 6).map(f => Math.round(100 * share(f))).join(' ')} … ${Math.round(100 * share(grown.at(-1) ?? [0]))} %)`)
     // the menu's stripe 4 px tall; and no other link of the home has one
     check(under.tall === 4 && Math.abs(under.drop - 3) < .5, `the menu's stripe 4 px tall, 3 px under its link's row (${under.drop.toFixed(1)})`)
-    check(await page.$$eval('.ticked', ls => ls.every(l => l.closest('.site-bar nav'))), 'no stripe under a link of the home but the menu\'s')
+    check(await page.$$eval('.ticked', ls => ls.every(l => l.closest('.site-bar nav, #over .shelf h3'))), 'no stripe under a link of the home but the menu\'s')
     await link.evaluate(a => a.style.fontSize = '24px'), await page.mouse.move(0, 600), await link.hover()
     const wider = await link.evaluate(a => [a.querySelectorAll('.ticks').length, a.querySelectorAll('.ticks i').length, a.getBoundingClientRect().width])
-    check(wider[0] === 1 && wider[1] === Math.floor(wider[2] / 6), `its label grown to ${wider[2].toFixed(1)} px, its row made again to fit: ${wider[1]} ticks`)
+    check(wider[0] === 1 && wider[1] === Math.floor(wider[2] / 8), `its label grown to ${wider[2].toFixed(1)} px, its row made again to fit: ${wider[1]} ticks`)
     await link.evaluate(a => a.style.fontSize = '')
     await page.mouse.move(0, 600)
     // the name: the mark and the word, nothing after it
@@ -158,10 +166,12 @@ try {
     // the tools, every one of the index once, in its shelf's order: each a device, a link to its page in the tools'
     // index, its picture as wide as it, its name under the picture (the tool is its link: its li holds the room after
     // it too, for the pointer to move the row there)
-    const index = await (await fetch(base + '/util/')).text(), shelved = (index.match(/<li><a href="\/util\/[\w-]+\/"/g) ?? []).length
+    // (the index, /util/, is this part on a page of its own now, scripts/section-pages.mjs: the tools there are, by the
+    // sitemap, which scripts/util-pages.mjs writes from the pages it renders)
+    const index = await (await fetch(base + '/util/')).text(), sitemap = await (await fetch(base + '/sitemap.xml')).text(), shelved = (sitemap.match(/\/util\/[\w-]+\/<\/loc>/g) ?? []).length
     const tiles = await page.$$eval('#tools .tiles > li', ls => ls.map(l => { const a = l.querySelector('a'), fig = a.querySelector('svg.pic'), at = fig.getBoundingClientRect(), on = a.getBoundingClientRect(), name = a.querySelector('.t-name'), nm = name.getBoundingClientRect()
       return { slug: a.getAttribute('href').split('/')[2], name: name.textContent, view: fig.getAttribute('viewBox'), parts: fig.querySelectorAll('*').length, wide: Math.abs(at.width - on.width) <= 1 && at.top - on.top < 1, under: nm.top >= at.bottom - .5 && nm.top < on.bottom && Math.abs(nm.left - on.left) < 1 && parseFloat(getComputedStyle(name).fontSize) >= 11 } }))
-    check(tiles.length === shelved && shelved >= 8 && new Set(tiles.map(t => t.slug)).size === tiles.length && tiles.every(t => index.includes(`<li><a href="/util/${t.slug}/"`) && t.name && t.wide && t.under), `all ${tiles.length} tools once, each a device to its page in the index, its picture as wide as it, its name under the picture`)
+    check(tiles.length === shelved && shelved >= 8 && new Set(tiles.map(t => t.slug)).size === tiles.length && tiles.every(t => sitemap.includes(`/util/${t.slug}/</loc>`) && index.includes(`<a href="/util/${t.slug}/"`) && t.name && t.wide && t.under), `all ${tiles.length} tools once, each a device to its page in the index, its picture as wide as it, its name under the picture`)
     // (the pictures: home/pictures/panel.js draws them, a tool's by its slug; named on the block, its stylesheet in
     // the head, each as it draws it, one box for all; no two alike; what is written in one its numbers, and its words
     // the ones listed for it here, no other: a label, a value in the tool's own terms, a unit, a format's name, a
@@ -352,7 +362,7 @@ try {
     // the caret devices' other motion, a swipe, on the tools' key (?tools=swipe): the caret at the field's left edge at
     // once, in sight throughout, then passing over still strips to the right edge, the result written behind it
     {
-      const { page: other, context } = await open('/?tools=swipe', { width: 1440, height: 900 })
+      const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library&tools=swipe', { width: 1440, height: 900 })
       await other.waitForFunction(() => document.querySelector('#tools')?.dataset.variant === 'swipe', null, { timeout: 5000 }).catch(() => {})
       const swiped = []
       await other.evaluate(() => { window.swipe = svg => {
@@ -380,7 +390,7 @@ try {
     const LATER = { metronome: 600 }, BACK = ['desilence', 'pitch-tempo']
     {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }), sharp = await context.newPage()
-      await sharp.goto(base + '/'), await sharp.evaluate(() => document.fonts.ready)
+      await sharp.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library'), await sharp.evaluate(() => document.fonts.ready)
       const pixels = async b64 => sharp.evaluate(async src => { const img = new Image(); img.src = 'data:image/png;base64,' + src; await img.decode(); const k = new OffscreenCanvas(img.width, img.height).getContext('2d'); k.drawImage(img, 0, 0); return { w: img.width, px: [...k.getImageData(0, 0, img.width, img.height).data].filter((_, i) => i % 4 !== 3) } }, b64)
       const firsts = []
       for (const a of await sharp.locator('#tools .tiles a').all()) {
@@ -436,8 +446,9 @@ try {
       // logo), usage's form, the modules' icons (tile, on a dark square; bare), the tools' caret devices' motion (stream,
       // swipe) (the tools' form is chosen, the sheet, and the modules', shelves of rows). Every variant named has its stylesheet, and
       // every stylesheet of home/variants/ is a variant's a block names
-      const picks = await page.$$eval('[data-variants]', ps => ps.map(p => { const key = /^H[1-6]$/.test(p.tagName) ? p.nextElementSibling?.matches('.pick') && p.nextElementSibling : p.querySelector(':scope > .pick'), w = document.querySelector('#slogan'), edge = w.getBoundingClientRect().right - parseFloat(getComputedStyle(w).paddingRight); return { key: p.id, heading: /^H[1-6]$/.test(p.tagName), inside: !!p.querySelector('.pick'), words: !!p.querySelector(':scope > template[data-variant]'), names: p.dataset.variants.split(' '), keys: [...key?.querySelectorAll('button') ?? []].map(b => [b.textContent, b.value, b.ariaPressed].join(':')).join(), name: key?.querySelector('.pick-name')?.textContent, at: Math.round(innerWidth - (key?.getBoundingClientRect().right ?? 0)), content: Math.round(Math.abs((key?.getBoundingClientRect().right ?? 0) - edge)) } }))
-      check(picks.map(p => p.key).join() === 'code,modules,tools' &&picks.every(p => p.keys === p.names.map((n, i) => `${i + 1}:${n}:${i === 0}`).join() && p.name === p.names[0] && !p.inside === p.heading) && picks.every(p => p.heading ? p.content <= 1 : p.at === span.bar), `each block's variants on a key at the window's right edge, a button each, the one written lit (the title's words a row under the header, after the heading, not in it, ending on the content's right edge): ${picks.map(p => `${p.key} ${p.names.join(' ')}`).join('; ')}`)
+      const picks = await page.$$eval('[data-variants]', ps => ps.map(p => { const key = /^H[1-6]$/.test(p.tagName) ? p.nextElementSibling?.matches('.pick') && p.nextElementSibling : p.querySelector(':scope > .pick'), w = document.querySelector('#slogan'), edge = w.getBoundingClientRect().right - parseFloat(getComputedStyle(w).paddingRight); return { key: p.id, shown: p.checkVisibility(), heading: /^H[1-6]$/.test(p.tagName), inside: !!p.querySelector('.pick'), words: !!p.querySelector(':scope > template[data-variant]'), names: p.dataset.variants.split(' '), keys: [...key?.querySelectorAll('button') ?? []].map(b => [b.textContent, b.value, b.ariaPressed].join(':')).join(), name: key?.querySelector('.pick-name')?.textContent, at: Math.round(innerWidth - (key?.getBoundingClientRect().right ?? 0)), content: Math.round(Math.abs((key?.getBoundingClientRect().right ?? 0) - edge)) } }))
+      const keyed = picks.filter(p => p.shown)
+      check(picks.map(p => p.key).join() === 'code,uses,modules,tools,lab,faq' && keyed.map(p => p.key).join() === 'code,modules,tools,lab,faq' && keyed.every(p => p.keys === p.names.map((n, i) => `${i + 1}:${n}:${i === 0}`).join() && p.name === p.names[0] && !p.inside === p.heading) && keyed.every(p => p.heading ? p.content <= 1 : p.at === span.bar), `each block's variants on a key at the window's right edge, a button each, the one written lit (the title's words a row under the header, after the heading, not in it, ending on the content's right edge): ${picks.map(p => `${p.key} ${p.names.join(' ')}`).join('; ')}`)
       // the title, one (the owner, 17 Nov: "I think it must be v1, but we need to lowcase audio, and likely the slogan
       // have to be 2 lines, and maybe this whole logo + slogan - lifted. Maybe logo can be smaller a bit, to align with
       // the size of font better - ideally it must be size of bp"): no key; the logo itself, the mark drawn live and the
@@ -451,7 +462,7 @@ try {
           const base = e => { const i = Object.assign(document.createElement('i'), { style: 'display:inline-block;width:0;height:0' }); e.prepend(i); const y = r(i).bottom; i.remove(); return y }
           const last = e => { const i = Object.assign(document.createElement('i'), { style: 'display:inline-block;width:0;height:0' }); ([...e.querySelectorAll('span')].at(-1) ?? e).append(i); const y = r(i).bottom; i.remove(); return y }
           const lead = document.querySelector('.lead'), words = [...lead.querySelectorAll('a')], bl = base(x)
-          return { text: h1.textContent, key: !!document.querySelector('#title + .pick, #title template, #title[data-variants]'), logo: x.classList.contains('logo') && c(x).letterSpacing === `${-.05 * size}px`, tall: +(r(mark).height - (asc + desc)).toFixed(1), top: +(r(mark).top - (bl - asc)).toFixed(1), gap: +((r(x).left - r(mark).right) / r(mark).height).toFixed(3), line: +(r(mark).top - r(document.querySelector('.site-bar nav a')).top).toFixed(1),
+          return { text: h1.textContent, key: !!document.querySelector('#title + .pick, #title template, #title[data-variants]'), logo: x.classList.contains('logo') && c(x).letterSpacing === `${-.05 * size}px`, tall: +(r(mark).height - (asc + desc)).toFixed(1), top: +(r(mark).top - (bl - asc)).toFixed(1), gap: +((r(x).left - r(mark).right) / r(mark).height).toFixed(3), line: +(r(mark).top - r(document.querySelector('.site-bar nav a')).top).toFixed(1), air: [parseFloat(c(document.querySelector('#slogan')).marginTop), parseFloat(c(document.querySelector('.hero .scope')).marginTop), Math.min(48, Math.max(24, .04 * innerHeight))],
             drawn: !mark.querySelector('canvas').hidden, hidden: c(brand).visibility === 'hidden', lines: new Set(words.map(a => Math.round(r(a).top))).size, note: +(last(lead) - last(document.querySelector('.hero .more'))).toFixed(1), fills: Math.abs(r(document.querySelector('.hero')).bottom + scrollY - innerHeight) < 1, scope: Math.round(r(document.querySelector('.hero .scope')).height), sizes: [Math.round(asc * 10) / 10, Math.round(desc * 10) / 10, size] } })
         // (nothing of the opening is to be selected: the owner, 18 Nov, "Remove text select from audio/hero in general -
         // there's nothing to select": everything selected, the page's words under it are, the opening's are not)
@@ -459,10 +470,11 @@ try {
         const picked = await page.evaluate(() => { const s = String(getSelection()); getSelection().removeAllRanges(); return [/Decode, edit/.test(s), /Open audio layer/.test(s), /Roadmap|Comparison|Acknowledgements/.test(s)].join() })
         check(picked === 'false,false,true', `nothing of the opening selected with all the page (its sentence, its note, the page under it: ${picked})`)
         const named = await page.getByRole('heading', { level: 1, name: 'audio', exact: true }).count()
-        check(t.text === 'audio' && !t.key && t.logo && Math.abs(t.tall) < 1 && Math.abs(t.top) < 1.5 && Math.abs(t.gap - .393) < .02 && Math.abs(t.line) < 1 && t.drawn && t.hidden && t.lines === 2 && Math.abs(t.note) < 1 && t.fills && t.scope >= 460 && named === 1,
-          `the title, one, the logo: audio, lowercase, no key (${t.key}); its mark as tall as the face's b over p at ${t.sizes[2]} px (${t.sizes[0]} + ${t.sizes[1]} px; ${t.tall} px off), its top on the ascenders' line (${t.top} px off) and on the header's line (${t.line} px off), ${t.gap} of its height before the word; the header's mark out of sight; the sentence in ${t.lines} lines, the note's last line on its last (${t.note} px off); the opening the window's height, the playground ${t.scope} px; the heading named audio`) }
+        check(t.text === 'audio' && !t.key && t.logo && Math.abs(t.tall) < 1 && Math.abs(t.top) < 1.5 && Math.abs(t.gap - .393) < .02 && Math.abs(t.line - t.air[0]) < 1 && Math.abs(t.air[1] - t.air[2]) < .1 && Math.abs(t.air[0] - (t.air[2] - 24)) < .1 && t.drawn && t.hidden && t.lines === 2 && Math.abs(t.note) < 1 && t.fills && t.scope >= 460 && named === 1,
+          `the title, one, the logo: audio, lowercase, no key (${t.key}); its mark as tall as the face's b over p at ${t.sizes[2]} px (${t.sizes[0]} + ${t.sizes[1]} px; ${t.tall} px off), its top on the ascenders' line (${t.top} px off), under the header's line by the opening's air less a step (${t.line} px; the air ${t.air[2].toFixed(1)} px, the room over the editor), ${t.gap} of its height before the word; the header's mark out of sight; the sentence in ${t.lines} lines, the note's last line on its last (${t.note} px off); the opening the window's height, the playground ${t.scope} px; the heading named audio`) }
       await page.waitForFunction(() => document.querySelector('audio-repl iframe')?.contentDocument?.querySelector('.chain-add'), null, { timeout: 30000 }).catch(() => {})
-      const filed = picks.filter(p => !p.words).flatMap(p => p.names.slice(1).map(n => `/home/variants/${p.key}-${n}.css`))
+      // (a ground, light or dark, is no layout and has no stylesheet: home/variants.js GROUNDS)
+      const filed = picks.filter(p => !p.words).flatMap(p => p.names.slice(1).filter(n => !['light', 'dark'].includes(n)).map(n => `/home/variants/${p.key}-${n}.css`))
       const lost = (await Promise.all(filed.map(async f => [(await fetch(base + f)).status, f]))).filter(([status]) => status !== 200)
       const kept = readdirSync(new URL('../home/variants/', import.meta.url)).map(f => `/home/variants/${f}`), loose = kept.filter(f => !filed.includes(f))
       check(filed.length && !lost.length && !loose.length, `every variant's files there, ${filed.length} (${filed.join(', ')})${lost.length ? `; not ${lost.map(l => l[1]).join(', ')}` : ''}; none no block names${loose.length ? `: ${loose.join(', ')}` : ''}`)
@@ -505,7 +517,7 @@ try {
         const heads = [...document.querySelectorAll('.sheet > .part:not([hidden]) > .wrap > .head')].map(h => { const b = c(h, '::before'), name = h.querySelector(':scope > h2, :scope > h3'), line = h.querySelector(':scope > p'), tag = h.querySelector('.tag'); return { part: h.closest('.part').id, level: name.tagName, band: b.content !== 'none' && b.backgroundColor, across: b.content !== 'none' && r(h).left + parseFloat(b.left) <= sheet.left && r(h).right - parseFloat(b.right) >= sheet.right, ink: c(name).color, line: line && c(line).color, tag: tag && [c(tag).backgroundColor, c(tag).color].join(), gap: Math.round(r(after(h)).top - r(h).bottom), ruled: under(after(h)) } })
         return { heads, dark: of('var(--dark)'), ink: of('var(--on-dark)'), soft: of('var(--on-dark-2)'), sheetInk: of('var(--on-leaf)') } })
       const own = bands.heads.filter(h => h.level === 'H2'), inner = bands.heads.filter(h => h.level === 'H3')
-      check(own.map(h => h.part).join() === 'modules,tools,lab,faq,about,road,wild,compare' && !inner.length && own.every(h => h.band === bands.dark && h.across && h.ink === bands.ink && (!h.line || h.line === bands.soft || h.line === bands.ink) && (!h.tag || h.tag === `${bands.ink},${bands.dark}`)) && inner.every(h => !h.band && h.ink === bands.sheetInk), `every part's head a band of the page's dark across the sheet, its words in the dark's inks: ${own.map(h => h.part).join(', ')}; no head on the sheet (${inner.length})`)
+      check(own.map(h => h.part).join() === 'modules,tools,about,lab,faq,road,wild,compare' && !inner.length && own.every(h => h.band === bands.dark && h.across && h.ink === bands.ink && (!h.line || h.line === bands.soft || h.line === bands.ink) && (!h.tag || h.tag === `${bands.ink},${bands.dark}`)) && inner.every(h => !h.band && h.ink === bands.sheetInk), `every part's head a band of the page's dark across the sheet, its words in the dark's inks: ${own.map(h => h.part).join(', ')}; no head on the sheet (${inner.length})`)
       // nothing is ruled under a band, the band being the rule; the modules' and the tools' shelves, about's features and the comparison's chart (the owner, 18 Nov), rows with
       // room of their own at their top, stand straight under it, the rest two cells under it (--space-xl, the
       // lattice's): the articles and the FAQ as one (the owner, 17 Nov)
@@ -519,7 +531,7 @@ try {
     {
       const laid = await page.evaluate(() => { const r = e => e.getBoundingClientRect(), parts = [...document.querySelectorAll('.sheet > .part:not([hidden])')]
         return parts.slice(1).map((p, i) => `${p.id} ${Math.round(r(p).top - r(parts[i]).bottom)}`).join(', ') })
-      check(laid === 'modules 64, tools 64, lab 64, faq 64, about 32, road 64, wild 64, compare 64', `between two parts a step of room, under the articles too, half under the FAQ (${laid})`)
+      check(laid === 'modules 64, tools 64, numbers 64, about 64, lab 64, faq 64, road 32, wild 64, compare 64', `between two parts a step of room, under the articles too, half under the FAQ (${laid})`)
     }
     // the ways to take part, in the roadmap's part under its stages (what was a part of its own, Community), no name
     // over them, in one form (the owner, 18 Nov: "Cells v3 looks best, should become v2 in mobiles, but - separate
@@ -540,7 +552,7 @@ try {
       const lit = await inks(), hot = await page.evaluate(() => { const p = Object.assign(document.createElement('i'), { style: 'color: var(--leaf-hot)' }); document.body.append(p); const v = getComputedStyle(p).color; p.remove(); return v })
       await page.mouse.move(0, 0)
       check(ways.part && !ways.named && ways.under && ways.tops === 1 && ways.lefts === 3 && ways.ruled === '1px,1px,1px' && ways.row === '0px' && ways.signs === '24,24,24' && ways.past.split(',').every(x => +x >= 30) && ways.name === '18px' && ways.at === 'github.com/audiojs,github.com/sponsors/audiojs,x.com/audio_js' && ways.edge && ways.order && ways.look === 'rgba(0, 0, 0, 0),none,0px' && !ways.key && lit === [hot, hot, hot].join('|') && !calm.includes(hot), `the ways to take part in the roadmap's part, under its stages, no name over them, as cells: three across, a rule of its own over each (${ways.ruled}), none over the row; a ${ways.signs.split(',')[0]} px sign at each one's left, its name a label's (${ways.name}), a line on it and where it leads from one left edge past the sign (${ways.past} px in; ${ways.at}); nothing filled, no outline, no cast; under the hand the sign, the name and the address in the cyan; no key of forms`)
-      const { page: phone, context: held } = await open('/', { width: 390, height: 844 })
+      const { page: phone, context: held } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width: 390, height: 844 })
       await phone.evaluate(() => document.fonts.ready)
       const small = await laid(phone)
       await held.close()
@@ -549,7 +561,7 @@ try {
     // what the opening says there is, there is: a VST creator is on the road (Plugins, next), not in its line of what
     // audiojs does (decode and encode, convert, measure, process, synthesize, play, and more: each a link)
     const lead = await page.$$eval('.lead a', as => as.map(a => a.textContent)), stages = await page.$$eval('.road li', ls => ls.map(l => [l.dataset.state, l.querySelector('h3')?.textContent, /VST/.test(l.textContent)]))
-    check(lead.join() === 'Decode,edit,process,repair,analyze,synthesize,play,more' && stages.some(([state, name, vst]) => state === 'next' && name === 'Plugins' && vst), `VST on the road, under Plugins, next; the opening's ${lead.length} links name what ships (${lead.join(', ')})`)
+    check(lead.join() === 'Decoding,analysis,editing,playback,processing,synthesis,restoration,more' && stages.some(([state, name, vst]) => state === 'next' && name === 'Plugins' && vst), `VST on the road, under Plugins, next; the opening's ${lead.length} links name what ships (${lead.join(', ')})`)
     // the opening's words: one sentence, each word of what audiojs does a link, no mark in it, no line broken by hand
     const said = await page.$eval('.lead', l => ({ breaks: l.querySelectorAll('br').length, ends: (l.textContent.match(/\.(\s|$)/g) || []).length, marks: l.querySelectorAll('svg, img').length, words: l.textContent.trim().split(/\s+/).length }))
     check(!said.breaks && said.ends === 1 && !said.marks && said.words <= 12, `the opening's words one sentence of ${said.words} words, no mark in it`)
@@ -561,12 +573,12 @@ try {
     check(!foot.across && foot.band === 'none' && foot.room === 0 && !foot.notches && foot.named, `no stripe across the opening's foot, ${foot.room} px of room under the playground; no notch at the sheet's edge (${foot.notches}), every part named by its head, usage by its name alone, for a screen reader`)
     // why: what audiojs is for, then its features and the numbers, in that part, the sheet's last; then its blocks
     // (the roadmap, the acknowledgements); what it is compared with a part of its own before it
-    const features = await page.$eval('#about', v => ({ first: v.querySelector('.head .aim').getBoundingClientRect().bottom <= v.querySelector('.features').getBoundingClientRect().top && !v.querySelector('#compare, #faq') && v.querySelector(':scope > .wrap').lastElementChild?.matches('.numbers') && !v.querySelector('.ahead, .road, .join') && v.nextElementSibling?.id === 'road' && v.nextElementSibling.nextElementSibling?.id === 'wild' && v.nextElementSibling.nextElementSibling.nextElementSibling?.id === 'compare' && !document.querySelector('#features'), numbers: [new Set([...v.querySelectorAll('.numbers li')].map(l => Math.round(l.getBoundingClientRect().top))).size, v.querySelectorAll('.numbers li').length, v.querySelector('.numbers').getBoundingClientRect().top >= v.querySelector('ol').getBoundingClientRect().bottom - 1, document.querySelectorAll('.numbers').length].join(), numbered: !!v.querySelector('.no'), cells: [...v.querySelectorAll('.features ol > li')].map(li => [!!li.querySelector('svg.sign'), li.querySelector('h3.t-name').textContent, li.querySelectorAll('p a[href]').length > 0, Math.round(li.getBoundingClientRect().left), getComputedStyle(li.querySelector('p')).fontFamily.split(',')[0].replace(/"/g, '')]), ruled: [...v.querySelectorAll('.features ol > li')].map(li => `${parseFloat(ruled(li, 'left').width)}${parseFloat(ruled(li, 'bottom').width)}`).join() + ' ' + parseFloat(getComputedStyle(v.querySelector('.features ol')).borderTopWidth) + parseFloat(getComputedStyle(v.querySelector('.numbers ul')).borderBottomWidth), crosses: [...v.querySelectorAll('.features ol > li')].map(li => ['::before', '::after'].filter(ps => { const k = getComputedStyle(li, ps); return k.content !== 'none' && !(k.height === '2px' && k.borderBottomWidth === '1px') && !(k.width === '2px' && k.borderRightWidth === '1px') }).length).join(''), lines: [...v.querySelectorAll('.features ol > li > div > p:first-of-type')].map(p => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight))), runs: [...v.querySelectorAll('.marks > img')].map(i => i.alt + (i.title && i.complete && i.naturalWidth ? '' : ' (no mark)')).join(), part: [...v.querySelectorAll('.part-of img')].map(i => i.alt + (i.title && i.complete && i.naturalWidth ? '' : ' (no mark)')).join(), variants: 'variants' in v.dataset }))
-    check(features.first && !features.numbered && features.cells.length === 6 && features.cells.every(c => c[0] && c[1] && c[2] && c[4] === 'Geist') && new Set(features.cells.map(c => c[3])).size === 3 && features.lines.every(n => n <= 3) && !features.variants && features.ruled === '01,11,11,01,11,11 00' && features.crosses === '000000' && features.numbers === '1,4,true,1', `the features in about, under what audiojs is for, about ending with its numbers; the roadmap a part after it, in the wild after that and the comparison after that; in one form, three across, in the page's own face, no numbers on them, what backs each in ${Math.max(...features.lines)} lines at most, ruled as a table under the head's band: a hairline under each row, one between two cells, none under the numbers (${features.ruled}): ${features.cells.map(c => c[1]).join(', ')}; the numbers their last line, four on it, in their part (${features.numbers})`)
+    const features = await page.$eval('#about', v => ({ first: v.querySelector('.head .aim').getBoundingClientRect().bottom <= v.querySelector('.features').getBoundingClientRect().top && !v.querySelector('#compare, #faq') && v.querySelector(':scope > .wrap').lastElementChild?.matches('.features') && !v.querySelector('.ahead, .road, .join, .numbers') && v.previousElementSibling?.id === 'numbers' && document.querySelector('#road').nextElementSibling?.id === 'wild' && document.querySelector('#wild').nextElementSibling?.id === 'compare' && !document.querySelector('#features'), numbers: [new Set([...document.querySelectorAll('#numbers li')].map(l => Math.round(l.getBoundingClientRect().top))).size, document.querySelectorAll('#numbers li').length, document.querySelector('#numbers').getBoundingClientRect().bottom <= v.getBoundingClientRect().top, document.querySelectorAll('.numbers').length].join(), numbered: !!v.querySelector('.no'), cells: [...v.querySelectorAll('.features ol > li')].map(li => [!!li.querySelector('svg.sign'), li.querySelector('h3.t-name').textContent, li.querySelectorAll('p a[href]').length > 0, Math.round(li.getBoundingClientRect().left), getComputedStyle(li.querySelector('p')).fontFamily.split(',')[0].replace(/"/g, '')]), ruled: [...v.querySelectorAll('.features ol > li')].map(li => `${parseFloat(ruled(li, 'left').width)}${parseFloat(ruled(li, 'bottom').width)}`).join() + ' ' + parseFloat(getComputedStyle(v.querySelector('.features ol')).borderTopWidth) + parseFloat(getComputedStyle(document.querySelector('#numbers ul')).borderBottomWidth), crosses: [...v.querySelectorAll('.features ol > li')].map(li => ['::before', '::after'].filter(ps => { const k = getComputedStyle(li, ps); return k.content !== 'none' && !(k.height === '2px' && k.borderBottomWidth === '1px') && !(k.width === '2px' && k.borderRightWidth === '1px') }).length).join(''), lines: [...v.querySelectorAll('.features ol > li > div > p:first-of-type')].map(p => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight))), runs: [...v.querySelectorAll('.marks > img')].map(i => i.alt + (i.title && i.complete && i.naturalWidth ? '' : ' (no mark)')).join(), part: [...v.querySelectorAll('.part-of img')].map(i => i.alt + (i.title && i.complete && i.naturalWidth ? '' : ' (no mark)')).join(), variants: 'variants' in v.dataset }))
+    check(features.first && !features.numbered && features.cells.length === 6 && features.cells.every(c => c[0] && c[1] && c[2] && c[4] === 'Geist') && new Set(features.cells.map(c => c[3])).size === 3 && features.lines.every(n => n <= 3) && !features.variants && features.ruled === '01,11,11,01,11,11 00' && features.crosses === '000000' && features.numbers === '2,7,true,1', `the features in about, under what audiojs is for, about's last; the numbers a part of their own before it (the owner, 21 Nov: "after menu should follow stats, then about features, then faq"), the roadmap, in the wild and the comparison the sheet's last three; in one form, three across, in the page's own face, no numbers on them, what backs each in ${Math.max(...features.lines)} lines at most, ruled as a table under the head's band: a hairline under each row, one between two cells, none under the numbers (${features.ruled}): ${features.cells.map(c => c[1]).join(', ')}; the numbers two lines, seven, four to a line, over about (${features.numbers})`)
     // (under about's numbers no room of their own (the owner, 18 Nov: "About - remove bottom padding"), about's last;
-    // then a part's room and the roadmap's band, the band its rule)
-    const closed = await page.$eval('#about', v => { const r = e => e.getBoundingClientRect(), ul = v.querySelector('.numbers ul'), band = document.querySelector('#road > .wrap > .head'); return { room: Math.round(r(band).top - r(ul.lastElementChild).bottom), own: parseFloat(getComputedStyle(ul).paddingBottom), end: Math.round(r(v).bottom - r(ul).bottom), part: parseFloat(getComputedStyle(document.querySelector('#road')).marginTop) } })
-    check(closed.own === 0 && closed.end === 0 && closed.part === 64 && closed.room === closed.own + closed.part, `about's numbers with no room of their own under them (${closed.own} px), about's last; the roadmap's band a part's room under (${closed.part} px; ${closed.room} from the numbers' words)`)
+    // then a part's room and the next part's band, the band its rule)
+    const closed = await page.$eval('#about', v => { const r = e => e.getBoundingClientRect(), ul = v.querySelector('.features ol'), band = v.nextElementSibling.querySelector(':scope > .wrap > .head'); return { room: Math.round(r(band).top - r(ul).bottom), own: parseFloat(getComputedStyle(ul).paddingBottom) + parseFloat(getComputedStyle(ul.parentElement).paddingBottom), end: Math.round(r(v).bottom - r(ul).bottom), part: parseFloat(getComputedStyle(v.nextElementSibling).marginTop) } })
+    check(closed.own === 0 && closed.end === 0 && closed.part === 64 && closed.room === closed.own + closed.part, `about's features with no room of their own under them (${closed.own} px), about's last; the band of the part after it a part's room under (${closed.part} px; ${closed.room} from the features)`)
     check(features.runs === 'Browsers,Node,Deno,Bun' && features.part === 'LLRT,workerd,Porffor,JZ', `in the cross-runtime one, the marks alone, each named by its title: where it is tested, ${features.runs}; a part of it, ${features.part}`)
     // the opening's words, a bill's, in one form (its variants chosen: the title's layout, the owner's note): the
     // title; under it the sentence of what audiojs does; at the page's right a technical note of what audiojs is,
@@ -584,63 +596,35 @@ try {
           line: w.querySelector('#title > .t.logo') ? Math.abs(last('.lead') - last('.more')) : Math.abs((base('h1') - .71 * parseFloat(getComputedStyle(w.querySelector('#title > .t') ?? w.querySelector('h1')).fontSize)) - (base('.more') - .71 * parseFloat(c.fontSize))), right: Math.abs(r('.more').right - edge) < 1 && c.textAlign === 'right' && r('.more').left > r('h1').right && r('.more').left > r('.lead').right, under: r('.lead').top >= r('h1').bottom - 1, sizes: [parseFloat(getComputedStyle(w.querySelector('.lead')).fontSize), parseFloat(c.fontSize), parseFloat(getComputedStyle(w.querySelector('h1')).fontSize)],
           chosen: !('variants' in w.dataset) && !('variants' in w.closest('#hero').dataset) && !document.querySelector('#slogan template:not(#title > template), #slogan .pick:not(#title + .pick)') } })
       const perf = await (await fetch(base + '/comparison/')).text()
-      check(words.title === 'audio' && words.more === 'Open audio layer for JS/WASM. No WAA. Works in browser, Node, Deno, Bun. Fast, modular, portable DSP.' && words.lines === 3 && words.faces === 1 && words.white && words.links === 'true 600 none' && words.line < 2 && words.right && words.under && words.sizes[0] >= 22 && words.sizes[1] >= 15 && words.sizes[1] < words.sizes[0] && words.sizes[2] > 3 * words.sizes[0] && words.chosen, `the opening's words, one form (its key and its two other forms gone, the owner, 17 Nov): ${words.title}; under it the sentence, ${Math.round(words.sizes[0])} px; at the right the note, ${words.lines} lines in one face (${Math.round(words.sizes[1])} px), in the title's ink, its links the heavier weight in the same ink, set from the right, its last line on the sentence's last line, the title being the logo (${words.line.toFixed(1)} px off): ${words.more}`)
-      check(words.to.join() === 'Open https://github.com/audiojs/audio/blob/HEAD/license.md,No WAA #faq,Fast /comparison/#performance,modular /modules/,portable #runtimes' && perf.includes('id="performance"') && await page.evaluate(() => !!document.querySelector('#runtimes .t-name')?.textContent.includes('Cross-runtime')), `the note's words that can be checked, each the way to where: ${words.to.join(', ')}`)
+      check(words.title === 'audio' && words.more === 'Open audio layer for JavaScript. Fast, portable, modular DSP. No Web Audio, no FFmpeg.' && words.lines === 3 && words.faces === 1 && words.white && words.links === 'true 600 none' && words.line < 2 && words.right && words.under && words.sizes[0] >= 22 && words.sizes[1] >= 15 && words.sizes[1] < words.sizes[0] && words.sizes[2] > 1.5 * words.sizes[0] && words.chosen, `the opening's words, one form (its key and its two other forms gone, the owner, 17 Nov): ${words.title}; under it the sentence, ${Math.round(words.sizes[0])} px; at the right the note, ${words.lines} lines in one face (${Math.round(words.sizes[1])} px), in the title's ink, its links the heavier weight in the same ink, set from the right, its last line on the sentence's last line, the title being the logo (${words.line.toFixed(1)} px off): ${words.more}`)
+      check(words.to.join() === 'Open https://github.com/audiojs/audio/blob/HEAD/license.md,JavaScript /about/#runtimes,Fast /comparison/#performance,portable /about/#runtimes,modular /package/,No Web Audio #faq-web-audio,no FFmpeg #faq-ffmpeg' && perf.includes('id="performance"') && await page.evaluate(() => !!document.querySelector('#runtimes .t-name')?.textContent.includes('Cross-runtime')), `the note's words that can be checked, each the way to where: ${words.to.join(', ')}`)
     }
-    // what audiojs does, each word of the sentence: pointed at, a few rows of what is there, over the word, its tip
-    // pointing down at it (home/index.js, popoff's hover card set as a tooltip, in the design system's tooltip
-    // look): a name, then a plain list parted by commas. A word of one category: a row a module of it, in the
-    // modules part's order, its packages the list (five, then how many more), a module of one package the line on
-    // it. A word of several: a row a category, its modules the list. A row of the tools on its shelves, two by name
-    // and how many more. Under edit, process and repair the editor's own edits, a row a kind, an edit a press (the
-    // kinds a word names, or every kind no other word names), where the playground lists them, and one row of the
-    // word's category, modules. As many rows as the room over its word holds (the title lifted to the header's line: some
-    // five over the sentence's first line, seven over its second), the longest group folded past that. It stays while
-    // the pointer is on it and goes when it leaves both
+    // what audiojs does, each word of the sentence: pointed at, a line or two of what is there, over the word, its tip
+    // pointing down at it (popoff's hover card set as a tooltip, in the design system's tooltip look, at the note's
+    // size): main facts with their links, written in the page (index.html .does; the owner, 19 Nov: "Tooltips are too
+    // heavy there now, must be simpler ... a 1-2 line phrase with links"), every figure in them the catalogue's
+    // (modules/catalog.json), every link to a page there is. It stays while the pointer is on it and goes when it
+    // leaves both
     {
-      await page.waitForFunction(() => document.querySelectorAll('#slogan > .does').length === 8, null, { timeout: 10000 }).catch(() => {})
-      const takes = await page.evaluate(() => { const el = document.querySelector('audio-repl'); return typeof el.edits === 'function' && typeof el.edit === 'function' })
-      const kinds = takes ? await page.evaluate(() => document.querySelector('audio-repl').edits()) : []
-      if (takes) await page.waitForFunction(() => document.querySelector('#does-edit button[value]'), null, { timeout: 15000 }).catch(() => {})
-      const tips = await page.$$eval('#slogan .lead a', as => as.map(a => { const t = document.getElementById(a.getAttribute('interestfor')), rows = [...t?.querySelectorAll('tr') ?? []].map(r => ({ name: r.querySelector('th').textContent, to: r.querySelector('th a')?.getAttribute('href') ?? '', keys: [...r.querySelector('td').children].map(k => k.textContent), edits: [...r.querySelectorAll('td button')].map(b => b.value), hrefs: [...r.querySelectorAll('td a')].map(k => k.getAttribute('href')) })); return { word: a.textContent, tip: !!t?.matches('#slogan > .does[popover][role="tooltip"]'), rows, max: +(t?.dataset.rows ?? 0), of: (a.dataset.of ?? '').split(' ').filter(Boolean), shelves: (a.dataset.tools ?? '').split(' ').filter(Boolean), asks: 'edits' in a.dataset ? a.dataset.edits ? a.dataset.edits.split('|') : '*' : '', plain: [...t?.querySelectorAll('td') ?? []].every(d => [...d.childNodes].filter(n => n.nodeType === 3).every(n => /^,? $/.test(n.textContent)) && [...d.children].every(k => getComputedStyle(k).backgroundColor === 'rgba(0, 0, 0, 0)')) } }))
-      const mods = await page.$$eval('#modules li[data-module]', ls => ls.map(l => ({ id: l.dataset.module, category: l.dataset.category, name: l.closest('.shelf').querySelector('.words h3 a').textContent, to: l.querySelector('a').getAttribute('href'), line: l.querySelector('.floater .line').textContent, kin: [...l.querySelectorAll('.kin a[data-what]')].map(k => k.textContent) })))
-      const onShelf = await page.$$eval('#tools .tiles > li', ls => ls.reduce((o, l) => ((o[l.dataset.shelf] ??= []).push(l.querySelector('.t-name').textContent), o), {}))
-      const few = (keys, n = 5) => keys.length > n ? [...keys.slice(0, n), `+${keys.length - n}`] : keys
-      const named = tips.flatMap(t => Array.isArray(t.asks) ? t.asks : [])
-      // (as many rows as the room over its word holds, read on the card (data-rows): past that the longest of its groups,
-      // the edits, the modules, the tools, folded, its first rows kept and a row of the rest by name)
-      const want = t => {
-        const groups = [
-          kinds.filter(k => t.asks === '*' ? !named.includes(k.kind) : t.asks.includes(k.kind)).map(k => `${k.kind}: ${few(k.edits.map(e => e.name.toLowerCase())).join(' ')}`),
-          t.of.length > 1 || t.asks ? t.of.map(c => { const ms = mods.filter(m => m.category === c); return `${t.of.length > 1 ? ms[0]?.name : 'modules'}: ${few(ms.map(m => m.id)).join(' ')}` }) : mods.filter(m => m.category === t.of[0]).map(m => `${m.id}: ${m.kin.length ? few(m.kin).join(' ') : m.line}`),
-          t.shelves.length ? [`tools: ${few(t.shelves.flatMap(sh => onShelf[sh] ?? ['?']), 2).join(' ')}`] : []]
-        const rows = groups.flat(), max = t.max || Infinity
-        if (rows.length <= max) return rows
-        const longest = groups.reduce((a, g) => g.length > a.length ? g : a), rest = longest.slice(Math.max(1, longest.length - (rows.length - max + 1)))
-        return rows.flatMap(r => r === rest[0] ? [`more: ${few(rest.map(x => x.slice(0, x.indexOf(': ')))).join(' ')}`] : rest.includes(r) ? [] : [r])
-      }
-      const off = tips.filter(t => !t.tip || JSON.stringify(t.rows.map(r => `${r.name}: ${r.keys.join(' ')}`)) !== JSON.stringify(want(t)))
-      const calls = tips.flatMap(t => t.rows.flatMap(r => r.edits)), known = kinds.flatMap(k => k.edits.map(e => e.call))
-      check(tips.map(t => t.word).join() === 'Decode,edit,process,repair,analyze,synthesize,play,more' && !off.length && tips.every(t => t.plain) && new Set(tips.flatMap(t => t.shelves)).size === 4 && new Set(tips.flatMap(t => t.of)).size === 10 && tips.every(t => t.rows.length <= 10) && tips.find(t => t.word === 'Decode').rows[0].keys.length === 6 && calls.every(c => known.includes(c)) && (!takes || calls.length > 20), `rows for each word of what audiojs does, plain lists parted by commas (${tips.map(t => `${t.word} ${t.rows.length}`).join(', ')} rows): its modules or categories as the modules part has them, its tools by shelf, every shelf and every category under a word; ${takes ? `the editor's edits by kind under edit, process and repair (${calls.length} keys)` : 'no edits: the playground here lists none to its page'}${off.length ? `; not ${off.map(t => t.word).join(', ')}` : ''}`)
-      const gone = (await Promise.all([...new Set(tips.flatMap(t => t.rows.flatMap(r => [r.to, ...r.hrefs])).filter(h => h.startsWith('/')))].map(async h => [(await fetch(base + h.split(/[?#]/)[0])).status, h]))).filter(([status]) => status !== 200)
-      check(!gone.length, `every key of the tables to a page there is${gone.length ? `: not ${gone.map(g => g[1]).join(', ')}` : ''}`)
-      const word = page.locator('#slogan .lead a[interestfor="does-analyze"]')
+      const facts = await (await fetch(base + '/package/catalog.json')).json(), count = Object.fromEntries(facts.categories.map(c => [c.tag, c.n]))
+      const tips = await page.$$eval('#slogan .lead a', as => as.map(a => { const t = document.getElementById(a.getAttribute('interestfor')), p = t?.querySelector(':scope > p'); return { word: a.textContent, tip: !!t?.matches('#slogan > .does[popover][role="tooltip"]'), only: t?.children.length === 1 && !t.querySelector('table, button'), says: p?.textContent ?? '', hrefs: [...p?.querySelectorAll('a') ?? []].map(k => k.getAttribute('href')), n: [...p?.querySelectorAll('b[data-n]') ?? []].map(b => `${b.dataset.n} ${b.textContent}`) } }))
+      const want = [`decoders ${facts.units.find(u => u.id === 'decode').kin.filter(k => /^\/package\/decode-/.test(k.href)).length}`, `analysis ${count.analysis}`, `effects ${count.effects}`, `synthesis ${count.synthesis}`, `repair ${count.repair}`]
+      check(tips.map(t => t.word).join() === 'Decoding,analysis,editing,playback,processing,synthesis,restoration,more' && tips.every(t => t.tip && t.only && t.says.length > 30 && t.says.length <= 110 && t.hrefs.length >= 2) && tips.flatMap(t => t.n).sort().join() === want.sort().join(), `a line for each word of what audiojs does, in the order of a sound's life (${tips.map(t => t.word).join(', ')}): main facts with their links, no table and no key, 110 letters at the most (${tips.map(t => t.says.length).join(', ')}), its figures the catalogue's (${tips.flatMap(t => t.n).join(', ')})`)
+      const gone = (await Promise.all([...new Set(tips.flatMap(t => t.hrefs).filter(h => h.startsWith('/')))].map(async h => [(await fetch(base + h.split(/[?#]/)[0])).status, h]))).filter(([status]) => status !== 200)
+      check(!gone.length, `every link of the lines to a page there is${gone.length ? `: not ${gone.map(g => g[1]).join(', ')}` : ''}`)
+      const word = page.locator('#slogan .lead a[interestfor="does-analysis"]')
       await word.hover()
-      await page.waitForFunction(() => document.querySelector('#does-analyze').matches(':popover-open'), null, { timeout: 5000 }).catch(() => {})
-      await page.waitForFunction(() => document.querySelector('#does-analyze').dataset.side, null, { timeout: 2000 }).catch(() => {})
-      const shown = await page.evaluate(() => { const t = document.querySelector('#does-analyze'), a = document.querySelector('#slogan .lead a[interestfor="does-analyze"]'), r = t.getBoundingClientRect(), b = a.getBoundingClientRect(), c = getComputedStyle(t), tip = getComputedStyle(t, '::before'), probe = Object.assign(document.createElement('i'), { style: 'background: var(--popoff-bg); font: var(--popoff-font)' }); document.body.append(probe); const token = [getComputedStyle(probe).backgroundColor, getComputedStyle(probe).fontSize].join(); probe.remove()
-        return { open: t.matches(':popover-open'), over: Math.round(b.top - r.bottom), across: b.left + b.width / 2 >= r.left && b.left + b.width / 2 <= r.right, side: t.dataset.side, tip: tip.content !== 'none' && parseFloat(tip.width) === 8 && tip.backgroundColor === c.backgroundColor, look: [c.backgroundColor, c.fontSize].join() === token && token !== 'rgba(0, 0, 0, 0),16px', font: parseFloat(c.fontSize), small: Math.min(...[...t.querySelectorAll('th, td > *')].map(e => parseFloat(getComputedStyle(e).fontSize))), wide: Math.round(r.width), in: r.left >= 0 && r.right <= innerWidth && r.top >= 0 } })
-      await page.locator('#does-analyze td a').first().hover()
+      await page.waitForFunction(() => document.querySelector('#does-analysis').matches(':popover-open'), null, { timeout: 5000 }).catch(() => {})
+      await page.waitForFunction(() => document.querySelector('#does-analysis').dataset.side, null, { timeout: 2000 }).catch(() => {})
+      const shown = await page.evaluate(() => { const t = document.querySelector('#does-analysis'), a = document.querySelector('#slogan .lead a[interestfor="does-analysis"]'), r = t.getBoundingClientRect(), b = a.getBoundingClientRect(), c = getComputedStyle(t), note = getComputedStyle(document.querySelector('.hero .more')), probe = Object.assign(document.createElement('i'), { style: 'background: var(--popoff-bg)' }); document.body.append(probe); const ground = getComputedStyle(probe).backgroundColor; probe.remove()
+        return { open: t.matches(':popover-open'), side: t.dataset.side, over: Math.round(b.top - r.bottom), across: r.left < b.right && r.right > b.left, look: c.backgroundColor === ground && ground !== 'rgba(0, 0, 0, 0)', font: c.fontSize, note: note.fontSize, lines: Math.round(t.querySelector('p').getBoundingClientRect().height / parseFloat(c.lineHeight)), wide: Math.round(r.width), in: r.left >= 0 && r.right <= innerWidth && r.top >= 0 } })
+      await page.locator('#does-analysis a').first().hover()
       await page.waitForTimeout(500)
-      const kept = await page.$eval('#does-analyze', t => t.matches(':popover-open'))
+      const kept = await page.$eval('#does-analysis', t => t.matches(':popover-open'))
       await page.mouse.move(900, 520)
-      await page.waitForFunction(() => !document.querySelector('#does-analyze').matches(':popover-open'), null, { timeout: 5000 }).catch(() => {})
-      const left = await page.$eval('#does-analyze', t => !t.matches(':popover-open'))
-      check(shown.open && shown.side === 'top' && shown.over >= 0 && shown.over <= 12 && shown.across && shown.tip && shown.look && shown.small >= 11 && shown.wide <= 560 && shown.in && kept && left, `a word pointed at: its table ${shown.over} px over it, its tip pointing down at the word, in the design system's tooltip look (${shown.font} px, nothing under ${shown.small}), ${shown.wide} px wide, inside the window; it stays while the pointer is on it and goes when it leaves both`)
-      // (every table stands over its word: none so tall that it turns under it, onto the playground)
-      const sides = []
-      for (const t of tips) { await page.locator(`#slogan .lead a[interestfor="does-${t.word.toLowerCase()}"]`).hover(); await page.waitForFunction(w => document.querySelector(`#does-${w}`).dataset.side, t.word.toLowerCase(), { timeout: 3000 }).catch(() => {}); sides.push(await page.$eval(`#does-${t.word.toLowerCase()}`, e => e.dataset.side)); await page.mouse.move(900, 520); await page.waitForTimeout(350) }
-      check(sides.every(side => side === 'top'), `every table over its word, none turned under it (${sides.join(', ')})`)
+      await page.waitForFunction(() => !document.querySelector('#does-analysis').matches(':popover-open'), null, { timeout: 5000 }).catch(() => {})
+      const left = await page.$eval('#does-analysis', t => !t.matches(':popover-open'))
+      check(shown.open && shown.side === 'top' && shown.over >= 0 && shown.over <= 12 && shown.across && shown.look && shown.font === shown.note && shown.lines <= 2 && shown.wide <= 460 && shown.in && kept && left, `a word pointed at: its line ${shown.over} px over it (${shown.side}), in the design system's tooltip look at the note's size (${shown.font}), ${shown.lines} lines, ${shown.wide} px wide, inside the window; it stays while the pointer is on it and goes when it leaves both (${kept}, ${left})`)
       // (the foot, black: its three columns on the page's first three of four, no name there, no field of pulses and no
       // command in it)
       const foot = await page.$eval('.foot', f => { const r = e => e.getBoundingClientRect(), cards = [...f.querySelectorAll('.card')], w = f.querySelector('.wrap'), c = getComputedStyle(w), left = r(w).left + parseFloat(c.paddingLeft), gap = parseFloat(getComputedStyle(f.querySelector('.cards')).columnGap), col = (r(w).width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - 3 * gap) / 4
@@ -652,18 +636,19 @@ try {
       check(rights.says === 'by dyMITॐ' && rights.to === 'dy https://github.com/dy, MIT https://github.com/audiojs/audio/blob/HEAD/license.md, ॐ https://github.com/krishnized/license' && rights.om === 'sa,true,true' && rights.foot && rights.right && rights.past, `at the foot's bottom right, in the page's last column on the columns' last line: who it is by, the licence and the sign (${rights.to})`)
       await page.evaluate(() => scrollTo(0, 0))
     }
-    // a way down the page is scrolled to, not jumped to: the menu's link to the tools, the page seen on its way there
+    // a way down the page is scrolled to, not jumped to: the note's link to the runtimes, the page seen on its way there
     // (between where it was and where it ends), saying so meanwhile (html.glide) and not once there; a script's own
     // scroll at once
     {
       await page.evaluate(() => scrollTo(0, 0))
       await page.evaluate(() => { window.glided = []; const tick = () => { glided.push([scrollY, document.documentElement.classList.contains('glide')]); if (glided.length < 150) requestAnimationFrame(tick) }; requestAnimationFrame(tick) })
-      await page.click('.site-bar nav a[href="#tools"]')
+      await page.click('#slogan .more a[href="#faq-ffmpeg"]')
       await page.waitForFunction(() => window.glided.length >= 150, null, { timeout: 6000 }).catch(() => {})
-      const glided = await page.evaluate(() => glided), there = await page.evaluate(() => [Math.round(document.querySelector('#tools').getBoundingClientRect().top), document.documentElement.classList.contains('glide')])
+      await page.waitForFunction(() => !document.documentElement.classList.contains('glide'), null, { timeout: 6000 }).catch(() => {})
+      const glided = await page.evaluate(() => glided), there = await page.evaluate(() => [Math.round(document.querySelector('#faq-ffmpeg').getBoundingClientRect().top - parseFloat(getComputedStyle(document.querySelector('#faq-ffmpeg')).scrollMarginTop)), document.documentElement.classList.contains('glide')])
       const ys = glided.map(g => g[0]), on = ys.filter(y => y > 0 && y < ys.at(-1) - 1)
       const now = await page.evaluate(() => { scrollTo(0, 400); return scrollY })
-      check(on.length >= 3 && glided.some(g => g[1]) && Math.abs(there[0]) <= 2 && !there[1] && now === 400, `a way down the page scrolled to: ${on.length} frames on its way to the tools, the page saying so meanwhile, there at its end (${there[0]} px), not saying so then; a script's own scroll at once (${now})`)
+      check(on.length >= 3 && glided.some(g => g[1]) && Math.abs(there[0]) <= 2 && !there[1] && now === 400, `a way down the page scrolled to: ${on.length} frames on its way to the runtimes, the page saying so meanwhile, there at its end (${there[0]} px), not saying so then; a script's own scroll at once (${now})`)
       await page.evaluate(() => scrollTo(0, 0))
     }
     // the tools on the sheet's dots, the part not filled, their head a band as every part's; under it a shelf a row, a
@@ -750,7 +735,7 @@ try {
         const of = v => { const p = Object.assign(document.createElement('i'), { style: `font-size: ${v}` }); document.body.append(p); const k = tenth(getComputedStyle(p).fontSize); p.remove(); return k }
         return { sizes: [...sizes].sort((a, b) => a[0] - b[0]), scale: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'heading', 'title'].map(k => of(`var(--text-${k})`)), weights: [...weights].sort(), code: [...document.querySelectorAll('.uses .cases pre')].filter(p => p.checkVisibility()).map(p => tenth(getComputedStyle(p).fontSize)), poster: [...document.querySelectorAll('#title .t.poster')].map(t => tenth(getComputedStyle(t).fontSize)) } })
       const off = type.sizes.filter(([size]) => !type.scale.includes(size))
-      check(type.scale.join() === '11,13,16,18,22,32,43.2,88' && !off.length && type.sizes.length >= 7 && type.weights.join() === '400,600' && type.code.every(c => c >= type.scale[0] && c <= type.scale[1]) && type.poster.every(t => t >= type.scale[5]), `the page's words in ${type.sizes.length} sizes, all of the scale's (${type.scale.join(', ')} px here)${off.length ? `: not ${off.map(([size, at]) => `${size} px (${at})`).join(', ')}` : ''}; two weights (${type.weights.join(', ')}); a card's code ${[...new Set(type.code)].join(', ')} px, between its two smallest; the title's poster line ${type.poster.join(', ')} px, a block's name's at the least`)
+      check(type.scale.join() === '11,13,16,18,22,32,43.2,64' && !off.length && type.sizes.length >= 7 && type.weights.join() === '400,600' && type.code.every(c => c >= type.scale[0] && c <= type.scale[1]) && type.poster.every(t => t >= type.scale[5]), `the page's words in ${type.sizes.length} sizes, all of the scale's (${type.scale.join(', ')} px here)${off.length ? `: not ${off.map(([size, at]) => `${size} px (${at})`).join(', ')}` : ''}; two weights (${type.weights.join(', ')}); a card's code ${[...new Set(type.code)].join(', ')} px, between its two smallest; the title's poster line ${type.poster.join(', ')} px, a block's name's at the least`)
     }
     // usage (start): the ways audiojs is used. No head, its name for a screen reader (above). The six ways a row of tabs,
     // each its name and a line on it, the one chosen the sheet's light, the others the dark, no lamp; under them the way
@@ -827,7 +812,7 @@ try {
       const lum = k => { g.clearRect(0, 0, 1, 1); g.fillStyle = k; g.fillRect(0, 0, 1, 1); const [r, gr, bl, a] = g.getImageData(0, 0, 1, 1).data; return [.2126 * f(r) + .7152 * f(gr) + .0722 * f(bl), a] }
       window.lum = lum; window.ratio = (a, b) => { const [x, y] = [lum(a)[0], lum(b)[0]].sort((m, n) => n - m); return +((x + .05) / (y + .05)).toFixed(2) } }
     for (const form of ['plain', 'numbers']) {
-      const { page: other, context } = await open(form === 'plain' ? '/' : `/?code=${form}`, { width: 1440, height: 900 })
+      const { page: other, context } = await open(form === 'plain' ? '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library' : `/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library&code=${form}`, { width: 1440, height: 900 })
       if (form !== 'plain') await other.waitForFunction(f => document.querySelector('#code')?.dataset.variant === f && [...document.styleSheets].some(s => s.href?.endsWith(`/home/variants/code-${f}.css`) && s.cssRules.length), form, { timeout: 10000 }).catch(() => {})
       await other.evaluate(() => document.fonts.ready), await other.evaluate(weigh)
       const seen = await other.evaluate(() => {
@@ -874,7 +859,7 @@ try {
     // smaller"). What it speaks in its top right corner, 8 px in from its top and its right, over its first line and
     // clear of it, so no line runs under it, the longest, 70 letters, too; on a phone none)
     for (const width of [1440, 1920, 390]) {
-      const { page: other, context } = await open('/', { width, height: 900 })
+      const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height: 900 })
       await other.evaluate(() => document.fonts.ready)
       const laid = await other.evaluate(() => { const c = getComputedStyle, r = e => e.getBoundingClientRect(), out = []
         for (const way of ['js', 'sh', 'pkg', 'html', 'mcp', 'app']) {
@@ -895,7 +880,8 @@ try {
     {
       // (with no script: the code as written, no numbers, a terminal's panel as wide as its line)
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false }), other = await context.newPage()
-      await other.goto(base + '/?code=numbers'), await other.evaluate(() => document.fonts.ready).catch(() => {})
+      await other.route(base + '/*', async route => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace(/( data-block="(?:usage|modules|utils|articles|about|roadmap|wild|comparison)") hidden/g, '$1') }) })
+      await other.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library&code=numbers'), await other.evaluate(() => document.fonts.ready).catch(() => {})
       const bare = await other.$eval('#code', u => { const r = e => e.getBoundingClientRect(), cmd = u.querySelector('.run > .install'), first = u.querySelector('.demo[data-use="js"] pre.first')
         return { lines: u.querySelectorAll('[data-lines]').length, chars: [...u.querySelectorAll('.run > *')].filter(p => p.style.getPropertyValue('--chars')).length, gutter: [...u.querySelectorAll('pre')].filter(p => getComputedStyle(p, '::before').content !== 'none').length, narrow: r(cmd).width < r(first).width && cmd.scrollWidth <= cmd.clientWidth } })
       await context.close()
@@ -913,7 +899,7 @@ try {
     // scrolled sideways, the page no wider than the window, the way chosen brought into sight)
     for (const [width, height, phone] of [[1440, 900], [1920, 1080], [1024, 768], [390, 844, true]]) {
       const context = await browser.newContext({ viewport: { width, height }, ...(phone ? { isMobile: true, hasTouch: true } : {}) }), other = await context.newPage()
-      await other.goto(base + '/')
+      await other.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
       await other.evaluate(() => document.fonts.ready)
       const lay = () => other.evaluate(width => {
         const r = e => e.getBoundingClientRect(), c = getComputedStyle, cell = parseFloat(c(document.body).getPropertyValue('--dot'))
@@ -981,53 +967,68 @@ try {
     // bar ... when loaded - display top darker border", then "I meant same width as scrollbar and sidebar"): a bar of
     // the page's dark along its top as thick as the bar at its left and the scrollbar's track (--bar), from past the
     // left bar to the track, the header under it; where a scrollbar takes no room (Chromium's mobile emulation at a
-    // desktop's width), a strip 3 px thin over the header, taking none. Loaded, the plain dark bar, its ticks out of
-    // sight, nothing under it moved when it settled; loading slowly (the network throttled), its ticks in sight before
-    // it is done; on the home the playground working, its ticks again a moment after, then the plain bar; its own figure
-    // (the progress event repl/embed.js sends), then done; where motion is reduced the plain bar at once)
+    // desktop's width), a strip 4 px thin over the header, taking none. Along its very top, while the page loads or
+    // works, a stripe (the owner, 20 Nov: "make it thinner, the size and style of the link underlines ... it loads
+    // strangely in 3 parts - can we make it load in 1 part? ... Can we make it cover the border-left of the page, to
+    // be full-width? Also when it fades out ... it must reduce pulse width gradually to make visual effect
+    // \"disappearing to the right\""): the links' own ticks, 4 px tall, a tick each 8 px from the window's left edge to
+    // the page's right side; loading slowly (the network throttled), on from nothing in one sweep, never back; loaded,
+    // none lit, the plain dark bar, nothing under it moved; on the home the playground working, its ticks again, then
+    // off to the right, the left ones first; its own figure (the progress event repl/embed.js sends), then none;
+    // where motion is reduced no stripe)
     for (const [path, dark] of [['/', true], ['/util/loudness/', false]]) {
+      // (the stripe: how many ticks are on, how many show at all and which is the first of those)
+      const stripe = p => p.evaluate(() => { const r = document.querySelector('.site-load .ticks'); if (!r || !r.checkVisibility()) return null; const ws = [...r.children].map(i => i.getBoundingClientRect().width), b = r.getBoundingClientRect(); return { n: ws.length, on: r.querySelectorAll('i.on').length, lit: ws.filter(w => w > .05).length, first: ws.findIndex(w => w > .05), box: [b.left, b.right, b.top, b.height].map(v => Math.round(v)), step: ws.length > 1 ? r.children[1].getBoundingClientRect().left - r.children[0].getBoundingClientRect().left + (ws[1] - ws[0]) / 2 : 0, pitch: ws.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : 0 } })
       const look = async (overlay = false) => {
         const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, isMobile: overlay }), other = await context.newPage()
         await other.goto(base + path, { waitUntil: 'domcontentloaded' })
         const at = () => other.evaluate(() => { const s = document.querySelector('.site-load'), r = s.getBoundingClientRect(), first = document.querySelector('main, .site-page')?.getBoundingClientRect()
           const ink = v => { const i = Object.assign(document.createElement('i'), { style: `color: ${v}` }); document.body.append(i); const k = getComputedStyle(i).color; i.remove(); return k }
-          return { cls: s.className, bar: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0, box: [r.left, r.right, r.top, r.height].map(v => Math.round(v)), left: Math.round(document.body.getBoundingClientRect().left), right: Math.round(document.querySelector('.sheet, .site-page').getBoundingClientRect().right), head: Math.round(document.querySelector('.site-top').getBoundingClientRect().top), laid: [document.querySelector('.site-top').getBoundingClientRect().top, first?.top].join(), plain: getComputedStyle(s).backgroundColor === ink('var(--dark)') && [...s.children].every(i => getComputedStyle(i).opacity === '0') } })
+          return { bar: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0, box: [r.left, r.right, r.top, r.height].map(v => Math.round(v)), left: Math.round(document.body.getBoundingClientRect().left), right: Math.round(document.querySelector('.sheet, .site-page').getBoundingClientRect().right), head: Math.round(document.querySelector('.site-top').getBoundingClientRect().top), laid: [document.querySelector('.site-top').getBoundingClientRect().top, first?.top].join(), plain: getComputedStyle(s).backgroundColor === ink('var(--dark)') } })
         const early = await at()
-        await other.waitForFunction(() => document.querySelector('.site-load')?.classList.contains('done'), null, { timeout: 30000 }).catch(() => {})
+        // (loaded: the stripe made, and no tick of it showing)
+        await other.waitForFunction(() => document.readyState === 'complete' && document.querySelector('.site-load .ticks') && !document.querySelector('.site-load .ticks i'), null, { timeout: 30000 }).catch(() => {})
         await other.waitForTimeout(400)
-        const late = await at()
-        let worked = '', resettled = '', figured = '', ended = ''
+        const late = await at(), row = await stripe(other)
+        let worked, went = [], figured, ended
         if (path === '/' && !overlay) {
           const fire = mode => other.evaluate(mode => document.querySelector('audio-repl').dispatchEvent(new CustomEvent('mark', { detail: { audio: 'mark', mode } })), mode)
-          await fire('work'); await other.waitForTimeout(500)
-          worked = await other.evaluate(() => document.querySelector('.site-load').className)
-          await fire('rest'); await other.waitForTimeout(1200)
-          resettled = await other.evaluate(() => document.querySelector('.site-load').className)
+          await fire('work'); await other.waitForTimeout(900)
+          worked = await stripe(other)
+          await fire('rest')
+          for (let k = 0; k < 30; k++) { went.push(await stripe(other)); await other.waitForTimeout(60) }
           // (its own figures, the progress event repl/embed.js sends: a share, then done)
           const say = d => other.evaluate(d => document.querySelector('audio-repl').dispatchEvent(new CustomEvent('progress', { detail: d })), d)
-          await say({ p: .4 }); await other.waitForTimeout(500)
-          figured = await other.evaluate(() => { const s = document.querySelector('.site-load'); return [s.className, s.getAttribute('aria-valuenow')].join(' ') })
-          await say({ done: true }); await other.waitForTimeout(1200)
-          ended = await other.evaluate(() => document.querySelector('.site-load').className)
+          await say({ p: .4 }); await other.waitForTimeout(700)
+          figured = await stripe(other)
+          await say({ done: true }); await other.waitForTimeout(2200)
+          ended = await stripe(other)
         }
         await context.close()
-        return { early, late, worked, resettled, figured, ended }
+        return { early, late, row, worked, went, figured, ended }
       }
-      const framed = await look(), thin = await look(true), { early, late } = framed
-      // (throttled: Chromium's network at 1.6 Mb/s, 150 ms, the cache off)
+      const framed = await look(), thin = await look(true), { early, late, row } = framed
+      // (throttled: Chromium's network at 1.6 Mb/s, 150 ms, the cache off; the stripe read every 100 ms from its first tick)
       const slow = await browser.newContext({ viewport: { width: 1440, height: 900 } }), sp = await slow.newPage(), cdp = await slow.newCDPSession(sp)
       await cdp.send('Network.enable'); await cdp.send('Network.setCacheDisabled', { cacheDisabled: true }); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 2e5, uploadThroughput: 9e4 })
       sp.goto(base + path, { waitUntil: 'commit', timeout: 120000 }).catch(() => {})
-      const ticking = await sp.waitForFunction(() => { const s = document.querySelector('.site-load'); return s && (s.childElementCount > 0 && !s.matches('.wait, .done') || s.matches(':empty') && getComputedStyle(s).backgroundImage.includes('gradient')) }, null, { timeout: 60000, polling: 50 }).then(() => true, () => false)
+      const ticking = await sp.waitForFunction(() => document.querySelector('.site-load .ticks i.on'), null, { timeout: 60000, polling: 50 }).then(() => true, () => false)
+      const sweep = []; let laid
+      for (let k = 0; ticking && k < 25; k++) { const t = await stripe(sp).catch(() => null); if (t?.n) laid ??= t, sweep.push(t.on / t.n); await sp.waitForTimeout(100) }
       await slow.close()
       const still = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }), rp = await still.newPage()
-      await rp.goto(base + path, { waitUntil: 'domcontentloaded' })
-      const calm = await rp.waitForFunction(() => document.querySelector('.site-load')?.childElementCount > 0, null, { timeout: 10000 }).then(() => rp.evaluate(() => document.querySelector('.site-load').className), () => 'none')
+      await rp.goto(base + path, { waitUntil: 'load' }); await rp.waitForTimeout(600)
+      const calm = await stripe(rp)
       await still.close()
-      check(late.bar > 0 && late.cls.includes('done') && late.plain && late.box.join() === [late.left, late.right, 0, late.bar].join() && late.head === late.bar && early.laid === late.laid
-        && thin.late.bar === 0 && thin.late.box[3] === 3 && thin.late.head === 0 && thin.late.plain && ticking && calm.includes('done') && !calm.includes('wait')
-        && (path !== '/' || framed.worked.includes('site-load') && !framed.worked.includes('done') && framed.resettled.includes('done') && framed.figured === 'site-load 40' && framed.ended.includes('done')),
-        `the page's top edge on ${path} (${dark ? 'on the dark' : 'on the sheet'}): a bar of the dark ${late.box[3]} px thick, the scrollbar's track's and the left bar's width (${late.bar} px), from ${late.box[0]} to ${late.box[1]} px, the header under it (${late.head} px); with no scrollbar's room a strip ${thin.late.box[3]} px over the header (${thin.late.head} px); loaded, plain (${late.cls}), nothing under it moved (${early.laid} | ${late.laid}); throttled, its ticks in sight before it is done (${ticking}); ${path === '/' ? `the playground working, its ticks (${framed.worked}), then plain (${framed.resettled}); its own figure, 0.4 (${framed.figured}), then done (${framed.ended}); ` : ''}where motion is reduced plain at once (${calm})`)
+      // (up to its fullest: once whole it goes, off to the right, and reads empty after)
+      const upto = sweep.slice(0, sweep.indexOf(Math.max(...sweep)) + 1), one = upto.length > 5 && upto[0] < .6 && upto.every((v, k) => !k || v >= upto[k - 1] - 1e-6) && upto.at(-1) > upto[0]
+      // (going: none comes back, and the first tick still showing stands further right each time, till none shows)
+      const going = framed.went.filter(Boolean), firsts = going.filter(t => t.lit > 0).map(t => t.first), off = going.length > 5 && going.at(-1).lit === 0 && firsts.length > 2 && firsts.every((v, k) => !k || v >= firsts[k - 1]) && firsts.at(-1) > firsts[0]
+      check(late.bar > 0 && late.plain && late.box.join() === [late.left, late.right, 0, late.bar].join() && late.head === late.bar && early.laid === late.laid
+        && laid && laid.box.join() === [0, late.right, 0, 4].join() && laid.pitch === 8 && laid.n === Math.floor(late.right / 8) && row && row.n === 0
+        && thin.late.bar === 0 && thin.late.box[3] === 4 && thin.late.head === 0 && thin.late.plain && ticking && one && calm === null
+        && (path !== '/' || framed.worked?.on > 0 && framed.worked.lit > 0 && off && Math.abs(framed.figured.on / framed.figured.n - .4) < .02 && framed.ended.lit === 0),
+        `the page's top edge on ${path} (${dark ? 'on the dark' : 'on the sheet'}): a bar of the dark ${late.box[3]} px thick, the scrollbar's track's and the left bar's width (${late.bar} px), from ${late.box[0]} to ${late.box[1]} px, the header under it (${late.head} px); with no scrollbar's room a strip ${thin.late.box[3]} px over the header (${thin.late.head} px); along its top a stripe ${laid?.box[3]} px tall from the window's left edge (${laid?.box[0]} to ${laid?.box[1]} px), ${laid?.n} ticks a step of ${laid?.pitch} px; loaded, no tick kept (${row?.n}), nothing under it moved (${early.laid} | ${late.laid}); throttled, on from nothing in one sweep (${sweep.slice(0, 8).map(v => Math.round(100 * v)).join(' ')} … ${Math.round(100 * (upto.at(-1) ?? 0))} %${one ? '' : ': not one sweep'}); ${path === '/' ? `the playground working, its ticks (${framed.worked?.on} on), then off to the right, the left ones first (the first showing: ${firsts.filter((v, k) => !k || v !== firsts[k - 1]).slice(0, 8).join(' ')}${off ? '' : ': not so'}); its own figure, 0.4 (${framed.figured?.on} of ${framed.figured?.n}), then none (${framed.ended?.lit}); ` : ''}where motion is reduced no stripe (${calm === null})`)
     }
     // (the frame's size, the owner's (18 Nov: "Ok border - on bigger screens (mbp 16) it can become 22, in smaller
     // screens (when less than 1728 for content) - it can become a scrollbar width"): in a window under 1728 px the
@@ -1042,7 +1043,7 @@ try {
     // 1920 px), no frame)
     {
       const bar = span.bar, want = width => width >= 1728 ? 22 : bar
-      const ready = p => p.waitForFunction(() => { const repl = document.querySelector('audio-repl'); return 'ready' in (repl?.dataset ?? {}) && repl.querySelector('iframe')?.contentDocument?.querySelector('.status') }, null, { timeout: 40000 }).then(() => p.waitForTimeout(400), () => {})
+      const ready = p => p.waitForFunction(() => { const repl = document.querySelector('audio-repl'); return 'ready' in (repl?.dataset ?? {}) && repl.querySelector('iframe')?.contentDocument?.querySelector('.status') }, null, { timeout: 40000 }).then(() => settled(p), () => {}).then(() => p.waitForTimeout(400))
       const frame = p => p.evaluate(() => {
         const r = q => document.querySelector(q)?.getBoundingClientRect(), de = document.documentElement, b = getComputedStyle(document.body), px = v => Math.round(v * 10) / 10, sheet = r('.sheet, .site-page')
         const f = document.querySelector('audio-repl iframe'), fr = f?.getBoundingClientRect(), st = f?.contentDocument?.querySelector('.status'), sb = st?.getBoundingClientRect(), sc = st && getComputedStyle(st)
@@ -1055,12 +1056,12 @@ try {
       const said = got => `${got.width} px: the left ${got.left}, the right ${got.right} (the track ${got.track}), the top ${got.top}, the header at ${got.head}; the content ${got.lengths[0] / 16} cells, its columns ${got.lengths[1] / 16}, its gaps ${got.lengths[2] / 16}, its margins ${got.lengths[3]} and ${got.lengths[4]} px${got.repl ? `; the playground ${got.repl}, its words ${got.words} on the content's edges ${got.edges}` : ''}; ${got.wide} px past the window`
       const seen = []
       for (const [width, height] of [[1440, 900], [1728, 1117], [1920, 1080]]) {
-        const { page: other, context } = await open('/', { width, height })
+        const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
         await ready(other), seen.push(await frame(other))
         await context.close()
       }
       check(seen.every(got => held(got)), `the frame the scrollbar's width under a 1728 px window and 22 px from it on, on three sides: ${seen.map(got => `${held(got) ? '' : 'NOT '}${said(got)}`).join('; ')}`)
-      const { page: other, context } = await open('/', { width: 1700, height: 1000 }), turns = []
+      const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width: 1700, height: 1000 }), turns = []
       await ready(other), await other.evaluate(() => { document.querySelector('audio-repl iframe').dataset.kept = 'first' }), turns.push(await frame(other))
       for (const width of [1800, 1700]) await other.setViewportSize({ width, height: 1000 }), await other.waitForTimeout(1200), turns.push(await frame(other))
       await context.close()
@@ -1075,21 +1076,23 @@ try {
       const none = []
       for (const [width, height] of [[390, 844], [1920, 1080]]) {
         const context = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), pocket = await context.newPage()
-        await pocket.goto(base + '/')
+        await pocket.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
         none.push(await pocket.evaluate(() => { const de = document.documentElement, i = Object.assign(document.createElement('i'), { style: 'position: absolute; width: var(--edge)' }); document.body.append(i); const edge = i.getBoundingClientRect().width; i.remove(); return { width: innerWidth, edge, left: document.body.getBoundingClientRect().left, right: innerWidth - document.querySelector('.sheet').getBoundingClientRect().right, strip: document.querySelector('.site-load').getBoundingClientRect().height, head: document.querySelector('.site-top').getBoundingClientRect().top, wide: de.scrollWidth - de.clientWidth } }))
         await context.close()
       }
-      check(none.every(p => p.edge === 0 && p.left === 0 && p.right === 0 && p.strip === 3 && p.head === 0 && p.wide <= 0), `where the scrollbar takes no room no frame: ${none.map(p => `${p.width} px: ${p.edge} px, ${p.left} and ${p.right} at the sides, a strip ${p.strip} px over the header at ${p.head}, ${p.wide} px past the window`).join('; ')}`)
+      check(none.every(p => p.edge === 0 && p.left === 0 && p.right === 0 && p.strip === 4 && p.head === 0 && p.wide <= 0), `where the scrollbar takes no room no frame: ${none.map(p => `${p.width} px: ${p.edge} px, ${p.left} and ${p.right} at the sides, a strip ${p.strip} px over the header at ${p.head}, ${p.wide} px past the window`).join('; ')}`)
     }
     // (the time under the playground's picture midway between the waveform and the window's foot (the owner, 19 Nov:
     // "The current time is not aligned by the center of bottom area from waveform to the end of the screen - can we
     // center it?"): the frame's room under the picture reaches the opening's foot (ui foot), none of the opening's own
     // under it; from the grid's last line to the time's digits (both found in the picture's pixels) as far as from the
-    // digits to the opening's foot, within 2 px, at 1440 × 900, 1728 × 1117 and 1920 × 1080)
+    // digits to the opening's foot, within 2 px, at 1440 × 900, 1728 × 1117 and 1920 × 1080; the digits the lowest run
+    // of inked rows over the clock's width: a time of the row under the grid may stand over them, as 0:02 of a sound
+    // of 20 s does)
     { const at = []
       for (const [width, height] of [[1440, 900], [1728, 1117], [1920, 1080]]) {
-        const { page: other, context } = await open('/', { width, height })
-        await other.waitForFunction(() => 'ready' in (document.querySelector('audio-repl')?.dataset ?? {}), null, { timeout: 30000 }).catch(() => {}); await other.waitForTimeout(1200)
+        const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
+        await other.waitForFunction(() => 'ready' in (document.querySelector('audio-repl')?.dataset ?? {}), null, { timeout: 30000 }).catch(() => {}); await settled(other); await other.waitForTimeout(1200)
         const box = await other.evaluate(() => { const f = document.querySelector('audio-repl iframe'), fr = f.getBoundingClientRect(), d = f.contentDocument, pic = [...d.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0].getBoundingClientRect(), clock = d.querySelector('.clock').getBoundingClientRect()
           return { picFoot: pic.bottom + fr.top, clock: [clock.left + fr.left, clock.right + fr.left], foot: document.querySelector('.hero').getBoundingClientRect().bottom } })
         const y0 = Math.round(box.picFoot - 60), shot = await other.screenshot({ fullPage: true, clip: { x: 0, y: y0, width, height: Math.round(box.foot) - y0 } })
@@ -1097,7 +1100,7 @@ try {
           const lum = (x, y) => { const i = (y * W + x) * 4; return .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2] }
           let grid = -1, top = -1, foot = -1
           for (let y = 0; y < c.height; y++) { let n = 0; for (let x = 20; x < W - 40; x += 4) if (lum(x, y) > 45 && lum(x, y) < 140) n++; if (n > (W - 60) / 4 * .6) grid = y }
-          for (let y = 0; y < c.height; y++) { let ink = false; for (let x = Math.round(cx[0]); x < Math.round(cx[1]); x++) if (lum(x, y) > 150) { ink = true; break } if (ink) { if (top < 0) top = y; foot = y } }
+          for (let y = 0; y < c.height; y++) { let ink = false; for (let x = Math.round(cx[0]); x < Math.round(cx[1]); x++) if (lum(x, y) > 150) { ink = true; break } if (ink) { if (top < 0 || y - foot > 1) top = y; foot = y } }
           return [grid, top, foot + 1] }, [shot.toString('base64'), box.clock])
         at.push([px[1] - px[0], Math.round(box.foot) - y0 - px[2]])
         await context.close()
@@ -1107,7 +1110,7 @@ try {
     // zero axis (bar.js, home/index.js): the playground's sway draws one under the sound it hears, these a held sine, and
     // it read as a grey bar across them (the owner, 17 Nov). Each mark's sways caught as the page's own script gives them)
     {
-      const { page: other, context } = await open('/?title=mark', { width: 1440, height: 900 })
+      const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library&title=mark', { width: 1440, height: 900 })
       await other.waitForFunction(() => !document.querySelector('.site-top .site-brand canvas')?.hidden && !document.querySelector('.title-mark canvas')?.hidden, null, { timeout: 15000 }).catch(() => {})
       const axes = await other.evaluate(async () => {
         const { mark } = await import('/audio/logo/mark.js'), told = { head: [], title: [] }
@@ -1142,7 +1145,7 @@ try {
     // the sheet straight under the opening: usage its first part, with no head, its tabs on a band of the page's dark
     // from the sheet's very top, so the opening's dark runs on into it; the sheet's light under the band
     const joined = await page.evaluate(() => { const r = e => e.getBoundingClientRect(), c = getComputedStyle, board = document.querySelector('.board'), sheet = document.querySelector('.sheet'), s = document.querySelector('#start'), ink = v => (p => { document.body.append(p); const k = c(p).color; p.remove(); return k })(Object.assign(document.createElement('i'), { style: `color: ${v}` }))
-      return { order: [board.nextElementSibling.className, sheet.firstElementChild.id].join(), under: Math.round(r(sheet).top - r(board).bottom), ground: c(sheet).backgroundColor === ink('var(--leaf)'), head: !!s.querySelector('.head'), band: c(s.querySelector('.uses'), '::before').backgroundColor === ink('var(--dark)') && c(board).backgroundColor !== c(sheet).backgroundColor } })
+      return { order: [board.nextElementSibling.classList[0], sheet.firstElementChild.id].join(), under: Math.round(r(sheet).top - r(board).bottom), ground: c(sheet).backgroundColor === ink('var(--leaf)'), head: !!s.querySelector('.head'), band: c(s.querySelector('.uses'), '::before').backgroundColor === ink('var(--dark)') && c(board).backgroundColor !== c(sheet).backgroundColor } })
     check(joined.order === 'sheet,start' && joined.under === 0 && joined.ground && !joined.head && joined.band, `the sheet straight under the opening (${joined.under} px), usage its first part, no head, its tabs on the page's dark from the sheet's top, the opening's dark running on into it, the sheet's light under them`)
     // (on a phone usage's six tabs a row scrolled sideways from the sheet's left edge to its right (a phone's window's),
     // no scrollbar, the page no wider; each its name, its line and its square of marks; a part's title over it; under the row
@@ -1151,7 +1154,7 @@ try {
     // right edge. Another tab pressed: what it shows in its place; the last pressed, the row scrolled to its end, the tab
     // whole in sight; the arrow from it, the first, the row back)
     {
-      const { page: other, context } = await open('/', { width: 390, height: 844 })
+      const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width: 390, height: 844 })
       const laid = () => other.$eval('#start', s => { const de = document.documentElement, edge = de.clientWidth, r = e => e.getBoundingClientRect(), seen = e => !!e?.getClientRects().length, tabs = s.querySelector('.tabs'), labs = [...tabs.querySelectorAll('label')], sheet = r(s.closest('.sheet')), on = labs.find(l => l.previousElementSibling.checked)
         return { cut: [...s.querySelectorAll('.demo, .say, .cases p, pre, .refs')].filter(e => seen(e) && r(e).right > edge + .5).map(e => e.className || e.tagName.toLowerCase()), scrolls: [...s.querySelectorAll('pre.first')].some(p => seen(p) && p.scrollWidth > p.clientWidth),
           row: new Set(labs.map(l => Math.round(r(l).top))).size === 1, slid: [tabs.scrollWidth > tabs.clientWidth, Math.round(r(tabs).left - sheet.left), Math.round(sheet.right - r(tabs).right), getComputedStyle(tabs).scrollbarWidth, Math.max(0, de.scrollWidth - de.clientWidth)].join(), at: Math.round(tabs.scrollLeft), whole: r(on).left >= r(tabs).left - .5 && r(on).right <= r(tabs).right + .5,
@@ -1175,7 +1178,7 @@ try {
     {
       const fits = []
       for (const width of [1440, 1366, 1280, 1180, 1110]) {
-        const { page: other, context } = await open('/', { width, height: 900 })
+        const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height: 900 })
         await other.evaluate(() => document.fonts.ready)
         for (const way of ['use-js', 'use-pkg', 'use-sh', 'use-html', 'use-mcp', 'use-app']) {
           await other.evaluate(id => document.getElementById(id).click(), way)
@@ -1185,7 +1188,7 @@ try {
       }
       // (and the library's command over its least use, whole in its panel too)
       for (const width of [1440, 1110]) {
-        const { page: other, context } = await open('/', { width, height: 900 })
+        const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height: 900 })
         await other.evaluate(() => document.fonts.ready)
         fits.push(await other.$eval('#start .demo[data-use="js"]', (d, width) => { const pres = [...d.querySelectorAll('.cases pre')], cmd = d.querySelector('.run > .install'); return { width, way: 'command', past: cmd.getClientRects().length ? Math.max(...[...pres, cmd, d.querySelector('pre.first')].map(p => p.scrollWidth - p.clientWidth)) : 1, size: Math.min(...pres.map(p => parseFloat(getComputedStyle(p).fontSize))) } }, width))
         await context.close()
@@ -1195,12 +1198,13 @@ try {
     }
     // (the CLI's first reference, its commands: audio's dossier at the README's whole CLI part, its second of the name,
     // not the short one under Start)
-    const cli = await page.$eval('#start .demo[data-use="sh"] .refs a', a => a.getAttribute('href')), dossier = await (await fetch(base + '/modules/audio/')).text()
-    check(cli === '/modules/audio/#cli-1' && /\[source\] \[transforms\.\.\.\] \[sink\]/.test(dossier.slice(dossier.indexOf('id="cli-1"'), dossier.indexOf('id="cli-1"') + 2000)), `the CLI's commands, its first reference, to audio's dossier at its whole CLI part (${cli})`)
-    // the parts by their names: the utilities are Tools, the packages by what they are for Modules
+    const cli = await page.$eval('#start .demo[data-use="sh"] .refs a', a => a.getAttribute('href')), dossier = await (await fetch(base + '/package/audio/')).text()
+    check(cli === '/package/audio/#cli-1' && /\[source\] \[transforms\.\.\.\] \[sink\]/.test(dossier.slice(dossier.indexOf('id="cli-1"'), dossier.indexOf('id="cli-1"') + 2000)), `the CLI's commands, its first reference, to audio's dossier at its whole CLI part (${cli})`)
+    // the parts by their names: the utilities are Tools, the packages by what they are for Packages (the owner, 19 Nov;
+    // Modules before)
     const named = await page.$$eval('#tools h2, #modules h2', hs => hs.map(h => h.firstChild.textContent))
     // (the modules first, the tools after them: the owner, 17 Nov, "the section that should follow is modules, tools come after")
-    check(named.join() === 'Modules,Tools' && !await page.$('#utils, #ecosystem'), `the parts by their names: ${named.join(', ')}`)
+    check(named.join() === 'Packages,Tools' && !await page.$('#utils, #ecosystem'), `the parts by their names: ${named.join(', ')}`)
     // a part's head, every one alike: three fixed columns of the page's four: the name in the first, the line on it
     // (the modules' search) from the second's left edge, what is at its side in the fourth, its right edge on the
     // head's. One middle for the three, the name's: the line's first line has its middle on the middle of the name's
@@ -1223,7 +1227,7 @@ try {
     const asked = await page.$eval('.faq', u => { const r = e => e.getBoundingClientRect(), head = r(u.querySelector('.head')), qs = r(u.querySelector('.qs')); return qs.top >= head.bottom - 1 && Math.abs(qs.left - head.left) < 1 && Math.abs(qs.right - head.right) < 1 && !u.querySelector('.head p') })
     // (eight heads: the modules', the tools', the articles' (its side the pager, its pages' numbers and the way to all of
     // them on the name's middle), the FAQ's, about's, the roadmap's, in the wild's, the comparison's)
-    check(heads.length === 8 && !off.length && level && asked && heads.filter(h => h.boxes.length).map(h => h.part).join() === 'modules' && sided.length === 4, `every part's head alike (${heads.length}): the line on it from the page's second column, its first line's middle on the middle of the name's line (${heads.filter(h => h.lined).map(h => h.line.toFixed(1)).join(', ')} px off), the modules' search with its middle there; what is at the side at the head's right edge, its first line's middle there too (${sided.join(', ')} px off); every name ${drops[0]} px under its head's top${off.length ? `: not ${off.map(h => `${h.part} ${JSON.stringify(h)}`).join('; ')}` : ''}; the FAQ's questions under its band, the content's whole width`)
+    check(heads.length === 8 && !off.length && level && asked && heads.filter(h => h.boxes.length).map(h => h.part).join() === 'modules' && sided.length === 5, `every part's head alike (${heads.length}): the line on it from the page's second column, its first line's middle on the middle of the name's line (${heads.filter(h => h.lined).map(h => h.line.toFixed(1)).join(', ')} px off), the modules' search with its middle there; what is at the side at the head's right edge, its first line's middle there too (${sided.join(', ')} px off); every name ${drops[0]} px under its head's top${off.length ? `: not ${off.map(h => `${h.part} ${JSON.stringify(h)}`).join('; ')}` : ''}; the FAQ's questions under its band, the content's whole width`)
     // the plugins' and the applications' parts are there, hidden (none yet as things of their own): each a shelf of
     // black panels, its pictures drawn (home/pictures/app.js, written in by the build where the page asks by a
     // key: a plugin's denoise its own, not the tool's nor the edit's), a plugin's the way to its dossier, a page there
@@ -1249,10 +1253,10 @@ try {
       const scripts = await page.$$eval('script[src]', ss => ss.map(s => s.getAttribute('src')).filter(src => src.startsWith('/lab/')))
       const reached = await Promise.all(entries.map(async e => e.href && (await fetch(base + e.href)).status === 200))
       await page.evaluate(() => scrollTo(0, 0))
-      check(entries.length === 6 && lab.order === front && entries.every(e => /^\/lab\/[\w-]+\/$/.test(e.href) && e.day && e.min && e.name && e.under && e.deck && e.beside && e.right) && reached.every(Boolean) && new Set(entries.map(e => e.left)).size === 2 && lab.loaded && !scripts.length && lab.tag === listed && listed === 9 && lab.after === 'tools' && lab.open, `the articles, after the tools (the part in sight before them): a page of ${entries.length} of the lab's ${listed} in sight (its tag ${lab.tag}), in its order, no rule under them (the owner, 18 Nov: "remove border line after articles") and nothing else, two across, each three columns: its name, under it the day it was published (28.09.2026) and how long it takes to read; beside the name the line on it; its picture at its right; a link to its article; none of the lab's scripts loaded (${scripts.join(', ') || 'none'})`)
+      check(entries.length === 6 && lab.order === front && entries.every(e => /^\/lab\/[\w-]+\/$/.test(e.href) && e.day && e.min && e.name && e.under && e.deck && e.beside && e.right) && reached.every(Boolean) && new Set(entries.map(e => e.left)).size === 2 && lab.loaded && !scripts.length && lab.tag === listed && listed === 10 && lab.after === 'about' && lab.open, `the articles, after about (the part in sight before them; the owner, 22 Nov: "Articles block can be enabled after about block"): a page of ${entries.length} of the lab's ${listed} in sight (its tag ${lab.tag}), in its order, no rule under them (the owner, 18 Nov: "remove border line after articles") and nothing else, two across, each three columns: its name, under it the day it was published (28.09.2026) and how long it takes to read; beside the name the line on it; its picture at its right; a link to its article; none of the lab's scripts loaded (${scripts.join(', ') || 'none'})`)
       const narrow = {}
       for (const [name, width] of [['tablet', 820], ['phone', 390]]) {
-        const { page: other, context } = await open('/', { width, height: 900 })
+        const { page: other, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height: 900 })
         const de = await other.evaluate(() => { const d = document.documentElement; return Math.max(0, d.scrollWidth - d.clientWidth) })
         narrow[name] = { entries: await read(other), wide: de }
         await context.close()
@@ -1277,24 +1281,25 @@ try {
       await page.keyboard.press('Shift+Tab'), await page.keyboard.press('Enter')
       await page.waitForTimeout(100)
       const back = await pager(page)
-      check(one.name === 'Pages of articles' && one.pages === 'Page 1,Page 2' && one.current === 'page,-' && one.lit && one.all && !one.steps && one.count === 6 && one.said === '' && one.live && one.label === 'Articles 1 to 6 of 9' && one.within, `the articles' pager at the head's side, a nav (${one.name}): ${one.pages.replace(/Page /g, '')}, the first marked and lit as the tag, no previous nor next, then the way to all of them on the lab; ${one.label}; a status line, silent till a page changes`)
-      check(two.current === '-,page' && two.count === 3 && two.first === '/lab/recording/' && two.tall === one.tall && two.next === one.next && two.url === one.url && two.said === 'Page 2 of 2: articles 7 to 9 of 9' && two.label === 'Articles 7 to 9 of 9' && two.focus === 'Page 2' && back.current === 'page,-' && back.count === 6 && back.focus === 'Page 1' && back.said === 'Page 1 of 2: articles 1 to 6 of 9' && back.tall === one.tall, `a press shows its page in place: page 2, ${two.count} entries from ${two.first}, the list as tall (${two.tall} px), the next part where it was, the address untouched; said politely ("${two.said}"), the focus kept on the press; Shift+Tab and Enter back to page 1 ("${back.said}")`)
+      check(one.name === 'Pages of articles' && one.pages === 'Page 1,Page 2' && one.current === 'page,-' && one.lit && one.all && !one.steps && one.count === 6 && one.said === '' && one.live && one.label === 'Articles 1 to 6 of 10' && one.within, `the articles' pager at the head's side, a nav (${one.name}): ${one.pages.replace(/Page /g, '')}, the first marked and lit as the tag, no previous nor next, then the way to all of them on the lab; ${one.label}; a status line, silent till a page changes`)
+      check(two.current === '-,page' && two.count === 4 && two.first === '/lab/recording/' && two.tall === one.tall && two.next === one.next && two.url === one.url && two.said === 'Page 2 of 2: articles 7 to 10 of 10' && two.label === 'Articles 7 to 10 of 10' && two.focus === 'Page 2' && back.current === 'page,-' && back.count === 6 && back.focus === 'Page 1' && back.said === 'Page 1 of 2: articles 1 to 6 of 10' && back.tall === one.tall, `a press shows its page in place: page 2, ${two.count} entries from ${two.first}, the list as tall (${two.tall} px), the next part where it was, the address untouched; said politely ("${two.said}"), the focus kept on the press; Shift+Tab and Enter back to page 1 ("${back.said}")`)
       {
-        const { page: small, context: pocket } = await open('/', { width: 390, height: 900 })
+        const { page: small, context: pocket } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width: 390, height: 900 })
         await small.locator('#lab').scrollIntoViewIfNeeded()
         const p1 = await pager(small)
         await small.locator('#lab .pager button').nth(2).click()
         await small.waitForTimeout(100)
         const p3 = await pager(small)
         await pocket.close()
-        check(p1.pages === 'Page 1,Page 2,Page 3' && p1.count === 4 && p1.within && p1.under && p3.count === 1 && p3.first === '/lab/naming-a-sound/' && p3.tall === p1.tall && p3.next === p1.next && p3.said === 'Page 3 of 3: article 9 of 9', `on a phone four to a page, three pages, the pager under the name within the head, its presses at least 24 px; the last page one entry, the list as tall (${p3.tall} px), nothing under it moved`)
+        check(p1.pages === 'Page 1,Page 2,Page 3' && p1.count === 4 && p1.within && p1.under && p3.count === 2 && p3.first === '/lab/naming-a-sound/' && p3.tall === p1.tall && p3.next === p1.next && p3.said === 'Page 3 of 3: articles 9 to 10 of 10', `on a phone four to a page, three pages, the pager under the name within the head, its presses at least 24 px; the last page two entries, the list as tall (${p3.tall} px), nothing under it moved`)
       }
       {
         const quiet = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false }), bare = await quiet.newPage()
-        await bare.goto(base + '/')
+        await bare.route(base + '/*', async route => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()).replace(/( data-block="(?:usage|modules|utils|articles|about|roadmap|wild|comparison)") hidden/g, '$1') }) })
+        await bare.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
         const all = await bare.$eval('#lab', s => ({ shown: [...s.querySelectorAll('ol > li')].filter(l => l.getClientRects().length && getComputedStyle(l).visibility !== 'hidden').length, pages: s.querySelectorAll('.pager button').length, way: s.querySelector('.pager > a.all')?.getAttribute('href') }))
         await quiet.close()
-        check(all.shown === 9 && !all.pages && all.way === '/lab/' && !await page.$('#lab[data-variants], #lab .pick, #lab .pic.wide'), `with no script every article shows (${all.shown}), no pages, the way to all of them alone at the head's side; one form`)
+        check(all.shown === 10 && !all.pages && all.way === '/lab/' && !await page.$('#lab .pic.wide'), `with no script every article shows (${all.shown}), no pages, the way to all of them alone at the head's side; one form, its ground alone on a key`)
       }
     }
     // the modules part, read off the catalogue (scripts/modules-page.mjs writes it), an opened category in two forms on
@@ -1313,14 +1318,14 @@ try {
     // its dossier, what it does as the catalogue says it kept for the search, the list named as the chevron is; its
     // floater, hidden as written: its version and an umbrella's count, what it does, the line that installs it, its
     // README's sample where it has one. Every link of it to a page there is
-    const catalog = await (await fetch(base + '/modules/')).text(), listed = +(catalog.match(/<output id="n"[^>]*>(\d+) modules/)?.[1] ?? 0)
+    // (the catalogue as data, modules/catalog.json, scripts/modules-page.mjs's own record of what it read: the page that
+    // listed the packages is this part on a page of its own now, scripts/section-pages.mjs)
+    const catalog = await (await fetch(base + '/package/catalog.json')).json(), listed = catalog.units.reduce((n, u) => n + 1 + u.kin.length, 0)
     const modules = await page.$$eval('[data-modules]', bs => bs.map(b => +b.textContent))
-    check(listed > 300 && modules.length === 1 && modules.every(n => n === listed), `${listed} packages in all on the modules' tag, as the modules' page lists`)
+    check(listed > 300 && modules.length === 3 && modules.every(n => n === listed), `${listed} packages in all on the packages' tag, the overview's row and the numbers, as the catalogue lists`)
     {
       const { default: pictured } = await import('../home/pictures/modules.js'), parts = svg => (svg.match(/<[a-z]/g) ?? []).length
-      const cat = await page.evaluate(html => { const d = new DOMParser().parseFromString(html, 'text/html')
-        return { rail: [...d.querySelectorAll('.site-rail a[data-tag]:not([data-tag=""])')].map(a => ({ tag: a.dataset.tag, name: a.querySelector('.ticked').textContent, n: +a.querySelector('small').textContent })),
-          units: [...d.querySelectorAll('.unit')].map(u => { const a = u.querySelector(':scope > ul > li > a'); return { id: u.id, href: a.getAttribute('href'), tag: a.parentElement.dataset.tags, npm: a.dataset.search.split(' ')[0], ver: a.querySelector('.ver').textContent, kin: [...u.querySelectorAll('.kin li a')].map(k => `${k.getAttribute('href')} ${k.querySelector('.name').textContent.trim()}`), said: [...u.querySelectorAll('.kin li a')].map(k => k.querySelector('.desc').textContent) } }) } }, catalog)
+      const cat = { rail: catalog.categories, units: catalog.units.map(u => ({ id: u.id, href: u.href, tag: u.tag, npm: u.npm, ver: u.ver, kin: u.kin.map(k => `${k.href} ${k.name}`), said: u.kin.map(k => k.description) })) }
       const eco = await page.$eval('#modules', s => { const head = s.querySelector('.eco > .head'), find = head?.querySelector('.find')
         return { head: head && [...head.children].map(e => e.matches('h2') ? 'name' : e.matches('form.find') ? 'search' : e.matches('a.all') ? e.getAttribute('href') : e.tagName.toLowerCase()).join(), find: find && [new URL(find.action).pathname, find.method, find.querySelector('input[type="search"]').name].join(' '), hrefs: [...new Set([...s.querySelectorAll('a[href]')].map(a => a.getAttribute('href')))], variants: `${s.dataset.variants}${s.querySelector('template, .eco [data-variant]') ? ' and more' : ''}`, nothing: s.querySelector('.nothing')?.hidden,
           set: s.querySelector('.mods')?.dataset.pics, sheet: [...document.querySelectorAll('link[href="/home/pictures/modules.css"]')].map(l => !!l.sheet?.cssRules.length).join(),
@@ -1342,7 +1347,7 @@ try {
             (n ? e.fold === `shut chevron ${e.name}: ${many(n)}` && e.signs === 2 : !e.signs) && e.called === (n ? `${e.name}: ${many(n)}` : '') && e.shown || `${e.id}: its packages ${n ? `not under a chevron, shut, named with how many (${e.fold})` : 'none, yet a fold'}, or not all there, or its list named "${e.called}"`, e.kin.join() === u.kin.join() || `${e.id}: its packages`, e.said.join('|') === u.said.join('|') && e.said.every(Boolean) || `${e.id}: what its packages do`,
             e.floater && !!e.about || `${e.id}: no floater of its own, hidden`, e.of === (n ? `${u.ver}, ${many(n)}` : u.ver) || `${e.id}: its floater says ${e.of}`, e.get === `npm i ${u.npm}` || `${e.id}: ${e.get}`].filter(w => w !== true) }) })
       const drawn = Object.keys(pictured.pictures)
-      check(eco.head === 'name,search,/modules/' && eco.find === '/modules/ get q' && eco.nothing && eco.variants === 'two three names' && !eco.keyed && items.length === want.length && new Set(items.map(e => e.id)).size === items.length && !items.some(e => e.id === 'audio') && !wrong.length, `the modules' head its name, the search (a GET to the catalogue in ?q=, ${eco.find}) and the way to the catalogue, no line (${eco.head}); no filter, no fold but a module's${eco.keyed ? ' (but one)' : ''}, the icons' forms on its key (${eco.variants}); every family and library once (${items.length}), audio's part its own: under its category, to its dossier, its icon and its name alone, beside them what it does, the home's own line, the whole its floater's and the link's description; an umbrella's packages folded under a chevron, shut, named with how many (${items.filter(e => e.fold).length}; none on a module of one package), as the catalogue folds them, every one there, what each does kept for the search; a floater hidden as written of its version and count, what it is, how to install it and its README's sample (${items.filter(e => e.use).length} have one)${wrong.length ? `: ${wrong.slice(0, 6).join('; ')}` : ''}`)
+      check(eco.head === 'name,search,/package/' && eco.find === '/package/ get q' && eco.nothing && eco.variants === 'two three names' && !eco.keyed && items.length === want.length && new Set(items.map(e => e.id)).size === items.length && !items.some(e => e.id === 'audio') && !wrong.length, `the modules' head its name, the search (a GET to the catalogue in ?q=, ${eco.find}) and the way to the catalogue, no line (${eco.head}); no filter, no fold but a module's${eco.keyed ? ' (but one)' : ''}, the icons' forms on its key (${eco.variants}); every family and library once (${items.length}), audio's part its own: under its category, to its dossier, its icon and its name alone, beside them what it does, the home's own line, the whole its floater's and the link's description; an umbrella's packages folded under a chevron, shut, named with how many (${items.filter(e => e.fold).length}; none on a module of one package), as the catalogue folds them, every one there, what each does kept for the search; a floater hidden as written of its version and count, what it is, how to install it and its README's sample (${items.filter(e => e.use).length} have one)${wrong.length ? `: ${wrong.slice(0, 6).join('; ')}` : ''}`)
       check(eco.set === pictured.name && eco.sheet === 'true' && drawn.slice().sort().join() === items.map(e => e.id).sort().join() && new Set(items.map(e => e.drawing)).size === items.length, `the modules' icons "${eco.set}", its stylesheet loaded: one drawn for each of the ${items.length} modules on the home and none for another (${drawn.length} drawn), no two alike`)
       // the icons, as written, each on a small square of the page's dark (the owner, 17 Nov: "icons again back into dark
       // rects"): two cells, a tag's corners, the figure 24 px a quarter cell in from each side, no frame, no cast; the
@@ -1361,7 +1366,7 @@ try {
       // a row three cells and no line in sight. In each trial the rows run across three columns, no rule over the
       // first row of a category, one over each row after, an umbrella's chevron at its row's end
       for (const [form, tall, said] of [['three', 80, true], ['names', 48, false]]) {
-        const { page: tried, context } = await open(`/?modules=${form}`)
+        const { page: tried, context } = await open(`/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library&modules=${form}`)
         await tried.waitForFunction(f => document.querySelector('#modules').dataset.variant === f && [...document.styleSheets].some(s => s.href?.endsWith(`/home/variants/modules-${f}.css`) && s.cssRules.length), form, { timeout: 10000 }).catch(() => {})
         await tried.evaluate(() => document.fonts.ready), await tried.waitForTimeout(400)
         const t = await tried.evaluate(() => { const r = e => e.getBoundingClientRect(), c = getComputedStyle, part = document.querySelector('#modules'), lis = [...part.querySelectorAll('li[data-module]')]
@@ -1374,7 +1379,7 @@ try {
       }
       // (every category of the rail a shelf, in its order: its words its name, the way to it in the catalogue, and its
       // count, nothing else; then its modules in two lists (the owner, 17 Nov: "2 cols"), nothing under them)
-      check(eco.rows.map(r => `${r.label} ${r.n}`).join() === cat.rail.map(t => `${t.name} ${t.n}`).join() && eco.rows.every((r, i) => r.tag === cat.rail[i].tag && r.to === `/modules/?tag=${r.tag}` && r.parts === 'words,cols' && /^\d+,\d+$/.test(r.lists) && r.words === 'h3' && !r.other && r.items.length) && eco.rows.reduce((n, r) => n + r.n, 0) === listed - 1, `every category of the rail a row of the part, in the rail's order, as a tool shelf is: its words, its name to its place in the catalogue and its count, nothing else; then its modules in two lists (${eco.rows.map(r => r.lists).join(' ')}), nothing under them (${eco.rows.map(r => `${r.label} ${r.n}`).join(', ')})`)
+      check(eco.rows.map(r => `${r.label} ${r.n}`).join() === cat.rail.map(t => `${t.name} ${t.n}`).join() && eco.rows.every((r, i) => r.tag === cat.rail[i].tag && r.to === `/package/?tag=${r.tag}` && r.parts === 'words,cols' && /^\d+,\d+$/.test(r.lists) && r.words === 'h3' && !r.other && r.items.length) && eco.rows.reduce((n, r) => n + r.n, 0) === listed - 1, `every category of the rail a row of the part, in the rail's order, as a tool shelf is: its words, its name to its place in the catalogue and its count, nothing else; then its modules in two lists (${eco.rows.map(r => r.lists).join(' ')}), nothing under them (${eco.rows.map(r => `${r.label} ${r.n}`).join(', ')})`)
       const gone = (await Promise.all(eco.hrefs.map(async h => [(await fetch(base + h.split('#')[0])).status, h]))).filter(([status]) => status !== 200)
       check(eco.hrefs.length > 300 && !gone.length, `every link of it to a page there is (${eco.hrefs.length})${gone.length ? `: not ${gone.map(g => g[1]).join(', ')}` : ''}`)
       // the categories as the tools' shelves (the owner, 17 Nov: "grouping by categories same way we did for tools"): a
@@ -1494,7 +1499,7 @@ try {
       })
       const laid = await rowsOf(page)
       await page.locator('#modules li[data-module="decode"] summary').click(), await page.waitForTimeout(400)
-      check(laid.rows === items.length && !laid.off.length && Object.keys(laid.lines).join() === '1' && laid.alike && laid.packed === 25, `every category's modules in two columns, one under another in each, a row each across its column (${laid.rows}): its icon and its name in a first eleven cells, what it does a cell after them on a dot column, on the name's line, one line, an umbrella's chevron after it at the row's end (${Object.entries(laid.lines).map(([n, k]) => `${k} in ${n} line${n > 1 ? 's' : ''}`).join(', ')}); every row whole cells, every shut row of a column one height (${laid.heights} px), the rule over each but the first; decode's ${laid.packed} packages, opened, under what it does in the small sans with commas${laid.off.length ? `; but ${laid.off.slice(0, 5).join('; ')}` : ''}`)
+      check(laid.rows === items.length && !laid.off.length && Object.keys(laid.lines).join() === '1' && laid.alike && laid.packed === decoded, `every category's modules in two columns, one under another in each, a row each across its column (${laid.rows}): its icon and its name in a first eleven cells, what it does a cell after them on a dot column, on the name's line, one line, an umbrella's chevron after it at the row's end (${Object.entries(laid.lines).map(([n, k]) => `${k} in ${n} line${n > 1 ? 's' : ''}`).join(', ')}); every row whole cells, every shut row of a column one height (${laid.heights} px), the rule over each but the first; decode's ${laid.packed} packages, opened, under what it does in the small sans with commas${laid.off.length ? `; but ${laid.off.slice(0, 5).join('; ')}` : ''}`)
       // typed into the search, the part narrows in place at each key, the home's address as it was: by a module's name,
       // by what it does (its floater's words), by a package under an umbrella, its name or what it does (that umbrella's
       // tree opened and narrowed to the packages that hold the words alone, a module found by its own words left
@@ -1509,14 +1514,14 @@ try {
       const kept = await filter('')
       await press('spectral')
       check(mp3.folds === 'decode,encode' && both2.folds === 'decode' && cabinet.folds === 'reverb' && !lufs.folds && !whole.folds && !cleared.folds && kept.folds === 'spectral', `the search opens the folds it finds a package in (mp3: ${mp3.folds}; cabinet: ${cabinet.folds}), a module found by its own words left shut (lufs: ${lufs.folds || 'none'}); cleared, the folds it opened shut again (${cleared.folds || 'none'}), one opened by a press left open (${kept.folds})`)
-      check(mp3.kept === 'decode,encode' && mp3.open === 'decode:avi+mp3+mp4+webm,encode:mp3' && mp3.categories === 1 && lufs.kept === 'loudness' && !lufs.open && both2.kept === 'decode' && both2.open === 'decode:avi+mp3+mp4+webm' && cabinet.kept === 'amp,reverb' && cabinet.open === 'reverb:convolution' && cabinet.ruled === 'effects' && fft.ruled === 'analysis+render ruled+dsp ruled' && none2.kept === '' && none2.categories === 0 && none2.nothing && !mp3.nothing && cleared.kept.split(',').length === 53 && !cleared.open && !whole.open && cleared.kin === whole.kin && whole.kin === listed - 54 && !cleared.nothing && cleared.ruled === whole.ruled && [mp3, lufs, cabinet, none2, cleared].every(f => f.address === '') && [whole, mp3, cabinet, fft, none2, cleared].every(f => !f.closed), `the search narrows the part as it is typed into: mp3, ${mp3.kept} (${mp3.open}); lufs, by what it does, ${lufs.kept}; "decode mp3", ${both2.open}; cabinet, a module by what it does and a package by its, ${cabinet.open}; no rule over the first in sight (fft: ${fft.ruled}), none under the last (${[whole, mp3, cabinet, fft, none2, cleared].map(f => f.closed).join()}); qwxz, nothing, said so; cleared, all ${cleared.kept.split(',').length} back with their ${cleared.kin} packages; the home's address untouched`)
+      check(mp3.kept === 'decode,encode' && mp3.open === 'decode:avi+mp3+mp4+webm,encode:mp3' && mp3.categories === 1 && lufs.kept === 'loudness' && !lufs.open && both2.kept === 'decode' && both2.open === 'decode:avi+mp3+mp4+webm' && cabinet.kept === 'amp,reverb' && cabinet.open === 'reverb:convolution' && cabinet.ruled === 'effects' && fft.ruled === 'analysis+render ruled+dsp ruled' && none2.kept === '' && none2.categories === 0 && none2.nothing && !mp3.nothing && cleared.kept.split(',').length === 53 && !cleared.open && !whole.open && cleared.kin === whole.kin && whole.kin === listed - 54 && !cleared.nothing && cleared.ruled === whole.ruled && [mp3, lufs, cabinet, none2, cleared].every(f => f.address === '?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library') && [whole, mp3, cabinet, fft, none2, cleared].every(f => !f.closed), `the search narrows the part as it is typed into: mp3, ${mp3.kept} (${mp3.open}); lufs, by what it does, ${lufs.kept}; "decode mp3", ${both2.open}; cabinet, a module by what it does and a package by its, ${cabinet.open}; no rule over the first in sight (fft: ${fft.ruled}), none under the last (${[whole, mp3, cabinet, fft, none2, cleared].map(f => f.closed).join()}); qwxz, nothing, said so; cleared, all ${cleared.kept.split(',').length} back with their ${cleared.kin} packages; the home's address untouched`)
       await page.locator('#modules .head .find input').fill('')
-      const { page: away, context: elsewhere } = await open('/')
+      const { page: away, context: elsewhere } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
       await away.locator('#modules .head .find input').fill('mp3'), await away.locator('#modules .head .find input').press('Enter')
-      await away.waitForURL(u => u.pathname === '/modules/', { timeout: 10000 }).catch(() => {})
+      await away.waitForURL(u => u.pathname === '/package/', { timeout: 10000 }).catch(() => {})
       const went = new URL(away.url())
       await elsewhere.close()
-      check(went.pathname === '/modules/' && went.searchParams.get('q') === 'mp3', `Enter in it goes to the catalogue at ?q= (${went.pathname}${went.search})`)
+      check(went.pathname === '/package/' && went.searchParams.get('q') === 'mp3', `Enter in it goes to the catalogue at ?q= (${went.pathname}${went.search})`)
       // an umbrella's chevron (the owner, 18 Nov: "a dropdown chevron"): right after its name, on its line, as wide as
       // the scale's 24 px and the line's 32 tall, a finger's room past it on the right and to the row's edges over and
       // under (its ::after), none over the name. Pressed, its packages under what it does, their room growing (read
@@ -1539,7 +1544,7 @@ try {
       const entered = await folding()
       await page.keyboard.press(' '), await page.waitForTimeout(400)
       const spaced = await folding()
-      const { page: calm, context: calmed } = await open('/', { width: 1440, height: 900 })
+      const { page: calm, context: calmed } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width: 1440, height: 900 })
       await calm.emulateMedia({ reducedMotion: 'reduce' })
       await calm.locator('#modules li[data-module="decode"] summary').click()
       const atOnce = await calm.evaluate(() => { const k = document.querySelector('#modules li[data-module="decode"] .kin'); return k.closest('.fold').open && !k.getAnimations().length && k.getBoundingClientRect().height })
@@ -1779,13 +1784,13 @@ try {
         const one = await answers()
         await faq.nth(4).locator('summary').focus(), await page.keyboard.press('Enter'), await settle()
         const none = await answers()
-        check(closed.length === 10 && closed.every(o => !o) && two.filter(Boolean).length === 2 && two[0] && two[4] && one.filter(Boolean).length === 1 && one[4] && none.every(o => !o) && !await page.$('#faq[data-variants], #faq .pick'), `asked first: ${closed.length} questions, all shut; two pressed, both open; one pressed again, shut, the other open; by the keys, shut`)
+        check(closed.length === 10 && closed.every(o => !o) && two.filter(Boolean).length === 2 && two[0] && two[4] && one.filter(Boolean).length === 1 && one[4] && none.every(o => !o), `asked first: ${closed.length} questions, all shut; two pressed, both open; one pressed again, shut, the other open; by the keys, shut`)
         check(was[0] === now[0] && was[1] === now[1] && was[2] === '90deg' && now[2] === '0deg', `a question stays where it was as it opens (${was.slice(0, 2)} px, then ${now.slice(0, 2)}), its sign turned from a cross to a bar`)
       }
       // the desktop app: hidden for now, kept whole in the page, nothing on it pointing there
       const app = await page.evaluate(() => {
         const s = document.querySelector('#desktop-title')?.closest('section'), ids = [s.id, ...[...s.querySelectorAll('[id]')].map(e => e.id)].filter(Boolean)
-        const pointing = [...document.querySelectorAll('[href*="#"], [aria-controls], [aria-labelledby], [aria-describedby], [for]')].filter(e => !s.contains(e)).filter(e => [e.getAttribute('href')?.split('#')[1], ...['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'].flatMap(k => (e.getAttribute(k) ?? '').split(/\s+/))].some(id => id && ids.includes(id)))
+        const pointing = [...document.querySelectorAll('[href*="#"], [aria-controls], [aria-labelledby], [aria-describedby], [for]')].filter(e => !s.contains(e)).filter(e => !e.closest('.blocks')).filter(e => [e.getAttribute('href')?.split('#')[1], ...['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'].flatMap(k => (e.getAttribute(k) ?? '').split(/\s+/))].some(id => id && ids.includes(id)))
         return [s.hidden, s.checkVisibility(), pointing.length, !!s.querySelector('.desktop header h2')]
       })
       check(app.join() === 'true,false,0,true', `the desktop app hidden for now, kept in the page, nothing pointing at it (${app})`)
@@ -1795,7 +1800,7 @@ try {
       const skips = outline.filter(([l], i) => i && l > outline[i - 1][0] + 1).map(([l, t], i) => `h${l} ${t}`)
       check(outline[0]?.[0] === 1 && !skips.length, `no heading on the home skips a level (${outline.length} headings${skips.length ? `; skipped: ${skips.join(', ')}` : ''})`)
     }
-    const matrix = await (await fetch(base + '/comparison/')).text(), source = await (await fetch(base + '/')).text()
+    const matrix = await (await fetch(base + '/comparison/')).text(), source = await (await fetch(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')).text()
     // what the generators write into the home stands between markers, each once (a second comment opening as one
     // does would be taken for it); the comparison's page wears the chrome the home wears, refreshed with it
     const marks = ['modules', 'compared'].map(n => [n, source.split(`<!-- ${n}:`).length - 1, source.split(`<!-- /${n} -->`).length - 1])
@@ -1804,24 +1809,27 @@ try {
     check(worn(matrix) === worn(source) && worn(source).length > 10, `the comparison's page in the chrome the home wears (${worn(matrix)})`)
     check((await page.$$eval('.compare .ways a', as => as.map(a => a.getAttribute('href')))).join() === '/test/,/comparison/' && ['comparison-matrix', 'adjacent-different-paradigm', 'other-notable-tools', 'performance'].every(id => matrix.includes(`id="${id}"`)) && matrix.includes('<th><strong>FFmpeg</strong></th>'), 'the suite\'s report and the full matrix a link away, the matrix a page of the site, its parts the document\'s')
     // pro, a paid tier, a prototype: hidden for now (the owner, 2026-11-15), nothing on the page pointing at it
-    const pro = await page.$eval('#pro', s => ({ hidden: s.hidden && !s.getClientRects().length, to: document.querySelectorAll('a[href$="#pro"]').length, picks: 'variants' in s.dataset }))
+    const pro = await page.$eval('#pro', s => ({ hidden: s.hidden && !s.getClientRects().length, to: document.querySelectorAll('a[href$="#pro"]:not(.blocks a)').length, picks: 'variants' in s.dataset }))
     check(pro.hidden && !pro.to && !pro.picks, 'pro hidden for now, nothing pointing at it')
     // what it is for, a line at about's head (the part was Why), no block in it; what is asked first a part of its own
     // before it, the roadmap, in the wild and the comparison parts of their own after it; the roadmap a part (the owner,
     // 18 Nov), its band its name alone: its stages side by side in order (and under them the ways to take part, three
     // across, each its name the way out to it and a line on it, every address one the foot gives too) under one
-    // stripe of the site's ticks, one in each 6 px, the road's whole length:
+    // stripe of the site's ticks, one in each 8 px (the one step), the road's whole length:
     // whole as far as the road is shipped, then thinner tick by tick to nothing at its end (home/index.js draws
     // it); over the stripe when a stage comes, the one at hand lit; under it the stage's name and what is in it.
     // On a phone downward, the stripe down the stages' left edge
-    const about = await page.$eval('#about', s => ({ name: s.querySelector('h2').textContent, aim: s.querySelector('.head .aim').textContent.trim(), blocks: [...s.querySelectorAll(':scope > .wrap > :is(.ahead, .wild, .thanks) > h3[id]')].map(h => h.textContent).join(), after: [...document.querySelectorAll('.sheet > .part:not([hidden])')].slice(-4).map(p => `${p.id} ${p.querySelector('.head h2').firstChild.textContent}`).join(), last: s.nextElementSibling?.id === 'road' && document.querySelector('.sheet > .part:last-of-type')?.id === 'compare', why: !document.querySelector('#why') }))
-    check(about.name === 'About' && about.aim && !about.blocks && about.after === 'about About,road Roadmap,wild In the wild,compare Comparison' && about.last && about.why, `about, the part that was Why, the comparison the sheet's last: what audiojs is for at its head; no block under a name of its own in it (the roadmap a part, the acknowledgements the foot's); the parts from it: ${about.after}`)
+    const about = await page.$eval('#about', s => ({ name: s.querySelector('h2').textContent, aim: s.querySelector('.head .aim').textContent.trim(), blocks: [...s.querySelectorAll(':scope > .wrap > :is(.ahead, .wild, .thanks) > h3[id]')].map(h => h.textContent).join(), after: [...document.querySelectorAll('.sheet > .part:not([hidden])')].slice(-4).map(p => `${p.id} ${p.querySelector('.head h2').firstChild.textContent}`).join(), last: s.previousElementSibling?.id === 'numbers' && document.querySelector('.sheet > .part:last-of-type')?.id === 'compare', why: !document.querySelector('#why') }))
+    check(about.name === 'About' && about.aim && !about.blocks && about.after === 'faq FAQ,road Roadmap,wild In the wild,compare Comparison' && about.last && about.why, `about, the part that was Why, the comparison the sheet's last: what audiojs is for at its head; no block under a name of its own in it (the roadmap a part, the acknowledgements the foot's); it stands after the numbers (the owner, 21 Nov: stats, then about's features, then the questions), the sheet's last parts: ${about.after}`)
     // the acknowledgements, a block of about, its last: a line on them, four lists across the page's four columns
     // each under its name, then a line on the papers and standards with the way to the modules; no claim of what
     // inspired it (the READMEs make none); and the FAQ's answers short: none more than four lines at this width
     {
-      const thanks = await page.$eval('.foot .thanks', t => { const r = e => e.getBoundingClientRect(), lists = [...t.querySelectorAll('dl > div')], h = t.querySelector(':scope > h2'), line = t.querySelector(':scope > h2 + p'); return { name: h.textContent, last: t === t.closest('.foot .wrap')?.firstElementChild && !document.querySelector('#about .thanks') && getComputedStyle(t.closest('.foot')).backgroundColor === 'rgb(29, 29, 29)' && Math.abs(r(h).top - r(line).top) < 24 && r(line).right <= r(t).right + 1 && r(line).left > r(h).right && parseFloat(getComputedStyle(t.querySelector('dl')).borderTopWidth) === 1 && parseFloat(getComputedStyle(t.querySelector('dd')).fontSize) > parseFloat(getComputedStyle(t.querySelector('dt')).fontSize) * 1.5, across: new Set(lists.map(l => Math.round(r(l).left))).size, row: new Set(lists.map(l => Math.round(r(l).top))).size, names: lists.map(l => l.querySelector('dt').textContent).join('|'), entries: lists.map(l => l.querySelectorAll('dd').length).join(), inspired: /inspir/i.test(t.textContent), essentia: /Essentia/.test(t.textContent), to: [...t.querySelectorAll('p a')].map(a => a.getAttribute('href')).join() } })
-      check(thanks.name === 'Acknowledgements' && thanks.last && thanks.across === 4 && thanks.row === 1 && thanks.names === 'Ported to JavaScript|Built in|Models it runs|Modelled on, measured against' && thanks.entries.split(',').every(n => +n >= 5 && +n <= 7) && !thanks.inspired && thanks.essentia && thanks.to === 'https://github.com/audiojs,/modules/', `the acknowledgements, the foot's first, on the dark (the owner, 17 Nov): its name and its line on one row, a rule under them, four lists across, their names large (${thanks.names}; ${thanks.entries} entries), then the papers and standards and the way to the modules; nothing said to have inspired it`)
+      // (about's page's alone now: the owner, 20 Nov, "Acknowledgement goes to about page"; the home keeps it in its foot, not shown)
+      const { page: aboutPage, context: aboutContext } = await open('/about/')
+      const thanks = await aboutPage.$eval('.foot .thanks', t => { const r = e => e.getBoundingClientRect(), lists = [...t.querySelectorAll('dl > div')], h = t.querySelector(':scope > h2'), line = t.querySelector(':scope > h2 + p'); return { name: h.textContent, last: t === t.closest('.foot .wrap')?.firstElementChild && !document.querySelector('#about .thanks') && getComputedStyle(t.closest('.foot')).backgroundColor === 'rgb(29, 29, 29)' && Math.abs(r(h).top - r(line).top) < 24 && r(line).right <= r(t).right + 1 && r(line).left > r(h).right && parseFloat(getComputedStyle(t.querySelector('dl')).borderTopWidth) === 1 && parseFloat(getComputedStyle(t.querySelector('dd')).fontSize) > parseFloat(getComputedStyle(t.querySelector('dt')).fontSize) * 1.5, across: new Set(lists.map(l => Math.round(r(l).left))).size, row: new Set(lists.map(l => Math.round(r(l).top))).size, names: lists.map(l => l.querySelector('dt').textContent).join('|'), entries: lists.map(l => l.querySelectorAll('dd').length).join(), inspired: /inspir/i.test(t.textContent), essentia: /Essentia/.test(t.textContent), to: [...t.querySelectorAll('p a')].map(a => a.getAttribute('href')).join() } })
+      check(thanks.name === 'Acknowledgements' && thanks.last && thanks.across === 4 && thanks.row === 1 && thanks.names === 'Ported to JavaScript|Built in|Models it runs|Modelled on, measured against' && thanks.entries.split(',').every(n => +n >= 5 && +n <= 7) && !thanks.inspired && thanks.essentia && thanks.to === 'https://github.com/audiojs,/package/', `the acknowledgements, /about/'s foot's first, on the dark (the owner, 17 Nov): its name and its line on one row, a rule under them, four lists across, their names large (${thanks.names}; ${thanks.entries} entries), then the papers and standards and the way to the modules; nothing said to have inspired it`)
+      await aboutContext.close()
       // in the wild, a part of its own after the roadmap, before the comparison (the owner, 17 Nov): its band as every
       // part's, its name and the rule its list is kept by as the band's line (credited to its maker, taken off at its
       // maker's request); one list between its markers, an entry a project: its name the way to it, an h3 under the
@@ -1843,13 +1851,13 @@ try {
     {
       const stripe = await page.evaluate(pulses), thick = stripe.ticks.map(t => t[1]), done = road.starts[2], shipped = stripe.ticks.filter(t => t[0] < done).map(t => t[1]), ahead = stripe.ticks.filter(t => t[0] >= done).map(t => t[1]), atStage = k => stripe.ticks.find(t => t[0] >= road.starts[k])[1]
       check(road.side && road.top && road.whole && road.tags && road.ticks === '11---' && road.set && road.bar[0] === 32 && road.when === 'Shipped,Shipped,Now,Next,Later' && road.lamps === '00100', `the road side by side: its band over it, its five stages across the content's whole width (${road.wide} px), when each comes over one stripe ${road.bar[0]} px tall, its name and what is in it under; a tick on the bar at each stage shipped, in the sheet's colour, a lamp after Now`)
-      check(stripe.across && stripe.drawn && stripe.ticks.length === Math.ceil(road.wide / 6) && stripe.ticks.every((t, k) => t[0] === k * 6) && shipped.every(w => w === 6) && ahead.every((w, k) => !k || w <= ahead[k - 1]) && atStage(3) < atStage(2) && atStage(4) < atStage(3) && atStage(2) <= 6 && atStage(2) > 5 && atStage(4) < 2 && thick.at(-1) < .5, `its stripe: ${stripe.ticks.length} pulses, one in each 6 px; whole as far as the road is shipped (${shipped.length} of them, ${shipped[0]} px each, one bar), then thinner pulse by pulse: ${atStage(2)} px at Now, ${atStage(3)} at Next, ${atStage(4)} at Later, ${thick.at(-1)} at its end`)
-      const { page: phone, context: held } = await open('/', { width: 390, height: 844 })
+      check(stripe.across && stripe.drawn && stripe.ticks.length === Math.ceil(road.wide / 8) && stripe.ticks.every((t, k) => t[0] === k * 8) && shipped.every(w => w === 8) && ahead.every((w, k) => !k || w <= ahead[k - 1]) && atStage(3) < atStage(2) && atStage(4) < atStage(3) && atStage(2) <= 8 && atStage(2) > 8 * 5 / 6 && atStage(4) < 8 / 3 && thick.at(-1) < .5, `its stripe: ${stripe.ticks.length} pulses, one in each 8 px, the site's one step (bar.css --pulse); whole as far as the road is shipped (${shipped.length} of them, ${shipped[0]} px each, one bar), then thinner pulse by pulse: ${atStage(2)} px at Now, ${atStage(3)} at Next, ${atStage(4)} at Later, ${thick.at(-1)} at its end`)
+      const { page: phone, context: held } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width: 390, height: 844 })
       await phone.waitForFunction(() => document.querySelector('.road')?.style.getPropertyValue('--stripe'), null, { timeout: 10000 }).catch(() => {})
       const small = await phone.evaluate(pulses), stood = await phone.$eval('.road', ol => { const r = e => e.getBoundingClientRect(), lis = [...ol.children], bar = getComputedStyle(ol, '::before'); return { down: lis.every((l, i) => !i || r(l).top >= r(lis[i - 1]).bottom - 1) && new Set(lis.map(l => Math.round(r(l).left))).size === 1, rail: [parseFloat(bar.width), Math.round(parseFloat(bar.height) - r(ol).height), parseFloat(bar.left)].join(), beside: lis.every(l => r(l).left >= r(ol).left + parseFloat(bar.width)), tall: Math.round(r(ol).height), third: Math.round(r(lis[2]).top - r(ol).top) } })
       await held.close()
       const heavy = small.ticks.filter(t => t[0] < stood.third).map(t => t[1])
-      check(small.down && small.drawn && stood.down && stood.rail === '16,0,0' && stood.beside && small.ticks.length === Math.ceil(stood.tall / 6) && heavy.every(w => w === 6) && small.ticks.at(-1)[1] < .5, `on a phone the road downward: its stages one under another beside the stripe, 16 px wide down their left edge, ${small.ticks.length} pulses, ${heavy.length} of them whole, to nothing at its foot`)
+      check(small.down && small.drawn && stood.down && stood.rail === '16,0,0' && stood.beside && small.ticks.length === Math.ceil(stood.tall / 8) && heavy.every(w => w === 8) && small.ticks.at(-1)[1] < .5, `on a phone the road downward: its stages one under another beside the stripe, 16 px wide down their left edge, ${small.ticks.length} pulses, ${heavy.length} of them whole, to nothing at its foot`)
     }
     check(road.block === 'Roadmap' && road.stages.join(', ') === 'Modules done, Tools done, Apps now, Plugins next, On top next', `the road's stages: ${road.stages.join(', ')}`)
     if (!existsSync(AUDIO)) console.log(`  skip the playground: no checkout of audiojs/audio at ${AUDIO}`)
@@ -1860,29 +1868,31 @@ try {
       // the colour the page shows under the embed: the first box from it up that paints one
       const field = await page.$eval('audio-repl', e => { for (let b = e.parentElement; b; b = b.parentElement) { const c = getComputedStyle(b).backgroundColor; if (!/^(transparent|rgba\(.*,\s*0\))$/.test(c)) return c } })
       check(src.pathname === '/audio/repl/', `the playground at its own address (${src.pathname})`)
-      check(ui.controls?.join(' ') === 'sound play clock loop before history save code link loudness rate channels view' && ui.ops?.join(' ') === 'trim(-40) normalize(-1) fade(1, 1) stretch(1.25) pitch(-2) reverse' && ui.background === field && ui.axis === 'inside' && ui.edits === 'chain' && ui.kind === 'speech' && ui.about === JSON.parse(readFileSync(new URL('../samples/index.json', import.meta.url), 'utf8')).find(s => s.file === 'speech/gettysburg-address.mp3')?.about, `embedded, one JSON of its parts, its quick edits, its sound's kind and a line on the sound (${ui.about?.split('\n').join(': ')}), on the page's own ground (${field})`)
+      check(ui.controls?.join(' ') === 'sound play clock loop before history save code link loudness rate channels view' && ui.ops?.join(' ') === 'trim(-40) normalize(-1) fade(1, 1) stretch(1.25) pitch(-2) reverse' && ui.background === field && ui.axis === 'inside' && ui.edits === 'chain' && !('kind' in ui) && !('about' in ui), `embedded, one JSON of its parts and its quick edits, on the page's own ground (${field}); no word and no line of the page's own on its sound: it opens a case's recording, said and credited by the catalogue's`)
       // what the playground says of its mark, as it says it
       await page.evaluate(() => { window.moods = []; document.querySelector('audio-repl').addEventListener('mark', e => e.detail.mode && moods.push(e.detail.mode)) })
       const mood = mode => page.waitForFunction(mode => moods.at(-1) === mode, mode, { timeout: 30000 })
       const frame = page.frameLocator('audio-repl iframe'), inside = f => page.evaluate(f => new Function('d', `return (${f})(d)`)(document.querySelector('audio-repl iframe').contentDocument), f.toString())
       const length = text => page.waitForFunction(text => document.querySelector('audio-repl iframe').contentDocument?.querySelector('.clock .length')?.textContent.includes(text), text, { timeout: 30000 })
-      await length('0:15.000')
-      check(true, 'the opening sound opens by its path: 0:15.000')
+      await length('0:19.721')
+      await settled(page)
+      check(true, 'the opening sound opens by its path, the first case\'s recording trimmed and normalized: 0:19.721 of its 0:20.000')
       // on the page's ground: its own the same colour, the one dark
       const ground = await inside(d => [getComputedStyle(d.querySelector('.panes')).backgroundColor, getComputedStyle(d.querySelector('.panes')).backgroundImage])
       check(ground[0] === field && field === 'rgb(29, 29, 29)' && ground[1] === 'none', `no slab: its ground the page's own dark (${ground[0]})`)
-      const want = ['.embed-sound', '.play', '.clock', '.loop', '.embed-chain', '.chain-add', '.head-end .before[aria-disabled="true"]', '.head-end .embed-save', '.embed-open', '.readout', '.bar-kind', '.fact[popovertarget="rate-menu"]', '.fact[popovertarget="channels-menu"]', '.embed-view'], gone = ['.head-end .undo', '.head-end .redo', '.status-end .history', '.status-end .embed-save', '.embed-chain .history', '.embed-ops', '.record', '.embed-open-file', '.embed-name', '.status .before', '.lane-look']
-      const seen = await inside(d => Object.fromEntries(['.embed-sound', '.play', '.clock', '.loop', '.embed-chain', '.chain-add', '.head-end .before[aria-disabled="true"]', '.head-end .embed-save', '.embed-open', '.readout', '.bar-kind', '.fact[popovertarget="rate-menu"]', '.fact[popovertarget="channels-menu"]', '.embed-view', '.head-end .undo', '.head-end .redo', '.status-end .history', '.status-end .embed-save', '.embed-chain .history', '.embed-ops', '.record', '.embed-open-file', '.embed-name', '.status .before', '.lane-look'].map(k => [k, !!d.querySelector('.panes ' + k)?.checkVisibility()])))
+      const want = ['.embed-sound', '.play', '.clock', '.loop', '.embed-chain', '.chain-add', '.head-end .embed-save', '.embed-open', '.readout', '.bar-kind', '.fact[popovertarget="rate-menu"]', '.fact[popovertarget="channels-menu"]', '.embed-view', '.head-end .before'], gone = ['.head-end .undo', '.head-end .redo', '.status-end .history', '.status-end .embed-save', '.embed-chain .history', '.embed-ops', '.record', '.embed-open-file', '.embed-name', '.status .before', '.lane-look']
+      const seen = await inside(d => Object.fromEntries(['.embed-sound', '.play', '.clock', '.loop', '.embed-chain', '.chain-add', '.head-end .embed-save', '.embed-open', '.readout', '.bar-kind', '.fact[popovertarget="rate-menu"]', '.fact[popovertarget="channels-menu"]', '.embed-view', '.head-end .before', '.head-end .undo', '.head-end .redo', '.status-end .history', '.status-end .embed-save', '.embed-chain .history', '.embed-ops', '.record', '.embed-open-file', '.embed-name', '.status .before', '.lane-look'].map(k => [k, !!d.querySelector('.panes ' + k)?.checkVisibility()])))
       // (the way on to the editor: its mark alone, named for a reader; the loop after the length, the kind before the level)
       const way = await inside(d => { const a = d.querySelector('.embed-open'), x = q => d.querySelector('.panes ' + q).getBoundingClientRect().left; return [a.getAttribute('aria-label'), a.title, !!a.querySelector('.embed-label'), !!a.querySelector('svg'), x('.clock .length') < x('.loop') && x('.loop') < x('.bar-kind') && x('.bar-kind') < x('.readout')].join() })
-      check(want.every(k => seen[k]) && gone.every(k => !seen[k]) && way === 'Open in the editor,Open in the editor,false,true,true', `the sound's name, the chain of edits, the field to add one; at the row's right end Save, its word beside its sign (${(await frame.locator('.head-end').innerText().catch(() => '')).replace(/\s+/g, ' ').trim()}), and the way on to the editor, its mark alone (${way}); play, the time, the loop after the length, the sound's kind before its loudness, rate, channels and the view's switch; no history while there is none, no save in the bar, none among the edits, no plus, no record or open buttons (the name's menu has them), name or a look over the picture; Before there, dimmed, no edit on yet, none in the bar${want.every(k => seen[k]) && gone.every(k => !seen[k]) ? '' : ': ' + JSON.stringify(seen)}`)
+      check(want.every(k => seen[k]) && gone.every(k => !seen[k]) && way === 'Open in the editor,Open in the editor,false,true,true', `the sound's name, the chain of edits, the field to add one; at the row's right end Save, its word beside its sign (${(await frame.locator('.head-end').innerText().catch(() => '')).replace(/\s+/g, ' ').trim()}), and the way on to the editor, its mark alone (${way}); play, the time, the loop after the length, the sound's kind before its loudness, rate, channels and the view's switch; no history while there is none, no save in the bar, none among the edits, no plus, no record or open buttons (the name's menu has them), name or a look over the picture; no Before while no edit is on (the owner, 20 Nov), none in the bar${want.every(k => seen[k]) && gone.every(k => !seen[k]) ? '' : ': ' + JSON.stringify(seen)}`)
       // the bar one line: the level, the sound's kind and the facts on the length's line; the sound's name, the edits
       // and the bar's words at one size, 16 px, the page's menu's; the picture's times and values smaller, 11 px
       const line = await inside(d => ['.clock .length', '.readout', '.bar-kind', '.facts'].map(k => { const r = d.querySelector('.panes ' + k).getBoundingClientRect(); return Math.round(r.top + r.height / 2) }))
       const sizes = await inside(d => [...['.embed-sound-name', '.chain-add', '.readout', '.bar-kind', '.facts'].map(k => getComputedStyle(d.querySelector('.panes ' + k)).fontSize), getComputedStyle(d.querySelector('.plot')).getPropertyValue('--font-size-label').trim()])
+      await frame.locator('.bar-kind', { hasText: 'speech' }).waitFor({ timeout: 15000 }).catch(() => {})
       check(Math.max(...line) - Math.min(...line) <= 6 && await frame.locator('.bar-kind').textContent() === 'speech', `the bar's parts on one line, the length's (${line.join(', ')}), the sound's kind by its level`)
       check(new Set(sizes.slice(0, -1)).size === 1 && sizes[0] === '16px' && sizes.at(-1) === '11px', `its words at one size, the picture's times and values smaller: the name, the edits, the bar's; the labels (${sizes.join(', ')})`)
-      check(await frame.locator('.embed-sound-name').textContent() === 'gettysburg-address.mp3', 'the sound named by its file: gettysburg-address.mp3')
+      check(await frame.locator('.embed-sound-name').textContent() === 'song-celestial-12.mp3', 'the sound named by its file: song-celestial-12.mp3')
       check(/LUFS/.test(await frame.locator('.readout').textContent()), `the level as loudness: ${(await frame.locator('.readout').textContent()).replace(/\s+/g, ' ')}`)
       // (what the sound is and its level at the bar's right end, before the rate and the channels; the time at its left)
       const barred = await inside(d => { const x = s => d.querySelector(s)?.getBoundingClientRect(), mid = d.documentElement.clientWidth / 2, k = x('.bar-kind'), l = x('.readout'), t = x('.clock'), facts = [...d.querySelectorAll('.bar .fact, .bar .sound-fact, .bar-facts > *')].map(e => e.getBoundingClientRect()).filter(r => r.width); return { right: k.left > mid && l.left >= k.right - 1, left: t.right < mid, rate: !facts.length || facts.every(r => r.left >= l.left) } })
@@ -1913,16 +1923,17 @@ try {
       const rows = await recipes(), sets = await group('Recipes'), kinds = await frame.locator('#edits-found .found-group[aria-label="Kinds"] .found-row[aria-expanded] strong').allTextContents(), heads = await frame.locator('#edits-found .found-head').allTextContents()
       const chains = sets.slice(1, -1), auto = sets[0], more = sets.at(-1)
       const search = await inside(d => { const i = d.querySelector('#edits-found .found-search'); return [i?.type, i?.placeholder, d.activeElement === i, i?.getBoundingClientRect().bottom <= d.querySelector('#edits-found .found-row').getBoundingClientRect().top].join() })
-      check(await frame.locator('#edits-found').evaluate(l => l.matches(':popover-open')) && search === 'search,Find an edit,true,true' && heads.join() === 'Suggested,Recipes' && rows.length >= 2 && rows.length <= 4 && rows.every(r => r.icon && r.name && r.hint && !r.folds && !/^\d+ edits?$/.test(r.hint)) && /^Repair and level/.test(auto?.name) && chains.length === 3 && chains.every(r => r.icon && (/^\d+ edits$/.test(r.hint) || r.hint === 'script') && r.tip && !r.tip.includes('→')) && more?.name === 'More recipes' && more.folds && kinds.join() === 'Silence,Level,Filter,Dynamics,Repair,Time & pitch,Effect,Color,Reverb,Space', `pressed, its list: a search at its top, the keys in it; sections named ${heads.join()}: ${rows.length} ideas for this sound, each its icon, main edits at the values they would be applied with (${rows.map(r => `${r.name} ${r.hint}`).join('; ')}); the automatic edit (${auto?.name} ${auto?.hint}), three recipes, each a whole chain, what it does its tooltip (${chains.map(r => `${r.name} ${r.hint}`).join('; ')}), ${more?.name} opening the rest; then a row a kind (${kinds.join(', ')})`)
+      check(await frame.locator('#edits-found').evaluate(l => l.matches(':popover-open')) && search === 'search,Find an edit,true,true' && heads.join() === 'Suggested,Recipes' && rows.length >= 2 && rows.length <= 4 && rows.every(r => r.icon && r.name && (r.hint || r.name === 'Reverse') && !r.folds && !/^\d+ edits?$/.test(r.hint)) && /^Repair and level/.test(auto?.name) && chains.length === 3 && chains.every(r => r.icon && (/^\d+ edits$/.test(r.hint) || r.hint === 'script') && r.tip && !r.tip.includes('→')) && more?.name === 'More recipes' && more.folds && kinds.join() === 'Silence,Level,Filter,Dynamics,Repair,Time & pitch,Effect,Color,Reverb,Space', `pressed, its list: a search at its top, the keys in it; sections named ${heads.join()}: ${rows.length} ideas for this sound, each its icon, main edits at the values they would be applied with (${rows.map(r => `${r.name} ${r.hint}`).join('; ')}); the automatic edit (${auto?.name} ${auto?.hint}), three recipes, each a whole chain, what it does its tooltip (${chains.map(r => `${r.name} ${r.hint}`).join('; ')}), ${more?.name} opening the rest; then a row a kind (${kinds.join(', ')})`)
       await page.keyboard.type('stretch')
       await page.keyboard.press('Enter')
-      await length('0:18.750')
-      check(true, 'Stretch 1.25, typed in the search and Enter, makes 0:15.000 into 0:18.750')
+      await length('0:24.652')
+      check(true, 'Stretch 1.25, typed in the search and Enter, makes 0:19.721 into 0:24.652')
       // made from the list, it stands in the chain, its value in the softer ink; the list shut, the keys back on the
       // button; its settings do not open by themselves. Pressed, they drop from it: the edit their tab, a slider
       // for how long, Bypass and Remove at their foot (Remove alone red); no × beside an edit; Escape closes them
       const after = await inside(d => { const e = d.querySelector('.chain-step > .chain-edit'), ink = n => +getComputedStyle(n).color.match(/[\d.]+/)[0]; return { list: !!d.querySelector('#edits-found')?.matches(':popover-open'), settings: !!d.querySelector('#step-settings')?.matches(':popover-open'), keys: d.activeElement?.className, soft: ink(e.querySelector('.edit-name')) > ink(e.querySelector('.edit-values')) } })
-      check((await made()).join() === 'Stretch 1.25×' && !after.list && !after.settings && after.keys === 'chain-add' && after.soft, `made, it stands in the chain after the name, its value in the softer ink; the list shut, the keys on the button again, its settings not opened (${JSON.stringify(after)})`)
+      const first = (await made()).filter(e => !/^Stretch/.test(e)).join()
+      check((await made()).join() === 'Trim,Normalize podcast,Stretch 1.25×,Save' && !after.list && !after.settings && after.keys === 'chain-add' && after.soft, `made, it stands in the chain after the name, its value in the softer ink; the list shut, the keys on the button again, its settings not opened (${JSON.stringify(after)})`)
       await frame.locator('.chain-edit', { hasText: 'Stretch' }).click()
       await frame.locator('#step-settings input[type="range"]').first().waitFor({ timeout: 5000 }).catch(() => {})
       const alone = await inside(d => [d.querySelector('#step-settings')?.matches(':popover-open'), !!d.querySelector('#edits-found')?.matches(':popover-open')].join())
@@ -1931,21 +1942,10 @@ try {
       await page.keyboard.press('Escape')
       const foot = await inside(d => [!!d.querySelector('#step-settings .step-remove'), d.querySelector('#step-settings .step-bypass')?.getAttribute('aria-pressed'), !!d.querySelector('.chain-drop')])
       const shut = !await frame.locator('#step-settings').evaluate(p => p.matches(':popover-open'))
-      check(alone === 'true,false' && settings[0] && settings[1] === 'Stretch' && settings[2] >= 1 && foot.join() === 'true,false,false' && shut && (await recipes()).length === rows.length, `the edit pressed, its settings dropping from it, the list shut (${alone}): a slider each, Bypass and Remove at their foot, no × in the chain, Escape closing them (${settings}; ${foot})`)
+      check(alone === 'true,false' && settings[0] && settings[1] === 'Stretch' && settings[2] >= 1 && foot.join() === 'true,false,false' && shut && (await recipes()).length === rows.length - 1, `the edit pressed, its settings dropping from it, the list shut (${alone}): a slider each, Bypass and Remove at their foot, no × in the chain, Escape closing them (${settings}; ${foot})`)
       await frame.locator('.head-end .undo').click()
-      await length('0:15.000')
-      check((await made()).length === 0 && (await recipes()).length === rows.length, 'and undo, at the row\'s right end, takes it back')
-      // an edit made from the page: under the opening's word edit, a quick edit's key pressed makes it on this sound
-      // (the playground's element takes it, edit()); its tooltip goes; undo takes it back
-      await page.evaluate(() => scrollTo(0, 0))
-      await page.locator('#slogan .lead a[interestfor="does-edit"]').hover()
-      await page.waitForFunction(() => document.querySelector('#does-edit').matches(':popover-open'), null, { timeout: 5000 }).catch(() => {})
-      await page.locator('#does-edit button[value="reverse"]').click()
-      await page.waitForFunction(() => document.querySelector('audio-repl iframe').contentDocument.querySelector('.chain-step > .chain-edit'), null, { timeout: 10000 }).catch(() => {})
-      const keyed = [(await made()).join(), await page.$eval('#does-edit', t => t.matches(':popover-open'))].join()
-      await frame.locator('.head-end .undo').click()
-      await page.waitForFunction(() => !document.querySelector('audio-repl iframe').contentDocument.querySelector('.chain-step > .chain-edit'), null, { timeout: 10000 }).catch(() => {})
-      check(keyed === 'Reverse,false' && (await made()).length === 0, `an edit made from the page, the key under the opening's word edit: ${keyed.split(',')[0]} in the chain, the tooltip gone; undo takes it back`)
+      await length('0:19.721')
+      check((await made()).join() === first && first === 'Trim,Normalize podcast,Save' && (await recipes()).length === rows.length, 'and undo, at the row\'s right end, takes it back: the edits it opened with')
       // a stretch selected in the picture: no fork at its end (takes are the playground's own, not the page's figure's);
       // then the caret back at the start, nothing selected
       const plot = await frame.locator('.plot').boundingBox()
@@ -1992,6 +1992,210 @@ try {
       check(playing[0] !== playing[1], `and turns as it plays (it said: ${(await page.evaluate(() => moods)).join(', ')})`)
       await frame.locator('.play').click()
     }
+    // The home as written (the owner, 19 Nov: the overview, about and what follows it; the parts the overview stands for
+    // kept in the page, not shown, a toggle each): its blocks in sight, the rest hidden with their words still in the
+    // page; the overview's rows in his order, the library's three ways under its row, its counts the parts' own; the
+    // key at the window's foot a link a block, the address with that block the other way; a block asked for in the
+    // address shown, one asked away gone. (Every check above reads the page with the four parts shown and the overview
+    // off, the page as it was: the overview is a first hand, not yet set on the lattice)
+    { const { page: plain, errors: errs, context } = await open('/')
+      await plain.waitForFunction(() => document.querySelector('.blocks'), null, { timeout: 10000 }).catch(() => {})
+      const seen = await plain.evaluate(() => { const blocks = [...document.querySelectorAll('[data-block]')], text = e => e?.textContent.trim().replace(/\s+/g, ' ') ?? ''
+        return { shown: blocks.filter(b => b.checkVisibility()).map(b => b.dataset.block).join(), kept: blocks.filter(b => !b.checkVisibility()).map(b => b.dataset.block).join(), whole: ['#start .demo', '#modules li[data-module]', '#tools .tiles > li', '#lab ol > li'].every(q => document.querySelector(q)),
+          rows: [...document.querySelectorAll('#over .shelf:not([hidden])')].map(r => text(r.querySelector('.words h3 .ticked'))).join(), ways: [...document.querySelectorAll('#over-library .some a')].map(a => `${text(a)} ${a.getAttribute('href')}`).join(), links: document.querySelectorAll('#over .words a').length, slashes: document.querySelectorAll('#over .words .slash').length, tags: (ink => [...document.querySelectorAll('#over .shelf:not([hidden]) .words h3 small')].every(t => getComputedStyle(t).backgroundColor === ink('var(--on-dark)') && getComputedStyle(t).color === ink('var(--dark)')) && [...document.querySelectorAll('#over .some small:not(.day)')].every(t => getComputedStyle(t).backgroundColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(t).backgroundColor !== ink('var(--on-dark)')))(v => { const i = Object.assign(document.createElement('i'), { style: `color: ${v}` }); document.body.append(i); const k = getComputedStyle(i).color; i.remove(); return k }), version: text(document.querySelector('#over-library [data-version]')), numbered: ['modules', 'utils'].map(k => [...document.querySelectorAll(`#over-${k} .some li`)].map(li => `${li.querySelector('a').getAttribute('href').split(/[=#]/)[1]} ${li.querySelector('small')?.textContent}`).join()), shelved: [...document.querySelectorAll('#tools .shelf')].map(sh => `${sh.dataset.shelf} ${sh.querySelectorAll('.tiles > li').length}`).join(), marks: [...document.querySelectorAll('#over .shelf:not([hidden])')].map(r => r.querySelectorAll(':scope > .with .mark').length).join(), column: (ws => ({ lefts: new Set(ws.map(w => Math.round(w.getBoundingClientRect().left))).size, fourth: Math.round(ws[0].getBoundingClientRect().left - ws[0].parentElement.querySelector('.some').getBoundingClientRect().right - parseFloat(getComputedStyle(ws[0].parentElement).columnGap)), before: ws.every(w => w.getBoundingClientRect().right < w.parentElement.querySelector('.all').getBoundingClientRect().left && w.getBoundingClientRect().left > w.parentElement.querySelector('.some').getBoundingClientRect().right), row: ws.every(w => { const m = w.getBoundingClientRect(), l = w.parentElement.querySelector('.line').getBoundingClientRect(); return m.top >= l.top - 4 && m.bottom <= l.top + parseFloat(getComputedStyle(w.parentElement.querySelector('.line')).lineHeight) + 4 }) }))([...document.querySelectorAll('#over .shelf:not([hidden]) > .with')]), lines: [...document.querySelectorAll('#over .shelf:not([hidden]) .line')].map(l => Math.round(l.getBoundingClientRect().height / parseFloat(getComputedStyle(l).lineHeight))).join(), said: [...document.querySelectorAll('#over .shelf:not([hidden]) .line')].map(text).join(' | '), editor: [...document.querySelectorAll('#over-editor .some a')].map(text).join(), to: [...document.querySelectorAll('#over .shelf:not([hidden]) > a.all')].map(a => a.getAttribute('href')).join(),
+          research: document.querySelector('#over-articles')?.hidden && !document.querySelector('#over-articles').checkVisibility() && document.querySelector('#lab .head a.all')?.getAttribute('href') === '/lab/', counts: [text(document.querySelector('#over-modules .words small')), text(document.querySelector('#modules h2 [data-modules]')), text(document.querySelector('#over-utils .words small')), String(document.querySelectorAll('#tools .tiles > li').length), text(document.querySelector('#over-articles .words small')), String(document.querySelectorAll('#lab ol > li').length)],
+          key: [...document.querySelectorAll('.blocks a')].map(a => `${a.textContent} ${a.ariaPressed} ${a.getAttribute('href')}`), wide: document.documentElement.scrollWidth - innerWidth } })
+      const counted = await (await fetch(base + '/package/catalog.json')).json()
+      check(seen.shown === 'library,overview,numbers,about,articles,faq' && seen.kept === 'usage,editor,modules,plugins,utils,apps,desktop,pro,roadmap,wild,comparison' && seen.whole, `the home as written: ${seen.shown} in sight; ${seen.kept} kept in the page, not shown`)
+      check(seen.rows === 'library,plugins,editor,utils,packages' && seen.slashes === 0 && seen.tags && seen.ways === 'audio /library/,cli /library/#use-sh,mcp /library/#use-mcp' && !seen.links && /^\d+\.\d+\.\d+$/.test(seen.version) && seen.numbered[0] === counted.categories.filter(c => seen.numbered[0].includes(`${c.tag} `)).map(c => `${c.tag} ${c.n}`).join() && seen.numbered[0].split(',').length === 6 && seen.numbered[1] === seen.shelved && seen.marks === '4,3,3,1,2' && seen.column.lefts === 1 && seen.column.fourth === 0 && seen.column.before && seen.column.row && seen.lines.split(',').every(n => +n >= 1 && +n <= 2) && seen.said === 'Work with audio files: decode, edit, measure, convert, save | Extensions for audio: VST3 and CLAP builds, experimental | Playground repl and SDK: an editor and web components | Browser tools and helpers: tuner, meters, nothing uploaded | Low-level components: building blocks published on npm' && seen.editor === 'browser,embedded,desktop' && seen.to === '/library/,/package/?plugins,/audio/playground/,/util/,/package/' && seen.research && seen.counts[0] === seen.counts[1] && seen.counts[2] === seen.counts[3] && seen.counts[4] === '' && seen.wide <= 0, `the overview's rows in the owner's order, no slash before a name (${seen.rows}; the owner, 21 Nov: "For the doors - remove slash"); research kept in the page, not shown, the articles being a part of the home, whose head has the way to all of them (22 Nov: "Then it would disappear from the links"); its figure a tag as a part's head has, the dark's ink its ground, a category's count a soft tag ("the same style of badges next to the titles ... current menu badge with numbers can be next to the categories"), the library's ways listed in its row (${seen.ways}), its version by its name (${seen.version}); a row one way on, the link at its right, its name no link; a category's count right after its name, the catalogue's and the shelves' own (${seen.numbered.join('; ')}); the marks of what a part goes with a column of their own before its link, from the fourth column's left edge, on the line's first line (${seen.marks}); a line on each, two lines at the most (${seen.lines}); the editor's ways ${seen.editor}; its counts the parts' own (${seen.counts.join(' ')})`)
+      // Narrower than the four columns hold a line in two lines, still rows (the owner, 20 Nov: "Small screens should not
+      // become tall - keep description 2nd col - keep menu items more like rows. Links can become inline"): the line
+      // beside the name, in the second column, two lines at the most; what the row holds under it, run on, a comma
+      // between two; the marks a column, the way on at the row's right end, its arrow alone under 900 px; on a phone no
+      // marks and no arrow, the row whole the way on; nothing wider than the window
+      { const small = []
+        for (const [width, height, phone] of [[1280, 800], [1024, 768], [768, 1024], [390, 844, true], [360, 800, true]]) {
+          const ctx = await browser.newContext({ viewport: { width, height }, ...(phone ? { isMobile: true, hasTouch: true } : {}) }), p = await ctx.newPage()
+          await p.goto(base + '/'), await p.waitForFunction(() => document.fonts.status === 'loaded' && document.querySelector('#over .shelf')?.checkVisibility(), null, { timeout: 10000 }).catch(() => {})
+          const m = await p.evaluate(() => { const rows = [...document.querySelectorAll('#over .shelf')].filter(r => r.checkVisibility()), box = e => e.getBoundingClientRect(), lh = e => parseFloat(getComputedStyle(e).lineHeight), q = (r, s) => r.querySelector(':scope > ' + s)
+            return { beside: rows.every(r => box(q(r, '.line')).left >= box(q(r, '.words')).right && box(q(r, '.line')).top < box(q(r, '.words')).bottom), edge: new Set(rows.map(r => Math.round(box(q(r, '.line')).left))).size, lines: Math.max(...rows.map(r => Math.round(box(q(r, '.line')).height / lh(q(r, '.line'))))), under: rows.every(r => box(q(r, '.some')).top >= box(q(r, '.line')).bottom - 1 && Math.abs(box(q(r, '.some')).left - box(q(r, '.line')).left) < 1), run: Math.max(...rows.map(r => Math.round(box(q(r, '.some')).height / lh(q(r, '.some'))))), commas: rows.map(r => [...r.querySelectorAll('.some li')].filter(li => getComputedStyle(li, '::after').content.includes(',')).length).join(), marks: rows.filter(r => q(r, '.with')?.checkVisibility()).length, markEdge: new Set(rows.filter(r => q(r, '.with')?.checkVisibility()).map(r => Math.round(box(q(r, '.with')).left))).size, label: rows.every(r => box(q(r, '.all span')).width > 2), arrow: rows.every(r => q(r, '.all .i').checkVisibility()), whole: rows.every(r => { const a = getComputedStyle(q(r, '.all'), '::after'); return a.position === 'absolute' && parseFloat(a.width) >= box(r).width - 1 }), tall: Math.max(...rows.map(r => Math.round(box(r).height))), wide: document.documentElement.scrollWidth - innerWidth } })
+          small.push({ width, phone, ...m }); await ctx.close() }
+        const amiss = small.flatMap(m => [['beside', m.beside], ['edge', m.edge === 1], ['lines', m.lines <= 2], ['under', m.under], ['run', m.run <= (m.width < 390 ? 3 : 2)], ['commas', m.commas === '2,4,2,3,5'], ['marks', m.phone ? m.marks === 0 : m.marks === 5 && m.markEdge === 1], ['label', !m.label], ['arrow', m.arrow === !m.phone], ['whole', m.whole], ['tall', m.tall <= 165], ['wide', m.wide <= 0]].filter(([, ok]) => !ok).map(([k]) => `${m.width}: ${k}`))
+        check(!amiss.length, `${amiss.length ? `(not: ${amiss.join(', ')}) ` : ''}the overview on smaller screens still rows: the line beside the name on one edge, two lines at the most (${small.map(m => `${m.width}: ${m.lines}`).join(', ')}), what a row holds run on under it in two lines at the most (three at 360 px, the packages' six), the marks a column, the way on its arrow alone; on a phone no marks, no arrow, the row whole the way on; a row ${Math.max(...small.map(m => m.tall))} px at the tallest`) }
+      // The home in the black prototype's order (the owner, 20 Nov: "I find index3 content order meaningful. Let's try it
+      // for us"), on the dark: its numbers over the overview, the downloads all the packages' in the trust file's month,
+      // in millions, the three most downloaded and the rest in its tooltip; a few of the tools, eight devices, each
+      // the way to its tool; the editor, embedded with its script; the articles, about and the questions on the same
+      // dark; the acknowledgements kept in the foot, not shown (about's page's)
+      { const trust = await (await fetch(base + '/package/trust.json')).json(), counts = Object.values(trust.packages).map(r => r.downloads?.count).filter(Number.isFinite), sum = counts.reduce((a, b) => a + b, 0)
+        const made = await plain.evaluate(() => { const text = e => e?.textContent.trim().replace(/\s+/g, ' ') ?? '', n = document.querySelector('#numbers [data-downloaded]'), ink = v => { const i = Object.assign(document.createElement('i'), { style: `color: ${v}` }); document.body.append(i); const k = getComputedStyle(i).color; i.remove(); return k }
+          const parts = [...document.querySelectorAll('.sheet > .part')].filter(p => p.checkVisibility())
+          return { figure: text(n.querySelector('b')), says: text(n.querySelector('span')), tip: (n.title || n.dataset.popoffTitle || '').split('\n'), all: [...document.querySelectorAll('#numbers li b')].map(text).join(), aged: [document.querySelector('#numbers [data-since]')?.dataset.since, text(document.querySelector('#numbers [data-since] b')), text(document.querySelector('#numbers [data-stars] b')), text(document.querySelector('#numbers [data-n="decoders"]')), text(document.querySelector('#slogan [data-n="decoders"]')), document.querySelector('#numbers [data-n="decoders"]')?.closest('a').getAttribute('href')], rule: (k => [k.content !== 'none', k.height, Math.round(parseFloat(k.left) - document.querySelector('#uses .cases').getBoundingClientRect().left + document.querySelector('.sheet').getBoundingClientRect().left), Math.round(document.querySelector('#uses').getBoundingClientRect().top - document.querySelector('.sheet').getBoundingClientRect().top)].join())(getComputedStyle(document.querySelector('.sheet'), '::after')), first: [...document.querySelectorAll('.sheet > .part')].find(p => p.checkVisibility())?.id,
+            after: [...document.querySelectorAll('.sheet > .part')].filter(p => p.checkVisibility()).map(p => p.id).join(), gap: Math.round(document.querySelector('#numbers ul').getBoundingClientRect().top - document.querySelector('#over .shelf:last-child').getBoundingClientRect().bottom), ruled: getComputedStyle(document.querySelector('#numbers ul')).boxShadow.includes('inset') ? '1px' : 'none', gone: !document.querySelector('#featured'),
+            dark: parts.filter(p => p.id !== 'faq').every(p => getComputedStyle(p).getPropertyValue('--leaf').trim() === getComputedStyle(document.documentElement).getPropertyValue('--dark').trim()) && getComputedStyle(document.querySelector('.sheet')).backgroundColor === ink('var(--dark)') && getComputedStyle(document.querySelector('.sheet'), '::before').display === 'none', words: ink('var(--on-dark)') === getComputedStyle(document.querySelector('#lab h3')).color,
+            grounds: ['lab', 'faq'].map(id => { const p = document.getElementById(id), k = getComputedStyle(p), root = getComputedStyle(document.documentElement); return [k.getPropertyValue('--leaf').trim() === root.getPropertyValue('--leaf').trim() ? 'light' : k.getPropertyValue('--leaf').trim() === root.getPropertyValue('--dark').trim() ? 'dark' : '?', k.backgroundColor === ink(root.getPropertyValue('--leaf')) ? 'light' : 'none', /gradient/.test(k.backgroundImage) ? 'dots' : 'plain', p.dataset.variants, getComputedStyle(p.querySelector(id === 'lab' ? 'h3' : 'summary')).color === ink(id === 'lab' ? 'var(--on-dark)' : root.getPropertyValue('--on-leaf')), getComputedStyle(p.querySelector('.head'), '::before').backgroundColor === ink('var(--dark)')].join() }),
+            thanks: document.querySelector('.foot .thanks')?.checkVisibility(), wide: document.documentElement.scrollWidth - innerWidth } })
+        check(made.figure === `${(sum / 1e6).toFixed(1)}M` && made.says === `npm downloads a month, ${counts.length} packages` && made.tip.length === 2 && /^[\w@/-]+ \d+\.\dM, [\w@/-]+ \d+\.\dM, [\w@/-]+ \d+\.\dM$/.test(made.tip[0]) && made.tip[1].startsWith(`${counts.length - 3} more packages `) && made.all.split(',').length === 7, `the numbers (${made.all}): the downloads every package's in the trust file's month, ${sum} of ${counts.length}, in millions (${made.figure}), its tooltip the three most downloaded and the rest (${made.tip.join(' / ')})`)
+        // (the owner, 21 Nov: "Stats - 10 years is good, 2.5k stars - maybe, if live-updated, 24 formats - yes, with the link
+        // to decode": the years counted from the day GitHub gives the organisation, the stars its public repositories'
+        // added, both the trust file's as the build wrote them, the stars asked of GitHub again by the page; the formats the
+        // catalogue's decoders, as the opening's card counts them)
+        { const { years, starred } = await import('./trust.mjs'), org = JSON.parse(readFileSync(new URL('../package/trust.json', import.meta.url), 'utf8')).org, written = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+          const [since, aged, stars, formats, card, to] = made.aged
+          check(org && since === org.since && +aged === years(org.since) && written.includes(`data-stars title="${org.stars.toLocaleString('en-US')} stars over ${org.repos} repositories`) && written.includes(`<b>${starred(org.stars)}</b><span>GitHub stars`) && /^\d+(\.\dk)?$/.test(stars) && formats === card && to === '/package/decode/', `the numbers that age: ${aged} years since ${since}, GitHub's day for the organisation; ${starred(org?.stars ?? 0)} stars over ${org?.repos} repositories as the trust file has them (${org?.date}), ${stars} as the page says now; ${formats} formats decoded, the catalogue's, to decode's dossier`) }
+        check(made.rule === 'true,1px,0,48' && made.first === 'uses', `a rule under the opening before any content (the owner, 20 Nov: "a divider after the hero widget, only then content"), the content's width, 1 px; the sheet's first part, the library's cases, 48 px under it (${made.rule})`)
+        check(made.after === 'uses,over,numbers,about,lab,faq' && made.gap === 0 && made.ruled === '1px' && made.gone, `after the overview the numbers, then about's features, then the questions (the owner, 21 Nov: "after menu should follow stats, then about features, then faq"): ${made.after}; the numbers right under the last row, a rule over them as over each row; no part of the tools' eight ("Browser tools block - remove it"), the editor's part and the articles kept in the page, not shown`)
+        check(made.dark && made.words && made.thanks === false && made.wide <= 0, 'the home on the dark: the sheet\'s tokens the dark\'s on every part in sight but the questions, no dots, its words the dark\'s ink; the acknowledgements kept in the foot, not shown')
+        // (the owner, 22 Nov: "Articles block can be enabled after about block - let's try light vs dark variants", "FAQ
+        // block also tbh it feels like the white content version looked better": the articles after about, on the dark as
+        // written, the questions on the light as written, each on a key that turns it; a part on the light keeps the
+        // sheet's own tokens, its ground the light with the dots, its head a band of the dark)
+        check(made.grounds.join(' ') === 'dark,none,plain,dark light,true,true light,light,dots,light dark,true,true', `the articles on the dark as written, the questions on the light, its words in the light's ink over the light with its dots, its head a band of the dark; each on its key (${made.grounds.join(' | ')})`)
+        { const { page: turned, context: other } = await open('/?lab=light&faq=dark')
+          await turned.waitForFunction(() => document.querySelector('#lab')?.dataset.variant === 'light' && document.querySelector('#faq')?.dataset.variant === 'dark', null, { timeout: 10000 }).catch(() => {})
+          const now = await turned.evaluate(() => { const root = getComputedStyle(document.documentElement), tone = id => { const v = getComputedStyle(document.getElementById(id)).getPropertyValue('--leaf').trim(); return v === root.getPropertyValue('--leaf').trim() ? 'light' : v === root.getPropertyValue('--dark').trim() ? 'dark' : '?' }
+            return { lab: tone('lab'), faq: tone('faq'), keys: [...document.querySelectorAll('.pick')].map(k => `${k.getAttribute('aria-label')} ${[...k.querySelectorAll('button')].find(b => b.ariaPressed === 'true')?.value}`).join('; '), missing: performance.getEntriesByType('resource').filter(e => /\/home\/variants\/(lab|faq)-/.test(e.name)).length } })
+          await other.close()
+          check(now.lab === 'light' && now.faq === 'dark' && /Lab: its variants light/.test(now.keys) && /Faq: its variants dark/.test(now.keys) && now.missing === 0, `turned on their keys (?lab=light&faq=dark): the articles on the light, the questions on the dark (${now.keys}); a ground asks for no stylesheet of its own`) } }
+      // The cases, four forms on their key (the fourth, the sentence beside the title, below): the dark as written, the light (the owner, 22 Nov: "adding a variant \"light\"
+      // for the \"repair a recording\" in dark mode"), and in the opening (the same day: "the \"Prepare a podcast take\"
+      // etc switch can actually be part of the main page ... fit so that the hero ends with the bottom tabs switching
+      // the example ... the wavearea (too tall now on desktops), secondary description of example (like matchering etc -
+      // this can go in (i) icon tooltip)"): on a desktop the first screen ends on the cases' names, the editor lower by
+      // as much, a case's second lines said in the tooltip of a sign after its name
+      { const { page: lit, context: one } = await open('/?uses=light')
+        await lit.waitForFunction(() => document.querySelector('#uses')?.dataset.variant === 'light', null, { timeout: 10000 }).catch(() => {})
+        const light = await lit.evaluate(() => { const u = document.querySelector('#uses'), root = getComputedStyle(document.documentElement), k = getComputedStyle(u); return { leaf: k.getPropertyValue('--leaf').trim() === root.getPropertyValue('--leaf').trim(), ground: k.backgroundColor, dots: k.backgroundImage, room: parseFloat(k.paddingTop), ink: getComputedStyle(u.querySelector('.scene h3')).color } })
+        await one.close()
+        check(light.leaf && light.dots === 'none' && light.room >= 32 && light.ground !== 'rgba(0, 0, 0, 0)', `the cases on the light (?uses=light): the sheet's ground filled, no dot under their words, a step of room over their first line (${light.ground}, ${light.room} px)`)
+        const { page: fit, context: two } = await open('/?uses=hero')
+        await fit.waitForFunction(() => document.querySelector('#uses')?.dataset.variant === 'hero' && [...document.styleSheets].some(s => /uses-hero/.test(s.href ?? '')) && document.querySelector('#uses .info'), null, { timeout: 10000 }).catch(() => {})
+        await fit.waitForTimeout(600)
+        const within = await fit.evaluate(() => { const r = e => e.getBoundingClientRect(), u = document.querySelector('#uses'), seen = [...u.querySelectorAll('.scene .what')].find(e => e.checkVisibility()), info = seen.querySelector('.info')
+          return { foot: Math.round(r(u.querySelector('.cases')).bottom - innerHeight), editor: Math.round(r(document.querySelector('#sound')).height), lines: [seen.querySelector('.like'), seen.querySelector('.heard')].map(e => e.checkVisibility()).join(), sign: !!info?.checkVisibility() && r(info).left >= r(seen.querySelector('h3')).left, tip: info?.title || info?.dataset.popoffTitle || '', said: [seen.querySelector('.like'), seen.querySelector('.heard')].map(e => e.textContent.trim().replace(/\s+/g, ' ')).join('\n'), rule: getComputedStyle(document.querySelector('.sheet.night'), '::after').content, wide: document.documentElement.scrollWidth - innerWidth } })
+        // (where the opening's words stand in this form: the next form moves one of them and none of the rest)
+        const words = page => page.evaluate(() => { const r = e => e.getBoundingClientRect(), lead = document.querySelector('.lead'), word = lead.querySelector('a'), w = r(word)
+          // a baseline: the foot of an empty inline box at a line's end
+          const base = e => { const m = Object.assign(document.createElement('span'), { style: 'display:inline-block;width:0;height:0' }); e.append(m); const y = r(m).bottom; m.remove(); return y }
+          const range = document.createRange(); range.selectNodeContents(lead)
+          const ink = [...range.getClientRects()].filter(b => b.width > 1)
+          return { title: r(document.querySelector('#title .t')).top, titleBase: base(document.querySelector('#title .t')), leadBase: base(lead), leadLeft: Math.min(...ink.map(b => b.left)), leadRight: Math.max(...ink.map(b => b.right)), lines: new Set(ink.map(b => Math.round(b.top))).size, titleRight: r(document.querySelector('#title .t')).right, menu: r(document.querySelector('.site-top nav')).left, note: r(document.querySelector('.hero .more')).bottom, editor: r(document.querySelector('#sound')).height, foot: Math.round(r(document.querySelector('#uses .cases')).bottom - innerHeight), reached: document.elementFromPoint(w.left + w.width / 2, w.top + w.height / 2) === word } })
+        const under = await words(fit)
+        await two.close()
+        check(Math.abs(within.foot) <= 1 && within.editor >= 320 && within.lines === 'false,false' && within.sign && within.tip === within.said && within.rule === 'none' && within.wide <= 0, `the cases in the opening (?uses=hero), 1440 by 900: the first screen ends on their names (${within.foot} px off the window's foot), the editor lower by as much (${within.editor} px), no rule between; a case's second lines not in sight, said in the tooltip of the sign after its name (${within.tip.replace('\n', ' / ')})`)
+        // The sentence beside the title, a trial on the same key (the owner, 22 Nov: "possibly the title slogan \"decode,
+        // analysis etc\" - can go next to the title (can try that variant)"): from a 1440 px window the sentence on the
+        // title's line, its last line on the title's baseline, clear of the menu, its words under the pointer though it
+        // stands in the header's band; the title, the note, the editor and the cases where the hero form has them (the
+        // note still says where the words end: nothing is freed). Narrower, the hero form as it is
+        const beside = async viewport => { const { page: b, context } = await open('/?uses=hero-beside', viewport)
+          await b.waitForFunction(() => document.querySelector('#uses')?.dataset.variant === 'hero-beside' && [...document.styleSheets].some(s => /uses-hero-beside/.test(s.href ?? '')) && document.querySelector('#uses .info'), null, { timeout: 10000 }).catch(() => {})
+          await b.waitForTimeout(600)
+          const at = await words(b)
+          await context.close()
+          return at }
+        const side = await beside(), narrow = await beside({ width: 1280, height: 720 })
+        const near = (a, b, by = 1) => Math.abs(a - b) <= by
+        check(under.leadBase > under.titleBase + 40 && near(side.leadBase, side.titleBase, .5) && side.lines === 2 && side.leadLeft > side.titleRight + 24 && side.menu - side.leadRight >= 48 && side.reached
+          && near(side.title, under.title, .5) && near(side.note, under.note) && near(side.editor, under.editor) && Math.abs(side.foot) <= 1,
+          `the sentence beside the title (?uses=hero-beside), 1440 by 900: its last line on the title's baseline (${side.leadBase.toFixed(1)}, ${side.titleBase.toFixed(1)}; under the title ${(under.leadBase - under.titleBase).toFixed(0)} px lower), ${(side.leadLeft - side.titleRight).toFixed(0)} px after the title and ${(side.menu - side.leadRight).toFixed(0)} px before the menu, its words under the pointer; the title, the note (${(side.note - under.note).toFixed(1)} px), the editor (${side.editor.toFixed(0)} px, ${under.editor.toFixed(0)}) and the cases' foot as the hero form has them`)
+        check(narrow.leadBase > narrow.titleBase + 40 && narrow.leadLeft < narrow.titleRight && narrow.reached, `narrower than 1440 px (1280 by 720) the sentence under the title, the hero form as it is (${(narrow.leadBase - narrow.titleBase).toFixed(0)} px under the title's baseline)`) }
+      // The library at work (#uses; the owner, 21 Nov, of the prototype at .work/home/index4/: "no Library header, just
+      // cases right away", "these cases must be the MOST impressive cases", "JS, Terminal, and Agents tab - can have a
+      // little icon in front", "index4 slider with labels kind of makes more sense", "there should not be \"more\"
+      // button"; then "the demo block should not have outline - I would keep it plain over the background. I liked the
+      // division half-half for the description and the code example", "Current case tab should not have dotted active
+      // line - I think regular line would be better"): no head; four cases, one in sight, half and half, what it does
+      // and its code, plain on the page's ground, no panel, no outline; three ways it is said, each with its sign; a
+      // case's name pressed, that case, the names standing still whatever case and way is in sight; the one in sight a
+      // plain line on the rule; no pager, no way on. Each case's "like" line names only what audio's README marks that
+      // call the equal of (its ≡), the last what repl/kind.js says
+      { const read = () => plain.evaluate(() => { const u = document.querySelector('#uses'), r = e => e.getBoundingClientRect(), text = e => e?.textContent.trim().replace(/\s+/g, ' ') ?? '', seen = [...u.querySelectorAll('.scene')].filter(sc => sc.querySelector('.what').checkVisibility())
+          const pane = seen.flatMap(sc => [...sc.querySelectorAll('.how > *')].filter(e => e.checkVisibility())), mark = getComputedStyle(u.querySelector('.cases input:checked + label'), '::before'), bare = e => { const k = getComputedStyle(e); return k.backgroundColor === 'rgba(0, 0, 0, 0)' && k.outlineStyle === 'none' && parseFloat(k.borderTopWidth) === 0 && k.boxShadow === 'none' }
+          return { head: !!u.querySelector('.head, .pager, a.all, audio-repl') || !u.querySelector('h2.vh'), cases: [...u.querySelectorAll('.cases > label')].map(text), scenes: [...u.querySelectorAll('.scene h3')].map(text), seen: seen.map(sc => text(sc.querySelector('h3'))).join('|'), half: seen.map(sc => [Math.round(r(sc.querySelector('.what')).width), Math.round(r(sc.querySelector('.how')).width), r(sc.querySelector('.how')).left > r(sc.querySelector('.what')).right].join()).join(), tabs: [...u.querySelectorAll('.lang label')].map(l => `${text(l)}${l.querySelector('svg use')?.getAttribute('href') ?? ''}`).join(), chosen: text(u.querySelector('.lang input:checked + label')),
+            pane: pane.map(e => `${e.localName}.${e.className}`).join(), first: pane.map(e => (e.code ?? e.value ?? e.textContent).split('\n')[0]).join(), code: [...u.querySelectorAll('audio-code')].map(e => [e.hasAttribute('data-drawn'), e.hasAttribute('data-live'), !!e.querySelector(':scope > pre')].join()).join(' '), loaded: performance.getEntriesByType('resource').filter(e => /codemirror/.test(e.name)).length, plain: pane.every(bare) && bare(u.querySelector('.lang')) && seen.every(sc => bare(sc.querySelector('.how'))), names: Math.round(r(u.querySelector('.cases')).top + scrollY),
+            mark: [mark.content !== 'none', mark.height, mark.backgroundImage === 'none', Math.round(parseFloat(mark.width) - r(u.querySelector('.cases input:checked + label')).width)].join(), like: [...u.querySelectorAll('.scene')].map(sc => [sc.dataset.case, sc.querySelector('.like').dataset.op ?? '', text(sc.querySelector('.like')).replace(/^Like /, '').split('. ')[0]]) } })
+        const rest = await read(), stood = []
+        for (const way of ['js', 'sh', 'ai']) { await plain.locator(`#uses label[for="lang-${way}"]`).click(); for (const c of ['podcast', 'repair', 'master', 'key', 'deslop']) { await plain.locator(`#uses .cases > label[for="case-${c}"]`).click(); stood.push((await read()).names) } }
+        await plain.locator('#uses .cases > label[for="case-master"]').click()
+        const agent = await read()
+        await plain.locator('#uses label[for="lang-sh"]').click()
+        const term = await read()
+        await plain.locator('#uses label[for="lang-js"]').click()
+        const third = await read()
+        const readme = existsSync(join(AUDIO, 'README.md')) ? readFileSync(join(AUDIO, 'README.md'), 'utf8') : null, kinds = existsSync(join(AUDIO, 'repl/kind.js')) ? readFileSync(join(AUDIO, 'repl/kind.js'), 'utf8') : null
+        if (!readme || !kinds) console.log(`  skip the cases' like lines against audio's README: no checkout at ${AUDIO}`)
+        const unlike = !readme || !kinds ? [] : rest.like.filter(([, op, names]) => { const equal = op ? readme.split('\n').find(l => l.startsWith(`| \`.${op}(`))?.match(/<sub>≡ ([^<]*)<\/sub>/)?.[1].replaceAll('`', '') ?? '' : kinds; return !names.split(', ').every(n => equal.includes(n)) }).map(l => l[0])
+        const [left, right, beside] = rest.half.split(',')
+        check(!rest.head && rest.cases.length === 5 && rest.cases.join() === 'Prepare a podcast take,Repair a recording,Master to a reference,Slow down, change key,Remaster a generated track' && rest.cases.join() === rest.scenes.join() && rest.seen === rest.cases[0] && beside === 'true' && Math.abs(left - right) <= 1 && rest.tabs === 'JavaScript#p-js,Terminal#p-cli,Agents#p-agent' && rest.chosen === 'JavaScript' && rest.pane === 'audio-code.js' && rest.first === "import audio from 'audio'" && rest.code === Array(5).fill('true,false,true').join(' ') && rest.loaded === 0 && rest.plain && rest.mark === 'true,2px,true,0', `the library's cases right under the opening's rule, no head, no pager, no way on: ${rest.cases.length} (${rest.cases.join(', ')}), the first in sight, half and half (${left} and ${right} px), plain on the page's ground, no panel and no outline; the three ways it is said each with its sign (${rest.tabs}); the script the editor's own code block alone, audio's <audio-code>, drawn with no CodeMirror asked for till it is reached for, its <pre> kept for where no script runs; the case in sight a plain line on the rule, as wide as its name (${rest.mark})`)
+        check(third.seen === rest.cases[2] && term.pane === 'pre.sh' && term.first === '$ npx audio c64-adventure-theme.mp3 master battle-loop.mp3 save master.wav' && agent.pane === 'pre.ai' && agent.first === '$ npx add-mcp "npx -y audio --mcp"' && agent.seen === third.seen && [0, 5, 10].every(k => new Set(stood.slice(k, k + 5)).size === 1), `a case's name pressed, that case (${third.seen}); as a terminal's lines (${term.first}) and as a request to an agent; the names under it standing still from case to case, whichever way it is said (${[0, 5, 10].map(k => stood[k]).join(', ')} px down the page as a script, a terminal's lines, a request)`)
+        check(!unlike.length && rest.like.every(l => l[2]), `each case's like line names what audio's README marks its call the equal of, the last what repl/kind.js says${unlike.length ? ` (not: ${unlike.join(', ')})` : ''}: ${rest.like.map(l => `${l[0]}: ${l[2]}`).join('; ')}`)
+        // The round after (the owner, 21 Nov: "add a divider like in index 2 at the left of the code, also why did syntax
+        // highlight disappear? It must be there. Also I think we may have a chevron for switching examples at the right
+        // side. So the syntax is not just highlighter - with SDK (reused in repl and here) it must allow suggesting the
+        // ops from ops list, changing opened file, click on download"): a rule down the middle between the halves; the
+        // script's words in the page's three inks; a chevron each way at the names' right end; the script a sound's,
+        // run here by the editor's engine once it is played or saved, on the recording its commands were run on
+        await plain.locator('#uses .cases > label[for="case-podcast"]').click()
+        const made = await plain.evaluate(async () => { const u = document.querySelector('#uses .scenes'), r = e => e.getBoundingClientRect(), text = e => e?.textContent.trim().replace(/\s+/g, ' ') ?? ''
+          const ink = v => { const i = Object.assign(document.createElement('i'), { style: `color: ${v}` }); u.append(i); const k = getComputedStyle(i).color; i.remove(); return k }
+          const rule = getComputedStyle(u, '::before'), what = u.querySelector('[data-case="podcast"] .what'), how = u.querySelector('[data-case="podcast"] .how'), lang = u.querySelector('.lang')
+          const word = (k, t) => { const e = [...u.querySelectorAll(`[data-case="podcast"] audio-code [data-static] .syntax-${k}`)].find(e => e.textContent === t); return e && getComputedStyle(e).color }
+          const hero = document.getElementById('sound'), codes = [...u.querySelectorAll('.scene audio-code')]
+          await Promise.all(['audio-repl', 'audio-code'].map(n => customElements.whenDefined(n)))
+          // (the editor's sound in: its length said to the page)
+          for (const end = performance.now() + 60000; !(hero.duration && !hero.working && hero.code === codes[0].value && hero.saves.join() === 'episode.mp3') && performance.now() < end;) await new Promise(r => setTimeout(r, 100))
+          return { rule: [rule.width, rule.backgroundColor === ink('var(--leaf-rule)'), Math.round(parseFloat(rule.height) - (r(how).bottom - r(lang).top))].join(), middle: Math.round(((r(what).right + r(how).left) / 2 - (r(how).left + parseFloat(rule.marginLeft))) * 10) / 10,
+            inks: [word('call', 'trim') === ink('var(--leaf-hot)'), word('alias', 'audio') === ink('var(--leaf-hot)'), word('import', 'import') === ink('var(--on-leaf)'), word('string', '/samples/sacred/song-celestial-12.mp3') === ink('var(--on-leaf)'), word('paren', '()') === ink('var(--on-leaf-3)'), word('call-dot', '.') === ink('var(--on-leaf-3)')].join(),
+            turn: [...u.querySelectorAll('.cases .turn label')].filter(l => l.checkVisibility()).map(l => l.getAttribute('for')).join(), right: Math.round(r(u.querySelector('.cases')).right - Math.max(...[...u.querySelectorAll('.cases .turn label')].filter(l => l.checkVisibility()).map(l => r(l).right))),
+            scripts: codes.map(c => c.value), opened: codes.map(c => [...c.value.matchAll(/audio\('([^']+)'\)/g)].map(m => m[1])), heard: [...u.querySelectorAll('.scene')].map(sc => text(sc.querySelector('.heard'))), named: codes.every(e => e.getAttribute('for') === 'sound') && !u.querySelector('audio-sound, audio-play, audio-time, audio-save, audio-open, .deck'),
+            hero: { written: hero.querySelector('pre')?.textContent.trim(), code: hero.code, opens: hero.opens.join(), saves: hero.saves.join(), duration: hero.duration, error: hero.error },
+            asked: performance.getEntriesByType('resource').filter(e => /\/repl\/(engine|dist\/worker)\.js|\/samples\/.*\.mp3/.test(e.name)).length } })
+        const listed = JSON.parse(readFileSync(new URL('../samples/index.json', import.meta.url), 'utf8')).map(x => `/samples/${x.file}`)
+        check(made.rule === '1px,true,0' && Math.abs(made.middle) <= .5 && made.inks === 'true,true,true,true,true,true', `left of the code a rule down the middle of the page, from the ways' top to the case's foot (${made.rule}; ${made.middle} px off the middle between the halves); the script's words in the page's three inks: what is called in the cyan, what parts them in the third ink, the rest the page's (${made.inks})`)
+        check(made.turn === 'case-deslop,case-repair' && made.right === 0, `at the names' right end a chevron each way, the case before and the next (${made.turn})`)
+        // The cases and the opening's editor, one sound (the owner, 21 Nov: "the 'repair a recording' thing - I think that
+        // it must be linked with the hero example - hero should open the recording with one operation applied ... the
+        // code reflects what's there in the hero example, - adding code ops adds them in the hero and vice-versa. Next,
+        // we can switch the example to next one"): the editor opens on the first case's script; each case's script opens
+        // a recording of samples/ by its address, credited under the case's words; its code names the editor, and nothing
+        // plays under it ("since we bind code to the hero now, we don't need separate code playback"): the page runs no
+        // engine of its own
+        check(made.scripts.length === 5 && made.hero.written === made.scripts[0] && made.hero.code === made.scripts[0] && made.hero.opens === made.opened[0].join() && made.hero.saves === 'episode.mp3' && made.hero.duration > 15 && made.hero.duration < 20 && !made.hero.error, `the opening's editor opens on the first case's script, the cheap one (the owner, 22 Nov: "maybe we can start with some other cheaper example? Like trim, normalize"): the recording trimmed and normalized (${made.hero.opens}, ${made.hero.duration.toFixed(2)} s of its 20; ${made.hero.error || 'no error'}), as the page writes it in both`)
+        check(made.opened.every(files => files.length && files.every(f => listed.includes(f))) && made.heard.every(h => /[Pp]ublic domain|CC0|CC BY-SA 3\.0/.test(h)) && made.named && made.asked === 0, `each case's script opens a recording of samples/ by its address (${made.opened.map(f => f.map(x => x.split('/').pop()).join(' + ')).join('; ')}), credited under the case's words; its code names the editor, its sound, and nothing plays under it; the page asks for no engine and no recording of its own`)
+        await plain.locator('#uses .cases .turn label[data-of="podcast"][for="case-repair"]').click()
+        const next = await read()
+        await plain.locator('#uses .cases .turn label[data-of="repair"][for="case-podcast"]').click(); await plain.locator('#uses .cases .turn label[data-of="podcast"][for="case-deslop"]').click()
+        const last = await read()
+        check(next.seen === rest.cases[1] && last.seen === rest.cases[4], `the chevrons turn the cases: on to ${next.seen}, back past the first to ${last.seen}`)
+        // a case chosen, its script the editor's; the code typed in, the editor's; an edit made in the editor, the code's
+        const hero = plain.locator('#sound'), heard = () => hero.evaluate(e => ({ code: e.code, duration: e.duration, working: e.working, playing: e.playing, time: e.time, saves: e.saves.join(), error: e.error }))
+        const till = async (ok, ms = 60000) => { for (const end = Date.now() + ms; ;) { const now = await heard(); if (ok(now) || Date.now() > end) return now; await plain.waitForTimeout(100) } }
+        // the last case, a generated track remastered: deslop() runs in the editor, the track as long as it came
+        // (the element says the script it was given at once, its sound's length and what it saves once the frame has them)
+        const slop = await till(now => /two-planets/.test(now.code) && /deslop\(\)/.test(now.code) && now.saves === 'remaster.wav' && Math.abs(now.duration - 15.96) < .05 && !now.working)
+        check(/two-planets/.test(slop.code) && Math.abs(slop.duration - 15.96) < .05 && slop.saves === 'remaster.wav' && !slop.error, `the last case, a generated track remastered: deslop() runs in the editor (${slop.duration.toFixed(2)} s, to save as ${slop.saves}; ${slop.error || 'no error'})`)
+        await plain.locator('#uses .cases > label[for="case-key"]').click()
+        const keyed = await till(now => /prelude-in-c/.test(now.code) && now.duration > 0 && !now.working)
+        const code = plain.locator('#uses [data-case="key"] audio-code')
+        await code.evaluate(c => { c.value = c.value.replace(".pitch(-3)", ".pitch(-3)\n  .fade(1)"); c.dispatchEvent(new Event('input', { bubbles: true })) })
+        const typed = await till(now => /fade\(1\)/.test(now.code))
+        await hero.evaluate(e => e.edit('reverse'))
+        await plain.waitForFunction(() => /reverse/.test(document.querySelector('#uses [data-case="key"] audio-code').value), null, { timeout: 30000 }).catch(() => {})
+        const mirrored = await code.evaluate(c => c.value.split('\n').slice(2).map(l => l.trim()).join(' '))
+        await plain.locator('#uses .cases > label[for="case-podcast"]').click()
+        const voice = await till(now => /song-celestial/.test(now.code) && now.duration > 15 && now.duration < 20 && !now.working)
+        check(/prelude-in-c/.test(keyed.code) && /song-celestial/.test(voice.code) && voice.duration > 15 && voice.duration < 20 && !voice.error, `a case chosen, its script is the editor's: the prelude, then the podcast take, trimmed to ${voice.duration.toFixed(2)} s of the recording's 20 (${voice.error || 'no error'})`)
+        check(/fade\(1\)/.test(typed.code) && mirrored === "await audio('/samples/music/classical/prelude-in-c.mp3') .stretch(1.25) .pitch(-3) .fade(1) .reverse() .save('practice.mp3')", `what is typed in the code is the editor's; an edit made in the editor is written in the code, before its save: ${mirrored}`)
+        check(voice.code === made.scripts[0], 'back at the first case, its own script again')
+        const arrows = await plain.evaluate(() => [...document.querySelectorAll('#over .all')].filter(a => a.closest('.shelf').checkVisibility()).every(a => a.querySelector('span').getBoundingClientRect().width <= 1 && a.querySelector('.i').checkVisibility()))
+        check(arrows, 'the overview\'s rows end in an arrow alone') }
+      check(seen.key.length === 17 && seen.key.includes('modules false /?show=modules#modules') && seen.key.includes('faq true /?hide=faq') && seen.key.includes('overview true /?hide=overview'), `the blocks' key: a link a block, the ones in sight pressed, each the address with that block the other way (${seen.key.length})`)
+      await plain.goto(base + '/?show=modules&hide=faq#modules'); await plain.waitForFunction(() => document.querySelector('.blocks'), null, { timeout: 10000 }).catch(() => {})
+      const asked = await plain.evaluate(() => ({ modules: document.querySelector('#modules').checkVisibility(), faq: document.querySelector('#faq').checkVisibility(), back: [...document.querySelectorAll('.blocks a')].filter(a => /^(modules|faq)$/.test(a.textContent)).map(a => a.getAttribute('href')).join(' ') }))
+      check(asked.modules && !asked.faq && asked.back === '/?hide=faq /?show=modules#faq', `a block asked for in the address shown, one asked away gone; the key's links lead back (${asked.back})`)
+      check(!errs.length, 'the home as written: no page errors' + (errs.length ? ': ' + errs.join('; ') : ''))
+      await context.close() }
     check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.join('; ') : ''))
     check(!missing.length, 'nothing missing' + (missing.length ? ': ' + missing.join(' ') : ''))
     await context.close()
@@ -2000,8 +2204,8 @@ try {
   {
     // a link's stripe stands: heavy at its left, lighter tick by tick to its right, the same a moment later
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }), page = await context.newPage()
-    await page.goto(base + '/')
-    const link = page.locator('.site-bar nav a[href="#modules"]'), widths = () => link.evaluate(a => [...a.querySelectorAll('.ticks i')].map(i => i.getBoundingClientRect().width))
+    await page.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
+    const link = page.locator('.site-bar nav a[href="/package/"]'), widths = () => link.evaluate(a => [...a.querySelectorAll('.ticks i')].map(i => i.getBoundingClientRect().width))
     await link.hover()
     const stood = [await widths(), await page.waitForTimeout(400).then(widths)]
     check(stood[0].length > 5 && stood[0].every((w, i) => !i || w < stood[0][i - 1]) && stood[0].every((w, i) => w === stood[1][i]), `a link's stripe stands, heavy at its left, light at its right (${stood[0].map(w => w.toFixed(1)).join(' ')})`)
@@ -2012,10 +2216,10 @@ try {
     // a fold's sign turns at once
     const turn = await page.$eval('#faq .sign', s => getComputedStyle(s, '::after').transitionDuration)
     check(turn === '0s', `a fold's sign turns at once (${turn})`)
-    // a way down the page taken at once, the menu's to the tools: there in the next frames, none on the way
+    // a way down the page taken at once, the note's to the runtimes: there in the next frames, none on the way
     await page.evaluate(() => scrollTo(0, 0)), await page.mouse.move(0, 0)
-    await page.click('.site-bar nav a[href="#tools"]')
-    const jumped = await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done([Math.round(document.querySelector('#tools').getBoundingClientRect().top), getComputedStyle(document.documentElement).scrollBehavior])))))
+    await page.click('#slogan .more a[href="#faq-ffmpeg"]')
+    const jumped = await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done([Math.round(document.querySelector('#faq-ffmpeg').getBoundingClientRect().top - parseFloat(getComputedStyle(document.querySelector('#faq-ffmpeg')).scrollMarginTop)), getComputedStyle(document.documentElement).scrollBehavior])))))
     check(Math.abs(jumped[0]) <= 2 && jumped[1] === 'auto', `a way down the page taken at once (${jumped.join(', ')})`)
     // a question of the FAQ opened and shut at once: its whole room the next frame, none the next
     const room = () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => { const d = document.querySelector('#faq details'); done([d.open, Math.round(d.getBoundingClientRect().height)]) })))
@@ -2031,7 +2235,7 @@ try {
   console.log('/util/', 'a page\'s links\' stripes')
   {
     // the stripes a page's links have, on the utilities' index (the home has them in its menu alone)
-    const { page, context } = await open('/util/')
+    const { page, context } = await open('/util/loudness/')
     await page.waitForLoadState('networkidle')
     const row = at => at.evaluate(a => { const t = a.querySelector('.ticks'), r = t.getBoundingClientRect(), b = a.getBoundingClientRect(), come = [...t.children].map(i => { const c = parseFloat(getComputedStyle(i).scale); return Number.isNaN(c) ? 1 : c }); return { left: r.left - b.left, right: b.right - r.right, tall: r.height, drop: r.bottom - b.bottom, hidden: 100 * (1 - come.reduce((sum, c) => sum + c, 0) / come.length), clip: getComputedStyle(t).clipPath, running: getComputedStyle(t.firstChild).animationPlayState === 'running' } })
     // a link wider than its label (a shelf's in the rail, its count after it): pointed at anywhere in it, its label's
@@ -2070,7 +2274,7 @@ try {
     await page.evaluate(() => document.querySelector('.site-main').insertAdjacentHTML('afterbegin', '<p id="narrow" style="width: 90px; margin: 0 0 24px; font: 16px/1.5 var(--font-display)"><a class="ticked" href="#narrow">become a sponsor</a></p>'))
     const wrapped = page.locator('#narrow a')
     await wrapped.hover(), await page.waitForTimeout(300)
-    const lines = await wrapped.evaluate(a => { const ls = [...a.getClientRects()], rows = [...a.querySelectorAll(':scope > .ticks')]; return { lines: ls.length, rows: rows.map((row, k) => { const r = row.getBoundingClientRect(), l = ls[k]; return !!l && Math.abs(r.left - l.left) < 1 && Math.abs(r.width - l.width) < 1 && r.top > l.bottom - 1 && r.top < l.bottom + 8 && row.childElementCount === Math.max(1, Math.floor(l.width / 6)) }), places: rows.flatMap(row => [...row.children].map(i => +i.style.getPropertyValue('--p'))) } })
+    const lines = await wrapped.evaluate(a => { const ls = [...a.getClientRects()], rows = [...a.querySelectorAll(':scope > .ticks')]; return { lines: ls.length, rows: rows.map((row, k) => { const r = row.getBoundingClientRect(), l = ls[k]; return !!l && Math.abs(r.left - l.left) < 1 && Math.abs(r.width - l.width) < 1 && r.top > l.bottom - 1 && r.top < l.bottom + 8 && row.childElementCount === Math.max(1, Math.floor(l.width / 8)) }), places: rows.flatMap(row => [...row.children].map(i => +i.style.getPropertyValue('--p'))) } })
     check(lines.lines === 2 && lines.rows.length === 2 && lines.rows.every(Boolean) && lines.places.every((p, i) => p > (lines.places[i - 1] ?? 0) && p < 1), `a label on ${lines.lines} lines: a row under each, as wide as its line, the ${lines.places.length} ticks' places running on through them`)
     await context.close()
   }
@@ -2079,7 +2283,7 @@ try {
     // the logo's stage lies on the dark whole, as the home does: its header on it, no light band over the stage
     const { page, errors, context } = await open('/lab/logo/')
     const top = await page.$eval('.site-bar', b => [b.classList.contains('on-dark'), getComputedStyle(b).backgroundColor, Math.round(b.querySelector('.site-top').getBoundingClientRect().height), getComputedStyle(b.querySelector('.site-menu')).backgroundColor, [...b.querySelectorAll('nav a')].map(a => a.textContent).join(' ')])
-    check(top.join() === 'true,rgba(0, 0, 0, 0),60,rgba(0, 0, 0, 0),modules tools articles editor', `the stage's header on the dark, one line (${top.join(' ')})`)
+    check(top.join() === 'true,rgba(0, 0, 0, 0),92,rgba(0, 0, 0, 0),library plugins editor utils packages', `the stage's header on the dark, every page's under the home: the room over its name under it too, its rule at its foot (${top.join(' ')})`)
     const staged = await page.evaluate(placed)
     check(staged.every((v, i) => Math.abs(v - home[i]) <= 1), `its name, its menu and GitHub where the home's stand (${staged.map((v, i) => (v - home[i]).toFixed(1)).join(' ')} px off)`)
     check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.join('; ') : ''))
@@ -2096,7 +2300,7 @@ try {
   // readouts stand 8 px tall or more, gone whole where they would be smaller (a device under 192 px wide). The page no
   // wider than the window
   for (const [width, height, mobile] of [[2560, 1440], [1920, 1080], [1440, 900], [1024, 768], [390, 844, true]]) {
-    const { page, context } = mobile ? await (async () => { const context = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), page = await context.newPage(); await page.goto(base + '/'); return { page, context } })() : await open('/', { width, height })
+    const { page, context } = mobile ? await (async () => { const context = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), page = await context.newPage(); await page.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library'); return { page, context } })() : await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
     await page.evaluate(() => document.fonts.ready)
     const laid = await page.evaluate(() => { const r = e => e.getBoundingClientRect(), sheet = r(document.querySelector('.sheet'))
       const shelves = [...document.querySelectorAll('#tools .shelf')].map(sh => {
@@ -2127,7 +2331,7 @@ try {
   // tablet's, a laptop's and a wide width the rows scroll sideways only: nothing in one taller than its box, and a
   // wheel down over a row scrolls the page, not the row
   for (const [width, height, mobile] of [[1920, 1080], [1440, 900], [1024, 768], [820, 1000], [390, 844, true]]) {
-    const { page, context } = mobile ? await (async () => { const context = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), page = await context.newPage(); await page.goto(base + '/'); return { page, context } })() : await open('/', { width, height })
+    const { page, context } = mobile ? await (async () => { const context = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), page = await context.newPage(); await page.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library'); return { page, context } })() : await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
     await page.evaluate(() => document.fonts.ready)
     await page.$eval('#tools .shelf', s => s.scrollIntoView({ block: 'center' }))
     await page.waitForTimeout(200)
@@ -2177,7 +2381,7 @@ try {
   // wide window a dot column or more between the words and the first tile; the words' own box clears nothing. A
   // category of the modules and a title of usage one block each, as wide as its line, three cells of clearing tall
   for (const [width, height] of [[1440, 900], [1024, 768], [390, 844]]) {
-    const { page, context } = await open('/', { width, height })
+    const { page, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
     await page.evaluate(() => document.fonts.ready)
     const fit = await page.evaluate(() => {
       const r = e => e.getBoundingClientRect(), clear = e => { const a = getComputedStyle(e, '::after'), b = r(e); return a.content === 'none' || a.position !== 'absolute' || +a.zIndex >= 0 ? null : { l: b.left + parseFloat(a.left), t: b.top + parseFloat(a.top), w: parseFloat(a.width), h: parseFloat(a.height) } }
@@ -2201,7 +2405,7 @@ try {
   // window: below); no rule over the first row, under the head's band, one over each row after it. The FAQ two
   // columns on the wide screen, one narrower, the first question alone with no rule over it and one closing the list
   for (const [width, height, across] of [[1440, 900, 2], [1024, 768, 1], [390, 844, 1]]) {
-    const { page, context } = await open('/', { width, height })
+    const { page, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
     const lab = await page.$eval('#lab', s => { const lis = [...s.querySelectorAll('ol > li')].filter(l => l.getClientRects().length && !l.inert), top = Math.round(lis[0].getBoundingClientRect().top); return { across: new Set(lis.map(l => Math.round(l.getBoundingClientRect().left))).size, ruled: lis.map(l => +(ruled(l).color !== 'rgba(0, 0, 0, 0)')).join(''), first: lis.filter(l => Math.round(l.getBoundingClientRect().top) === top).length, tall: Math.round(s.getBoundingClientRect().height),
       // (every row alike by rule: a name two lines at the most, the line on it no taller than the picture, so each entry as tall as the others)
       rows: [...new Set(lis.map(l => Math.round(l.getBoundingClientRect().height)))].join(), named: lis.every(l => { const n = l.querySelector('h3 > span'); return n && n.getBoundingClientRect().height <= 2 * parseFloat(getComputedStyle(n).lineHeight) + .5 }),
@@ -2223,7 +2427,7 @@ try {
   // nothing past the part's edge, the page no wider than the window; the floater of a module at the right, pointed at,
   // in the window. Where nothing hovers (a touch), no floater
   for (const [width, height] of [[1920, 1080], [1440, 900], [820, 1000], [390, 844]]) {
-    const { page, context } = await open('/', { width, height })
+    const { page, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
     await page.evaluate(() => document.fonts.ready)
     const seen = await page.$eval('#modules', s => {
       const r = e => e.getBoundingClientRect(), c = getComputedStyle, head = s.querySelector('.head'), cats = [...s.querySelectorAll('.mods > .shelf')], links = [...s.querySelectorAll('li[data-module] > a')]
@@ -2260,12 +2464,12 @@ try {
     await name.evaluate(n => n.scrollIntoView({ block: 'center' }))
     await name.hover()
     const floater = await page.$eval(`#mod-${seen.edge}`, f => { const r = f.getBoundingClientRect(); return getComputedStyle(f).display !== 'none' && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight })
-    check((width < 1101 ? seen.under : seen.one) && seen.bare && seen.words === (width > 1100 ? 'beside' : 'over') && seen.columns === (width > 1000 ? '2' : '1') && seen.ruled === want && !seen.closed && seen.index && !seen.across.includes('off') && seen.across === (width < 720 ? 'under' : 'beside') && !seen.rows.length && seen.lines === '1' && !seen.long.length && !seen.heights.includes('/') && kin.rows === 25 && kin.seen === 25 && kin.lines && kin.least >= 11 && kin.wide <= 0 && seen.least >= 11 && !seen.past && seen.wide <= 0 && floater, `the modules part at ${width} px: ${width < 1101 ? 'the search under its name' : 'its head one line at its top, the search across the middle'}; on the dots, the search filled; a category's words ${seen.words} its modules, in ${seen.columns} column${seen.columns === '1' ? '' : 's'}; rules over the categories ${seen.ruled}${seen.ruled === want ? '' : `, not ${want}`}, none under the last; a category's modules one under another ${seen.index ? "" : "NOT "}on the lattice, what each does ${seen.across} its name, in ${seen.lines} line${seen.lines === '1' ? '' : 's'}${seen.long.length ? ` (over five words, or not a sentence's case: ${seen.long.join(', ')})` : ''}, every row ${seen.heights} px, each its icon on a dark square, 32 by 32, at its left and its name beside it, one line, whole${seen.rows.length ? `, but ${seen.rows.slice(0, 5).join(', ')}` : ''}; decode's ${kin.seen} of ${kin.rows} packages in sight, one line each, within its cell; its words ${seen.least} px at the least; ${seen.past} things past its edges, no sideways scroll (${seen.wide} px); ${seen.edge}'s floater, at the right, ${floater ? 'in' : 'out of'} the window; ${seen.tall} px tall`)
+    check((width < 1101 ? seen.under : seen.one) && seen.bare && seen.words === (width > 1100 ? 'beside' : 'over') && seen.columns === (width > 1000 ? '2' : '1') && seen.ruled === want && !seen.closed && seen.index && !seen.across.includes('off') && seen.across === (width < 720 ? 'under' : 'beside') && !seen.rows.length && seen.lines === '1' && !seen.long.length && !seen.heights.includes('/') && kin.rows === decoded && kin.seen === decoded && kin.lines && kin.least >= 11 && kin.wide <= 0 && seen.least >= 11 && !seen.past && seen.wide <= 0 && floater, `the modules part at ${width} px: ${width < 1101 ? 'the search under its name' : 'its head one line at its top, the search across the middle'}; on the dots, the search filled; a category's words ${seen.words} its modules, in ${seen.columns} column${seen.columns === '1' ? '' : 's'}; rules over the categories ${seen.ruled}${seen.ruled === want ? '' : `, not ${want}`}, none under the last; a category's modules one under another ${seen.index ? "" : "NOT "}on the lattice, what each does ${seen.across} its name, in ${seen.lines} line${seen.lines === '1' ? '' : 's'}${seen.long.length ? ` (over five words, or not a sentence's case: ${seen.long.join(', ')})` : ''}, every row ${seen.heights} px, each its icon on a dark square, 32 by 32, at its left and its name beside it, one line, whole${seen.rows.length ? `, but ${seen.rows.slice(0, 5).join(', ')}` : ''}; decode's ${kin.seen} of ${kin.rows} packages in sight, one line each, within its cell; its words ${seen.least} px at the least; ${seen.past} things past its edges, no sideways scroll (${seen.wide} px); ${seen.edge}'s floater, at the right, ${floater ? 'in' : 'out of'} the window; ${seen.tall} px tall`)
     await context.close()
   }
   {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), page = await context.newPage()
-    await page.goto(base + '/')
+    await page.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
     const name = page.locator('#modules li[data-module="decode"] > a .name')
     await name.evaluate(n => n.scrollIntoView({ block: 'center' }))
     await name.dispatchEvent('pointermove', { pointerType: 'touch', bubbles: true })
@@ -2294,15 +2498,15 @@ try {
     check([held, again].every(p => p.bar === '0px' && p.page <= 390 && p.wide <= 390 && p.window === 390), `in a phone's browser no bar at the page's left (${held.bar}, read again ${again.bar}), the page ${held.page} px wide in a ${held.window} px window`)
     await context.close()
   }
-  for (const path of ['/', '/modules/']) {
+  for (const path of ['/', '/package/', '/util/', '/lab/', '/about/']) {
     console.log(path, 'at 390 px')
     const { page, context } = await open(path, { width: 390, height: 844 })
     await page.waitForLoadState('networkidle')
     const { scroll, width, nav } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, width: document.documentElement.clientWidth, nav: Math.max(...[...document.querySelectorAll('header nav a')].map(a => a.getBoundingClientRect().right)) }))
     check(scroll <= width, `no sideways scroll (${scroll} px in ${width})`)
     check(nav <= width, 'the whole menu in sight')
-    if (path === '/') {
-      // the comparison's row scrolled sideways there too, audio's column staying
+    if (path === '/about/') {
+      // the comparison's row scrolled sideways there too, audio's column staying (on about's page, where it is shown)
       const row = await page.$eval('#compare .chart', c => { const x = () => Math.round(c.querySelector('.names > .own').getBoundingClientRect().left), at = x(); c.scrollLeft = c.scrollWidth; return [c.scrollLeft > 0, x() === at, c.scrollWidth - c.clientWidth] })
       check(row[0] && row[1], `the comparison's row scrolls sideways (${row[2]} px), audio's column staying`)
     }
@@ -2332,7 +2536,7 @@ try {
       return { edge, gutter, sheet: [body.left + gutter, body.left + gutter + sheet], col: [body.left + gutter + frame, body.left + gutter + sheet - right], bar: innerWidth - document.documentElement.getBoundingClientRect().right, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth } }
     const near = (a, b, by = 1) => Math.abs(a - b) <= by, round = v => Math.round(v)
     {
-      const { page, context } = await open('/', { width, height })
+      const { page, context } = await open('/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library', { width, height })
       await page.evaluate(() => document.fonts.ready)
       const want = await page.evaluate(geometry)
       const at = await page.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), c = getComputedStyle, title = document.querySelector('#title'), wrap = r('.foot .wrap'), pad = q => parseFloat(c(document.querySelector(q)).paddingRight), de = document.documentElement
@@ -2353,7 +2557,7 @@ try {
       await context.close()
     }
     {
-      const { page, context } = await open('/util/', { width, height })
+      const { page, context } = await open('/util/loudness/', { width, height })
       const want = await page.evaluate(geometry)
       const at = await page.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(); return { sheet: [r('.site-page').left, r('.site-page').right], top: [r('.site-bar').left, r('.site-bar').right], lefts: [r('.site-top .site-brand').left, r('.site-rail').left], rights: [r('.site-gh').right, r('.site-main').right] } })
       check([...at.sheet, ...at.top].every((x, i) => near(x, want.sheet[i % 2])) && at.lefts.every(x => near(x, want.col[0])) && at.rights.every(x => near(x, want.col[1])) && want.wide <= 0, `a page under the home laid the same: its sheet and header ${round(at.sheet[0])} to ${round(at.sheet[1])} px, its name and its rail on the content's left edge (${at.lefts.map(round).join(', ')}), GitHub and its column on its right edge (${at.rights.map(round).join(', ')}); the page no wider`)
@@ -2375,7 +2579,7 @@ try {
     console.log('/', `the lattice at ${width}`)
     const context = await browser.newContext({ viewport: { width, height }, ...(phone ? { isMobile: true, hasTouch: true } : {}) })
     const page = await context.newPage()
-    await page.goto(base + '/')
+    await page.goto(base + '/?theme=light&show=usage,modules,utils,articles,about,roadmap,wild,comparison&hide=overview,library')
     await page.evaluate(() => document.fonts.ready)
     await page.waitForFunction(() => document.querySelector('audio-repl')?.dataset.ready !== undefined, null, { timeout: 30000 }).catch(() => {})
     await page.evaluate(() => { for (const d of document.querySelectorAll('.faq details, #modules .fold, .chart .fold')) d.open = true })
@@ -2476,116 +2680,90 @@ try {
     }
     await context.close()
   }
-  console.log('/modules/')
+  console.log('/package/')
   {
-    const { page, errors, missing, context } = await open('/modules/')
-    // the catalog: every package a row, a family's own first, the others folded under it, a library alone; audio
-    // first, the rest by name; each to its dossier here, none to a repo
-    const all = await page.$$eval('.unit li', li => li.length), shown = () => page.$$eval('.unit li:not([hidden]) a', as => as.map(a => a.dataset.search))
-    const visible = () => page.$$eval('.unit:not([hidden])', us => us.map(u => u.id))
-    check(all > 300 && await page.$eval('#n', o => o.textContent) === `${all} modules`, `${all} modules listed, and counted`)
-    check(await page.$$eval('.unit li a', as => as.every(a => /^\/modules\/[\w-]+\/$/.test(a.getAttribute('href')) && a.querySelector('.desc').textContent.trim())), 'each to its dossier, with what it does')
-    const ids = await visible()
-    check(ids[0] === 'audio' && ids.slice(1).every((id, i, a) => !i || a[i - 1].localeCompare(id) < 0), `audio first, the rest by name (${ids.length} units)`)
-    // the rail, its categories: each with how many packages it holds, all of them marked first; one pressed keeps
-    // its units, as many as it said, its tag in the address and marked; every unit under one (audio under none), a
-    // family's packages under its own
-    const rail = await page.$$eval('.site-rail a[data-tag]', as => as.map(a => [a.dataset.tag, +a.querySelector('small').textContent, a.hasAttribute('aria-current')]))
-    check(rail.length > 6 && rail[0][0] === '' && rail[0][1] === all && rail[0][2] && rail.slice(1).every(([t, n, on]) => t && n > 0 && !on), `the rail: ${rail.map(([t, n]) => `${t || 'all'} ${n}`).join(', ')}`)
-    const pick = async t => { await page.locator(`.site-rail a[data-tag="${t}"]`).click(); return [await visible(), (await shown()).length] }
-    const [analysis, inAnalysis] = await pick('analysis')
-    check(analysis.length > 3 && await page.$$eval('.unit li:not([hidden])', li => li.every(l => l.dataset.tags === 'analysis')) && inAnalysis === rail.find(([t]) => t === 'analysis')[1], `analysis: its ${analysis.length} units, ${inAnalysis} packages, as the rail counts`)
-    check(await page.$eval('#n', o => o.textContent) === `${inAnalysis} of ${all}` && new URL(page.url()).searchParams.get('tag') === 'analysis' && await page.$eval('.site-rail a[aria-current]', a => a.dataset.tag) === 'analysis', 'counted, in the address, marked in the rail')
-    const filed = await page.$$eval('.unit', us => us.map(u => [u.id, [...new Set([...u.querySelectorAll('li')].map(l => l.dataset.tags))].join(' ')]))
-    const tags = rail.slice(1).map(([t]) => t), odd = filed.filter(([id, t]) => id === 'audio' ? t !== '' : !tags.includes(t))
-    check(!odd.length && rail.slice(1).reduce((n, [, k]) => n + k, 0) === all - 1, `every unit under one category, its packages with it, audio under none; the categories' counts adding up to all but audio${odd.length ? `: ${odd.map(o => o.join(' ')).join('; ')}` : ''}`)
-    // the list straight under the search at every category, and all of them: the first unit shown on the search's
-    // rule, with no rule of its own and no room between; a rule between the units shown, one closing the last
-    const band = () => page.evaluate(() => { scrollTo(0, 0); const find = document.querySelector('.find').getBoundingClientRect().bottom, us = [...document.querySelectorAll('.unit:not([hidden])')]; return { gap: Math.round(us[0].getBoundingClientRect().top - find), ruled: us.map(u => parseFloat(getComputedStyle(u).borderTopWidth)).join(''), last: parseFloat(getComputedStyle(document.querySelector('.units')).borderBottomWidth) } })
-    const bands = []
-    for (const t of [...tags, '']) { await pick(t); bands.push([t || 'all', await band()]) }
-    const banded = bands.filter(([, b]) => Math.abs(b.gap) > 1 || b.ruled !== '0'.padEnd(b.ruled.length, '1') || b.last !== 1)
-    check(!banded.length, `the first unit shown straight under the search's rule at every category and at all, no band between (${bands.map(([t, b]) => `${t} ${b.gap} px`).join(', ')}); a rule between the units shown, one closing the last${banded.length ? `: not at ${banded.map(([t]) => t).join(', ')}` : ''}`)
-    const [every] = await pick('')
-    check(every.length === ids.length && !new URL(page.url()).search && await page.$eval('#n', o => o.textContent) === `${all} modules`, 'all: every unit back, the address clean')
-    // a family's packages folded under its own, their names in the fold; pressed, open
-    const fold = () => page.$eval('#decode .kin', d => ({ open: d.open, count: d.querySelector('.count').textContent, names: d.querySelector('.names').textContent, rows: [...d.querySelectorAll('li')].filter(li => li.checkVisibility()).length }))
-    const shut = await fold()
-    check(!shut.open && shut.count === '25 packages' && shut.names.includes('mp3, mp4') && shut.rows === 0, `a family's packages folded under its own: ${shut.count}`)
-    await page.locator('#decode .kin summary').click()
-    check((await fold()).open && (await fold()).rows === 25, 'pressed, its fold opens, every package a row')
-    await page.locator('#decode .kin summary').click()
-    // a library a unit alone, a row and no fold, under its category
-    const alone = await page.$eval('#web-audio-api', u => ({ rows: [...u.querySelectorAll('li a')].map(a => a.getAttribute('href')), fold: !!u.querySelector('details'), tags: u.querySelector('.tags')?.textContent }))
-    check(alone.rows.join() === '/modules/web-audio-api/' && !alone.fold && alone.tags === 'platform', `a library a unit alone, under its category (web-audio-api: ${alone.tags})`)
-    // a search opens the folds holding what it found, and gives them back as they were once cleared
-    await page.fill('#q', 'moog')
-    check(await page.$eval('#filter .kin', d => d.open && d.querySelector('a[href="/modules/filter-moog-ladder/"]').checkVisibility()) && (await visible()).join() === 'filter', 'a search opens the fold that holds it, the other units hidden')
-    await pick('synthesis')
-    check((await shown()).length === 0 && await page.$eval('#none', p => !p.hidden) && new URL(page.url()).search === '?tag=synthesis&q=moog', 'a search under a tag: what both hold, here nothing, said so; both in the address')
-    await pick('')
-    await page.fill('#q', '')
-    check(await page.$$eval('.unit .kin', ds => ds.every(d => !d.open && !d.hidden)), 'cleared, the folds shut again')
-    await page.fill('#q', 'pitch shift')
-    const hits = await shown()
-    check(hits.length > 1 && hits.length < all && hits.every(t => t.includes('pitch') && t.includes('shift')), `"pitch shift" keeps the ${hits.length} rows holding both words`)
-    check(await page.$eval('#n', o => o.textContent) === `${hits.length} of ${all}` && new URL(page.url()).searchParams.get('q') === 'pitch shift', 'counted, and in the address')
-    check(await page.$$eval('.unit', us => us.every(u => u.hidden === !u.querySelector('li:not([hidden])'))), 'a unit with no row left hides')
-    await page.fill('#q', 'qwxz')
-    check((await shown()).length === 0 && await page.$eval('#none', p => !p.hidden) && await page.$eval('.units', u => getComputedStyle(u).borderBottomWidth === '0px'), 'nothing found says so, no rule left under it')
-    await page.fill('#q', '')
-    check((await shown()).length === all && await page.$eval('#none', p => p.hidden), 'cleared, every row is back')
-    // a package pressed: its dossier, a page of its own, a technical file in the mono, the page's own scroll; a
-    // breadcrumb up, the packages before and after it at its top and its foot; back, the catalog as it was left
-    await page.fill('#q', 'moog')
-    await page.locator('.unit li a[href="/modules/filter-moog-ladder/"]').click()
-    await page.waitForURL('**/modules/filter-moog-ladder/')
+    const { page, errors, missing, context } = await open('/package/')
+    // the modules' own page: the home's modules part on a page (scripts/section-pages.mjs), its name the page's, an h1;
+    // every family and library but audio a row under its category, as the catalogue's data has them
+    // (modules/catalog.json, scripts/modules-page.mjs's record); audio, which the part leaves out, a way from its head
+    const catalog = await (await fetch(base + '/package/catalog.json')).json(), ids = catalog.units.map(u => u.id)
+    const kept = () => page.$$eval('#modules li[data-module]', ls => ls.filter(l => l.checkVisibility()).map(l => l.dataset.module))
+    const top = tag => page.$eval(`#modules .shelf[data-category="${tag}"]`, c => Math.round(c.getBoundingClientRect().top))
+    const first = await page.evaluate(() => ({ h1: [...document.querySelectorAll('h1')].map(h => h.firstChild.textContent).join(), all: document.querySelector('#modules .head .all')?.getAttribute('href'), shown: document.querySelector('#modules').checkVisibility(), faq: [...document.querySelectorAll('#faq summary')].map(q => q.textContent.trim()), categories: [...document.querySelectorAll('#modules .mods > .shelf')].map(c => c.dataset.category).join() }))
+    const rows = await kept()
+    check(first.h1 === 'Packages' && first.shown && first.all === '/library/' && rows.length === ids.length - 1 && rows.every(id => ids.includes(id)) && !rows.includes('audio') && first.categories === catalog.categories.map(c => c.tag).join(), `the modules' page, the home's part on a page of its own: its name the page's (${first.h1}), ${rows.length} families and libraries under ${catalog.categories.length} categories as the catalogue's data has them, audio a way from its head (${first.all})`)
+    check(first.faq.length >= 4 && first.faq.includes('How are the packages named?') && first.faq.includes('Do I have to take all of it?'), `its own questions under it (${first.faq.length}): ${first.faq.join(' ')}`)
+    // the address says what is asked for: ?q= narrows it as if typed in, its fold open on what it found; ?tag= brings a
+    // category to the window's top; a tag there is none of leaves the page as it is
+    await page.goto(base + '/package/?q=moog'), await page.waitForFunction(() => document.querySelector('#modules .find input')?.value === 'moog' && document.querySelector('#modules li[data-module][hidden]'), null, { timeout: 10000 }).catch(() => {})
+    check((await kept()).join() === 'filter' && await page.$eval('#modules li[data-module="filter"]', l => l.querySelector('.fold').open && l.querySelector('a[href="/package/filter-moog-ladder/"]').checkVisibility()), `?q=moog: the part narrowed as if typed in (${(await kept()).join()}), its fold open on the package found`)
+    await page.goto(base + '/package/?tag=repair'), await page.waitForTimeout(600)
+    const at = await top('repair')
+    await page.goto(base + '/package/?tag=nothing-such'), await page.waitForTimeout(400)
+    check(at >= 0 && at < 200 && (await kept()).length === rows.length && await page.evaluate(() => scrollY) === 0, `?tag=repair: that category at the window's top (${at} px); a tag there is none of, the page as it is`)
+    // the plugins, the menu's way to them: the packages' page narrowed to the packages whose manifest holds a processor
+    // (data-plugin), named so at its head and in its title, the menu marking plugins
+    await page.goto(base + '/package/?plugins'), await page.waitForFunction(() => document.querySelector('#modules-title')?.firstChild.textContent === 'Plugins', null, { timeout: 10000 }).catch(() => {})
+    const plug = await page.evaluate(() => ({ name: document.querySelector('#modules-title').firstChild.textContent, n: +document.querySelector('#modules-title [data-modules]').textContent, title: document.title, rows: [...document.querySelectorAll('#modules li[data-module]')].map(l => 'plugin' in l.dataset), kin: [...document.querySelectorAll('#modules .kin a')].every(a => 'plugin' in a.dataset), lit: document.querySelector('.site-bar nav a[aria-current]')?.textContent }))
+    check(plug.name === 'Plugins' && plug.n > 100 && plug.n < catalog.units.reduce((n, u) => n + 1 + u.kin.length, 0) && plug.title === 'Plugins – audiojs' && plug.rows.length && plug.rows.every(Boolean) && plug.kin && plug.lit === 'plugins', `/package/?plugins: the packages narrowed to the plugins, ${plug.n} of them, under their name, the menu's plugins marked (${plug.lit})`)
+    // a package pressed: its dossier, a page of its own in the site's make (the owner, 20 Nov: "we provide an upgrade
+    // over npm view"; "/modules/xxx pages which have different style from the main modules page. That is severe
+    // inconsistency"): its head a band, its name, its scope quieter, its version a tag, its line, the line that installs
+    // it; in the first column the page's contents, the way back to all the packages over them, no rail of every package
+    // and no previous and next ("the list of modules on the left makes no sense, it can be thousands"); back, the
+    // packages as they were left
+    await page.goto(base + '/package/?q=moog'), await page.waitForFunction(() => document.querySelector('#modules li[data-module][hidden]'), null, { timeout: 10000 }).catch(() => {})
+    await page.locator('#modules .kin a[href="/package/filter-moog-ladder/"]').click()
+    await page.waitForURL('**/package/filter-moog-ladder/')
     check(await page.$('dialog') === null && await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), 'a package pressed opens its dossier as a page, scrolled as the page')
+    const file = await page.evaluate(() => { const text = e => e?.textContent.replace(/\s+/g, ' ').trim() ?? '', head = document.querySelector('.pkg .head'), band = getComputedStyle(head, '::before').backgroundColor, ink = v => { const i = Object.assign(document.createElement('i'), { style: `color: ${v}` }); document.body.append(i); const k = getComputedStyle(i).color; i.remove(); return k }
+      return { h1: text(head.querySelector('h1')), ns: text(head.querySelector('h1 .ns')), ver: text(head.querySelector('h1 small')), band: band === ink('var(--dark)'), face: getComputedStyle(head.querySelector('h1')).fontFamily.split(',')[0].replace(/"/g, ''), install: text(head.querySelector('.install')), up: document.querySelector('.pkg .contents .up')?.getAttribute('href'), parts: [...document.querySelectorAll('.pkg .contents li a')].map(a => a.getAttribute('href')), found: [...document.querySelectorAll('.pkg .contents li a')].every(a => document.getElementById(a.hash.slice(1))), rail: !!document.querySelector('.site-rail, .pace, .steps, .directory'), under: document.body.matches('.under'), facts: [...document.querySelectorAll('.pkg .facts dt')].map(text) } })
+    check(/^@audio\/filter-moog-ladder\d+\.\d+\.\d+$/.test(file.h1.replace(/\s/g, '')) && file.ns === '@audio/' && /^\d+\.\d+\.\d+$/.test(file.ver) && file.band && file.face === 'Geist' && file.install === '$ npm i @audio/filter-moog-ladder' && file.under, `its head a band of the dark, as a part's: its name, its scope quieter (${file.ns}), its version a tag (${file.ver}), in the site's face (${file.face}); the line that installs it (${file.install})`)
+    check(file.up === '/package/' && file.parts[0] === '#facts' && file.parts.length >= 2 && file.found && !file.rail && file.facts.slice(0, 2).join() === 'Status,Updated', `its contents in the first column, every way to a part of it (${file.parts.length}), the way back to all the packages over them; no rail of every package, no previous and next; its facts (${file.facts.join(', ')})`)
+    await page.locator('.pkg .head .install').click()
+    await page.waitForFunction(() => document.querySelector('.pkg .head .install').textContent.trim() === 'Copied', null, { timeout: 3000 }).catch(() => {})
+    const copied = [await page.$eval('.pkg .head .install', b => b.textContent.trim()), await page.evaluate(() => navigator.clipboard.readText())]
+    check(copied.join() === 'Copied,npm i @audio/filter-moog-ladder', `its install line pressed, copied, its own (${copied[1]})`)
     check(await page.$eval('.readme', r => !!r.querySelector('math') && !/\$[^$\s][^$]*\$/.test(r.textContent)), 'its README in it, its maths set')
-    const file = await page.$eval('.dossier', d => ({ font: getComputedStyle(d).fontFamily, loaded: document.fonts.check('15px "Geist Mono"'), standing: d.querySelector('.standing').textContent.replace(/\s+/g, ' ').trim(), npm: d.querySelector('.badges a').textContent, trail: d.querySelector('.trail').textContent.replace(/\s+/g, ' ').trim(), up: [...d.querySelectorAll('.trail a')].map(a => a.getAttribute('href')), pace: [...d.querySelectorAll('.pace a')].map(a => a.rel) }))
-    check(file.font.startsWith('"Geist Mono"') && file.loaded && file.standing === 'Status calibrated' && /^npm\d+\.\d+\.\d+$/.test(file.npm), `set as a file, in Geist Mono: ${file.standing}, ${file.npm}`)
-    check(file.trail === 'modules / filter / moog-ladder' && file.up.join() === '/modules/,/modules/filter/' && file.pace.join() === 'prev,next', `a breadcrumb up (${file.trail}), previous and next at its top`)
-    await page.locator('.pace a[rel="next"]').click()
-    await page.waitForURL(u => u.pathname !== '/modules/filter-moog-ladder/')
-    check(/^\/modules\/[\w-]+\/$/.test(new URL(page.url()).pathname) && await page.$eval('.pace a[rel="prev"]', a => a.getAttribute('href')) === '/modules/filter-moog-ladder/', `next along the catalog: ${new URL(page.url()).pathname}, and back to it from there`)
-    await page.goBack(), await page.goBack()
-    await page.waitForURL(u => u.pathname === '/modules/')
-    check(await page.$eval('#q', i => i.value) === 'moog' && (await visible()).join() === 'filter', 'back: the catalog as it was left, its search kept')
-    await page.fill('#q', '')
-    // its tag pressed: the catalog under that tag
-    await page.goto(base + '/modules/filter-moog-ladder/')
-    await page.locator('.facts a[href="/modules/?tag=effects"]').click()
-    await page.waitForURL(u => u.pathname === '/modules/')
-    check(new URL(page.url()).search === '?tag=effects' && await page.$eval('.site-rail a[aria-current]', a => a.dataset.tag) === 'effects' && (await visible()).includes('filter') && !(await visible()).includes('loudness'), 'its category pressed: the catalog under it')
+    // (the part read marked in its contents, as the page scrolls)
+    const last = file.parts.at(-1)
+    await page.evaluate(h => document.getElementById(h.slice(1)).scrollIntoView(), last), await page.waitForTimeout(300)
+    check(await page.$eval('.pkg .contents a[aria-current]', a => a.getAttribute('href')).catch(() => null) === last, `scrolled to its last part, that part marked in its contents (${last})`)
+    await page.goBack()
+    await page.waitForURL(u => u.pathname === '/package/')
+    await page.waitForFunction(() => document.querySelector('#modules li[data-module][hidden]'), null, { timeout: 10000 }).catch(() => {})
+    check(await page.$eval('#modules .find input', i => i.value) === 'moog' && (await kept()).join() === 'filter', 'back: the packages as they were left, the search kept')
+    // its category pressed: the packages at that category
+    await page.goto(base + '/package/filter-moog-ladder/')
+    await page.locator('.facts a[href="/package/?tag=effects"]').click()
+    await page.waitForURL(u => u.pathname === '/package/')
+    await page.waitForTimeout(600)
+    check(new URL(page.url()).search === '?tag=effects' && Math.abs(await top('effects')) < 200 && (await kept()).includes('filter'), `its category pressed: the packages at that category (${await top('effects')} px from the window's top)`)
     // a README's link to its own part: that part, in sight
-    await page.goto(base + '/modules/effect/')
+    await page.goto(base + '/package/effect/')
     const hash = await page.$eval('.readme a[href^="#"]:not([href="#"])', a => a.getAttribute('href'))
     await page.locator(`.readme a[href="${hash}"]`).first().click()
     check(await page.waitForFunction(h => { const t = document.querySelector(`[id="${h.slice(1)}"]`)?.getBoundingClientRect(); return t && t.top >= -2 && t.top < innerHeight / 2 }, hash, { timeout: 3000 }).then(() => true, () => false), `a README's own link (${hash}) goes to its part`)
-    // a dossier opened as a page: its rail every unit, its own open to its packages, itself marked; the standards it
-    // names down the sheet's edge; its README's plots on the dark, each numbered
-    await page.goto(base + '/modules/filter-moog-ladder/')
-    const dir = await page.$eval('.site-rail', r => ({ here: r.querySelector('a[aria-current="page"]')?.getAttribute('href'), open: [...r.querySelectorAll('ul ul a')].map(a => a.getAttribute('href')), units: r.querySelectorAll(':scope > ul > li').length, names: [...r.querySelectorAll(':scope > ul > li > a')].map(a => [a.getAttribute('href'), a.textContent]) }))
-    check(dir.here === '/modules/filter-moog-ladder/' && dir.open.includes('/modules/filter-biquad/') && dir.units === ids.length, `a dossier as a page: its rail every unit (${dir.units}), its family open, itself marked`)
-    check(dir.names.every(([href, name]) => href === `/modules/${name}/`), 'each unit in it by its whole name, to its dossier')
-    // a library: a unit of its own, up to the catalog; its category among its facts, the way to the catalog under it
-    await page.goto(base + '/modules/web-audio-api/')
-    const lib = await page.$eval('.dossier', d => ({ trail: d.querySelector('.trail').textContent.replace(/\s+/g, ' ').trim(), up: [...d.querySelectorAll('.trail a')].map(a => a.getAttribute('href')), fact: [...d.querySelectorAll('.facts div')].find(f => f.querySelector('dt').textContent === 'Category')?.querySelector('dd').textContent, rail: [...document.querySelectorAll('.site-rail ul ul a')].map(a => a.getAttribute('href')) }))
-    const way = await page.$eval('.facts a[href^="/modules/?tag="]', a => a.getAttribute('href')).catch(() => '')
-    check(lib.trail === 'modules / web-audio-api' && lib.up.join() === '/modules/' && lib.fact === 'platform' && way === '/modules/?tag=platform' && !lib.rail.length, `a library a unit of its own (${lib.trail}), its category among its facts (${lib.fact}, ${way})`)
-    check(await page.$('.edge') === null, 'one naming no standard, no tab')
-    await page.goto(base + '/modules/weighting-a/')
-    check(await page.$eval('.edge', e => e.textContent === 'IEC 61672-1' && e.checkVisibility()), 'the standards it names down the sheet\'s edge')
-    await page.goto(base + '/modules/assert/')
-    check(await page.$eval('.standing', s => s.textContent.replace(/\s+/g, ' ').trim() === 'Status pending calibration' && /version 0/i.test(s.title)), 'a version 0 pending calibration, what that means on it')
-    await page.goto(base + '/modules/a-weighting/')
-    check(await page.$$eval('figure', fs => fs.length === 1 && !!fs[0].closest('.overview') && fs[0].querySelector('figcaption').textContent === 'A-weighting' && !fs[0].matches('.plot')), 'its README\'s one picture beside the overview, not in it twice; a picture from elsewhere as it is, off the dark')
-    await page.goto(base + '/modules/?tag=nothing-such')
-    check(await page.$eval('#n', o => o.textContent) === `${all} modules` && await page.$eval('.site-rail a[aria-current]', a => a.dataset.tag === ''), 'a tag the rail doesn\'t hold: all of them')
-    await page.goto(base + '/modules/digital-filter/')
+    // a library: its category among its facts, the way to it
+    await page.goto(base + '/package/web-audio-api/')
+    const fact = k => page.$$eval('.facts dl > div', (ds, k) => ds.find(d => d.querySelector('dt').textContent === k)?.querySelector('dd').textContent.replace(/\s+/g, ' ').trim() ?? '', k)
+    const way = await page.$eval('.facts a[href^="/package/?tag="]', a => a.getAttribute('href')).catch(() => '')
+    check(await fact('Category') === 'platform' && way === '/package/?tag=platform', `a library, its category among its facts (${way})`)
+    await page.goto(base + '/package/weighting-a/')
+    check((await fact('Standards')).includes('IEC 61672-1'), `the standards it names among its facts (${await fact('Standards')})`)
+    await page.goto(base + '/package/assert/')
+    check(await page.$eval('.facts dd span[title]', s => s.textContent.trim() === 'pending calibration' && /version 0/i.test(s.title)), 'a version 0 pending calibration, what that means on it')
+    await page.goto(base + '/package/a-weighting/')
+    check(await page.$$eval('figure', fs => fs.length === 1 && !!fs[0].closest('.facts') && fs[0].querySelector('figcaption').textContent === 'A-weighting' && !fs[0].matches('.plot')), 'its README\'s one picture beside its facts, not in it twice; a picture from elsewhere as it is, off the dark')
+    await page.goto(base + '/package/digital-filter/')
     const plot = page.locator('.readme figure.plot').first()
     await plot.scrollIntoViewIfNeeded()
-    check(await plot.evaluate(f => new Promise(done => { const img = f.querySelector('img'), seen = () => done(img.naturalWidth > 0 && getComputedStyle(f.querySelector('.plate')).backgroundColor !== getComputedStyle(document.body).backgroundColor && f.querySelector('figcaption').checkVisibility()); img.complete ? seen() : (img.onload = seen, img.onerror = () => done(false)) })), 'its plots from its repo, on the dark, each with its number')
+    check(await plot.evaluate(f => new Promise(done => { const img = f.querySelector('img'), seen = () => done(img.naturalWidth > 0 && getComputedStyle(f.querySelector('.plate')).backgroundColor !== getComputedStyle(document.querySelector('.sheet')).backgroundColor && f.querySelector('figcaption').checkVisibility()); img.complete ? seen() : (img.onload = seen, img.onerror = () => done(false)) })), 'its plots from its repo, on the dark, each with its number')
+    // the old addresses forward, the ?query and #part kept (Pages cannot redirect)
+    await page.goto(base + '/modules/digital-filter/#usage'), await page.waitForURL('**/package/digital-filter/**')
+    const moved = new URL(page.url())
+    await page.goto(base + '/modules/?q=moog'), await page.waitForURL('**/package/?q=moog')
+    check(moved.pathname === '/package/digital-filter/' && moved.hash === '#usage' && new URL(page.url()).pathname === '/package/', `the old addresses forward: /modules/digital-filter/#usage to ${moved.pathname}${moved.hash}, /modules/?q=moog to ${new URL(page.url()).pathname}${new URL(page.url()).search}`)
     check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.join('; ') : ''))
     check(!missing.length, 'nothing missing' + (missing.length ? ': ' + missing.join(' ') : ''))
     await context.close()
@@ -2593,7 +2771,7 @@ try {
   // every page in the site's design, the home's: its header the home's, each part where the home's stands (the name
   // at the left, the menu and GitHub at the right), on the sheet, in its inks; the name's mark drawn live, Geist, the
   // page a light sheet the window's whole width, on it the dot grid, its column filled in the sheet's colour
-  for (const path of ['/modules/', '/util/', '/util/loudness/', '/lab/', '/lab/waveform/', '/lab/auditory-illusions/', '/comparison/']) {
+  for (const path of ['/package/', '/library/', '/util/', '/about/', '/util/loudness/', '/lab/', '/lab/waveform/', '/lab/auditory-illusions/', '/comparison/']) {
     console.log(path)
     const { page, errors, missing, context } = await open(path)
     await page.waitForLoadState('networkidle')
@@ -2601,27 +2779,38 @@ try {
       const body = getComputedStyle(document.body), column = document.querySelector('main'), paper = getComputedStyle(document.documentElement).getPropertyValue('--color-paper').trim()
       const probe = Object.assign(document.createElement('i'), { style: `color: ${paper}` }); document.body.append(probe)
       const fill = getComputedStyle(probe).color; probe.remove()
-      const box = e => e.getBoundingClientRect(), top = document.querySelector('.site-top'), sheet = document.querySelector('.site-page'), mid = innerWidth / 2
-      return { header: document.querySelector('header.site-bar .site-top .site-brand')?.textContent.trim() === 'audio' && getComputedStyle(document.querySelector('header.site-bar .site-top .site-brand .word')).visibility === 'visible', nav: [...document.querySelectorAll('.site-bar nav a')].map(a => a.textContent).join(' '), font: body.fontFamily.split(',')[0].replace(/"/g, ''), dots: getComputedStyle(sheet).backgroundImage.includes('radial-gradient'), column: getComputedStyle(column).backgroundColor === fill && getComputedStyle(sheet).backgroundColor === fill, loaded: document.fonts.check('16px Geist'),
+      const box = e => e.getBoundingClientRect(), top = document.querySelector('.site-top'), own = document.querySelector('main > .sheet'), sheet = document.querySelector('.site-page') ?? own, mid = innerWidth / 2
+      return { header: document.querySelector('header.site-bar .site-top .site-brand')?.textContent.trim() === 'audio' && getComputedStyle(document.querySelector('header.site-bar .site-top .site-brand .word')).visibility === 'visible', nav: [...document.querySelectorAll('.site-bar nav a')].map(a => a.textContent).join(' '), font: body.fontFamily.split(',')[0].replace(/"/g, ''), dots: getComputedStyle(sheet, own ? '::before' : undefined).backgroundImage.includes('radial-gradient'), column: getComputedStyle(own ?? column).backgroundColor === fill && getComputedStyle(sheet).backgroundColor === fill, loaded: document.fonts.check('16px Geist'),
         laid: (([nav, brand, gh]) => [box(brand).right < mid && box(nav).left > mid && box(gh).left >= box(nav).right, getComputedStyle(brand).fontSize === '24px', !top.querySelector('.site-at')])(['nav', '.site-brand', '.site-gh'].map(q => top.querySelector(q))),
         ground: [body.backgroundColor, getComputedStyle(document.querySelector('.site-bar')).backgroundColor === fill, getComputedStyle(top.querySelector('.site-menu')).backgroundColor, Math.round(box(sheet).top - box(document.querySelector('.site-bar')).bottom)] }
     })
     const stood = await page.evaluate(placed)
-    check(look.header && look.nav === 'modules tools articles editor', `the site's header (${look.nav})`)
+    check(look.header && look.nav === 'library plugins editor utils packages', `the site's header (${look.nav})`)
     // commas between things, never a middle dot (a product's · in a formula stays)
     check(await page.evaluate(() => ![document.title, ...[...document.querySelectorAll('footer, .unit .tags, .kin .names, .site-rail, .apps .p, .kicker')].map(e => e.textContent)].some(t => t.includes('·'))), 'no middle dot between things: its title, rails, lists, footer')
     check(look.font === 'Geist' && look.loaded, `in Geist (${look.font})`)
-    check(look.laid.every(Boolean) && look.ground.join() === 'rgb(29, 29, 29),true,rgba(0, 0, 0, 0),0', `its header on the sheet: the name at its left, the menu and GitHub at its right, on the sheet as the name is, no notch about them, no words of where the page is; the sheet on under it (${look.laid.join(' ')}; ${look.ground.join(' ')})`)
+    check(look.laid.every(Boolean) && look.ground.join() === 'rgb(29, 29, 29),false,rgba(0, 0, 0, 0),0', `its header on the dark, as the home's (the owner, 19 Nov), the sheet straight under it: the name at its left, the menu and GitHub at its right, on the sheet as the name is, no notch about them, no words of where the page is; the sheet on under it (${look.laid.join(' ')}; ${look.ground.join(' ')})`)
     check(stood.every((v, i) => Math.abs(v - home[i]) <= 1), `its name, its menu and GitHub where the home's stand (${stood.map((v, i) => (v - home[i]).toFixed(1)).join(' ')} px off)`)
     check(look.dots && look.column, 'the page a light sheet, on it the dot grid, its column filled')
     // the sheet runs the window's whole width, from its left edge to its right, or to its scrollbar: no border at
     // its sides but the bar of the dark at the page's left, as wide as the scrollbar at its right (bar.css --bar, read
     // in the head); no class of it on the page
-    const border = await page.evaluate(() => { const sheet = document.querySelector('.site-page').getBoundingClientRect(), bar = document.querySelector('.site-bar').getBoundingClientRect(); return { room: innerWidth - document.documentElement.getBoundingClientRect().width, left: [sheet.left, bar.left], right: [innerWidth - sheet.right, innerWidth - bar.right], read: /barred/.test(document.head.innerHTML) || document.documentElement.classList.contains('barred') } })
+    const border = await page.evaluate(() => { const sheet = (document.querySelector('.site-page') ?? document.querySelector('main > .sheet')).getBoundingClientRect(), bar = document.querySelector('.site-bar').getBoundingClientRect(); return { room: innerWidth - document.documentElement.getBoundingClientRect().width, left: [sheet.left, bar.left], right: [innerWidth - sheet.right, innerWidth - bar.right], read: /barred/.test(document.head.innerHTML) || document.documentElement.classList.contains('barred') } })
     check(border.left.every(x => Math.abs(x - border.room) < .5) && border.right.every(x => Math.abs(x - border.room) < .5) && !border.read, `the sheet and its header from the bar of the dark at the page's left to the scrollbar, the bar as wide as the scrollbar (left ${border.left}, right ${border.right}, the scrollbar ${border.room} px), no class on the page for it`)
     // the utilities on their shelves, each its icon; a utility's rail, every utility, its own marked; an article's
     // rail, each of its parts, each heading it names there
-    if (path === '/util/') check(await page.$$eval('.shelf .apps li', li => li.length >= 20 && li.every(l => l.querySelector('a[href^="/util/"] svg.icon > *'))), 'every utility on a shelf, with its icon')
+    if (path === '/util/') check(await page.$$eval('#tools .tiles > li', li => li.length >= 20 && li.every(l => l.querySelector('a[href^="/util/"] svg.pic > *'))) && await page.$$eval('#tools .shelf', ss => ss.map(s => s.id).join()) === 'convert,analyze,edit,make' && await page.$eval('h1', h => h.firstChild.textContent) === 'Tools', 'the tools\' page, the home\'s part on a page of its own: every tool on its shelf, a device, each shelf named in the address')
+    // the library's page (the owner, 20 Nov: "Library page should have a dedicated page, not link to package dossier"):
+    // usage's ways as the home has them, in sight, its name the page's; a way named in the address chosen
+    if (path === '/library/') {
+      const lib = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, tabs: [...document.querySelectorAll('#start .tabs label h3')].map(h => h.textContent).join(), shown: document.querySelector('#start').checkVisibility(), first: document.querySelector('#use-js').checked, top: Math.round(document.querySelector('#start .tabs').getBoundingClientRect().top - 16 - document.querySelector('.site-top').getBoundingClientRect().bottom) }))
+      await page.goto(base + '/library/#use-sh'), await page.waitForFunction(() => document.querySelector('#use-sh')?.checked, null, { timeout: 5000 }).catch(() => {})
+      const cli = await page.evaluate(() => [document.querySelector('#use-sh').checked, [...document.querySelectorAll('#start .demo')].filter(d => d.checkVisibility()).map(d => d.dataset.use).join()])
+      check(lib.h1 === 'Library' && lib.tabs === '/audio,/cli,/modules,/repl,/mcp,/app' && lib.shown && lib.first && lib.top === 0 && cli[0] && cli[1] === 'sh', `the library's page, usage on a page of its own: its ways (${lib.tabs}) their band straight under the header, a cell over the tabs' words' box (${lib.top} px off); /library/#use-sh chooses the CLI's (${cli.join(' ')})`)
+    }
+    if (['/package/', '/library/', '/util/', '/lab/', '/about/'].includes(path)) check(await page.$$eval('#faq details', ds => ds.length >= 3 && ds.every(d => d.querySelector('summary').textContent.trim() && d.querySelector('p').textContent.trim())) && await page.$$eval('h1', hs => hs.length) === 1, 'its own questions under it, each with its answer; one h1, the part\'s name')
+    if (path === '/lab/') check(await page.$$eval('#lab ol > li', ls => ls.length >= 9 && ls.every(l => l.checkVisibility())) && await page.$('#lab .pager') === null, 'the lab\'s page, the home\'s articles on a page of their own: every article in sight, no pages')
+    if (path === '/about/') check(await page.$$eval('main .part', ps => ps.filter(p => p.checkVisibility()).map(p => p.id).join()) === 'about,numbers,road,wild,compare,faq' && await page.$eval('.foot .thanks', t => t.checkVisibility()).catch(() => false), 'about\'s page: about, the numbers, the roadmap, in the wild and the comparison as the home has them, its questions, the acknowledgements in its foot, in sight')
     if (path === '/util/loudness/') check(await page.$eval('.site-rail a[aria-current]', a => a.getAttribute('href')) === '/util/loudness/' && await page.$$eval('.site-rail a', as => as.length >= 20), 'its rail: every utility, this one marked')
     if (path.startsWith('/lab/') && path !== '/lab/') check(await page.$$eval('.site-rail a', as => as.length > 0 && as.every(a => document.querySelector(`main h2${a.hash}`))), 'its rail: each of its parts, each a heading in it')
     // a page's embedded playgrounds, their script from the site itself (/audio/playground/embed.js), as the page is served

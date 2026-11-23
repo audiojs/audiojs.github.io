@@ -3,6 +3,7 @@
 // Pages live inline below and as one module each in scripts/pages/ (export default { slug, … }, same shape).
 import { writeFileSync, readFileSync, mkdirSync, readdirSync, existsSync } from 'fs'
 import { ROOT, sha, hash, drop, pkg, esc, src, faq } from './page-helpers.mjs'
+import { write as section } from './section-pages.mjs'
 import { bar, chrome } from './bar.mjs'
 import { icon } from './util-icons.mjs'
 import { preview, draw, SET, DRAWN } from './util-previews.mjs'
@@ -916,9 +917,6 @@ const rail = current => `<nav class="site-rail" aria-label="Tools">${shelves().m
       <h2>${name}</h2>
       <ul>${ps.map(p => `<li><a href="/util/${p.slug}/"${p.slug === current ? ' aria-current="page"' : ''}><span class="ticked">${p.name}</span></a></li>`).join('')}</ul>`).join('')}
     </nav>`
-const shelfRail = () => `<nav class="site-rail" aria-label="Shelves">
-      <ul>${shelves().map(([name, ps]) => `<li><a href="#${shelfId(name)}"><span class="ticked">${name}</span><small>${ps.length}</small></a></li>`).join('')}</ul>
-    </nav>`
 const footer = (repo) => `
   <footer><a href="/">audiojs</a>, open audio stack for JavaScript, <a href="${repo}" target="_blank" rel="noopener">source</a>, <a href="https://github.com/sponsors/audiojs" target="_blank" rel="noopener">sponsor</a></footer>`
 
@@ -951,34 +949,9 @@ ${p.body}
 </html>
 `
 
-const index = () => `${head({ slug: '', title: 'Free audio tools that run in your browser', name: 'Audio tools', description: 'Free audio tools in your browser: convert, extract, normalize, denoise, split songs into stems, transcribe, tune, generate tones. Your audio is never uploaded.', repo: 'https://github.com/audiojs', faq: [] }).replace(/util\/\//g, 'util/')}
-<body>${header('/util/')}
-  <div class="site-page">
-    ${shelfRail()}
-  <main class="site-main inner collection">
-    <section class="hero">
-      <h1>Audio tools</h1>
-      <p>${pages.length} tools for a sound, each in your browser on an open-source audiojs package. Nothing is uploaded.</p>
-    </section>${shelves().map(([name, ps]) => `
-    <section class="shelf" id="${shelfId(name)}" aria-labelledby="${shelfId(name)}-h">
-      <h2 id="${shelfId(name)}-h">${name}</h2>
-      <ul class="apps">${ps.map(p => `
-        <li><a href="/util/${p.slug}/">${icon(p.slug)}<span class="n"><span class="ticked">${p.name}</span></span><span class="d">${p.short}</span><span class="p">${p.powered.map(n => `<code>${n}</code>`).join(', ')}</span></a></li>`).join('')}
-      </ul>
-    </section>`).join('')}
-    <section class="seo">
-      <h2>Why these run on your device</h2>
-      <p>audiojs is a set of JavaScript and WebAssembly packages for decoding, encoding, measuring and processing audio. The same packages power these pages: <code>@audio/decode</code> reads the file, the tool's package does the work, <code>@audio/encode</code> writes the result. No server sees your audio, so there is no size limit, no queue and nothing to delete. Every page links the package it demonstrates; the code is on <a href="https://github.com/audiojs" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.npmjs.com/org/audio" target="_blank" rel="noopener">npm</a>.</p>
-    </section>
-  </main>
-  </div>${footer('https://github.com/audiojs')}
-</body>
-</html>
-`
-
 const today = new Date().toISOString().slice(0, 10)
 // modules/: every package's dossier (scripts/modules-page.mjs)
-const modules = existsSync(`${ROOT}modules`) ? readdirSync(`${ROOT}modules`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}modules/${d.name}/index.html`)).map(d => d.name).sort() : []
+const modules = existsSync(`${ROOT}package`) ? readdirSync(`${ROOT}package`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}package/${d.name}/index.html`)).map(d => d.name).sort() : []
 // lab/: its front page and every article folder that has a page
 const lab = existsSync(`${ROOT}lab/index.html`) ? readdirSync(`${ROOT}lab`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}lab/${d.name}/index.html`)).map(d => d.name).sort() : null
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
@@ -986,8 +959,9 @@ const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 ${existsSync(`${ROOT}comparison/index.html`) ? `
   <url><loc>${SITE}/comparison/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>` : ''}
-  <url><loc>${SITE}/modules/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${modules.map(m => `
-  <url><loc>${SITE}/modules/${m}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('')}
+  <url><loc>${SITE}/about/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>${SITE}/package/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${modules.map(m => `
+  <url><loc>${SITE}/package/${m}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('')}
   <url><loc>${SITE}/util/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${pages.map(p => `
   <url><loc>${SITE}/util/${p.slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('')}${lab ? `
   <url><loc>${SITE}/lab/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>${lab.map(slug => `
@@ -1006,7 +980,8 @@ Sitemap: ${SITE}/sitemap.xml
 // worker modules: esm.sh imports retry once — Firefox module workers occasionally fail the first dynamic import of a CDN module
 const workerModule = src => `// Generated by scripts/util-pages.mjs — runs in a module Worker (see util/worker.js)\nimport { fmtTime } from '/util/util.js'\nconst load = u => import(u).catch(() => new Promise(r => setTimeout(r, 300)).then(() => import(u)))\n${src.trim().replace(/\bimport\((['"]https:\/\/esm\.sh\/[^'"]+['"])\)/g, 'load($1)')}\n`
 for (const p of pages) { mkdirSync(`${ROOT}util/${p.slug}`, { recursive: true }); writeFileSync(`${ROOT}util/${p.slug}/index.html`, page(p)); if (p.worker) writeFileSync(`${ROOT}util/${p.slug}/process.js`, workerModule(p.worker)) }
-writeFileSync(`${ROOT}util/index.html`, index())
+// (the index, /util/, is the home's tools part on a page of its own: scripts/section-pages.mjs writes it once the
+// home holds the part, below)
 // The home's tools, the #tools part written whole, on the sheet: its head, a band of the dark as every part's; then
 // every shelf a row, its words and its tools: its name, how many stand on it and what is asked of it most; its tools in
 // the shelf's order, each a device (util-previews.mjs: its picture; the set named on the block, data-pics, its
@@ -1019,7 +994,7 @@ writeFileSync(`${ROOT}util/index.html`, index())
   if (bare.length) throw Error(`home/pictures/${SET}.js: no picture for ${bare.map(p => p.slug).join(', ')}: every tool on a shelf stands as a device`)
   // (the caret devices' motion comes in two forms while it is chosen, a variant each (home/variants.js): stream, as
   // written, and swipe, home/variants/tools-swipe.css)
-  const part = `<section class="part" id="tools" aria-labelledby="tools-title" data-variants="stream swipe">
+  const part = `<section class="part" id="tools" aria-labelledby="tools-title" data-variants="stream swipe" data-block="utils" hidden>
       <div class="utils wrap" data-pics="${SET}">
       <!-- written by scripts/util-pages.mjs, whole. On the sheet. Its head, as every part's: its name and how many
            there are, a line on what the tools are (the owner's words: no count in it, the number changes), the way to
@@ -1058,6 +1033,7 @@ writeFileSync(`${ROOT}util/index.html`, index())
   home = draw(home)
   writeFileSync(`${ROOT}index.html`, home.replace(/(<b data-utils>)\d+(<\/b>)/g, `$1${pages.length}$2`))
 }
+section('util')
 writeFileSync(`${ROOT}sitemap.xml`, sitemap())
 writeFileSync(`${ROOT}robots.txt`, robots())
 console.log(`rendered ${pages.length} pages + index, sitemap, robots`)

@@ -34,12 +34,12 @@ const SCRIPT = /^audio(?:\('\/samples\/([^']+)'\)|\.from\(([\d.]+)\))\.(\w+)\(\)
 // Every dossier, as written
 console.log('dossiers, as written')
 const parts = new Map()
-for (const name of readdirSync(join(ROOT, 'modules'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)) {
-  const html = readFileSync(join(ROOT, 'modules', name, 'index.html'), 'utf8'), part = html.match(/<section class="listen"[\s\S]*?<\/section>/)?.[0]
+for (const name of readdirSync(join(ROOT, 'package'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)) {
+  const html = readFileSync(join(ROOT, 'package', name, 'index.html'), 'utf8'), part = html.match(/<section class="listen"[\s\S]*?<\/section>/)?.[0]
   if (!part) { if (html.includes('<audio-repl')) check(false, `${name}: an editor outside its Listen`); continue }
   const attrs = Object.fromEntries([...part.match(/<audio-repl ([^>]*)>/)[1].matchAll(/([\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(([, k, a, b]) => [k, text(a ?? b)]))
   const lines = text(part.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]).split('\n'), [, file, , id] = lines.at(-1).match(SCRIPT) ?? []
-  parts.set(name, { attrs, ui: JSON.parse(attrs.ui), lines, file, id, family: html.match(/<article class="dossier" data-family="([^"]+)"/)?.[1], said: part.match(/<p class="credit">([\s\S]*?)<\/p>/)?.[1].replace(/<[^>]+>/g, ''), editors: html.match(/<audio-repl\b/g).length })
+  parts.set(name, { attrs, ui: JSON.parse(attrs.ui), lines, file, id, family: html.match(/<div class="pkg wrap" data-family="([^"]+)"/)?.[1], said: part.match(/<p class="credit">([\s\S]*?)<\/p>/)?.[1].replace(/<[^>]+>/g, ''), editors: html.match(/<audio-repl\b/g).length })
 }
 const all = [...parts.values()], [first] = all
 const shared = p => JSON.stringify([Object.entries(p.attrs).filter(([k]) => !['ui', 'title'].includes(k)), Object.entries(p.ui).filter(([k]) => !['kind', 'about'].includes(k))])
@@ -47,10 +47,10 @@ check(all.length > 0, `${all.length} dossiers with a Listen`)
 check(all.every(p => p.editors === 1), 'one editor on each')
 check(all.every(p => shared(p) === shared(first)), `its attributes the same on every one, but its sound's kind, line and title: ${shared(first)}`)
 check(all.every(p => p.id && lib.default.plugins[p.id]), 'a script of one call each, its processor in the registry (audio.plugins)')
-// (the package's own, where the registry loads it from: @audio/<family>/<name>/audio; a family's own dossier one of its
-// family's)
-const strange = [...parts].filter(([name, p]) => { const at = lib.default.plugins[p.id] ?? ''; return name === p.family ? !at.startsWith(`@audio/${p.family}/`) : at !== `@audio/${p.family}/${name.slice(p.family.length + 1)}/audio` }).map(([name]) => name)
-check(!strange.length, `its processor the package's own, as the registry loads it, a family's own dossier one of its family's${strange.length ? `: ${strange.join(', ')}` : ''}`)
+// (its family's, where the registry loads it from: @audio/<family>/audio, one entry a family holding its members'
+// manifests, since audio 2.19.0; @audio/<family>/<name>/audio before)
+const strange = [...parts].filter(([, p]) => lib.default.plugins[p.id] !== `@audio/${p.family}/audio`).map(([name]) => name)
+check(!strange.length, `its processor its family's own, as the registry loads it (@audio/<family>/audio)${strange.length ? `: ${strange.join(', ')}` : ''}`)
 const unsaid = all.filter(p => {
   if (!p.file) return p.lines.length !== 1 || p.said != null || p.ui.kind != null
   const r = catalogue.find(r => r.file === p.file), line = credit ? credit(r) : p.lines[0]
@@ -81,7 +81,7 @@ async function listen(browser, name, phone) {
   page.on('request', r => { if (/^\/audio\/(?:playground|repl)\//.test(new URL(r.url()).pathname)) asked.push(r.url()) })
   const press = l => phone ? l.tap() : l.click()
   try {
-    await page.goto(`${base}/modules/${name}/`, { waitUntil: 'load' })
+    await page.goto(`${base}/package/${name}/`, { waitUntil: 'load' })
     await page.locator('.listen .player').scrollIntoViewIfNeeded()
     await page.waitForTimeout(1000)
     const box = () => page.evaluate(() => { const p = document.querySelector('.listen .player'), r = p.getBoundingClientRect(); return [Math.round(r.height), Math.round(p.offsetTop), Math.round(document.querySelector('.listen').nextElementSibling.offsetTop)] })

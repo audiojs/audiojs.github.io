@@ -5,6 +5,7 @@
 // Run: node scripts/lab-pages.mjs
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs'
 import { ROOT } from './page-helpers.mjs'
+import { write as section } from './section-pages.mjs'
 
 const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&\w+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const STAGES = ['logo']
@@ -42,7 +43,5 @@ for (const f of articles) {
   const next = frame(html, parts.length ? rail : '', 'article')
   if (next !== readFileSync(ROOT + f, 'utf8')) writeFileSync(ROOT + f, next), console.log('lab', f)
 }
-{
-  const f = 'lab/index.html', html = readFileSync(ROOT + f, 'utf8'), next = frame(html, '', 'magazine')
-  if (next !== html) writeFileSync(ROOT + f, next), console.log('lab', f)
-}
+// (the front page, /lab/, is the home's articles part on a page of its own, all of them in sight)
+section('lab')

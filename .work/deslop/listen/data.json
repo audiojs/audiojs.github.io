@@ -1,0 +1,2140 @@
+{
+ "verdict": {
+  "id": "verdict",
+  "file": "sunofix/verdict-upside-down-Original.flac",
+  "title": "Verdict Upside Down",
+  "by": "Sunofix's demo",
+  "made": "Suno",
+  "style": "electronic pop",
+  "page": "https://sunofix-3uc.pages.dev/",
+  "licence": "none stated: listened to here, not published",
+  "rival": {
+   "sunofix": "sunofix/verdict-upside-down-Sunofix.flac"
+  },
+  "at": 18,
+  "seconds": 20,
+  "sampleRate": 44100,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -15.769557882596125,
+     "truepeak": -4.357587333482834,
+     "lra": 0.9342370463354457,
+     "pres": -1.5051587904526897,
+     "high": -7.511252131730707,
+     "air": -17.929357234305193,
+     "flat10": 0.4369949355498992,
+     "flat50": 0.5029569380974407,
+     "width": -9.86395123025505
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "dehum",
+      "why": "mains hum: -31.0 dB of the take (dehum's own detection)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -15.8 -> -14 LUFS, true peak -4.4 dBTP under -1.0: about +1.8 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -13.99999999674939,
+     "truepeak": -2.520615004782874,
+     "lra": 0.9308486881772116,
+     "pres": -1.4815873229852983,
+     "high": -7.49006762432559,
+     "air": -17.905044566881656,
+     "flat10": 0.43730455594164014,
+     "flat50": 0.502489476725219,
+     "width": -9.842246952148013
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 22050] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -16.235752146820932,
+     "truepeak": -4.7202121356184845,
+     "lra": 1.0605562320357744,
+     "pres": -2.1532091546080636,
+     "high": -10.999555450430542,
+     "air": -21.67054108155618,
+     "flat10": 0.40897208472445146,
+     "flat50": 0.49092211926308504,
+     "width": -10.27023317436229
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 22050] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -16.125979441802578,
+     "truepeak": -4.108025995965438,
+     "lra": 1.0004786952073657,
+     "pres": -2.008462219614053,
+     "high": -9.528489172382713,
+     "air": -20.394938763235494,
+     "flat10": 0.3879362795882377,
+     "flat50": 0.48437161702543036,
+     "width": -10.244125030668576
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 22050] })",
+      "why": "5 to 10 kHz reads as noise in nearly every frame: flatness 0.44 at its 10th percentile, where finished music keeps 0.22 or under"
+     },
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".deconstruct(0, -6, 0, { band: [4000, 22050] }).normalize('spotify')",
+    "evidence": {
+     "pres": -1.5051587904526897,
+     "high": -7.511252131730707,
+     "air": -17.929357234305193,
+     "flat": 0.4369949355498992,
+     "flatMid": 0.5029569380974407,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -14.000000007905477,
+     "truepeak": -2.482185978954416,
+     "lra": 1.0605562284428454,
+     "pres": -2.1532091617267355,
+     "high": -10.999555456172928,
+     "air": -21.67054108947144,
+     "flat10": 0.4089720917794227,
+     "flat50": 0.49092211786537715,
+     "width": -10.270233175622163
+    }
+   },
+   "sunofix": {
+    "label": "Sunofix AI 2 (its own demo)",
+    "figures": {
+     "loudness": -11.208229098750188,
+     "truepeak": -1.3095095772999565,
+     "lra": 1.1033454052846918,
+     "pres": -3.5224921469474637,
+     "high": -9.060851567571383,
+     "air": -19.038357007476037,
+     "flat10": 0.4054655063235836,
+     "flat50": 0.47986354210869653,
+     "width": -11.143390838025006
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -19.734219582386494,
+     "truepeak": -0.004845229589091264,
+     "lra": 0.8923799668381049,
+     "pres": -1.4214058855881575,
+     "high": -5.223052931697602,
+     "air": -15.043905373899502,
+     "flat10": 0.3341749329218001,
+     "flat50": 0.4222663426511798,
+     "width": -9.927270577813307
+    }
+   }
+  }
+ },
+ "orbit": {
+  "id": "orbit",
+  "file": "sunofix/lost-in-the-orbit-Original.flac",
+  "title": "Lost in the Orbit",
+  "by": "Sunofix's demo",
+  "made": "Suno",
+  "style": "pop",
+  "page": "https://sunofix-3uc.pages.dev/",
+  "licence": "none stated: listened to here, not published",
+  "rival": {
+   "sunofix": "sunofix/lost-in-the-orbit-Sunofix.flac"
+  },
+  "at": 12,
+  "seconds": 20,
+  "sampleRate": 44100,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -11.993532672093687,
+     "truepeak": -1.837221506870919,
+     "lra": 1.1400336270672662,
+     "pres": -6.119885850121179,
+     "high": -10.599218801850895,
+     "air": -17.745512033509762,
+     "flat10": 0.42138974044805005,
+     "flat50": 0.5007743311523423,
+     "width": -12.142207558503781
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "dehum",
+      "why": "mains hum: -25.2 dB of the take (dehum's own detection)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -12.0 -> -14 LUFS, true peak -1.8 dBTP under -1.0: about -2.0 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -13.99999999898942,
+     "truepeak": -3.8172007616815202,
+     "lra": 1.1472484316934692,
+     "pres": -6.03966423013479,
+     "high": -10.537512816538595,
+     "air": -17.659114172728856,
+     "flat10": 0.4176450621053245,
+     "flat50": 0.49807863146298686,
+     "width": -12.08416206986524
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 22050] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -12.238287066750354,
+     "truepeak": -2.5133154854926327,
+     "lra": 1.130669261510706,
+     "pres": -6.986566716836911,
+     "high": -14.152454923591478,
+     "air": -21.078254145123772,
+     "flat10": 0.3976062715454191,
+     "flat50": 0.49196363724340064,
+     "width": -12.300361630457878
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 22050] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -12.17971408420115,
+     "truepeak": -1.7081662935936357,
+     "lra": 1.141434734735189,
+     "pres": -6.820604210798194,
+     "high": -12.73590611635666,
+     "air": -19.527197858929327,
+     "flat10": 0.3936290231822643,
+     "flat50": 0.48893668739256957,
+     "width": -12.291060962149945
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 22050] })",
+      "why": "5 to 10 kHz reads as noise in nearly every frame: flatness 0.42 at its 10th percentile, where finished music keeps 0.22 or under"
+     },
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".deconstruct(0, -6, 0, { band: [4000, 22050] }).normalize('spotify')",
+    "evidence": {
+     "pres": -6.119885850121179,
+     "high": -10.599218801850895,
+     "air": -17.745512033509762,
+     "flat": 0.42138974044805005,
+     "flatMid": 0.5007743311523423,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.999999997801725,
+     "truepeak": -4.274755767141201,
+     "lra": 1.1306692607224695,
+     "pres": -6.986566719418519,
+     "high": -14.15245492702224,
+     "air": -21.078254150166543,
+     "flat10": 0.39760627306783336,
+     "flat50": 0.4919636336368871,
+     "width": -12.300361630887714
+    }
+   },
+   "sunofix": {
+    "label": "Sunofix AI 2 (its own demo)",
+    "figures": {
+     "loudness": -7.627290668849243,
+     "truepeak": 0.016029056194085418,
+     "lra": 0.7830971692527187,
+     "pres": -7.43881435898291,
+     "high": -11.134825993741636,
+     "air": -18.086088416761413,
+     "flat10": 0.36477876928635256,
+     "flat50": 0.4715991112793793,
+     "width": -12.466252893861576
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -17.323781328663816,
+     "truepeak": -0.032338864591125165,
+     "lra": 1.5614934008288093,
+     "pres": -6.057399693661473,
+     "high": -8.599023075099431,
+     "air": -15.540825653090948,
+     "flat10": 0.3351968740296487,
+     "flat50": 0.4343479063191044,
+     "width": -10.673111707553836
+    }
+   }
+  }
+ },
+ "sudden-light": {
+  "id": "sudden-light",
+  "file": "generated/sudden-light.wav",
+  "commons": "Sudden Light - Suno - Dante Gabriel Rossetti.wav",
+  "made": "Suno, Oct 2025",
+  "style": "a poem set to music",
+  "title": "Sudden Light",
+  "by": "Music: Suno; Words: Dante Gabriel Rossetti",
+  "page": "https://commons.wikimedia.org/wiki/File:Sudden_Light_-_Suno_-_Dante_Gabriel_Rossetti.wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Sudden_Light_-_Suno_-_Dante_Gabriel_Rossetti.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2025-11-12",
+  "at": 120,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -10.901232161431572,
+     "truepeak": -2.5522457756709773,
+     "lra": 1.9218326727176696,
+     "pres": -8.207270040636452,
+     "high": -12.2930707086159,
+     "air": -22.458077724075295,
+     "flat10": 0.16860623268008096,
+     "flat50": 0.383607597756666,
+     "width": -6.367246225387531
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -10.9 -> -14 LUFS, true peak -2.6 dBTP under -1.0: about -3.1 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -14.000000004181617,
+     "truepeak": -3.5618286187103214,
+     "lra": 1.930097179698171,
+     "pres": -8.207277038473919,
+     "high": -12.293079212124027,
+     "air": -22.458086200578414,
+     "flat10": 0.16860639625233592,
+     "flat50": 0.3836077648253409,
+     "width": -6.359387816536003
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -11.00440706259192,
+     "truepeak": -2.54777339678229,
+     "lra": 1.8915259698974611,
+     "pres": -8.663103252433018,
+     "high": -15.431333016996348,
+     "air": -25.201830196932228,
+     "flat10": 0.12073283909694511,
+     "flat50": 0.3762644011744821,
+     "width": -6.328759381315896
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -10.95646332975752,
+     "truepeak": -2.521367659002887,
+     "lra": 1.8884823396503991,
+     "pres": -8.430798659376705,
+     "high": -13.792994378135177,
+     "air": -23.238510192739795,
+     "flat10": 0.13883617546693738,
+     "flat50": 0.36818366376979283,
+     "width": -6.347529006661368
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".normalize('spotify')",
+    "evidence": {
+     "pres": -8.207270040636452,
+     "high": -12.2930707086159,
+     "air": -22.458077724075295,
+     "flat": 0.16860623268008096,
+     "flatMid": 0.383607597756666,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.999999993160015,
+     "truepeak": -5.644386250406503,
+     "lra": 1.9218326759033224,
+     "pres": -8.207270044602637,
+     "high": -12.293070708780554,
+     "air": -22.45807772749209,
+     "flat10": 0.16860620203483587,
+     "flat50": 0.3836076313060197,
+     "width": -6.367246226784005
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -13.066822376431121,
+     "truepeak": -0.09387175176492601,
+     "lra": 3.014311148096007,
+     "pres": -7.614958391923601,
+     "high": -10.53774679207578,
+     "air": -20.403229992499462,
+     "flat10": 0.10613612123592131,
+     "flat50": 0.3270157952423288,
+     "width": -6.672775121778102
+    }
+   }
+  }
+ },
+ "erlkoenig": {
+  "id": "erlkoenig",
+  "file": "generated/erlkoenig.wav",
+  "commons": "Der Erlkönig.wav",
+  "made": "Suno, Jun 2024",
+  "style": "art song, German",
+  "title": "Der Erlkönig",
+  "by": "Vertonung: Suno AI, Text: Goethe",
+  "page": "https://commons.wikimedia.org/wiki/File:Der_Erlk%C3%B6nig.wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Der_Erlk%C3%B6nig.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-06-10",
+  "at": 198,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -11.748642177831739,
+     "truepeak": -0.1029065780304461,
+     "lra": 0.9838725556688899,
+     "pres": -6.262472272949481,
+     "high": -15.265889683155116,
+     "air": -26.73010375874459,
+     "flat10": 0.2639692916234035,
+     "flat50": 0.36378933860648627,
+     "width": -11.587092153686854
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -11.7 -> -14 LUFS, true peak -0.1 dBTP under -1.0: about -2.3 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -13.99999999961958,
+     "truepeak": -1.4189760150141184,
+     "lra": 0.9720744811326182,
+     "pres": -6.262475520420807,
+     "high": -15.265893197530794,
+     "air": -26.730107360610692,
+     "flat10": 0.2639693959409766,
+     "flat50": 0.36378984249599716,
+     "width": -11.435125348346551
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -11.799607448695223,
+     "truepeak": -0.11036829677103527,
+     "lra": 0.9761586510924491,
+     "pres": -6.614324185603948,
+     "high": -18.50376686461825,
+     "air": -29.787466232662823,
+     "flat10": 0.249296316827749,
+     "flat50": 0.3583171596685308,
+     "width": -11.624114518248764
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -11.787981054818275,
+     "truepeak": -0.11500654329446193,
+     "lra": 0.9753373351106996,
+     "pres": -6.569527366671686,
+     "high": -16.852329432688848,
+     "air": -27.990347809039356,
+     "flat10": 0.2520453165232772,
+     "flat50": 0.35755888705109345,
+     "width": -11.62148768503513
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".normalize('spotify')",
+    "evidence": {
+     "pres": -6.262472272949481,
+     "high": -15.265889683155116,
+     "air": -26.73010375874459,
+     "flat": 0.2639692916234035,
+     "flatMid": 0.36378933860648627,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.99999999643039,
+     "truepeak": -2.3629150428243357,
+     "lra": 0.9838725528066776,
+     "pres": -6.262472268091571,
+     "high": -15.26588967462726,
+     "air": -26.730103745401387,
+     "flat10": 0.2639692873317401,
+     "flat50": 0.36378929048003067,
+     "width": -11.587092144651468
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -16.812586871427733,
+     "truepeak": -0.10894117486221988,
+     "lra": 1.8424716684384392,
+     "pres": -5.671153824103271,
+     "high": -12.507630737167695,
+     "air": -23.19690918137273,
+     "flat10": 0.22382248905722335,
+     "flat50": 0.35211667180667877,
+     "width": -8.006964885313467
+    }
+   }
+  }
+ },
+ "city-rain": {
+  "id": "city-rain",
+  "file": "generated/city-rain.wav",
+  "commons": "A City in the Rain by SP&AI Music (2024).wav",
+  "made": "Suno, Sep 2024",
+  "style": "city pop",
+  "title": "A City in the Rain",
+  "by": "SP&AI Music (Produced with SUNO)",
+  "page": "https://commons.wikimedia.org/wiki/File:A_City_in_the_Rain_by_SP%26AI_Music_(2024).wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/A_City_in_the_Rain_by_SP%26AI_Music_%282024%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-10-15",
+  "at": 64,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -14.39494610588459,
+     "truepeak": -4.229205649875151,
+     "lra": 2.749884532473863,
+     "pres": -8.692515136870746,
+     "high": -18.845527266331516,
+     "air": -44.72809532566983,
+     "flat10": 0.061042279606541495,
+     "flat50": 0.22204321671402705,
+     "width": -21.018536394085714
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -14.4 -> -14 LUFS, true peak -4.2 dBTP under -1.0: about +0.4 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -14.000000002320203,
+     "truepeak": -2.3303902757797674,
+     "lra": 2.7398457173063004,
+     "pres": -8.692536970300878,
+     "high": -18.845548978284878,
+     "air": -44.72811653187324,
+     "flat10": 0.06104231870288269,
+     "flat50": 0.2220427416736442,
+     "width": -20.966376418558625
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -14.39572682745678,
+     "truepeak": -4.232393607543903,
+     "lra": 2.7486986118980083,
+     "pres": -8.723273033138959,
+     "high": -18.926293820294404,
+     "air": -44.78336450598155,
+     "flat10": 0.040931794036037215,
+     "flat50": 0.21924525153204313,
+     "width": -21.022176113577217
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -14.37994880461337,
+     "truepeak": -3.703975124175316,
+     "lra": 2.7484135145566064,
+     "pres": -8.320732302584297,
+     "high": -15.971725495135466,
+     "air": -41.803118904047814,
+     "flat10": 0.0454084174018888,
+     "flat50": 0.2250198817383089,
+     "width": -20.976198354302742
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".normalize('spotify')",
+    "evidence": {
+     "pres": -8.692515136870746,
+     "high": -18.845527266331516,
+     "air": -44.72809532566983,
+     "flat": 0.061042279606541495,
+     "flatMid": 0.22204321671402705,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.999999990468869,
+     "truepeak": -3.8245717232573684,
+     "lra": 2.7498845314895877,
+     "pres": -8.692515137862792,
+     "high": -18.84552727230276,
+     "air": -44.72809511641526,
+     "flat10": 0.06104252868841981,
+     "flat50": 0.22204318624268438,
+     "width": -21.018536400581077
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -15.579414766651311,
+     "truepeak": -0.09430765359495046,
+     "lra": 2.8767455314618435,
+     "pres": -7.775862446204705,
+     "high": -16.387489278901807,
+     "air": -41.63636546690058,
+     "flat10": 0.028435765640153505,
+     "flat50": 0.19110735324659686,
+     "width": -21.093231458448237
+    }
+   }
+  }
+ },
+ "two-planets": {
+  "id": "two-planets",
+  "file": "generated/two-planets.mp3",
+  "commons": "Two Planets.mp3",
+  "made": "Suno, May 2024",
+  "style": "ballad",
+  "title": "Two Planets",
+  "by": "Author: Suno AI; prompted by ChatGPT, prompted by a Commons user who prefers to remain anonymous",
+  "page": "https://commons.wikimedia.org/wiki/File:Two_Planets.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Two_Planets.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2026-09-01",
+  "at": 68,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -14.376534634732687,
+     "truepeak": -4.2900088378532235,
+     "lra": 1.1478160720743122,
+     "pres": -11.020329096710185,
+     "high": -13.580363061344102,
+     "air": -29.186589486092075,
+     "flat10": 0.38255545498873617,
+     "flat50": 0.46340290620673136,
+     "width": -6.193585756322536
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -14.4 -> -14 LUFS, true peak -4.3 dBTP under -1.0: about +0.4 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -14.00000000201734,
+     "truepeak": -3.9224002184730002,
+     "lra": 1.1531881593239495,
+     "pres": -11.020332120807339,
+     "high": -13.580365677339692,
+     "air": -29.186592189727325,
+     "flat10": 0.3825558536838946,
+     "flat50": 0.46340199694395295,
+     "width": -6.183201122358527
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -14.44603596846446,
+     "truepeak": -4.399694721914683,
+     "lra": 1.1649850111061333,
+     "pres": -12.057563967393044,
+     "high": -17.39278802662973,
+     "air": -32.7334447056309,
+     "flat10": 0.38000481377680956,
+     "flat50": 0.4629936569256858,
+     "width": -6.213634382139702
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -14.43289554212764,
+     "truepeak": -4.387540818308658,
+     "lra": 1.1579320030577565,
+     "pres": -11.873307912332393,
+     "high": -16.086645197150872,
+     "air": -31.271403013606268,
+     "flat10": 0.37504783072623044,
+     "flat50": 0.4635234326420599,
+     "width": -6.212911848009163
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -5.3, 0, { band: [4000, 24000] })",
+      "why": "5 to 10 kHz reads as noise in nearly every frame: flatness 0.38 at its 10th percentile, where finished music keeps 0.22 or under"
+     },
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".deconstruct(0, -5.3, 0, { band: [4000, 24000] }).normalize('spotify')",
+    "evidence": {
+     "pres": -11.020329096710185,
+     "high": -13.580363061344102,
+     "air": -29.186589486092075,
+     "flat": 0.38255545498873617,
+     "flatMid": 0.46340290620673136,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.999999992429286,
+     "truepeak": -3.9599574643663917,
+     "lra": 1.1652211396649725,
+     "pres": -11.977733048477617,
+     "high": -17.005712590526116,
+     "air": -32.38152295232618,
+     "flat10": 0.3809511103308732,
+     "flat50": 0.4629951708725353,
+     "width": -6.212247643660785
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -17.26674862159682,
+     "truepeak": -0.09532603762578569,
+     "lra": 2.1760482960276346,
+     "pres": -10.756927244681613,
+     "high": -10.628804644268925,
+     "air": -25.472608384318185,
+     "flat10": 0.3284630337555183,
+     "flat50": 0.4272097083795473,
+     "width": -4.853632104122749
+    }
+   }
+  }
+ },
+ "delhi": {
+  "id": "delhi",
+  "file": "generated/delhi.mp3",
+  "commons": "दिल्ली अदालती नाटक.mp3",
+  "made": "Suno, Oct 2024",
+  "style": "Hindi pop",
+  "title": "दिल्ली अदालती नाटक (Delhi court drama)",
+  "by": "suno.com",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80_%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%E0%A5%80_%E0%A4%A8%E0%A4%BE%E0%A4%9F%E0%A4%95.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80_%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%E0%A5%80_%E0%A4%A8%E0%A4%BE%E0%A4%9F%E0%A4%95.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-10-23",
+  "at": 112,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -14.234535486411769,
+     "truepeak": -3.935578006119333,
+     "lra": 2.1037918459461573,
+     "pres": -7.7685790558668515,
+     "high": -9.687972648788467,
+     "air": -18.476375817713183,
+     "flat10": 0.3892256873966251,
+     "flat50": 0.49563171935224976,
+     "width": -6.499029316567482
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -14.2 -> -14 LUFS, true peak -3.9 dBTP under -1.0: about +0.2 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -14.000000003078695,
+     "truepeak": -3.329131338097866,
+     "lra": 2.1011149311988078,
+     "pres": -7.768527832978052,
+     "high": -9.68792091727402,
+     "air": -18.476324209806684,
+     "flat10": 0.38922661591963875,
+     "flat50": 0.49563117071653007,
+     "width": -6.489066357105688
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -14.392490034292914,
+     "truepeak": -4.044479103268945,
+     "lra": 2.0829743989489,
+     "pres": -8.262375402637055,
+     "high": -12.632396387934989,
+     "air": -21.08579413184315,
+     "flat10": 0.3584392891063533,
+     "flat50": 0.4878319476207345,
+     "width": -6.523853417867466
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -14.304552950453834,
+     "truepeak": -3.1213306529947737,
+     "lra": 2.0383485201843072,
+     "pres": -7.875637766733348,
+     "high": -10.810554956310582,
+     "air": -19.057624008241042,
+     "flat10": 0.36638106296484124,
+     "flat50": 0.4832520598916108,
+     "width": -6.5256593214791
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -5.6, 0, { band: [4000, 24000] })",
+      "why": "5 to 10 kHz reads as noise in nearly every frame: flatness 0.39 at its 10th percentile, where finished music keeps 0.22 or under"
+     },
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".deconstruct(0, -5.6, 0, { band: [4000, 24000] }).normalize('spotify')",
+    "evidence": {
+     "pres": -7.7685790558668515,
+     "high": -9.687972648788467,
+     "air": -18.476375817713183,
+     "flat": 0.3892256873966251,
+     "flatMid": 0.49563171935224976,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -14.000000000237572,
+     "truepeak": -3.6426876044436702,
+     "lra": 2.084190458278086,
+     "pres": -8.241655531677203,
+     "high": -12.477213991958713,
+     "air": -20.952829305907674,
+     "flat10": 0.3616815028134895,
+     "flat50": 0.4894220808082345,
+     "width": -6.522904292680135
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -16.25891905250032,
+     "truepeak": -0.1832297352320234,
+     "lra": 2.4581090078849077,
+     "pres": -6.825067076972374,
+     "high": -7.205251443340714,
+     "air": -15.56822132788647,
+     "flat10": 0.3702896141443318,
+     "flat50": 0.48840992298954566,
+     "width": -6.853134754656496
+    }
+   }
+  }
+ },
+ "future-ruins": {
+  "id": "future-ruins",
+  "file": "generated/future-ruins.mp3",
+  "commons": "Future Ruins (AI-generated music, draft of post-metal techno fusion genre).mp3",
+  "made": "aimusic.so, Oct 2024",
+  "style": "techno, instrumental",
+  "title": "Future Ruins",
+  "by": "https://aimusic.so/app",
+  "page": "https://commons.wikimedia.org/wiki/File:Future_Ruins_(AI-generated_music,_draft_of_post-metal_techno_fusion_genre).mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Future_Ruins_%28AI-generated_music%2C_draft_of_post-metal_techno_fusion_genre%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-10-14",
+  "at": 176,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -14.204431491172803,
+     "truepeak": -4.336222169456618,
+     "lra": 2.2586128132105405,
+     "pres": -3.1110097026115753,
+     "high": -8.113401483673833,
+     "air": -19.603589414565654,
+     "flat10": 0.38358283208541427,
+     "flat50": 0.47712027176355365,
+     "width": -17.073322679198746
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -14.2 -> -14 LUFS, true peak -4.3 dBTP under -1.0: about +0.2 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -13.999999994326583,
+     "truepeak": -3.6623372686333386,
+     "lra": 2.245206688312048,
+     "pres": -3.111004496011347,
+     "high": -8.113394892412131,
+     "air": -19.603582732400568,
+     "flat10": 0.3835813656189292,
+     "flat50": 0.4771200551929804,
+     "width": -17.006236102520397
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -14.225313513062488,
+     "truepeak": -4.413921228151093,
+     "lra": 2.2766685568543394,
+     "pres": -3.382106413591309,
+     "high": -11.378720965824634,
+     "air": -22.294975245905402,
+     "flat10": 0.3402627458510355,
+     "flat50": 0.465695161054409,
+     "width": -17.102672872415997
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -14.216630902721205,
+     "truepeak": -4.28063633657098,
+     "lra": 2.2791367992759444,
+     "pres": -3.2437565836171345,
+     "high": -9.752551250340069,
+     "air": -20.334823603234135,
+     "flat10": 0.33248490455922813,
+     "flat50": 0.4597217299482552,
+     "width": -17.098541820289434
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -5.3, 0, { band: [4000, 24000] })",
+      "why": "5 to 10 kHz reads as noise in nearly every frame: flatness 0.38 at its 10th percentile, where finished music keeps 0.22 or under"
+     },
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".deconstruct(0, -5.3, 0, { band: [4000, 24000] }).normalize('spotify')",
+    "evidence": {
+     "pres": -3.1110097026115753,
+     "high": -8.113401483673833,
+     "air": -19.603589414565654,
+     "flat": 0.38358283208541427,
+     "flatMid": 0.47712027176355365,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -14.000000007187602,
+     "truepeak": -4.182850033399646,
+     "lra": 2.2754771214818583,
+     "pres": -3.362692423248369,
+     "high": -11.06386202069622,
+     "air": -22.048302201188275,
+     "flat10": 0.3522312506361371,
+     "flat50": 0.46849361778567666,
+     "width": -17.10066699668598
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -15.596881407048617,
+     "truepeak": -0.08909056191635574,
+     "lra": 2.7621001486177548,
+     "pres": -1.8273108477848083,
+     "high": -4.795045136018828,
+     "air": -15.706816906855426,
+     "flat10": 0.32762186025445406,
+     "flat50": 0.44457964244584425,
+     "width": -17.624140845359626
+    }
+   }
+  }
+ },
+ "inevitability": {
+  "id": "inevitability",
+  "file": "generated/inevitability.mp3",
+  "commons": "Inevitability--suno-ai-1.mp3",
+  "made": "Suno, Dec 2023",
+  "style": "synth pop",
+  "title": "Inevitability",
+  "by": "Виктор Аргонов",
+  "page": "https://commons.wikimedia.org/wiki/File:Inevitability--suno-ai-1.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Inevitability--suno-ai-1.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 4.0",
+  "uploaded": "2023-12-19",
+  "at": 22,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -13.371445907089187,
+     "truepeak": -3.6183996554689872,
+     "lra": 1.3312406866940947,
+     "pres": -5.147756351821933,
+     "high": -10.283452410182718,
+     "air": -25.745830475550655,
+     "flat10": 0.26844412021061687,
+     "flat50": 0.40675492106126065,
+     "width": -10.519950472843442
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -13.4 -> -14 LUFS, true peak -3.6 dBTP under -1.0: about -0.6 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -13.999999999639265,
+     "truepeak": -3.3556451057546277,
+     "lra": 1.3349332476140225,
+     "pres": -5.147741925272641,
+     "high": -10.283436605540956,
+     "air": -25.745814510180182,
+     "flat10": 0.2684453678399406,
+     "flat50": 0.4067544793904664,
+     "width": -10.514800816293114
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -13.532317984523615,
+     "truepeak": -3.855522544236232,
+     "lra": 1.3477757002965878,
+     "pres": -5.861393079206223,
+     "high": -13.598953996587461,
+     "air": -29.24238491619495,
+     "flat10": 0.24728788034910032,
+     "flat50": 0.38890671428777296,
+     "width": -10.564174568981366
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -13.474731236647331,
+     "truepeak": -3.600952062743449,
+     "lra": 1.3638555897866294,
+     "pres": -5.578725918854381,
+     "high": -11.992752270454112,
+     "air": -27.917131047843128,
+     "flat10": 0.2392368478305187,
+     "flat50": 0.3772825632840914,
+     "width": -10.566559004588758
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".normalize('spotify')",
+    "evidence": {
+     "pres": -5.147756351821933,
+     "high": -10.283452410182718,
+     "air": -25.745830475550655,
+     "flat": 0.26844412021061687,
+     "flatMid": 0.40675492106126065,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.99999938131855,
+     "truepeak": -4.0268693392369235,
+     "lra": 1.3312406887672699,
+     "pres": -5.147756347175253,
+     "high": -10.283452410296753,
+     "air": -25.745830469063023,
+     "flat10": 0.2684441179197205,
+     "flat50": 0.4067549106830746,
+     "width": -10.519950470536195
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -16.79050407697868,
+     "truepeak": -0.093997164019277,
+     "lra": 1.758905688783952,
+     "pres": -5.295683224336798,
+     "high": -9.420051127044147,
+     "air": -25.371382382335238,
+     "flat10": 0.20849680294347625,
+     "flat50": 0.3539235758584285,
+     "width": -10.669585504248639
+    }
+   }
+  }
+ },
+ "chasing-dawn": {
+  "id": "chasing-dawn",
+  "file": "generated/chasing-dawn.mp3",
+  "commons": "Chasing Dawn.mp3",
+  "made": "Udio beta, Apr 2024",
+  "style": "bluegrass",
+  "title": "Chasing Dawn",
+  "by": "Udio beta",
+  "page": "https://commons.wikimedia.org/wiki/File:Chasing_Dawn.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Chasing_Dawn.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-04-14",
+  "at": 56,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -16.845888304047126,
+     "truepeak": -1.3566161375800023,
+     "lra": 3.6119231872301594,
+     "pres": -13.52141285604911,
+     "high": -17.013495809735183,
+     "air": -27.498775459073265,
+     "flat10": 0.21089494183584212,
+     "flat50": 0.3901924675881163,
+     "width": -13.773496910759611
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -16.8 -> -14 LUFS, true peak -1.4 dBTP under -1.0, with at most 6.0 dB of limiting: about +2.8 dB"
+     },
+     {
+      "name": "limiter",
+      "why": "true peak ceiling -1.0 dBTP, at most 6.0 dB taken (6 dB × intensity 1)"
+     }
+    ],
+    "figures": {
+     "loudness": -14.002517217764678,
+     "truepeak": -0.9997593882981358,
+     "lra": 3.539796981593021,
+     "pres": -13.502488202564415,
+     "high": -17.00561087111275,
+     "air": -27.465884327176155,
+     "flat10": 0.2108956727337095,
+     "flat50": 0.3901903199491533,
+     "width": -13.763108715618941
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -16.88968362205992,
+     "truepeak": -1.3651166148103222,
+     "lra": 3.605856063947353,
+     "pres": -14.100347250066932,
+     "high": -19.393712309011292,
+     "air": -29.249062856124375,
+     "flat10": 0.14801371150490092,
+     "flat50": 0.35363640238773136,
+     "width": -13.79529938622271
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -16.85926771494368,
+     "truepeak": -1.3669274914269196,
+     "lra": 3.619373825519076,
+     "pres": -13.836071502882348,
+     "high": -17.42367582041846,
+     "air": -26.861104318009044,
+     "flat10": 0.1611056401736412,
+     "flat50": 0.3561706817971656,
+     "width": -13.786356063056687
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".normalize('spotify')",
+    "evidence": {
+     "pres": -13.52141285604911,
+     "high": -17.013495809735183,
+     "air": -27.498775459073265,
+     "flat": 0.21089494183584212,
+     "flatMid": 0.3901924675881163,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.99994692152068,
+     "truepeak": -0.9999993286264902,
+     "lra": 3.4580994759633388,
+     "pres": -13.499754719528156,
+     "high": -17.008611203105332,
+     "air": -27.43627273722862,
+     "flat10": 0.21080303281524576,
+     "flat50": 0.3883817481399022,
+     "width": -13.736680878858856
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -18.24290131605974,
+     "truepeak": -0.09651773515524611,
+     "lra": 4.032787857545267,
+     "pres": -12.638716753822266,
+     "high": -14.754064735295707,
+     "air": -24.876855952107814,
+     "flat10": 0.16246194713495146,
+     "flat50": 0.3254607626301916,
+     "width": -13.625654643852869
+    }
+   }
+  }
+ },
+ "sucre-bonheur": {
+  "id": "sucre-bonheur",
+  "file": "generated/sucre-bonheur.mp3",
+  "commons": "Sucr C3 A9 20Bonheur 20ext 20v1.1.1.mp3",
+  "made": "Udio beta, Jun 2024",
+  "style": "Québécois traditional",
+  "title": "Sucré Bonheur",
+  "by": "Udio beta",
+  "page": "https://commons.wikimedia.org/wiki/File:Sucr_C3_A9_20Bonheur_20ext_20v1.1.1.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Sucr_C3_A9_20Bonheur_20ext_20v1.1.1.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-06-18",
+  "at": 38,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -15.980812750254787,
+     "truepeak": 0.027322170563721642,
+     "lra": 6.134334658896353,
+     "pres": -12.222098525766583,
+     "high": -22.557578087078234,
+     "air": -35.870042177744466,
+     "flat10": 0.0820608248161294,
+     "flat50": 0.21408951470765764,
+     "width": -15.63932745595425
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -16.0 -> -14 LUFS, true peak 0.0 dBTP under -1.0, with at most 6.0 dB of limiting: about +2.0 dB"
+     },
+     {
+      "name": "limiter",
+      "why": "true peak ceiling -1.0 dBTP, at most 6.0 dB taken (6 dB × intensity 1)"
+     }
+    ],
+    "figures": {
+     "loudness": -14.005678570425703,
+     "truepeak": -0.999650822424238,
+     "lra": 5.776872629439714,
+     "pres": -12.249922140417361,
+     "high": -22.54207170903363,
+     "air": -36.00971656513147,
+     "flat10": 0.08206073291153616,
+     "flat50": 0.21408954470614225,
+     "width": -15.642758850164853
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -16.023076438426962,
+     "truepeak": 0.03522665828664648,
+     "lra": 6.118777954606802,
+     "pres": -12.440552525108629,
+     "high": -26.096472873150297,
+     "air": -38.79433055551833,
+     "flat10": 0.06474276975808665,
+     "flat50": 0.18711918857361076,
+     "width": -15.66481126340227
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -16.012932752240786,
+     "truepeak": 0.04205876613228184,
+     "lra": 6.132576706696725,
+     "pres": -12.383198788476484,
+     "high": -25.09900117457567,
+     "air": -37.01778833060786,
+     "flat10": 0.06702970794781862,
+     "flat50": 0.19064020348858698,
+     "width": -15.659891323098954
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".normalize('spotify')",
+    "evidence": {
+     "pres": -12.222098525766583,
+     "high": -22.557578087078234,
+     "air": -35.870042177744466,
+     "flat": 0.0820608248161294,
+     "flatMid": 0.21408951470765764,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -13.99855041398561,
+     "truepeak": -0.9999994602880429,
+     "lra": 5.612555492684019,
+     "pres": -12.263031788565435,
+     "high": -22.53946817747407,
+     "air": -36.04889389692994,
+     "flat10": 0.08206083053692709,
+     "flat50": 0.21408948768055933,
+     "width": -15.599983933500267
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -16.839385707709972,
+     "truepeak": -0.079350791636497,
+     "lra": 6.4797728663466785,
+     "pres": -11.209898245619073,
+     "high": -20.179051733785336,
+     "air": -33.003967188093156,
+     "flat10": 0.060337140318257446,
+     "flat50": 0.19464484711224753,
+     "width": -15.760410989774641
+    }
+   }
+  }
+ },
+ "rubberz": {
+  "id": "rubberz",
+  "file": "generated/rubberz.wav",
+  "commons": "RUBBERZ.wav",
+  "made": "Treblo, Jun 2026",
+  "style": "hip hop",
+  "title": "Rubberz",
+  "by": "Treblo; prompted by Fenix Flexin and Purps on the Beat",
+  "page": "https://commons.wikimedia.org/wiki/File:RUBBERZ.wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/RUBBERZ.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2026-08-07",
+  "at": 68,
+  "seconds": 20,
+  "sampleRate": 44100,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -8.087492685237365,
+     "truepeak": 0.8295943261376022,
+     "lra": 1.0222702861258557,
+     "pres": -5.640284036938944,
+     "high": -11.840960930021467,
+     "air": -18.861293171463963,
+     "flat10": 0.05998047090663497,
+     "flat50": 0.1728888409469982,
+     "width": -14.340966308817178
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "declip",
+      "why": "clipped: 1701 runs at the rails, -0.0 dBFS, 0.39 % of samples"
+     },
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -8.1 -> -14 LUFS, true peak 0.8 dBTP under -1.0, with at most 6.0 dB of limiting: about -5.9 dB"
+     },
+     {
+      "name": "limiter",
+      "why": "true peak ceiling -1.0 dBTP, at most 6.0 dB taken (6 dB × intensity 1)"
+     }
+    ],
+    "figures": {
+     "loudness": -13.999999998468967,
+     "truepeak": -2.181714634757312,
+     "lra": 1.01569488951672,
+     "pres": -5.6256698044940165,
+     "high": -11.821335590621636,
+     "air": -18.829513474113973,
+     "flat10": 0.053602705855153886,
+     "flat50": 0.1680050069661251,
+     "width": -14.296003228651543
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 22050] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -8.276076808144483,
+     "truepeak": 0.5132998189968246,
+     "lra": 1.0938165581366979,
+     "pres": -6.388202411526969,
+     "high": -14.027549805109615,
+     "air": -19.73782333145614,
+     "flat10": 0.05129260646052403,
+     "flat50": 0.18182529535123745,
+     "width": -14.592925335955796
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 22050] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -8.129935102083016,
+     "truepeak": 2.023189534760899,
+     "lra": 1.02739782845529,
+     "pres": -5.915084560537629,
+     "high": -12.000746450037063,
+     "air": -17.007406866454588,
+     "flat10": 0.05572741581801149,
+     "flat50": 0.18479806452605546,
+     "width": -14.49826460480184
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".declip()",
+      "why": "914 runs of three samples or more at full scale, 0.39 % of the samples"
+     },
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".declip().normalize('spotify')",
+    "evidence": {
+     "pres": -5.640284036938944,
+     "high": -11.840960930021467,
+     "air": -18.861293171463963,
+     "flat": 0.05998047090663497,
+     "flatMid": 0.1728888409469982,
+     "runs": 914,
+     "railed": 0.003869047619047619
+    },
+    "figures": {
+     "loudness": -14.000000001219991,
+     "truepeak": -3.1760859579199687,
+     "lra": 1.0226206599211733,
+     "pres": -5.625687049897003,
+     "high": -11.821353708654527,
+     "air": -18.8295316345285,
+     "flat10": 0.05360314592878617,
+     "flat50": 0.1680056522558011,
+     "width": -14.342903779386372
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -10.716715795001436,
+     "truepeak": -0.09496077047977661,
+     "lra": 1.080243795463082,
+     "pres": -4.863181287174207,
+     "high": -10.119264816349357,
+     "air": -16.7973213348795,
+     "flat10": 0.061914402938893894,
+     "flat50": 0.1803481500266673,
+     "width": -14.992265167717502
+    }
+   }
+  }
+ },
+ "walk-my-walk": {
+  "id": "walk-my-walk",
+  "file": "generated/walk-my-walk.flac",
+  "commons": "Breaking Rust - Walk My Walk.flac",
+  "made": "2025",
+  "style": "country",
+  "title": "Walk My Walk",
+  "by": "Breaking Rust",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_Rust_-_Walk_My_Walk.flac",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Breaking_Rust_-_Walk_My_Walk.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2025-11-19",
+  "at": 148,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 1,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -14.893409352886435,
+     "truepeak": -3.8596321387196624,
+     "lra": 0.9519585470992581,
+     "pres": -6.8492733693484595,
+     "high": -13.90102411715717,
+     "air": -23.038394516506614,
+     "flat10": 0.14231609988152655,
+     "flat50": 0.24552396984684463,
+     "width": null
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -14.9 -> -14 LUFS, true peak -3.9 dBTP under -1.0: about +0.9 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -14.000000004389827,
+     "truepeak": -1.5216650778053864,
+     "lra": 0.9534468390850238,
+     "pres": -6.849270942350209,
+     "high": -13.901021071186612,
+     "air": -23.03839152211446,
+     "flat10": 0.14231578586063529,
+     "flat50": 0.24552444076545488,
+     "width": null
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -15.149707316524136,
+     "truepeak": -4.536762954426981,
+     "lra": 0.9957044651034169,
+     "pres": -7.430643733205514,
+     "high": -17.330355207371625,
+     "air": -25.876064819891397,
+     "flat10": 0.12555547308753,
+     "flat50": 0.24309670315177387,
+     "width": null
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -15.072198780670591,
+     "truepeak": -3.7229558754815266,
+     "lra": 0.978504421316396,
+     "pres": -7.285771644801699,
+     "high": -15.863494316877066,
+     "air": -24.00634278385722,
+     "flat10": 0.12292125723577683,
+     "flat50": 0.23628160243427312,
+     "width": null
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".normalize('spotify')",
+    "evidence": {
+     "pres": -6.8492733693484595,
+     "high": -13.90102411715717,
+     "air": -23.038394516506614,
+     "flat": 0.14231609988152655,
+     "flatMid": 0.24552396984684463,
+     "runs": 0,
+     "railed": 0
+    },
+    "figures": {
+     "loudness": -14.000000009645307,
+     "truepeak": -2.9700700187419575,
+     "lra": 0.9519585469892486,
+     "pres": -6.849273371024729,
+     "high": -13.901024116350065,
+     "air": -23.038394510131425,
+     "flat10": 0.14231610188714144,
+     "flat50": 0.2455239866508151,
+     "width": null
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -15.513705055816134,
+     "truepeak": -0.125367028628943,
+     "lra": 0.9246200156109476,
+     "pres": -6.5702240356488915,
+     "high": -13.02155712446583,
+     "air": -22.025886641285837,
+     "flat10": 0.07089125397591008,
+     "flat50": 0.1667677634771581,
+     "width": -81.22781816009217
+    }
+   }
+  }
+ },
+ "tencent": {
+  "id": "tencent",
+  "file": "generated/tencent.flac",
+  "commons": "Wikipedia song - ai generated - tencent - made in march 2026.flac",
+  "made": "Tencent's song model, Mar 2026",
+  "style": "pop",
+  "title": "Wikipedia song",
+  "by": "Nesnad",
+  "page": "https://commons.wikimedia.org/wiki/File:Wikipedia_song_-_ai_generated_-_tencent_-_made_in_march_2026.flac",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Wikipedia_song_-_ai_generated_-_tencent_-_made_in_march_2026.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2026-02-28",
+  "at": 20,
+  "seconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "variants": {
+   "original": {
+    "label": "As generated",
+    "figures": {
+     "loudness": -11.833670720385832,
+     "truepeak": 0.5050622312379397,
+     "lra": 2.229291169877433,
+     "pres": -4.067030020001397,
+     "high": -8.92011838954609,
+     "air": -16.804944000712496,
+     "flat10": 0.29250503674818357,
+     "flat50": 0.46902707152301626,
+     "width": -9.562193737237697
+    }
+   },
+   "auto": {
+    "label": "audio's auto('music')",
+    "stages": [
+     {
+      "name": "hpf",
+      "why": "DC/rumble guard, always applied — 20 Hz highpass (music convention)"
+     },
+     {
+      "name": "gain",
+      "why": "loudness -11.8 -> -14 LUFS, true peak 0.5 dBTP under -1.0: about -2.2 dB"
+     }
+    ],
+    "figures": {
+     "loudness": -14.000000003596295,
+     "truepeak": -1.2829826479207662,
+     "lra": 2.229848558074482,
+     "pres": -4.067027377612391,
+     "high": -8.920114873808863,
+     "air": -16.804940597456643,
+     "flat10": 0.2925038109933316,
+     "flat50": 0.4690285842761717,
+     "width": -9.555046336968473
+    }
+   },
+   "dehaze": {
+    "label": "Noise part −6 dB over 4 kHz, alone",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 0, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, nothing else moved"
+     }
+    ],
+    "figures": {
+     "loudness": -12.214217205369083,
+     "truepeak": 0.13331008019819957,
+     "lra": 1.902500134907532,
+     "pres": -4.70479707683787,
+     "high": -11.727897408913137,
+     "air": -19.11195381250902,
+     "flat10": 0.22265875918320466,
+     "flat50": 0.4483397382374489,
+     "width": -9.795759481333976
+    }
+   },
+   "crisp": {
+    "label": "Noise part −6 dB, attacks +3 dB over 4 kHz",
+    "stages": [
+     {
+      "call": ".deconstruct(0, -6, 3, { band: [4000, 24000] })",
+      "why": "the steady noise of the top down, what strikes in it up"
+     }
+    ],
+    "figures": {
+     "loudness": -11.998110565818086,
+     "truepeak": 1.4838147583940622,
+     "lra": 1.8182355252848317,
+     "pres": -4.39054529130123,
+     "high": -9.85538073795577,
+     "air": -16.954582137112446,
+     "flat10": 0.23491703909286427,
+     "flat50": 0.4447615386530716,
+     "width": -9.683659138671223
+    }
+   },
+   "deslop": {
+    "label": "audio's deslop()",
+    "stages": [
+     {
+      "call": ".eq(8500, -1.3, 0.9)",
+      "why": "6 to 12 kHz stands -8.9 dB over the 0.5 to 2 kHz band, 1.3 dB more than finished music keeps (-10.2)"
+     },
+     {
+      "call": ".normalize('spotify')",
+      "why": "to -14 LUFS under -1 dBTP"
+     }
+    ],
+    "code": ".eq(8500, -1.3, 0.9).normalize('spotify')",
+    "evidence": {
+     "pres": -4.067030020001397,
+     "high": -8.92011838954609,
+     "air": -16.804944000712496,
+     "flat": 0.29250503674818357,
+     "flatMid": 0.46902707152301626,
+     "runs": 0,
+     "railed": 3.6458333333333333e-06
+    },
+    "figures": {
+     "loudness": -13.999999997989415,
+     "truepeak": -1.8991360288523724,
+     "lra": 2.1647960026282003,
+     "pres": -4.309240608560714,
+     "high": -9.999206456832184,
+     "air": -17.29393350450988,
+     "flat10": 0.2903690023285102,
+     "flat50": 0.45940325105470803,
+     "width": -9.64040595236336
+    }
+   },
+   "brizm": {
+    "label": "Brizm Fix AI Audio, on device",
+    "stages": [
+     {
+      "name": "its page’s settings",
+      "why": "Brighten 50, Punch off, Clean 50: an exciter, a transient shaper and a spectral gate, by its own description"
+     }
+    ],
+    "figures": {
+     "loudness": -12.715071635381085,
+     "truepeak": -0.09705808202697883,
+     "lra": 2.4805410167032003,
+     "pres": -3.3739298796767727,
+     "high": -7.241038111141883,
+     "air": -14.838051798024587,
+     "flat10": 0.2772664296460248,
+     "flat50": 0.47322020521558467,
+     "width": -9.62317992647278
+    }
+   }
+  }
+ }
+}

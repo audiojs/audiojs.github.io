@@ -1,0 +1,222 @@
+[
+ {
+  "id": "verdict",
+  "file": "sunofix/verdict-upside-down-Original.flac",
+  "title": "Verdict Upside Down",
+  "by": "Sunofix's demo",
+  "made": "Suno",
+  "style": "electronic pop",
+  "page": "https://sunofix-3uc.pages.dev/",
+  "licence": "none stated: listened to here, not published",
+  "rival": {
+   "sunofix": "sunofix/verdict-upside-down-Sunofix.flac"
+  },
+  "url": "https://sunofix-3uc.pages.dev/assets/verdict-upside-down-Original.flac",
+  "rivalUrl": {
+   "sunofix": "https://sunofix-3uc.pages.dev/assets/verdict-upside-down-Sunofix.flac",
+   "minus": "https://sunofix-3uc.pages.dev/assets/verdict-upside-down-Minus.flac"
+  }
+ },
+ {
+  "id": "orbit",
+  "file": "sunofix/lost-in-the-orbit-Original.flac",
+  "title": "Lost in the Orbit",
+  "by": "Sunofix's demo",
+  "made": "Suno",
+  "style": "pop",
+  "page": "https://sunofix-3uc.pages.dev/",
+  "licence": "none stated: listened to here, not published",
+  "rival": {
+   "sunofix": "sunofix/lost-in-the-orbit-Sunofix.flac"
+  },
+  "url": "https://sunofix-3uc.pages.dev/assets/lost-in-the-orbit-Original.flac",
+  "rivalUrl": {
+   "sunofix": "https://sunofix-3uc.pages.dev/assets/lost-in-the-orbit-Sunofix.flac",
+   "minus": "https://sunofix-3uc.pages.dev/assets/lost-in-the-orbit-Minus.flac"
+  }
+ },
+ {
+  "id": "sudden-light",
+  "file": "generated/sudden-light.wav",
+  "commons": "Sudden Light - Suno - Dante Gabriel Rossetti.wav",
+  "made": "Suno, Oct 2025",
+  "style": "a poem set to music",
+  "title": "Sudden Light",
+  "by": "Music: Suno; Words: Dante Gabriel Rossetti",
+  "page": "https://commons.wikimedia.org/wiki/File:Sudden_Light_-_Suno_-_Dante_Gabriel_Rossetti.wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Sudden_Light_-_Suno_-_Dante_Gabriel_Rossetti.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2025-11-12"
+ },
+ {
+  "id": "erlkoenig",
+  "file": "generated/erlkoenig.wav",
+  "commons": "Der Erlkönig.wav",
+  "made": "Suno, Jun 2024",
+  "style": "art song, German",
+  "title": "Der Erlkönig",
+  "by": "Vertonung: Suno AI, Text: Goethe",
+  "page": "https://commons.wikimedia.org/wiki/File:Der_Erlk%C3%B6nig.wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Der_Erlk%C3%B6nig.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-06-10"
+ },
+ {
+  "id": "city-rain",
+  "file": "generated/city-rain.wav",
+  "commons": "A City in the Rain by SP&AI Music (2024).wav",
+  "made": "Suno, Sep 2024",
+  "style": "city pop",
+  "title": "A City in the Rain",
+  "by": "SP&AI Music (Produced with SUNO)",
+  "page": "https://commons.wikimedia.org/wiki/File:A_City_in_the_Rain_by_SP%26AI_Music_(2024).wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/A_City_in_the_Rain_by_SP%26AI_Music_%282024%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-10-15"
+ },
+ {
+  "id": "two-planets",
+  "file": "generated/two-planets.mp3",
+  "commons": "Two Planets.mp3",
+  "made": "Suno, May 2024",
+  "style": "ballad",
+  "title": "Two Planets",
+  "by": "Author: Suno AI; prompted by ChatGPT, prompted by a Commons user who prefers to remain anonymous",
+  "page": "https://commons.wikimedia.org/wiki/File:Two_Planets.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Two_Planets.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2026-09-01"
+ },
+ {
+  "id": "delhi",
+  "file": "generated/delhi.mp3",
+  "commons": "दिल्ली अदालती नाटक.mp3",
+  "made": "Suno, Oct 2024",
+  "style": "Hindi pop",
+  "title": "दिल्ली अदालती नाटक (Delhi court drama)",
+  "by": "suno.com",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80_%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%E0%A5%80_%E0%A4%A8%E0%A4%BE%E0%A4%9F%E0%A4%95.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80_%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%E0%A5%80_%E0%A4%A8%E0%A4%BE%E0%A4%9F%E0%A4%95.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-10-23"
+ },
+ {
+  "id": "future-ruins",
+  "file": "generated/future-ruins.mp3",
+  "commons": "Future Ruins (AI-generated music, draft of post-metal techno fusion genre).mp3",
+  "made": "aimusic.so, Oct 2024",
+  "style": "techno, instrumental",
+  "title": "Future Ruins",
+  "by": "https://aimusic.so/app",
+  "page": "https://commons.wikimedia.org/wiki/File:Future_Ruins_(AI-generated_music,_draft_of_post-metal_techno_fusion_genre).mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Future_Ruins_%28AI-generated_music%2C_draft_of_post-metal_techno_fusion_genre%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-10-14"
+ },
+ {
+  "id": "inevitability",
+  "file": "generated/inevitability.mp3",
+  "commons": "Inevitability--suno-ai-1.mp3",
+  "made": "Suno, Dec 2023",
+  "style": "synth pop",
+  "title": "Inevitability",
+  "by": "Виктор Аргонов",
+  "page": "https://commons.wikimedia.org/wiki/File:Inevitability--suno-ai-1.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Inevitability--suno-ai-1.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 4.0",
+  "uploaded": "2023-12-19"
+ },
+ {
+  "id": "chasing-dawn",
+  "file": "generated/chasing-dawn.mp3",
+  "commons": "Chasing Dawn.mp3",
+  "made": "Udio beta, Apr 2024",
+  "style": "bluegrass",
+  "title": "Chasing Dawn",
+  "by": "Udio beta",
+  "page": "https://commons.wikimedia.org/wiki/File:Chasing_Dawn.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Chasing_Dawn.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-04-14"
+ },
+ {
+  "id": "sucre-bonheur",
+  "file": "generated/sucre-bonheur.mp3",
+  "commons": "Sucr C3 A9 20Bonheur 20ext 20v1.1.1.mp3",
+  "made": "Udio beta, Jun 2024",
+  "style": "Québécois traditional",
+  "title": "Sucré Bonheur",
+  "by": "Udio beta",
+  "page": "https://commons.wikimedia.org/wiki/File:Sucr_C3_A9_20Bonheur_20ext_20v1.1.1.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Sucr_C3_A9_20Bonheur_20ext_20v1.1.1.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2024-06-18"
+ },
+ {
+  "id": "rubberz",
+  "file": "generated/rubberz.wav",
+  "commons": "RUBBERZ.wav",
+  "made": "Treblo, Jun 2026",
+  "style": "hip hop",
+  "title": "Rubberz",
+  "by": "Treblo; prompted by Fenix Flexin and Purps on the Beat",
+  "page": "https://commons.wikimedia.org/wiki/File:RUBBERZ.wav",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/RUBBERZ.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2026-08-07"
+ },
+ {
+  "id": "walk-my-walk",
+  "file": "generated/walk-my-walk.flac",
+  "commons": "Breaking Rust - Walk My Walk.flac",
+  "made": "2025",
+  "style": "country",
+  "title": "Walk My Walk",
+  "by": "Breaking Rust",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_Rust_-_Walk_My_Walk.flac",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Breaking_Rust_-_Walk_My_Walk.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2025-11-19"
+ },
+ {
+  "id": "tencent",
+  "file": "generated/tencent.flac",
+  "commons": "Wikipedia song - ai generated - tencent - made in march 2026.flac",
+  "made": "Tencent's song model, Mar 2026",
+  "style": "pop",
+  "title": "Wikipedia song",
+  "by": "Nesnad",
+  "page": "https://commons.wikimedia.org/wiki/File:Wikipedia_song_-_ai_generated_-_tencent_-_made_in_march_2026.flac",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Wikipedia_song_-_ai_generated_-_tencent_-_made_in_march_2026.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "uploaded": "2026-02-28"
+ },
+ {
+  "id": "eco-vision",
+  "file": "generated/eco-vision.mp3",
+  "commons": "ComputerHotline - Eco-Vision Overture.mp3",
+  "made": "generator not named, Nov 2025",
+  "style": "orchestral",
+  "listen": false,
+  "title": "Eco-Vision Overture",
+  "by": "Thomas Bresson",
+  "page": "https://commons.wikimedia.org/wiki/File:ComputerHotline_-_Eco-Vision_Overture.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/ComputerHotline_-_Eco-Vision_Overture.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY 4.0",
+  "uploaded": "2025-11-16"
+ },
+ {
+  "id": "rising-pulse",
+  "file": "generated/rising-pulse.mp3",
+  "commons": "ComputerHotline - Rising pulse.mp3",
+  "made": "generator not named, Nov 2025",
+  "style": "orchestral",
+  "listen": false,
+  "title": "Rising pulse",
+  "by": "Thomas Bresson",
+  "page": "https://commons.wikimedia.org/wiki/File:ComputerHotline_-_Rising_pulse.mp3",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/ComputerHotline_-_Rising_pulse.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY 4.0",
+  "uploaded": "2025-11-10"
+ }
+]

@@ -14,12 +14,21 @@ export const STILL = `<svg viewBox="0 0 96 101" fill="currentColor" stroke="curr
 const GH = `<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg>`
 // the home's sections (index.html), by the names the site calls them: the articles are the lab's (at /lab/ still:
 // indexed), the editor is audiojs/audio's own Pages, its repl, served under /audio/ (its old address forwards)
-const LINKS = [['/modules/', 'modules'], ['/util/', 'tools'], ['/lab/', 'articles'], ['/audio/playground/', 'editor']]
-// on the home the menu is the page's own: a section's name leads to the part of that name there (whose head has the
-// way on to the section's page); the editor has no part on the home and keeps its address
-const HERE = { '/modules/': '#modules', '/util/': '#tools', '/lab/': '#lab' }
-// the pages that lie on the dark whole, their header on it (bar.css .on-dark): the home's poster, the logo's stage
-const DARK = ['/', '/lab/logo/']
+// (the main ones alone, the overview's first rows by their names: the owner, 19 Nov, "The top menu should have only
+// main links - lib, editor, plugins, utils"; the articles, the packages by name and about are a row of the home's
+// overview away), and the packages last (the owner, 20 Nov: "Maybe packages should be the last item in the menu? It's a
+// bit confusing now - we have Packages page that has `/modules` path opened from `Plugins` link"). The library has a
+// page of its own, /library/ ("Library page should have a dedicated page, not link to package dossier"); the plugins
+// none yet: theirs is the packages' narrowed to those that are processors, /package/?plugins, which says so at its
+// head (home/index.js); the packages' own, /package/, as npm names a package's page
+// (in the order of the home's doors: the owner, 21 Nov, "library, plugins (since relate to library), editor ...")
+const LINKS = [['/library/', 'library'], ['/package/?plugins', 'plugins'], ['/audio/playground/', 'editor'], ['/util/', 'utils'], ['/package/', 'packages']]
+// on the home the menu leads to the sections' pages as on every page: the parts of those names there are not shown
+// now (home/blocks.js; while they were, a name led to its part: '/modules/': '#modules', '/util/': '#tools', '/lab/':
+// '#lab'), and the overview's rows lead on to the same pages
+const HERE = {}
+// (every page's header lies on the dark now, bar.css .on-dark: the home's poster and the logo's stage did from the
+// first; the owner, 19 Nov, "for the static pages I think maybe it's time to make the header dark")
 // the pages that say the name themselves, large, in their title: their header's name the mark alone, the word out of
 // sight, its room kept, so nothing of the header moves from one page to the next (bar.css .wordless): the home (the
 // owner, 17 Nov: "main page can hide the audio from the logo, and keep the title starting from Audio")
@@ -30,7 +39,7 @@ const WORDLESS = ['/']
 export const bar = (path) => {
   const cur = LINKS.map(([h]) => h).filter(h => path.startsWith(h)).sort((a, b) => b.length - a.length)[0]
   const at = h => h !== cur ? '' : h === path ? ' aria-current="page"' : ' aria-current="true"'
-  return `<header class="site-bar${DARK.includes(path) ? ' on-dark' : ''}${WORDLESS.includes(path) ? ' wordless' : ''}">
+  return `<header class="site-bar on-dark${WORDLESS.includes(path) ? ' wordless' : ''}">
     <div class="site-load" aria-hidden="true"></div>
     <div class="site-top">
       <a class="site-brand" href="/" aria-label="audiojs home"${path === '/' ? ' aria-current="page"' : ''} draggable="false"><span class="logo" aria-hidden="true">${STILL}<canvas hidden></canvas></span><span class="word">audio</span></a>
@@ -58,12 +67,16 @@ export const css = () => version('bar.css')
 // with it: where the stylesheets were long in coming, or never came (Playwright's Firefox, 1538, under a page's
 // isolating service worker: read 18 Nov, the stylesheets never loaded and the page stood with no body), nothing of
 // the page was read past this line
-export const READS ="(root => { const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)"
+// (and the sheet's ground where the address asks for one, ?theme=light or ?theme=dark, before anything is drawn: the
+// home's sheet is the dark's as written and a page's under it the light's, home/index.css .sheet.night; the owner, 20
+// Nov, "I think we can enable light/dark style for the UI"; 22 Nov, "maybe we need to make dark and light website style
+// ... Can we try adding light mode": the address says it, else the choice a visitor made, kept in the browser
+// (audiojs-theme: the switch on the home's key writes it, home/blocks.js), else the page as written)
+export const READS ="(root => { let theme = new URLSearchParams(location.search).get('theme'); try { theme ??= localStorage.getItem('audiojs-theme') } catch {} if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)"
 export const chrome = () => `  <script>${READS}</script>
   <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/audio/assets/tokens.css">
   <link rel="stylesheet" href="${css()}">
-  <link rel="modulepreload" href="/util/util.js?v=${hash('util.js')}">
   <script type="module" src="${version('bar.js')}"></script>
 `
 // what chrome() replaces in a page's head, the lines it once had too: the site's fonts from Google, a stylesheet of the
@@ -74,7 +87,7 @@ const OLD = /^  (<link (rel="preconnect" href="https:\/\/fonts\.(googleapis|gsta
 // their renders (scripts/modules-page.mjs, scripts/compare-page.mjs: run when a package changes, not when the chrome
 // does), with their paths: a section's own page and the page of each folder under it
 const under = dir => [`${dir}/index.html`, ...existsSync(ROOT + dir) ? readdirSync(ROOT + dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `${dir}/${d.name}/index.html`) : []].filter(f => existsSync(ROOT + f))
-export const pages = () => ['index.html', ...['lab', 'modules', 'comparison'].flatMap(under)].map(f => [f, '/' + f.replace(/index\.html$/, '')])
+export const pages = () => ['index.html', ...['lab', 'package', 'library', 'comparison', 'about'].flatMap(under)].map(f => [f, '/' + f.replace(/index\.html$/, '')])
 
 // A page with the chrome as it is now: the head's lines where the first of them was, the header in the old one's place,
 // whichever way that one was laid (on the dark or not). A page with neither is not one of the site's: an error, not

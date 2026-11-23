@@ -9,7 +9,7 @@ const $ = s => document.querySelector(s)
 // them, drawn here as one ground of hard stops where its box changes. A pulse's foot is softened over one of the
 // screen's pixels, so a thickness between two pixels shows as one. EASE: how a row thins out, quickly thinner, then
 // long thin
-const PITCH = 6, EASE = 1.35
+const PITCH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pulse')) || 8, EASE = 1.35
 const px = v => +v.toFixed(2)
 // (a pulse, in a ground's stops: from its place, as thick as said, the rest of its pitch bare; its foot soft)
 const pulse = (ink, at, thick, soft) => `${ink} ${at}px ${px(Math.max(at, at + thick - soft))}px, transparent ${px(Math.min(at + PITCH, at + thick + soft))}px ${at + PITCH}px`
@@ -37,10 +37,17 @@ for (const a of document.querySelectorAll('a[href^="#"]')) a.addEventListener('c
   setTimeout(done, 1500)
 })
 
+// (a question the address names is open: the note's way to an answer of the FAQ, a link to one from elsewhere)
+// (and a way of usage's, a tab, chosen: /library/#use-sh, the overview's way to the CLI)
+const named = () => { const q = document.getElementById(location.hash.slice(1)); if (q?.matches('details')) q.open = true; if (q?.matches('#start input[type=radio]')) q.checked = true, q.dispatchEvent(new Event('change', { bubbles: true })) }
+addEventListener('hashchange', named), named()
+
 // The command that installs audio copied, wherever it stands (usage's library's panel); a copy said done on it for a
 // moment, as wide while it says so. What the box holds is put back as it was, the nodes themselves
 for (const box of document.querySelectorAll('.install')) box.onclick = async () => {
-  await navigator.clipboard.writeText('npm i audio')
+  // (its own line, less the prompt: audio's on the home, a package's on its dossier)
+  box.line ??= box.textContent.replace(/^\s*\$\s*/, '').trim()
+  await navigator.clipboard.writeText(box.line)
   box.held ??= [...box.childNodes]
   box.style.minWidth = `${box.offsetWidth}px`
   box.replaceChildren('Copied')
@@ -63,82 +70,18 @@ import('/audio/logo/mark.js').then(({ mark, sways }) => {
 // browser's own
 const popoff = import('/audio/assets/popoff.js').then(m => m.default).catch(() => null)
 popoff.then(start => start?.(document.querySelector('.sheet'), { delay: 150, side: 'top' }))
+// (and the opening's note's: a word of it a fact, under the word, clear of the menu over it)
+popoff.then(start => { const note = document.querySelector('#slogan .more'); if (note) start?.(note, { delay: 150, side: 'bottom' }) })
 
 // What audiojs does, the opening's sentence: each word of it the way to its packages, as written, and, pointed at or
-// focused, a few rows of what is there, over the word, its tip pointing down at it (popoff's hover card, set as its
-// tooltips are: the word names its own by interestfor). The rows are read off the page and the editor, so they hold
-// what those hold, short enough to stand over the word: a name at the left, then a plain list, things parted by
-// commas. Of the one category a word names (data-of: the modules part's), a row a module: its name the way to its
-// dossier, the packages it covers the list, each the way to its own (the first few, then how many more), a module
-// of one package the line on it (its floater's .line). Of several categories, a row a category, its modules the list; of one, beside the
-// editor's edits (whose kinds have their own names, a category's among them), one row, modules. A row of the tools on the shelves it names (data-tools: the tools part's every tool by shelf). And,
-// under edit, process and repair (data-edits: kinds' names parted by bars, or every kind no other word names), the
-// editor's own edits, a row a kind, each edit made on the sound there at a press: what the playground's element
-// lists and takes (its edits() and edit(); with neither, those rows are not there). None taller than the room over its
-// word (fit): as many rows as stand between the window's top and the word, the page at its top, less the card's gap
-// (GAP: its 8 px off the word and as much again at the window's edge) and its padding, a row each; past that the
-// longest of its groups (the edits, the modules, the tools) folded, its first rows kept and a row of the rest by name,
-// how many it holds read on the card (data-rows); laid again as the page changes size. With no popoff there are no
-// rows: the words stay links
-const FEW = 5, GAP = 16, repl = $('audio-repl'), slogan = $('#slogan')
+// focused, a line or two on what is there, over the word, its tip pointing down at it (popoff's hover card, set as its
+// tooltips are: the word names its own by interestfor). The lines are written in the page (index.html .does), main
+// facts with their links (the owner, 19 Nov: "Tooltips are too heavy there now, must be simpler ... a 1-2 line phrase
+// with links"); the tables read off the page and the editor's edits made from them are gone. With no popoff the words
+// stay links
+const slogan = $('#slogan')
 const make = (tag, props, kids = []) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
-const key = (text, href) => make('a', { href, textContent: text })
-const more = (n, href) => make('a', { href, className: 'rest', textContent: `+${n}` })
-// (a list: its first few parted by commas, then how many more there are)
-const listed = (things, rest, few = FEW) => [...things.slice(0, few).flatMap((t, i) => i ? [', ', t] : [t]), ...things.length > few ? [' ', rest(things.length - few)] : []]
-const row = (name, cells, href, group) => { const tr = make('tr', {}, [make('th', { scope: 'row' }, [href ? key(name, href) : name]), make('td', {}, cells)]); if (group) tr.dataset.group = group; return tr }
-const itemsOf = category => [...document.querySelectorAll(`#modules li[data-module][data-category="${category}"]`)]
-const moduleRows = category => itemsOf(category).map(li => {
-  const to = li.querySelector('a').getAttribute('href'), kin = [...li.querySelectorAll('.kin a[data-what]')]
-  return row(li.dataset.module, kin.length ? listed(kin.map(k => key(k.textContent, k.getAttribute('href'))), n => more(n, to)) : [make('span', { className: 'line', textContent: li.querySelector(':scope > .what').textContent })], to, 'modules')
-})
-const categoryRow = (category, name) => { const items = itemsOf(category), to = `/modules/?tag=${category}`
-  return items.length ? [row(name ?? items[0].closest('.shelf').querySelector('.words h3 a').textContent, listed(items.map(li => key(li.dataset.module, li.querySelector('a').getAttribute('href'))), n => more(n, to)), to, 'modules')] : [] }
-const toolsOn = shelf => [...document.querySelectorAll(`#tools .tiles li[data-shelf="${shelf}"] a`)].map(a => key(a.querySelector('.t-name').textContent, a.getAttribute('href')))
-const toolRows = shelves => { const tools = shelves.flatMap(toolsOn); return tools.length ? [row('tools', listed(tools, n => more(n, '/util/'), 2), '/util/', 'tools')] : [] }
-const editRows = kinds => kinds.map(k => row(k.kind, listed(k.edits.map(e => make('button', { type: 'button', value: e.call, textContent: e.name.toLowerCase(), title: e.line ?? '' })), n => make('span', { className: 'rest', textContent: `+${n}` })), null, 'edits'))
-// (rows past `max` folded: the longest group's first rows kept, then a row of the rest by name, each the way to its
-// own where its row's name was one)
-const fold = (rows, max) => {
-  if (rows.length <= max) return rows
-  const groups = Object.values(Object.groupBy(rows, tr => tr.dataset.group ?? '')), longest = groups.reduce((a, g) => g.length > a.length ? g : a)
-  const rest = longest.slice(Math.max(1, longest.length - (rows.length - max + 1)))
-  const names = rest.map(tr => { const a = tr.querySelector('th a'); return a ? key(a.textContent, a.getAttribute('href')) : make('span', { textContent: tr.querySelector('th').textContent }) })
-  const folded = row('more', listed(names, n => make('span', { className: 'rest', textContent: `+${n}` })), null, longest[0].dataset.group)
-  return rows.flatMap(tr => tr === rest[0] ? [folded] : rest.includes(tr) ? [] : [tr])
-}
-const words = (arg, by = ' ') => (arg ?? '').split(by).filter(Boolean)
-popoff.then(start => {
-  if (!start || !slogan) return
-  const tips = [...slogan.querySelectorAll('.lead a[interestfor]')].map(word => {
-    const of = words(word.dataset.of), edits = 'edits' in word.dataset
-    const body = make('tbody', {}, [...of.flatMap(category => of.length > 1 ? categoryRow(category) : edits ? categoryRow(category, 'modules') : moduleRows(category)), ...toolRows(words(word.dataset.tools))])
-    const tip = make('div', { id: word.getAttribute('interestfor'), className: 'does', popover: 'auto', role: 'tooltip' }, [make('table', {}, [body])])
-    tip.dataset.place = 'top center'
-    tip.addEventListener('click', e => { const b = e.target.closest('button[value]'); if (!b) return; repl.edit(b.value); tip.hidePopover() })
-    slogan.append(tip)
-    return { word, tip, body, base: [...body.rows], edits: [], kinds: 'edits' in word.dataset ? words(word.dataset.edits, '|') : null }
-  })
-  start(slogan, { delay: 150, hide: 250, tips: false })
-  // (each card as many rows as the room over its word holds: its padding and a row's height read off its own styles)
-  const fit = () => { for (const t of tips) {
-    const cs = getComputedStyle(t.tip), td = getComputedStyle(t.tip.querySelector('td') ?? t.tip), line = (parseFloat(td.lineHeight) || 1.4 * parseFloat(td.fontSize)) + parseFloat(td.paddingTop) + parseFloat(td.paddingBottom)
-    const room = t.word.getBoundingClientRect().top + scrollY - GAP - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), max = Math.max(3, Math.floor(room / line))
-    t.tip.dataset.rows = max
-    t.body.replaceChildren(...fold([...t.edits, ...t.base], max))
-  } }
-  let laying = 0
-  addEventListener('resize', () => laying ||= requestAnimationFrame(() => { laying = 0; fit() }))
-  document.fonts.ready.then(fit)
-  fit()
-  // (the editor's edits, once its frame says them: a kind's rows over the others of the word that asks for that kind;
-  // the kinds no word asks for by name, over the one that asks for the rest)
-  const asking = tips.filter(t => t.kinds), named = asking.flatMap(t => t.kinds)
-  if (asking.length && typeof repl?.edits === 'function' && typeof repl.edit === 'function') repl.edits().then(kinds => {
-    for (const t of asking) t.edits = editRows(kinds.filter(k => t.kinds.length ? t.kinds.includes(k.kind) : !named.includes(k.kind)))
-    fit()
-  }).catch(() => {})
-})
+popoff.then(start => { if (start && slogan) start(slogan, { delay: 150, hide: 250, tips: false }) })
 
 // (motion reduced: a script's own scroll at once, no glide)
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -151,7 +94,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 // command prints, a comment, the punctuation), the rest the panel's own white. The words are read here (lex): a few
 // lines of a few kinds, not a language. Loaded from esm.sh where the Highlight API is (scripts/vendor.mjs: what is
 // published loads from there, pinned); with no script, or none of it, the code reads as written, all in the panel's white
-const VERBS = /^(trim|normalize|save|check|play|master|shrink|split|highpass)$/
+const VERBS = /^(trim|normalize|save|check|compare|play|master|shrink|split|highpass|auto|stretch|pitch)$/
 const OWN = /^['"](?:audio(?:[-/][\w-]+)?|@audio\/[\w-]+|web-audio-api(?:\/[\w-]+)?)['"]$/
 const lex = {
   // a script, or the page that holds one: its words, its strings, its comments, its punctuation; the names it imports
@@ -195,7 +138,7 @@ if (window.CSS?.highlights && window.Highlight) import('https://esm.sh/lighthigh
   // (the inks the panels' own (home/index.css #code: the cyan and the third ink of the code's ground): a highlight's
   // var() reads them off the code it paints, in Chromium, Firefox and WebKit alike)
   const theme = { audio: 'var(--code-hot)', quiet: 'var(--code-quiet)' }
-  for (const code of document.querySelectorAll('#start pre > code')) highlight(code, lex[kindOf(code)](code.textContent), { theme })
+  for (const code of document.querySelectorAll(':is(#start, #uses) pre > code')) highlight(code, lex[kindOf(code)](code.textContent), { theme })
 }).catch(() => {})
 // (usage's code counted, nothing in it changed: a way's first panel the letters of its longest line, so a terminal's is
 // as wide as that line on whole cells (home/index.css --chars); a file's code of two lines or more its numbers, one to a
@@ -369,9 +312,31 @@ if (field && matchMedia('(hover: hover)').matches) {
 // word typed; else whose packages do, a package's name and what it does (its link's data-what) with its module's name,
 // its fold opened and its tree narrowed to those alone; a category with none kept out of sight, and where nothing is
 // kept a line says so. Cleared, every module and every package back, the folds the search opened shut again (one
-// opened by a press left open). Enter, or the search's press, still goes to the catalogue at /modules/?q= (the form's
+// opened by a press left open). Enter, or the search's press, still goes to the catalogue at /package/?q= (the form's
 // own, which is all there is with no script), the home's address left as it is
 const search = $('#modules .head .find input'), nothing = $('#modules .nothing')
+// The plugins, on the packages' own page (/package/?plugins, the menu's way to them: they have no page of their own
+// yet): the packages whose manifest holds a processor (data-plugin, scripts/modules-page.mjs), the others taken out before anything reads the list, so the search, the folds and the counts are
+// theirs; the page says so at its head and in its title, and the menu marks plugins, not packages
+if (field && document.body.matches('.under') && new URLSearchParams(location.search).has('plugins')) {
+  for (const li of field.querySelectorAll('li[data-module]:not([data-plugin])')) li.remove()
+  for (const a of field.querySelectorAll('.kin a:not([data-plugin])')) a.closest('li').remove()
+  for (const fold of field.querySelectorAll('.fold')) if (!fold.querySelector('.kin li')) fold.remove()
+  let all = 0
+  for (const c of field.querySelectorAll(':scope > .shelf')) {
+    const n = c.querySelectorAll('li[data-module][data-own]').length + c.querySelectorAll('.kin li').length
+    if (!n) { c.remove(); continue }
+    all += n
+    const count = c.querySelector('.words small'), name = c.querySelector('.words h3 a')
+    if (count) count.firstChild.textContent = n
+    if (name) name.href += '&plugins'
+  }
+  const title = $('#modules-title')
+  if (title) title.firstChild.textContent = 'Plugins', title.querySelector('[data-modules]').textContent = all
+  document.title = 'Plugins – audiojs'
+  if (search) search.placeholder = 'Search the plugins', search.form.append(Object.assign(document.createElement('input'), { type: 'hidden', name: 'plugins' }))
+  for (const a of document.querySelectorAll('.site-bar nav a')) a.getAttribute('href') === '/package/?plugins' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')
+}
 if (search && field) {
   const modules = [...field.querySelectorAll('li[data-module]')].map(li => ({ li, fold: li.querySelector(':scope > .fold'), says: `${li.querySelector('.name').textContent} ${li.querySelector('.what')?.textContent ?? ''} ${li.querySelector('.floater p:not([class])')?.textContent ?? ''}`.toLowerCase(),
     kin: [...li.querySelectorAll('.kin li')].map(k => ({ k, says: `${k.textContent} ${k.querySelector('a').dataset.what} ${li.dataset.module}`.toLowerCase() })) }))
@@ -388,6 +353,11 @@ if (search && field) {
     for (const c of categories) c.hidden = !c.querySelector('li[data-module]:not([hidden])')
     nothing.hidden = !words.length || modules.some(m => !m.li.hidden)
   })
+  // (on the modules' own page, /package/, the address says what is asked for: ?q= what was searched for, narrowed as
+  // if typed in; ?tag= a category, the way a dossier or a category's name leads, brought to the window's top)
+  const asked = new URLSearchParams(location.search), tag = asked.get('tag') && categories.find(c => c.dataset.category === asked.get('tag'))
+  if (asked.get('q')) search.value = asked.get('q'), search.dispatchEvent(new Event('input'))
+  if (tag && !field.closest('[hidden]')) tag.scrollIntoView()
 }
 
 // The tools' shelves, a row each scrolled sideways from the sheet's left edge to its right (home/index.css): where a
@@ -438,3 +408,58 @@ if (search && field) {
     for (const s of rows) for (const k of s.blocks) again.observe(k.el)
   }
 }
+
+// The cases and the opening's editor, one sound (the owner, 21 Nov: "the code reflects what's there in the hero example,
+// - adding code ops adds them in the hero and vice-versa. Next, we can switch the example to next one"): the script of
+// the case in sight is the editor's, <audio-repl>, a sound to the page as audio's <audio-sound> is (its parts under the
+// code name it, index.html). An edit made in the editor is written in the case's code; what is typed in the code is
+// the editor's a moment after the last key; a case chosen, its script as it was left is the editor's. Each case keeps
+// its own script. With no script the cases read as written, and the editor opens on the first
+// A case's second lines, the tools it does the work of and its recording's credit, said again in one sign's tooltip, an
+// (i) after its name (the owner, 22 Nov: "secondary description of example (like matchering etc - this can go in (i)
+// icon tooltip)"): in sight only where the cases stand in the opening (home/variants/uses-hero.css), which hides the
+// two lines; the lines stay the page's own words, read here
+for (const what of document.querySelectorAll('#uses .scene .what')) {
+  const said = [what.querySelector('.like'), what.querySelector('.heard')].map(e => e?.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean)
+  if (!said.length) continue
+  const info = Object.assign(document.createElement('button'), { type: 'button', className: 'info', title: said.join('\n'), ariaLabel: `About this case: ${said.join('. ')}` })
+  info.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-info"/></svg>'
+  what.querySelector('h3').after(info)
+}
+{ const sound = document.querySelector('#sound'), scenes = document.querySelector('#uses .scenes')
+  if (sound && scenes) {
+    const codes = [...scenes.querySelectorAll('.scene')].map(sc => sc.querySelector('audio-code'))
+    const picks = [...scenes.querySelectorAll('.cases > input')]
+    const shown = () => codes[picks.findIndex(i => i.checked)]
+    let soon = 0
+    sound.addEventListener('input', () => { const c = shown(); if (c && c.value != null && c.value !== sound.code) c.value = sound.code })
+    scenes.addEventListener('input', e => { if (e.target !== shown()) return; clearTimeout(soon); soon = setTimeout(() => { sound.code = e.target.value }, 300) })
+    for (const pick of picks) pick.addEventListener('change', () => { clearTimeout(soon); const c = shown(); if (c?.value != null) sound.code = c.value })
+  } }
+
+// The numbers that age (#numbers): the years, counted from the day written by them (data-since) to today; the stars,
+// asked of GitHub once the numbers are in sight (one request a visit: the organisation's public repositories, their
+// stars added), the figure the build wrote standing till it answers and where it does not (the owner, 21 Nov: "2.5k
+// stars - maybe, if live-updated")
+{ const since = document.querySelector('#numbers [data-since]'), stars = document.querySelector('#numbers [data-stars]')
+  if (since) { const from = new Date(`${since.dataset.since}T00:00Z`), now = new Date(), n = now.getUTCFullYear() - from.getUTCFullYear() - (now.getUTCMonth() < from.getUTCMonth() || now.getUTCMonth() === from.getUTCMonth() && now.getUTCDate() < from.getUTCDate() ? 1 : 0); if (n > 0) since.querySelector('b').textContent = n }
+  if (stars) {
+    const write = ({ stars: n, repos }) => {
+      stars.querySelector('b').textContent = n < 1000 ? n : `${(n / 1000).toFixed(1)}k`
+      stars.querySelector('.whole').textContent = `${repos} repositories`
+      const tip = `${n.toLocaleString('en-US')} stars over ${repos} repositories\nnow, as GitHub says`
+      stars.hasAttribute('title') ? stars.title = tip : stars.dataset.popoffTitle = tip
+    }
+    const seen = new IntersectionObserver(async entries => {
+      if (!entries.some(e => e.isIntersecting)) return
+      seen.disconnect()
+      try {
+        const kept = JSON.parse(sessionStorage.getItem('audiojs-stars') ?? 'null')
+        const got = kept ?? await fetch('https://api.github.com/orgs/audiojs/repos?per_page=100&type=public', { headers: { accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : null).then(list => Array.isArray(list) && list.length ? { stars: list.reduce((n, r) => n + (r.stargazers_count ?? 0), 0), repos: list.length } : null)
+        if (!got) return
+        if (!kept) sessionStorage.setItem('audiojs-stars', JSON.stringify(got))
+        write(got)
+      } catch {}
+    })
+    seen.observe(stars)
+  } }

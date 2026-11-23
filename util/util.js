@@ -132,13 +132,14 @@ export function workerRunner(url) {
   })
 }
 
-// ── the progress bar (util.css .bar), on any `.bar` element: a row of cells, one in each PITCH px or a little more,
+// ── the progress bar (util.css .bar), on any `.bar` element: a row of cells, one in each step of the site's (bar.css --pulse, 8 px),
 // made for its width (again where its width changes, each at the share at once); set(p) fills the share p of it, a
 // step filling the cells it crosses in turn from the left (each one's delay, --d), a step back thinning them from the
 // right; set(null) is busy with no figure, no cell filled, after a moment (a status line said between two figures does
 // not empty the bar). Only the cells whose share changes are touched, and a cell's fill is a transform, so a long
 // decode's progress costs no layout. Read as a progressbar: its value while it has one, none while busy ──
-const PITCH = 6, BUSY_AFTER = 120
+// (the step read where a bar is laid, not as the module loads: a worker imports this module too, and has no document)
+const pitch = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pulse')) || 8, BUSY_AFTER = 120
 export function ticks(bar) {
   if (bar.ticks) return bar.ticks
   let n = 0, share = 0, busy = false, wait = 0
@@ -146,7 +147,7 @@ export function ticks(bar) {
   // (cell i's share of the work done, 0 to 1, where `at` cells are)
   const fill = (i, at) => Math.min(1, Math.max(0, at - i))
   const lay = () => {
-    const m = Math.max(1, Math.floor(bar.clientWidth / PITCH))
+    const m = Math.max(1, Math.floor(bar.clientWidth / pitch()))
     if (!bar.clientWidth || m === n) return
     n = m
     bar.replaceChildren(...Array.from({ length: n }, (_, i) => { const c = document.createElement('i'); c.style.setProperty('--p', +((i + .5) / n).toFixed(4)); if (!busy) c.style.setProperty('--f', fill(i, share * n)); return c }))
