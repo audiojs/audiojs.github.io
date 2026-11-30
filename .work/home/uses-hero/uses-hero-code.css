@@ -1,0 +1,22 @@
+/* The cases in the opening with their code (the owner, 24 Nov: "Second variant - no code section in the widget, but
+ * code section right in the hero as it is now, denoised"): what the two forms share is uses-hero.css; here, under the
+ * opening's rule, half and half, 13 cells: at the left the cases by name, one list down the page's first column, a
+ * name a cell and three quarters under the one before ("Distance between cases (line-height) can be a bit more"); a
+ * name pointed at says its case in a card beside the names (--card: right), and pressed opens its case, its recording
+ * with it, as written. At the right the code, and over it, at its right end, the three ways it is said, their signs
+ * alone in a row ("the icons should be likely horizontally, not vertically"), each named by its tooltip, the one
+ * chosen on a quiet lit ground; a row of their own, so nothing of the code and no scrollbar of it is under them
+ * ("js/cli/agent switch should not overlap with the scroll"). The editor here has no code of its own to open
+ * (index.html, the line under the element): the code is on the page */
+@import url("/home/variants/uses-hero.css");
+@media (min-width: 1101px) and (min-height: 740px) and (hover: hover) {
+  body:has(#uses[data-variant="hero-code"]) { --cases: calc(13 * var(--dot)); }
+  #uses[data-variant="hero-code"] .scenes, #uses[data-variant="hero-code"] .scenes:has(#lang-sh:checked) { --line: calc(1.75 * var(--dot)); box-sizing: border-box; height: var(--cases); padding-block: var(--space-md); grid-template-rows: auto minmax(0, 1fr); row-gap: var(--space-sm); }
+  #uses[data-variant="hero-code"] .scenes .how { min-height: 0; overflow: hidden auto; }
+  #uses[data-variant="hero-code"] .scenes .lang { justify-self: end; gap: var(--space-xs); padding: 0; }
+  #uses[data-variant="hero-code"] .scenes .lang label { justify-content: center; width: var(--space-lg); height: var(--space-lg); padding: 0; border: 0; border-radius: var(--radius-sm); }
+  #uses[data-variant="hero-code"] .scenes .lang label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #uses[data-variant="hero-code"] .scenes .lang input:checked + label { background: var(--tint); }
+  #uses[data-variant="hero-code"] .scenes .lang .i { width: var(--space-md); height: var(--space-md); }
+  #uses[data-variant="hero-code"] .scenes .cases { --card: right; grid-area: 1 / 1 / 3 / span 2; display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, var(--line)); grid-auto-columns: var(--column); gap: 0 var(--gap); justify-items: start; align-items: start; margin-top: 0; border-top: 0; font: var(--type-label); white-space: nowrap; }
+}

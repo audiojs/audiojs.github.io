@@ -31,6 +31,11 @@
    "n": 25
   },
   {
+   "tag": "neural",
+   "name": "neural",
+   "n": 10
+  },
+  {
    "tag": "render",
    "name": "render",
    "n": 5
@@ -57,7 +62,7 @@
    "href": "/package/audio/",
    "tag": "",
    "npm": "audio",
-   "ver": "2.19.1",
+   "ver": "2.19.2",
    "description": "High-level audio manipulations: loading, playback, analysis and editing. 140+ plugins: denoise, dynamics, EQ, filters, effects, reverb, time and pitch, spatial, synthesis, music analysis.",
    "kin": []
   },
@@ -195,26 +200,6 @@
    "ver": "0.7.1",
    "description": "Analysis-driven audio chain",
    "kin": []
-  },
-  {
-   "id": "compile",
-   "href": "/package/compile/",
-   "tag": "build",
-   "npm": "@audio/compile",
-   "ver": "0.1.4",
-   "description": "JavaScript audio processors to AudioWorklet nodes and experimental macOS VST3 plugins",
-   "kin": [
-    {
-     "href": "/package/compile-vst/",
-     "name": "vst",
-     "description": "Compile audio.js processors to native VST3 and CLAP plugins with JZ"
-    },
-    {
-     "href": "/package/compile-wam/",
-     "name": "wam",
-     "description": "Run audio.js atoms as Web Audio Modules / AudioWorklet nodes"
-    }
-   ]
   },
   {
    "id": "decode",
@@ -1226,6 +1211,66 @@
    ]
   },
   {
+   "id": "neural",
+   "href": "/package/neural/",
+   "tag": "neural",
+   "npm": "@audio/neural",
+   "ver": "0.0.0",
+   "description": "Neural lane — umbrella for @audio/neural-* atoms (runtime adapter, denoise, amp, separation)",
+   "kin": [
+    {
+     "href": "/package/neural-denoise/",
+     "name": "denoise",
+     "description": "Neural speech enhancement: RNNoise (Valin 2018) in pure JS, bit-exact to its C, weights bundled; DeepFilterNet3 through ONNX Runtime, matching the Python original; music passes through untouched (inaSpeechSegmenter's speech/music/noise CNN), and the same classifier names an input's stretches (segments)"
+    },
+    {
+     "href": "/package/neural-pitch/",
+     "name": "pitch",
+     "description": "Monophonic pitch posterior and voicing from a small transposition-equivariant network with MIT weights, in plain JavaScript; a stage 1 for @audio/pitch-pyin's HMM and note model"
+    },
+    {
+     "href": "/package/neural-quality/",
+     "name": "quality",
+     "description": "Speech quality with no clean reference: Microsoft's DNSMOS P.835 (SIG, BAK, OVRL, 1 to 5) as its dnsmos_local.py computes it, the network through @audio/neural-runtime"
+    },
+    {
+     "href": "/package/neural-restore/",
+     "name": "restore",
+     "description": "A voice restored to a studio take: speech or singing, English, French or Russian, recorded in a room, in noise, on a phone or through a codec, back as 48 kHz full band; one network, one pass, through @audio/neural-runtime"
+    },
+    {
+     "href": "/package/neural-runtime/",
+     "name": "runtime",
+     "description": "Model inference adapter — ONNX Runtime (Node/wasm/webgpu) behind one worklet-ready interface"
+    },
+    {
+     "href": "/package/neural-separate/",
+     "name": "separate",
+     "description": "Source separation (stems): a song's by SCNet (MIT weights), Hybrid Transformer Demucs, Open-Unmix with multichannel Wiener refinement; a soundtrack's dialogue, music and effects by MRX (MIT weights) and TIGER (Apache-2.0); model-agnostic ONNX"
+    },
+    {
+     "href": "/package/neural-tag/",
+     "name": "tag",
+     "description": "What a sound is, in AudioSet's 521 classes: Google's YAMNet (Apache-2.0) scores each 0.96 s patch, its log-mel features in JS as upstream computes them, the network through @audio/neural-runtime"
+    },
+    {
+     "href": "/package/neural-timbre/",
+     "name": "timbre",
+     "description": "Timbre recognition: a small encoder maps one note to a vector, a catalog of preset vectors names the sound (Yamaha DX7 first), ranked by cosine through @audio/neural-runtime"
+    },
+    {
+     "href": "/package/neural-transcribe/",
+     "name": "transcribe",
+     "description": "Polyphonic note transcription with pitch bends: Spotify's Basic Pitch (ICASSP 2022) through ONNX Runtime, in Node and the browser"
+    },
+    {
+     "href": "/package/neural-vocode/",
+     "name": "vocode",
+     "description": "A sound made again from its mel spectrogram by Vocos: a vocoder's artifacts (a TTS's phase smear, its frames ringing on) give way to Vocos's own, through @audio/neural-runtime"
+    }
+   ]
+  },
+  {
    "id": "note",
    "href": "/package/note/",
    "tag": "dsp",
@@ -1299,6 +1344,26 @@
      "href": "/package/pitch-yin/",
      "name": "yin",
      "description": "YIN pitch detection (de Cheveigné & Kawahara, 2002)"
+    }
+   ]
+  },
+  {
+   "id": "plugin",
+   "href": "/package/plugin/",
+   "tag": "build",
+   "npm": "@audio/plugin",
+   "ver": "0.1.5",
+   "description": "JavaScript audio processors to AudioWorklet nodes and experimental macOS VST3 plugins",
+   "kin": [
+    {
+     "href": "/package/plugin-vst/",
+     "name": "vst",
+     "description": "Compile audio.js processors to native VST3 and CLAP plugins with JZ"
+    },
+    {
+     "href": "/package/plugin-wam/",
+     "name": "wam",
+     "description": "Run audio.js atoms as Web Audio Modules / AudioWorklet nodes"
     }
    ]
   },

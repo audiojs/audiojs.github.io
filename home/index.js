@@ -3,6 +3,8 @@
 // way down the page scrolled; npm i audio copied; the sheet's titles shown as tooltips; a tooltip of
 // what is there under each word of what audiojs does; the comparison's marks gone through by the keys, its tools
 // filtered by kind; a fold opened and shut, the FAQ's question or a module's packages, its room growing and going; the road's stripe.
+import { cut } from './pictures/small.js'
+
 const $ = s => document.querySelector(s)
 
 // A pulse (home/index.css): the site's mark, one to each PITCH px, as thick as said; the road's stripe is a row of
@@ -38,7 +40,7 @@ for (const a of document.querySelectorAll('a[href^="#"]')) a.addEventListener('c
 })
 
 // (a question the address names is open: the note's way to an answer of the FAQ, a link to one from elsewhere)
-// (and a way of usage's, a tab, chosen: /library/#use-sh, the overview's way to the CLI)
+// (and a way of usage's, a tab, chosen: /lib/#use-sh, the overview's way to the CLI)
 const named = () => { const q = document.getElementById(location.hash.slice(1)); if (q?.matches('details')) q.open = true; if (q?.matches('#start input[type=radio]')) q.checked = true, q.dispatchEvent(new Event('change', { bubbles: true })) }
 addEventListener('hashchange', named), named()
 
@@ -70,8 +72,6 @@ import('/audio/logo/mark.js').then(({ mark, sways }) => {
 // browser's own
 const popoff = import('/audio/assets/popoff.js').then(m => m.default).catch(() => null)
 popoff.then(start => start?.(document.querySelector('.sheet'), { delay: 150, side: 'top' }))
-// (and the opening's note's: a word of it a fact, under the word, clear of the menu over it)
-popoff.then(start => { const note = document.querySelector('#slogan .more'); if (note) start?.(note, { delay: 150, side: 'bottom' }) })
 
 // What audiojs does, the opening's sentence: each word of it the way to its packages, as written, and, pointed at or
 // focused, a line or two on what is there, over the word, its tip pointing down at it (popoff's hover card, set as its
@@ -82,6 +82,46 @@ popoff.then(start => { const note = document.querySelector('#slogan .more'); if 
 const slogan = $('#slogan')
 const make = (tag, props, kids = []) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
 popoff.then(start => { if (start && slogan) start(slogan, { delay: 150, hide: 250, tips: false }) })
+// The sentence's words act on the opening's editor (the owner, 26 Nov: "these better be demo ops for the hero, rather
+// than links outside"; then: "Mastering, restoration, deslop should not open cases - they should apply macros on the
+// current selected file - otherwise it's detrimental for the user to lose his file"): a word pressed does what it
+// names to the sound that is open, whatever it is. Decode opens a file of the reader's own; play plays, or stops; a
+// word with calls (data-apply, each as the ops write one) has them written into the editor's script, after what is
+// on its sound already, one step of its history; analyze measures the sound and shows it all on a sheet over the page
+// (home/measure.js, loaded at the press; "The analyze doesn't display info modal - why? I think it would be meaningful
+// to show exhaustive info, no? Like table etc."), where the editor can measure (its measure(): live once audiojs/audio
+// has deployed it). A word with none, and every word where the editor is not there (no script, the element not
+// defined), is the link it is written as; so is a press with a key held (a new tab)
+{ const sound = $('#sound'), lead = $('#slogan .lead')
+  // (the calls of a word: parted at the spaces outside any bracket or quote)
+  const calls = text => { const out = ['']; let depth = 0, quote = ''
+    for (const ch of text) {
+      if (quote) { if (ch === quote) quote = '' } else if (ch === "'" || ch === '"') quote = ch
+      else if (ch === '(') depth++
+      else if (ch === ')') depth--
+      if (ch === ' ' && !depth && !quote) out.push(''); else out[out.length - 1] += ch
+    }
+    return out.filter(Boolean) }
+  const picker = make('input', { type: 'file', accept: 'audio/*,video/*', hidden: true, ariaLabel: 'A sound to open in the editor' })
+  picker.onchange = () => { if (picker.files[0]) sound.open(picker.files[0]); picker.value = '' }
+  lead?.addEventListener('click', e => {
+    const a = e.target.closest('a[data-apply], a[data-act]')
+    if (!a || !sound || !customElements.get('audio-repl') || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (a.dataset.act === 'measure' && typeof sound.measure !== 'function') return
+    e.preventDefault()
+    if (a.dataset.act === 'measure') return import('/home/measure.js').then(m => m.measure(sound))
+    if (a.dataset.act === 'play') return sound.toggle()
+    if (a.dataset.act === 'open') return (picker.isConnected || document.body.append(picker), picker.click())
+    // (written into the script, after what is on the sound and before where it is saved: the editor's own way of an
+    // edit from the page, edit(), takes only the edits of its list, and master and deslop are not on it)
+    // (an op renamed in audiojs/audio and not yet live there is written by the name the live editor knows: enhance was
+    // auto till 28 Nov, and the editor that knows the new name is the one that came with measure(); auto stays an alias
+    // in the library till audio 3, so this line goes with it)
+    const known = call => typeof sound.measure === 'function' ? call : call.replace(/^enhance\(/, 'auto(')
+    const code = sound.code.replace(/\s+$/, ''), at = code.search(/\n[ \t]*\.save\([^\n]*$/), made = calls(a.dataset.apply).map(c => `\n  .${known(c)}`).join('')
+    sound.code = at < 0 ? code + made : code.slice(0, at) + made + code.slice(at)
+  })
+}
 
 // (motion reduced: a script's own scroll at once, no glide)
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -172,8 +212,8 @@ const token = name => getComputedStyle(document.documentElement).getPropertyValu
 const CELL = parseFloat(token('--dot')) || 16
 const WORDS = [
   // the blocks of words, each clearing the dots under it (home/index.css, the same list)
-  '.faq summary > span', '.faq details > p', '.eco .words', '.eco li[data-module]', '.eco .nothing', '.lab :is(h3, .when, .deck)',
-  '.uses .say', '.uses .cases li > p', '.uses .refs', '.uses .words', '.utils .words > :is(h3, .asks)', '.utils .tiles .t-name', '.compare :is(.key, .from)',
+  '.faq summary > span', '.faq details > :is(p, .answer)', '.eco .words', '.eco li[data-module]', '.eco .nothing', '.lab :is(h3, .when, .deck)',
+  '.uses .say', '.uses .cases li > p', '.uses .refs', '.uses .words', '.utils .words > :is(h3, .asks)', ':is(.utils, .few) .tiles .t-name', '.compare :is(.key, .from)',
   '.features li > div', '.numbers li > a', '.wild li > *',
   '.road :is(.stage, h3, li > p:last-child)', '.join .door',
   // and what holds words, padded the same: a part's band, usage's tabs and its code, an entry in the wild
@@ -277,19 +317,19 @@ groups?.addEventListener('keydown', e => {
   to.focus()
 })
 
-// The modules' floater (#modules .floater, a module's, written in the page hidden; its look home/index.css): what a
-// module is, by the pointer as it moves over the module, as sprae's directives' preview is. The one of the module under
+// A floater (.floater, a module's or a menu row's, written in the page hidden; its look home/index.css): what the
+// thing is, by the pointer as it moves over its link, as sprae's directives' preview is. The one of the link under
 // the pointer shown, a fixed offset over the pointer and to its right, under it or to its left where the window has
-// no room there, so never over the pointer nor past the window; it moves with the pointer, the next module's taking
-// its place as the pointer crosses to it, and none once the pointer is off a module or the page scrolls under it. A
-// module's link reached by the keys, its floater by the module, kept by it as the page scrolls. Where nothing hovers
-// (a touch screen), none
-const field = $('#modules .mods')
-if (field && matchMedia('(hover: hover)').matches) {
+// no room there, so never over the pointer nor past the window; it moves with the pointer, the next one's taking
+// its place as the pointer crosses to it, and none once the pointer is off a link or the page scrolls under it. A
+// link reached by the keys, its floater by it, kept as the page scrolls. Where nothing hovers (a touch screen), none.
+// `link` the links that have one, each in its `of` (the module, the row), whose child the floater is
+const floats = (field, link, of) => {
+  if (!field || !matchMedia('(hover: hover)').matches) return
   const OFF = 16, EDGE = 8
   let shown = null
-  const place = (li, x, y) => {
-    const floater = li?.querySelector(':scope > .floater') ?? null
+  const place = (item, x, y) => {
+    const floater = item?.querySelector(':scope > .floater') ?? null
     if (floater !== shown) { if (shown) shown.hidden = true; if (floater) floater.hidden = false; shown = floater }
     if (!floater) return
     const w = floater.offsetWidth, h = floater.offsetHeight
@@ -297,15 +337,17 @@ if (field && matchMedia('(hover: hover)').matches) {
     const left = x + OFF + w <= innerWidth - EDGE ? x + OFF : Math.max(EDGE, x - OFF - w)
     floater.style.translate = `${Math.round(left)}px ${Math.round(top)}px`
   }
-  // (a module is its link; a package under it, or the room between modules, none. The keys': the module whose link has
+  // (the thing is its link; what else is in it, or the room between two, none. The keys': the one whose link has
   // their focus, by its top left corner)
-  const keyed = () => { const a = document.activeElement, r = a?.matches?.('li[data-module] > a:focus-visible') && field.contains(a) && a.getBoundingClientRect(); return r ? [a.parentElement, r.left, r.top] : [null] }
-  field.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') place(e.target.closest('li[data-module] > a')?.parentElement, e.clientX, e.clientY) })
+  const keyed = () => { const a = document.activeElement, r = a?.matches?.(`${link}:focus-visible`) && field.contains(a) && a.getBoundingClientRect(); return r ? [a.closest(of), r.left, r.top] : [null] }
+  field.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') place(e.target.closest(link)?.closest(of), e.clientX, e.clientY) })
   field.addEventListener('pointerleave', () => place(...keyed()))
   addEventListener('scroll', () => place(...keyed()), { passive: true })
   field.addEventListener('focusin', () => place(...keyed()))
   field.addEventListener('focusout', e => { if (!field.contains(e.relatedTarget)) place(null) })
 }
+const field = $('#modules .mods')
+floats(field, 'li[data-module] > a', 'li[data-module]')
 
 // The modules narrowed in place as the search in their head is typed into (each key, no page loaded; what is out
 // hidden, home/index.css): a module kept whose name or what it does (its line and its floater's words) holds every
@@ -315,27 +357,52 @@ if (field && matchMedia('(hover: hover)').matches) {
 // opened by a press left open). Enter, or the search's press, still goes to the catalogue at /package/?q= (the form's
 // own, which is all there is with no script), the home's address left as it is
 const search = $('#modules .head .find input'), nothing = $('#modules .nothing')
-// The plugins, on the packages' own page (/package/?plugins, the menu's way to them: they have no page of their own
-// yet): the packages whose manifest holds a processor (data-plugin, scripts/modules-page.mjs), the others taken out before anything reads the list, so the search, the folds and the counts are
-// theirs; the page says so at its head and in its title, and the menu marks plugins, not packages
+// (how many packages a module's fold holds)
+const kinds = li => li.querySelectorAll('.kin li').length
+// The plugins, a view of the packages' own page (/package/?plugins; the owner, 27 Nov: "it feels like plugins are just
+// a subset of packages"): the packages whose manifest holds a processor (data-plugin, scripts/modules-page.mjs), the
+// others taken out before anything reads the list, so the search, the folds and the counts are theirs; the page says
+// so at its head and in its title, the menu's packages still the section it is in
 if (field && document.body.matches('.under') && new URLSearchParams(location.search).has('plugins')) {
   for (const li of field.querySelectorAll('li[data-module]:not([data-plugin])')) li.remove()
   for (const a of field.querySelectorAll('.kin a:not([data-plugin])')) a.closest('li').remove()
   for (const fold of field.querySelectorAll('.fold')) if (!fold.querySelector('.kin li')) fold.remove()
-  let all = 0
-  for (const c of field.querySelectorAll(':scope > .shelf')) {
-    const n = c.querySelectorAll('li[data-module][data-own]').length + c.querySelectorAll('.kin li').length
-    if (!n) { c.remove(); continue }
-    all += n
-    const count = c.querySelector('.words small'), name = c.querySelector('.words h3 a')
-    if (count) count.firstChild.textContent = n
-    if (name) name.href += '&plugins'
-  }
+  // (a view of their own, the owner, 27 Nov: "we don't need plugins categories at all, we need different view. I think
+  // 2-cols, and we don't need uncollapsers": no categories, the plugins one list in two columns, what is put on a sound
+  // first, each with its kinds in sight under it, its fold open and its chevron gone (home/index.css body.plugins);
+  // the columns cut where the two come nearest as tall, a plugin as tall as its line and its kinds' lines)
+  const ORDER = ['effects', 'repair', 'time-pitch', 'synthesis', 'neural', 'analysis']
+  const mods = ORDER.flatMap(c => [...field.querySelectorAll(`:scope > .shelf[data-category="${c}"] li[data-module]`)])
+  const all = mods.reduce((n, li) => n + (li.hasAttribute('data-own') ? 1 : 0) + kinds(li), 0)
+  for (const fold of field.querySelectorAll('.fold')) fold.open = true
+  const list = () => Object.assign(document.createElement('ul'), { className: 'list' })
+  const flat = Object.assign(document.createElement('div'), { className: 'shelf flat' }), cols = Object.assign(document.createElement('div'), { className: 'cols' })
+  cols.append(list(), list())
+  cols.firstChild.append(...mods)
+  flat.append(cols)
+  for (const shelf of field.querySelectorAll(':scope > .shelf')) shelf.remove()
+  field.prepend(flat)
+  document.body.classList.add('plugins')
+  // (the page's questions are the packages': none on this view)
+  $('#faq')?.remove()
   const title = $('#modules-title')
   if (title) title.firstChild.textContent = 'Plugins', title.querySelector('[data-modules]').textContent = all
   document.title = 'Plugins – audiojs'
   if (search) search.placeholder = 'Search the plugins', search.form.append(Object.assign(document.createElement('input'), { type: 'hidden', name: 'plugins' }))
-  for (const a of document.querySelectorAll('.site-bar nav a')) a.getAttribute('href') === '/package/?plugins' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')
+  // (the way at the head's side, the plugins on the packages' page, is here the way back to all of them)
+  const way = $('#modules .head > .all[href="/package/?plugins"]')
+  if (way) way.href = '/package/', way.querySelector('span').textContent = 'All packages'
+}
+// On the packages' own page an umbrella's packages are in sight under it (home/index.css, body.under), so a row is as
+// tall as its packages' lines: a shelf's two lists, cut by how many modules each holds, are cut again where the two
+// come nearest as tall, a module as tall as its line and its packages' lines (the plugins' one shelf the same)
+if (field && document.body.matches('.under')) for (const cols of field.querySelectorAll('.cols')) {
+  const lists = [...cols.querySelectorAll(':scope > .list')], mods = lists.flatMap(l => [...l.children])
+  if (lists.length !== 2) continue
+  const tall = li => 3 + Math.ceil(kinds(li) / 5), whole = mods.reduce((n, li) => n + tall(li), 0)
+  let run = 0, cut = mods.length
+  for (const [i, li] of mods.entries()) { if (run + tall(li) / 2 >= whole / 2) { cut = i; break } run += tall(li) }
+  lists[0].append(...mods.slice(0, Math.max(1, cut))); lists[1].append(...mods.slice(Math.max(1, cut)))
 }
 if (search && field) {
   const modules = [...field.querySelectorAll('li[data-module]')].map(li => ({ li, fold: li.querySelector(':scope > .fold'), says: `${li.querySelector('.name').textContent} ${li.querySelector('.what')?.textContent ?? ''} ${li.querySelector('.floater p:not([class])')?.textContent ?? ''}`.toLowerCase(),
@@ -371,13 +438,37 @@ if (search && field) {
 // row's next snap comes sooner, those three cells end on that snap, beginning as much before the tile meets it, so
 // that wherever the row comes to rest (a snap) a block is whole or gone. Faded at all it takes no pointer and no focus (inert). Where the words stand over the row
 // (narrower than 1100 px) nothing fades. The keys move the row by the focus, the row following the tile focused. No
-// drag: it would fight the tiles' links
+// drag: it would fight the tiles' links.
+// The menu's rows (#over .tray) are scrolled the same (the owner, 27 Nov: "the utils and articles go outside to the
+// right, and we can scroll-x the row to scroll to the needed article or tool"): nothing fades there, its tiles pass
+// over the row's words on a ground of their own (home/index.css: "a fade over gradient, not controlling the opacity
+// of the description"); how far its room stands from the sheet's left edge is measured here (--in), the row's
+// columns being its own at each width. The tools' row is filled out of the blocks the page keeps (data-from: the
+// tools the home features, then every tool by shelf), after the few written into the page: a device is some ten
+// kilobytes and the page holds each already; each cut small as those written are (home/pictures/small.js); with no
+// script, those few
+for (const run of document.querySelectorAll('#over .run[data-from]')) {
+  const have = new Set([...run.querySelectorAll('a')].map(a => a.getAttribute('href'))), short = JSON.parse(run.dataset.short || '{}')
+  // (block by block as named, the featured first: one selector of both would give the page's order)
+  for (const tile of run.dataset.from.split(',').flatMap(q => [...document.querySelectorAll(`${q.trim()} .tiles > li`)])) {
+    const a = tile.querySelector('a'), href = a?.getAttribute('href'), pic = a?.querySelector('.pic'), name = a?.querySelector('.t-name')?.textContent
+    if (!pic || !name || have.has(href)) continue
+    have.add(href)
+    const li = document.createElement('li'), way = li.appendChild(Object.assign(document.createElement('a'), { href }))
+    if (short[href]) way.title = name
+    way.append(cut(pic.cloneNode(true)), document.createElement('b'))
+    way.lastChild.append(Object.assign(document.createElement('span'), { className: 'name', textContent: short[href] ?? name }))
+    run.append(li)
+  }
+}
 {
-  const rows = [...document.querySelectorAll('#tools .shelf')].map(s => ({ tray: s.querySelector('.tray'), row: s.querySelector('.tiles'), blocks: [...s.querySelectorAll('.words > *')].map(el => ({ el })) })).filter(s => s.row)
+  const rows = [...document.querySelectorAll('#tools .shelf')].map(s => ({ tray: s.querySelector('.tray'), row: s.querySelector('.tiles'), blocks: [...s.querySelectorAll('.words > *')].map(el => ({ el })) }))
+    .concat([...document.querySelectorAll('#over .tray')].map(tray => ({ tray, row: tray.querySelector('.run'), blocks: [], own: true }))).filter(s => s.row)
   // (how far the row goes before its first tile, at rest on the tray's left edge, meets each block's right edge, the
   // snaps a tile apart, before and after that, and so where the block's fade begins and how long it runs; read again
   // as the part's size changes)
   const measure = s => {
+    if (s.own) s.tray.style.setProperty('--in', `${Math.max(0, s.tray.getBoundingClientRect().left - s.tray.closest('.sheet').getBoundingClientRect().left)}px`)
     const t = s.tray.getBoundingClientRect(), [a, b] = s.row.children, step = a && b ? b.getBoundingClientRect().left - a.getBoundingClientRect().left : 0
     const fade = parseFloat(getComputedStyle(s.tray).getPropertyValue('--fade')) || 3 * CELL
     for (const k of s.blocks) {
@@ -404,37 +495,29 @@ if (search && field) {
   }
   if (rows.length) {
     const again = new ResizeObserver(() => rows.forEach(s => (measure(s), seen(s))))
-    again.observe(document.querySelector('#tools'))
+    for (const part of document.querySelectorAll('#tools, #over')) again.observe(part)
     for (const s of rows) for (const k of s.blocks) again.observe(k.el)
   }
 }
 
-// The cases and the opening's editor, one sound (the owner, 21 Nov: "the code reflects what's there in the hero example,
-// - adding code ops adds them in the hero and vice-versa. Next, we can switch the example to next one"): the script of
-// the case in sight is the editor's, <audio-repl>, a sound to the page as audio's <audio-sound> is (its parts under the
-// code name it, index.html). An edit made in the editor is written in the case's code; what is typed in the code is
-// the editor's a moment after the last key; a case chosen, its script as it was left is the editor's. Each case keeps
-// its own script. With no script the cases read as written, and the editor opens on the first
-// A case's second lines, the tools it does the work of and its recording's credit, said again in one sign's tooltip, an
-// (i) after its name (the owner, 22 Nov: "secondary description of example (like matchering etc - this can go in (i)
-// icon tooltip)"): in sight only where the cases stand in the opening (home/variants/uses-hero.css), which hides the
-// two lines; the lines stay the page's own words, read here
-for (const what of document.querySelectorAll('#uses .scene .what')) {
-  const said = [what.querySelector('.like'), what.querySelector('.heard')].map(e => e?.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean)
-  if (!said.length) continue
-  const info = Object.assign(document.createElement('button'), { type: 'button', className: 'info', title: said.join('\n'), ariaLabel: `About this case: ${said.join('. ')}` })
-  info.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-info"/></svg>'
-  what.querySelector('h3').after(info)
-}
-{ const sound = document.querySelector('#sound'), scenes = document.querySelector('#uses .scenes')
-  if (sound && scenes) {
-    const codes = [...scenes.querySelectorAll('.scene')].map(sc => sc.querySelector('audio-code'))
-    const picks = [...scenes.querySelectorAll('.cases > input')]
-    const shown = () => codes[picks.findIndex(i => i.checked)]
-    let soon = 0
-    sound.addEventListener('input', () => { const c = shown(); if (c && c.value != null && c.value !== sound.code) c.value = sound.code })
-    scenes.addEventListener('input', e => { if (e.target !== shown()) return; clearTimeout(soon); soon = setTimeout(() => { sound.code = e.target.value }, 300) })
-    for (const pick of picks) pick.addEventListener('change', () => { clearTimeout(soon); const c = shown(); if (c?.value != null) sound.code = c.value })
+// The case in sight, opened in the editor (the owner, 24 Nov: "it must be unlinked from the hero - there might be some
+// button maybe opening the example in repl"): the way at the ways' right end (#uses .open) is given the editor's
+// address with the case's script as it stands, typed-in changes with it, as the editor's own links carry one: deflated,
+// base64url (audio's repl/embed.js pack, read by repl/editor/tabs.js). Written again as a case is chosen or its code
+// changes; the last asked for stands. With no script, or no CompressionStream, the way leads to the editor alone
+{ const scenes = document.querySelector('#uses .scenes'), way = scenes?.querySelector('.open')
+  if (way && self.CompressionStream) {
+    const picks = [...scenes.querySelectorAll('.cases > input')], codes = [...scenes.querySelectorAll('.scene')].map(sc => sc.querySelector('audio-code'))
+    const pack = async script => {
+      const bytes = new Uint8Array(await new Response(new Blob([script]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())
+      return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+    }
+    let turn = 0
+    const point = async () => {
+      const mine = ++turn, code = codes[picks.findIndex(i => i.checked)], packed = await pack(code?.value ?? code?.querySelector('pre')?.textContent ?? '')
+      if (mine === turn) way.href = `/audio/playground/#code=${packed}`
+    }
+    scenes.addEventListener('input', point), scenes.addEventListener('change', point), point()
   } }
 
 // The numbers that age (#numbers): the years, counted from the day written by them (data-since) to today; the stars,

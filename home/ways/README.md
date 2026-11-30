@@ -1,7 +1,8 @@
 # Usage's marks
 
-The small marks at the right of each of usage's tabs on the home (`#start`), four at most a tab, two by two: what
-each way of using audiojs runs on or with. A mark stands only for something audiojs does today; the line that makes
+The small marks at the right of each of usage's tabs on the home (`#start`), four at most a tab, two by two, and by
+the library's ways in the home's menu (`#over`: api, cli, mcp, sdk; the other rows have none since 27 Nov): what each
+way of using audiojs runs on or with. A mark stands only for something audiojs does today; the line that makes
 it true is in the tabs' note (`/audio`, `/cli`, `/modules`, `/repl`, `/mcp`, `/app`) and below.
 
 Each file is one ink: `fill` (or `stroke`) `currentColor`, a square viewBox about what it draws, so a tab sets it in
@@ -27,6 +28,11 @@ shown to name what audiojs runs on or with; any owner who wants theirs removed: 
 | `openai.svg` | OpenAI's mark, for Codex | https://chatgpt.com/ (its icon, `/cdn/assets/favicon.6a33781f61.svg`, black or white as the system's scheme is) | one path, as drawn | none read: https://openai.com/brand/ refused automated reading (403). |
 | `gemini.svg` | Gemini, its sparkle, for Gemini CLI | the outline of https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png, the icon https://gemini.google.com/ gives | traced from its opaque part (65 points); its gradient of colours dropped | Google Brand Terms (https://about.google/brand-resource-center/brand-terms/): "To use Google logos or products in your work, click here to submit a request." "If granted permission to use Google Brand Features, please do so in accordance with our Terms." |
 | `more.svg` | a plus, for the other agents | the site's own drawing | – | the site's own |
+| `js.svg` | JavaScript, its unofficial logo, the square with JS at its foot (the owner, 26 Nov: "for JS use not node icon but unofficial JS logo, like we do in jz.js.org") | https://github.com/voodootikigod/logo.js (Chris Williams, 2011), its outline as jz.js.org draws it (`jz/assets/headline.js`, Simple Icons' path) | its yellow square the ink, its black letters cut out | its `LICENSE`, read 26 November 2026: "The MIT License (MIT) Copyright (c) 2011 Christopher Williams" |
+| `ts.svg` | TypeScript, its logo, the square with TS at its foot (the owner, 27 Nov: "API can have JS TS WASM icons") | https://www.typescriptlang.org/branding/, `typescript-design-assets.zip`, `ts-logo-128.svg` | its blue square the ink, its white letters cut out: the form its own page names ("Single color variant which has the \"TS\" cut out, useful for when you need a single color design") | its branding page, read 27 November 2026: "Please Don't: Use the TypeScript logos for your application/product. Modify the shape of the logos when used. Integrate the TypeScript logo into your application's logo. Name a product which implies TypeScript's endorsement of the product." (© Microsoft; its Terms of Use not read.) |
+| `cli.svg` | a terminal's prompt, for the command line | the site's own drawing (the page's sprite, `#p-cli`) | – | the site's own |
+| `agent.svg` | a four-pointed spark, for agents | the site's own drawing (the page's sprite, `#p-agent`) | – | the site's own |
+| `audio.svg` | audiojs's own mark, for a processor the library and the editor play as it is | the site's own (`#mark`) | – | the site's own |
 
 ## What its owner's terms ask
 

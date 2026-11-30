@@ -1,15 +1,15 @@
 // The lab's pages in the site's page (bar.css .site-page). An article: its parts in a rail beside it (each h2, given an
 // id where it has none), kept in sight as it scrolls, the part read marked (bar.js); its column a reading one, its
 // figures wider. The front page: the articles, the newest first and largest. Made again from the pages as they are:
-// run after editing an article's headings (npm run build runs it). The logo's lab is a stage of its own and stays so.
+// run after editing an article's headings (npm run build runs it). The logo's lab is a stage of its own, at /logo/:
+// lab/logo/ only forwards its address of a while there and is no article.
 // Run: node scripts/lab-pages.mjs
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs'
-import { ROOT } from './page-helpers.mjs'
+import { ROOT, forwards } from './page-helpers.mjs'
 import { write as section } from './section-pages.mjs'
 
 const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&\w+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const STAGES = ['logo']
-const articles = readdirSync(`${ROOT}lab`, { withFileTypes: true }).filter(d => d.isDirectory() && !STAGES.includes(d.name) && existsSync(`${ROOT}lab/${d.name}/index.html`)).map(d => `lab/${d.name}/index.html`)
+const articles = readdirSync(`${ROOT}lab`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}lab/${d.name}/index.html`)).map(d => `lab/${d.name}/index.html`).filter(f => !forwards(f))
 
 // the page's <main> in the frame, the rail before it (none for the front page); made again if already in it
 const frame = (html, rail, kind) => {

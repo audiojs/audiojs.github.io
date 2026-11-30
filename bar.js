@@ -7,15 +7,18 @@
 // as a grey bar across it: the owner, 17 Nov, "the logo has some gray bold 0-line. Can we not do that?"). And the
 // links' ticks.
 import('/audio/logo/mark.js').then(({ mark, sways }) => {
-  const it = mark(document.querySelector('.site-top .site-brand'))
+  // (the header's, and the foot's where a page has one: the same mark drawn the same way, so the two are one form (the
+  // owner, 27 Nov: "Footer logo is still different from header logo": the foot's was the still); the tab's icon follows
+  // the header's alone)
+  const its = [mark(document.querySelector('.site-top .site-brand')), ...[...document.querySelectorAll('.foot .site-brand')].map(a => mark(a, { favicon: false }))].filter(Boolean)
   document.addEventListener('mark', ({ detail: { mode, turn } }) => {
-    if (mode) it?.set({ ...(sways[mode] ?? sways.rest), axis: 0 })
-    if (turn) it?.turn(turn)
+    for (const it of its) { if (mode) it.set({ ...(sways[mode] ?? sways.rest), axis: 0 }); if (turn) it.turn(turn) }
   }, true)
 }, () => {})
 
 // Links' stripes, made when one is pointed at or focused: under each line of its label (.ticked: one line, but where
-// the label wraps) a row of ticks as wide as the line, one in each PITCH of it or a little more, never none (made again
+// the label wraps) a row of ticks as wide as the line, one in each step of it (the label's own, --step: bar.css, a
+// thin stripe's half a thick one's; PITCH where it says none) or a little more, never none (made again
 // where its lines have changed since, a narrower screen's smaller type), each tick knowing how far along the label its
 // middle is (--p, 0 to 1, on through the lines): bar.css runs a sine along them, and brings them in and takes them
 // back a tick after another. A row gone back (its link let go, its ticks thinned to nothing, the first of them last:
@@ -26,18 +29,19 @@ const ticked = e => {
   const within = q => { const at = e.target.closest?.(q); return at && (at.matches('.ticked') ? at : at.querySelector('.ticked')) }
   const label = within('a, button, label') ?? within('[data-ticks]')
   if (!label) return
-  const lines = [...label.getClientRects()], counts = lines.map(r => Math.max(1, Math.floor(r.width / PITCH))), rows = [...label.querySelectorAll(':scope > .ticks')]
+  const pitch = parseFloat(getComputedStyle(label).getPropertyValue('--step')) || PITCH
+  const lines = [...label.getClientRects()], counts = lines.map(r => Math.max(1, Math.floor(r.width / pitch))), rows = [...label.querySelectorAll(':scope > .ticks')]
   // (a wrapped label is no one box for bar.css to hang a row from: each row under its own line, from the first line's corner)
   const places = lines.map(r => lines.length > 1 ? `left:${r.left - lines[0].left}px;top:${r.bottom - lines[0].top}px;width:${r.width}px` : '')
   if (rows.length === lines.length && rows.every((row, k) => row.childElementCount === counts[k] && row.place === places[k])) return
   // (a tick's place along the row, 0 to 1, by the steps it holds, on through its lines)
-  const all = counts.reduce((sum, n) => sum + n, 0) * PITCH
+  const all = counts.reduce((sum, n) => sum + n, 0) * pitch
   let done = 0
   const made = lines.map((r, k) => {
-    const row = Object.assign(document.createElement('span'), { className: 'ticks', place: places[k], innerHTML: Array.from({ length: counts[k] }, (_, i) => `<i style="--p:${+((done + (i + .5) * PITCH) / all).toFixed(3)}"></i>`).join('') })
+    const row = Object.assign(document.createElement('span'), { className: 'ticks', place: places[k], innerHTML: Array.from({ length: counts[k] }, (_, i) => `<i style="--p:${+((done + (i + .5) * pitch) / all).toFixed(3)}"></i>`).join('') })
     row.ariaHidden = 'true'
     row.style.cssText = places[k]
-    done += counts[k] * PITCH
+    done += counts[k] * pitch
     return row
   })
   for (const row of rows) row.remove()
@@ -109,9 +113,23 @@ if (strip && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (m === n) return
     n = m
     row.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--p:${+((i + .5) / n).toFixed(4)}"></i>`).join('')
+    lit = 0
     paint()
   }
-  const paint = () => { const on = shown ? Math.round(share * n) : 0; for (let i = 0; i < n; i++) row.children[i].classList.toggle('on', i < on) }
+  // (what is lit comes on no faster than a link's stripe sweeps, the row's whole width in three of its turns: the owner,
+  // 27 Nov, "pwm at the top sometimes is faster than the pwm wave animation, I think the speed must be limited by the
+  // max pwm speed"; what goes, goes as bar.css takes it)
+  let lit = 0, last = 0, run = 0
+  const paint = () => {
+    cancelAnimationFrame(run)
+    const step = now => {
+      const want = shown ? Math.round(share * n) : 0, most = Math.max(1, Math.ceil((now - last) * n / (3 * turn)))
+      last = now, lit = want < lit ? want : Math.min(want, lit + most)
+      for (let i = 0; i < n; i++) row.children[i].classList.toggle('on', i < lit)
+      if (lit !== want) run = requestAnimationFrame(step)
+    }
+    last = performance.now() - 16, step(performance.now())
+  }
   const set = p => { share = Math.min(1, Math.max(share, p)); paint() }
   // (with no figure: from where it stands toward NEAR, never there)
   const drift = () => { const from = share, at = performance.now(); cancelAnimationFrame(creep); const step = () => { set(from + (NEAR - from) * (1 - Math.exp(-(performance.now() - at) / PACE))); creep = requestAnimationFrame(step) }; if (from < NEAR) creep = requestAnimationFrame(step) }
@@ -122,8 +140,9 @@ if (strip && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (!began) return
     began = 0
     if (!shown) return lay()
+    const left = n ? (n - lit) / n : 0
     share = 1; paint()
-    out = setTimeout(() => { shown = false; share = 0; paint(); rest = setTimeout(lay, 5 * turn) }, 2 * turn)
+    out = setTimeout(() => { shown = false; share = 0; paint(); rest = setTimeout(lay, 5 * turn) }, (2 + 3 * left) * turn)
   }
   new ResizeObserver(lay).observe(row)
   // the page's own load, in sight from SHOW after it was asked for

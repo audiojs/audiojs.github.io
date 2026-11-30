@@ -22,24 +22,24 @@
   <script>(root => { let theme = new URLSearchParams(location.search).get('theme'); try { theme ??= localStorage.getItem('audiojs-theme') } catch {} if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
   <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/audio/assets/tokens.css">
-  <link rel="stylesheet" href="/bar.css?v=04e1192c">
-  <script type="module" src="/bar.js?v=b2681c93"></script>
+  <link rel="stylesheet" href="/bar.css?v=4f5a8712">
+  <script type="module" src="/bar.js?v=92e3450e"></script>
   <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/home/index.css?v=57b7028e">
-  <link rel="stylesheet" href="/home/pictures/panel.css?v=199ba47e">
+  <link rel="stylesheet" href="/home/index.css?v=5db8eb1c">
+  <link rel="stylesheet" href="/home/pictures/panel.css?v=5e922aff">
   <link rel="stylesheet" href="/home/pictures/modules.css?v=782edd16">
-  <script type="module" src="/home/index.js?v=664245f9"></script>
+  <script type="module" src="/home/index.js?v=60f672de"></script>
   <script type="module" src="/home/variants.js?v=a80dd033"></script>
 </head>
 <body class="under">
   <a class="skip" href="#main">Skip to content</a>
-  <svg class="site-sprite" aria-hidden="true"><symbol id="i-out" viewBox="0 0 12 12"><path d="M3 9l6-6M4.5 3H9v4.5"/></symbol><symbol id="i-go" viewBox="0 0 12 12"><path d="M1.5 6h9M7 2.5L10.5 6 7 9.5"/></symbol><symbol id="i-turn" viewBox="0 0 12 12"><path d="M4.5 2.5L8 6 4.5 9.5"/></symbol><symbol id="i-info" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.75"/><path d="M6 5.6v2.9M6 3.5v.1"/></symbol><symbol id="p-web" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><ellipse cx="8" cy="8" rx="2.8" ry="6.2"/><path d="M1.8 8h12.4"/></symbol><symbol id="p-js" viewBox="0 0 16 16"><path d="M8 1.6l5.5 3.2v6.4L8 14.4l-5.5-3.2V4.8z"/><path d="M8 5.2v3.6a1.4 1.4 0 0 1-2.4 1"/></symbol><symbol id="p-py" viewBox="0 0 16 16"><path d="M5.2 2.4h3.2a2 2 0 0 1 2 2v1.8a1.8 1.8 0 0 1-1.8 1.8H7.4a1.8 1.8 0 0 0-1.8 1.8v1.8a2 2 0 0 0 2 2h3.2"/><path d="M5.2 2.4a2 2 0 0 0-2 2v1.6M10.8 13.6a2 2 0 0 0 2-2V10"/></symbol><symbol id="p-cli" viewBox="0 0 16 16"><path d="M2.4 4.4l4 3.6-4 3.6M8.4 12h5.2"/></symbol><symbol id="p-agent" viewBox="0 0 16 16"><path d="M8 1.8c.5 3.4 2.8 5.7 6.2 6.2-3.4.5-5.7 2.8-6.2 6.2-.5-3.4-2.8-5.7-6.2-6.2 3.4-.5 5.7-2.8 6.2-6.2z"/></symbol><symbol id="p-app" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.2"/><path d="M1.8 6h12.4"/></symbol></svg>
+  <svg class="site-sprite" aria-hidden="true"><symbol id="i-out" viewBox="0 0 12 12"><path d="M3 9l6-6M4.5 3H9v4.5"/></symbol><symbol id="i-go" viewBox="0 0 12 12"><path d="M1.5 6h9M7 2.5L10.5 6 7 9.5"/></symbol><symbol id="i-turn" viewBox="0 0 12 12"><path d="M4.5 2.5L8 6 4.5 9.5"/></symbol><symbol id="p-web" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><ellipse cx="8" cy="8" rx="2.8" ry="6.2"/><path d="M1.8 8h12.4"/></symbol><symbol id="p-js" viewBox="0 0 16 16"><path d="M8 1.6l5.5 3.2v6.4L8 14.4l-5.5-3.2V4.8z"/><path d="M8 5.2v3.6a1.4 1.4 0 0 1-2.4 1"/></symbol><symbol id="p-py" viewBox="0 0 16 16"><path d="M5.2 2.4h3.2a2 2 0 0 1 2 2v1.8a1.8 1.8 0 0 1-1.8 1.8H7.4a1.8 1.8 0 0 0-1.8 1.8v1.8a2 2 0 0 0 2 2h3.2"/><path d="M5.2 2.4a2 2 0 0 0-2 2v1.6M10.8 13.6a2 2 0 0 0 2-2V10"/></symbol><symbol id="p-cli" viewBox="0 0 16 16"><path d="M2.4 4.4l4 3.6-4 3.6M8.4 12h5.2"/></symbol><symbol id="p-agent" viewBox="0 0 16 16"><path d="M8 1.8c.5 3.4 2.8 5.7 6.2 6.2-3.4.5-5.7 2.8-6.2 6.2-.5-3.4-2.8-5.7-6.2-6.2 3.4-.5 5.7-2.8 6.2-6.2z"/></symbol><symbol id="p-app" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.2"/><path d="M1.8 6h12.4"/></symbol></svg>
   <header class="site-bar on-dark">
     <div class="site-load" aria-hidden="true"></div>
     <div class="site-top">
       <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
       <div class="site-menu">
-        <nav aria-label="Sections"><a class="ticked" href="/library/">library</a><a class="ticked" href="/package/?plugins">plugins</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/">packages</a></nav>
+        <nav aria-label="Sections"><a class="ticked" href="/lib/">library</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/">packages</a></nav>
         <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
       </div>
     </div>
@@ -88,7 +88,7 @@
       <div class="qs">
         <div class="half">
           <details id="faq-live"><summary><span>Are the figures live?</span><i class="sign" aria-hidden="true"></i></summary><p>Yes. Every figure is drawn in your browser as you read, on your own sound where the article asks for one.</p></details>
-          <details id="faq-upload"><summary><span>Is my audio uploaded anywhere?</span><i class="sign" aria-hidden="true"></i></summary><p>No. The tools and the editor run in your browser on these packages; nothing is uploaded.</p></details>
+          <details id="faq-upload"><summary><span>Is my audio uploaded anywhere?</span><i class="sign" aria-hidden="true"></i></summary><p>No. The tools and the editor run in your browser. Nothing is uploaded.</p></details>
         </div>
         <div class="half">
           <details id="faq-correct"><summary><span>Can I correct an article or ask for one?</span><i class="sign" aria-hidden="true"></i></summary><p>Yes: <a href="https://github.com/audiojs/audiojs.github.io/issues">open an issue</a> on the site’s repository.</p></details>
@@ -101,18 +101,29 @@
 
   <footer class="foot">
     <div class="wrap">
+      <!-- the foot (the owner, 26 Nov: "Footer note - I think we can make a first column, then multiple nav columns,
+           then bottom-aligned licenses"; 27 Nov: "we don't need sections of about page as own links, just keep about
+           page. I would make comparison a separate page. Remove labels", "Ui shouod be just a link in the footer",
+           "remove "audio" word from it - I wanted only the waveform, in the form like we have in header", then "I
+           meant logo can be at the left, before the navigation (nav font can be bigger), and note - at the right,
+           above the licenses. Licenses don't have to occupy full row, they can be just aligned by the bottom under the
+           note"): at its left the mark alone, drawn live as the header's is (bar.js: the same canvas over the same
+           still), then the pages the menu does not name, what is elsewhere and how to take part, three lists in the
+           body's size; at its right the note that stood in the opening and under it, on the lists' last line, who it
+           is by, the licence, MIT, and the sign of the dedication the work is offered under
+           (github.com/krishnized/license, which leaves the licence's terms as they are). No rule over it and no
+           stripe after it -->
       <div class="cards">
-      <div class="card">
-        <p>Maintenance is funded by sponsorship</p>
-        <ul><li><a href="https://github.com/sponsors/audiojs">become a sponsor</a></li><li><a href="/funding.json">funding details</a></li></ul>
-      </div>
-      <nav class="card" aria-label="Elsewhere">
-        <p>Elsewhere</p>
-        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="/archive/2026/">Archive</a></li></ul>
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span></a>
+      <nav class="map" aria-label="More of the site">
+        <ul><li><a href="/about/">about</a></li><li><a href="/comparison/">comparison</a></li><li><a href="/logo/">the logo</a></li><li><a href="/archive/2026/">archive</a></li></ul>
+        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="https://www.audio-ui.dev">audio/ui</a></li></ul>
+        <ul><li><a href="https://github.com/sponsors/audiojs">sponsor</a></li><li><a href="https://github.com/audiojs">contribute</a></li><li><a href="/funding.json">funding.json</a></li></ul>
       </nav>
-      <!-- (who it is by, the licence, MIT, and the sign of the dedication the work is offered under:
-           github.com/krishnized/license, which leaves the licence's terms as they are) -->
-      <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      <div class="sign">
+        <p class="note">Open audio layer for JavaScript.<br>Fast, portable, modular DSP.<br>No Web Audio, no FFmpeg.</p>
+        <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      </div>
       </div>
     </div>
   </footer>

@@ -26,13 +26,15 @@ export default async function verifyWorklets(consumer) {
         page.on('pageerror', error => errors.push(error.message))
         await page.goto(base)
         const results = await page.evaluate(async () => {
-          const { toWam } = await import('/node_modules/@audio/compile-wam/wam.js')
+          const { toWam } = await import('/node_modules/@audio/plugin-wam/wam.js')
           const results = []
           for (const name of ['delay', 'pingpong']) {
             const url = new URL(`/node_modules/@audio/effect-${name}/audio.js`, location.href).href
             const factory = (await import(url))[name]
             for (const fs of [44100, 48000, 96000]) {
-              const time = Math.fround(0.01), delay = Math.floor(time * fs), length = 5 * delay + 5
+              // (10 ms as a host passes it, a Float32: 0.009999999776, a hair under a whole frame at each rate. The delay
+              // reads that whole frame, 441 at 44.1 kHz, not the one under it: effect-delay's delaySamples, since 243d03a)
+              const time = Math.fround(0.01), delay = Math.round(time * fs), length = 5 * delay + 5
               const ctx = new OfflineAudioContext(2, length, fs)
               const plugin = toWam(factory, { url, export: name })
               await plugin.register(ctx)

@@ -132,7 +132,7 @@ export const workflow = yaml => {
   }
   return { name: unquote(yaml.match(/^name:\s*(.*?)\s*$/m)?.[1] ?? ''), commands }
 }
-// The test workflow of a repository: test.yml, as the publish gates read it (@audio/compile/tools/tested.js); else the
+// The test workflow of a repository: test.yml, as the publish gates read it (@audio/plugin's tools/tested.js); else the
 // one named test; else the one that runs the test script. One, or none where two answer
 export const testWorkflow = flows => {
   for (const by of [f => /(?:^|\/)test\.ya?ml$/.test(f.path), f => f.name === 'test', f => f.commands?.some(c => /\bnpm\s+(?:t|test|tst|run(?:-script)?\s+test[\w:-]*)(?:\s|$)/.test(c))]) {
@@ -327,15 +327,19 @@ const run = async () => {
   // and libraries are the modules the home draws, one picture each (modules-page.mjs holds those to its categories)
   const listed = p => p.name && !p.private && !(p.os && p.cpu)
   const checkouts = [{ dir: AUDIO, top: AUDIO, listed: true }]
+  // (a family by its own package's name, as modules-page.mjs names it, not by its checkout's folder: @audio/plugin's
+  // is still .../@audio/compile)
+  const folders = readdirSync(FAMILIES).sort().map(f => join(FAMILIES, f)).filter(d => existsSync(join(d, 'package.json')))
+  const family = new Map(folders.map(d => [(json(join(d, 'package.json')).name ?? '').replace(/^@audio\//, ''), d])), taken = new Set()
   for (const id of Object.keys(drawn.pictures).sort()) {
-    const top = join(FAMILIES, id), library = join(PROJECTS, id)
-    if (!existsSync(join(top, 'package.json'))) { checkouts.push({ dir: library, top: library, listed: true }); continue }
+    const top = family.get(id), library = join(PROJECTS, id)
+    if (!top) { checkouts.push({ dir: library, top: library, listed: true }); continue }
+    taken.add(top)
     checkouts.push({ dir: top, top, listed: listed(json(join(top, 'package.json'))) })
     if (existsSync(join(top, 'packages'))) for (const a of readdirSync(join(top, 'packages')).sort()) if (existsSync(join(top, 'packages', a, 'package.json'))) checkouts.push({ dir: join(top, 'packages', a), top, listed: listed(json(join(top, 'packages', a, 'package.json'))) })
   }
   // (the families under no category, private ones, read for what depends on them)
-  for (const id of readdirSync(FAMILIES).sort()) if (!drawn.pictures[id] && existsSync(join(FAMILIES, id, 'package.json'))) {
-    const top = join(FAMILIES, id)
+  for (const top of folders) if (!taken.has(top)) {
     checkouts.push({ dir: top, top }, ...(existsSync(join(top, 'packages')) ? readdirSync(join(top, 'packages')).sort().map(a => ({ dir: join(top, 'packages', a), top })).filter(c => existsSync(join(c.dir, 'package.json'))) : []))
   }
   const read = new Map(), node = (dir, top) => {

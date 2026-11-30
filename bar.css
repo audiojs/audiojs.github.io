@@ -33,7 +33,7 @@
   /* the name's ink, the sheet's (on the dark, the home's header and every foot set their own) */
   --on-field: var(--on-leaf);
   /* a row of the names in the header, and the header, one of them under its top (four on a phone, the names a table) */
-  --pulse: 8px; --row: 28px; --head-top: var(--space-xl); --head: calc(var(--head-top) + var(--row));
+  --pulse: 8px; --pulse-thin: 4px; --row: 28px; --head-top: var(--space-xl); --head: calc(var(--head-top) + var(--row));
   /* Type. Its sizes are the design system's (--text-sm 13 px, --text-md 16, --text-lg 18, --text-heading, a part's
    * name, --text-title, the page's) and three it has none for: a count's, a group's name's, a block's name's. Two
    * weights, 400 and 600. Four leadings: a control's line, a name's, a label's, what is read. Three trackings:
@@ -219,15 +219,21 @@ audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320p
  * not fade out, it must reduce pulse width gradually to make visual effect \"disappearing to the right\""): the
  * links' own stripe (.ticks, below), 4 px as the menu's, in the lit ink, from the window's left edge, over the bar at
  * the page's left, to the page's right side; as far along as the work is done (a tick .on), one sweep; done, it goes
- * as a link's does, its pulses thinning from the left on, and the plain dark bar stays. The plain bar where no script
- * runs, and where motion is reduced */
+ * as a link's does, its pulses thinning from the left on, and the plain dark bar stays. Two waves of the sine along
+ * it (--waves: a link's stripe has half of one across its label; five here read as too many, the owner, 23 Nov: "the
+ * top bar pwm stripe has too many waves - I think maybe it should be less dense (longer period)"). The plain bar where
+ * no script runs, and where motion is reduced */
 .site-load { position: relative; z-index: 2; height: max(var(--edge-top), var(--space-xs)); margin-bottom: calc(min(var(--edge-top), var(--space-xs)) - var(--space-xs)); background: var(--dark); pointer-events: none; }
-.site-load .ticks { inset: 0 calc(var(--bar, 0px) - var(--edge)) auto calc(-1 * var(--edge)); height: var(--space-xs); margin: 0; overflow: hidden; color: var(--lit); --waves: 5; --sweep: 3; }
-.site-load .ticks i.on { scale: 1; transition-delay: 0s; animation-play-state: running; }
+.site-load .ticks { inset: 0 calc(var(--bar, 0px) - var(--edge)) auto calc(-1 * var(--edge)); height: var(--space-xs); margin: 0; overflow: hidden; color: var(--lit); --waves: 2; --sweep: 3; }
+/* (no wave along it: a tick on stands whole, so what is loaded is a bar that grows tick by tick from the left, stays,
+ * and goes off to the right as it came: the owner, 27 Nov, "the top pwm can act as a progress instead of wave ... it has
+ * only pwm fade-in and fade-out") */
+.site-load .ticks i { animation: none; }
+.site-load .ticks i.on { scale: 1; transition-delay: 0s; }
 
 @media (max-width: 720px) {
   /* (the menu a table: a row a section, four) */
-  :root { --head-top: var(--space-md); --head: calc(var(--head-top) + 5 * var(--row)); }
+  :root { --head-top: var(--space-md); --head: calc(var(--head-top) + 4 * var(--row)); }
   .site-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-xl); align-items: baseline; }
   .site-menu { display: grid; margin: 0; }
   .site-bar nav { grid-area: 1 / 1; display: grid; grid-auto-rows: var(--row); justify-items: start; gap: 0; margin: 0; background: linear-gradient(var(--color-transparent) calc(100% - 1px), var(--menu-rule) 0) 0 0 / 100% var(--row); }
@@ -280,10 +286,14 @@ audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320p
  * 20 Nov: "Make sure these pwms have same pulse step, not that some pwm are wider than the others or say they get
  * changed depending on element width - each pulse is either fixed number of px (ideally aligned with the dotgrid)"): a
  * row holds the whole steps its width does, from its left edge, what is left over at its right empty. The scripts that
- * lay a row read the step here (bar.js, util/util.js, home/index.js) */
-.ticked { position: relative; }
+ * lay a row read the step here (bar.js, util/util.js, home/index.js). A thin stripe, the 1 px under a link in a page,
+ * steps twice as often, --pulse-thin, 4 px, a quarter cell (the owner, 27 Nov: "Can we make thin pwm twice more
+ * frequent grid?"); a label says its stripe's step (--step: the thin one unless its stripe is the 4 px one, the
+ * header's menu's and the home's rows' names'), which bar.js reads off it and a tick is as wide as */
+.ticked { position: relative; --step: var(--pulse-thin); }
+.site-bar nav .ticked { --step: var(--pulse); }
 .ticks { position: absolute; left: 0; right: 0; top: 100%; display: flex; height: 1px; margin-top: var(--space-xs); overflow: clip; pointer-events: none; }
-.ticks i { flex: none; width: var(--pulse); background: currentColor; scale: 0 1; transition: scale var(--dur-short) var(--ease-out) calc(var(--p) * var(--sweep, 1) * var(--dur-short)); animation: stripe var(--stripe, 1.8s) cubic-bezier(.37, 0, .63, 1) calc((var(--p) * var(--waves, .5) - var(--waves, .5) - 1) * var(--stripe, 1.8s)) infinite paused; }
+.ticks i { flex: none; width: var(--step, var(--pulse)); background: currentColor; scale: 0 1; transition: scale var(--dur-short) var(--ease-out) calc(var(--p) * var(--sweep, 1) * var(--dur-short)); animation: stripe var(--stripe, 1.8s) cubic-bezier(.37, 0, .63, 1) calc((var(--p) * var(--waves, .5) - var(--waves, .5) - 1) * var(--stripe, 1.8s)) infinite paused; }
 @keyframes stripe { 0%, 100% { transform: scaleX(.1); } 50% { transform: scaleX(.92); } }
 :is(a, button, label):is(:hover, :focus-visible) .ticks i, .ticked:is(:hover, :focus-visible, :focus-within) .ticks i { scale: 1; animation-play-state: running; }
 /* a row made as the pointer arrives comes in as one made before does */

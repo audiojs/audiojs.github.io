@@ -41,7 +41,7 @@
 
 /* its words clear the sheet's dots, as every block of words does: the file a filled column */
 .pkg .dossier > * { position: relative; }
-.pkg .dossier :is(.whole, .facts, .licences, .readme) { background: var(--leaf); box-shadow: 0 0 0 var(--space-md) var(--leaf); }
+.pkg .dossier :is(.whole, .facts, .plugin, .licences, .readme) { background: var(--leaf); box-shadow: 0 0 0 var(--space-md) var(--leaf); }
 
 /* (a description longer than its head's line, whole, over the facts) */
 .pkg .whole { max-width: 72ch; margin: 0 0 var(--space-xl); font: var(--type-lead); text-wrap: pretty; }
@@ -60,8 +60,37 @@
 .pkg .spdx { white-space: nowrap; }
 
 .pkg .dossier h2 { margin: var(--space-2xl) 0 var(--space-md); font: var(--type-group); letter-spacing: var(--track-head); scroll-margin-top: var(--space-lg); }
-.pkg .dossier :is(.listen, .licences) { margin-top: var(--space-2xl); }
-.pkg .dossier :is(.listen, .licences) > h2 { margin-top: 0; }
+.pkg .dossier :is(.listen, .plugin, .licences) { margin-top: var(--space-2xl); }
+.pkg .dossier :is(.listen, .plugin, .licences) > h2 { margin-top: 0; }
+/* its plugin: what a host reads off the package's processor, the manifest's own (scripts/modules-page.mjs plugin):
+ * tags of what it is, then a row a parameter, on the columns' own lines down the rows: its name as a script writes
+ * it, its range a scale with its default marked on it, the default with its unit, the range in words; an enum its
+ * values, the default the heavier. A family's dossier a row a plugin: its name, its tags, how many parameters */
+.pkg .tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.pkg .tags li { padding: 1px var(--space-sm); border-radius: var(--radius-sm); background: var(--tint); font: var(--type-small); color: var(--on-leaf-2); white-space: nowrap; }
+.pkg .plugin h3 { margin: var(--space-xl) 0 var(--space-sm); font: var(--type-label); scroll-margin-top: var(--space-lg); }
+.pkg .plugin code { font: var(--type-code); }
+.pkg .plugin dl { display: grid; margin: var(--space-md) 0 0; border-bottom: 1px solid var(--leaf-rule); }
+.pkg .plugin dl > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: var(--space-xl); padding-block: var(--space-xs); border-top: 1px solid var(--leaf-rule); }
+.pkg .plugin dd { margin: 0; }
+.pkg .params { grid-template-columns: minmax(max-content, 10rem) minmax(4rem, 16rem) max-content minmax(0, 1fr); column-gap: var(--space-lg); }
+.pkg .params dt small { margin-left: var(--space-sm); font: var(--type-tiny); color: var(--on-leaf-3); }
+.pkg .params .scale { position: relative; height: 1px; background: var(--on-leaf-3); }
+.pkg .params .scale[data-none] { background: none; }
+.pkg .params .scale:not([data-none])::after { content: ''; position: absolute; top: -4px; left: calc(var(--at) * 100% - 1px); width: 2px; height: 9px; background: var(--on-leaf); }
+.pkg .params .is { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.pkg .params .span { font: var(--type-small); color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+.pkg .params .of { grid-column: 2 / -1; font: var(--type-small); color: var(--on-leaf-2); }
+.pkg .params .of b { font-weight: 600; color: var(--on-leaf); }
+.pkg .kinds { grid-template-columns: minmax(max-content, 10rem) minmax(0, 1fr) max-content; column-gap: var(--space-lg); }
+.pkg .kinds .n { font: var(--type-small); color: var(--on-leaf-3); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+@media (max-width: 720px) {
+  .pkg .params { grid-template-columns: minmax(0, 1fr) max-content; }
+  .pkg .params :is(.scale, .span) { display: none; }
+  .pkg .params .of { grid-column: 1 / -1; }
+  .pkg .kinds { grid-template-columns: minmax(0, 1fr) max-content; }
+  .pkg .kinds dd:not(.n) { grid-area: 2 / 1 / auto / -1; }
+}
 .pkg .licences p { max-width: 62ch; margin: 0; }
 
 /* what the package does to a sound, Listen: the editor on the site's dark as the home has it, its room (320 px) kept

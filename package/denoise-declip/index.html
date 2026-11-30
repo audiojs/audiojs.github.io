@@ -19,8 +19,8 @@
   <script>(root => { let theme = new URLSearchParams(location.search).get('theme'); try { theme ??= localStorage.getItem('audiojs-theme') } catch {} if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
   <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/audio/assets/tokens.css">
-  <link rel="stylesheet" href="/bar.css?v=04e1192c">
-  <script type="module" src="/bar.js?v=b2681c93"></script>
+  <link rel="stylesheet" href="/bar.css?v=4f5a8712">
+  <script type="module" src="/bar.js?v=92e3450e"></script>
   <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/home/index.css">
   <link rel="stylesheet" href="/package/package.css">
@@ -36,7 +36,7 @@
     <div class="site-top">
       <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
       <div class="site-menu">
-        <nav aria-label="Sections"><a class="ticked" href="/library/">library</a><a class="ticked" href="/package/?plugins">plugins</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/" aria-current="true">packages</a></nav>
+        <nav aria-label="Sections"><a class="ticked" href="/lib/">library</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/" aria-current="true">packages</a></nav>
         <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
       </div>
     </div>
@@ -58,12 +58,13 @@
           <ul>
             <li><a href="#facts">Facts</a></li>
             <li><a href="#listen">Listen</a></li>
+            <li><a href="#plugin">Parameters</a></li>
           </ul>
         </nav>
         <article class="dossier">
         <p class="whole">De-clip: each side's rail found where the sound was cut flat, or where lossy coding spread the cut into a band, or soft saturation's curve fitted blind by maximum likelihood and inverted, every clipped sample rebuilt three times, AR (Janssen) and sparse (A-SPADE) over 93 and 186 ms, the three blended by weights cross-validated region by region; unclipped sound untouched</p>
         <section class="facts" id="facts" aria-label="Facts">
-          <dl><div><dt>Status</dt><dd><span title="Version 0: its interface may still change">pending calibration</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-18">2026-11-18</time></dd></div><div><dt>Family</dt><dd><a href="/package/denoise/">denoise</a>, 21 packages under it</dd></div><div><dt>Category</dt><dd><a href="/package/?tag=repair">repair</a></dd></div><div><dt>Licence</dt><dd>MIT</dd></div><div><dt>Dependencies</dt><dd>2 packages, all permissive: MIT</dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-18:2026-11-16/@audio/denoise-declip" title="npm, 2026-10-18 to 2026-11-16">1,848</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/test.yml runs, counted in the source at 7447b01">163</span> in audiojs/denoise's CI, <a href="https://github.com/audiojs/denoise/actions/runs/43973935971">passed</a> at 7447b01, <time datetime="2026-11-16">2026-11-16</time></dd></div></dl>
+          <dl><div><dt>Status</dt><dd><span title="Version 0: its interface may still change">pending calibration</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-18">2026-11-18</time></dd></div><div><dt>Family</dt><dd><a href="/package/denoise/">denoise</a>, 21 packages under it</dd></div><div><dt>Plugin</dt><dd><a href="#plugin"><code>declip</code></a>, effect, whole signal, 2 parameters</dd></div><div><dt>Category</dt><dd><a href="/package/?tag=repair">repair</a></dd></div><div><dt>Licence</dt><dd>MIT</dd></div><div><dt>Dependencies</dt><dd>2 packages, all permissive: MIT</dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/@audio/denoise-declip" title="npm, 2026-10-24 to 2026-11-22">3,656</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/test.yml runs, counted in the source at 792da32">268</span> in audiojs/denoise's CI, <a href="https://github.com/audiojs/denoise/actions/runs/44918942651">passed</a> at 792da32, <time datetime="2026-11-21">2026-11-21</time></dd></div></dl>
         </section>
         <section class="listen" id="listen" aria-label="Listen">
           <h2>Listen</h2>
@@ -75,6 +76,11 @@ audio('/samples/historic/florence-nightingale.mp3').declip()</code></pre>
             <button class="still" type="button" aria-label="Load the editor: Florence Nightingale, 1890 with Declip"><span class="row"><span>florence-nightingale.mp3</span><span>Declip</span></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>Load the editor</span></button>
           </div>
           <p class="credit">// &quot;Florence Nightingale, 1890&quot; by Wellcome Library, CC BY-SA 3.0, <a href="https://archive.org/details/FlorenceNightingale2ndRendition1890GreetingsToTheDearOldComradesOf">archive.org/details/FlorenceNightingale2ndRendition1890GreetingsToTheDearOldComradesOf</a></p>
+        </section>
+        <section class="plugin" id="plugin" aria-label="Plugin">
+          <h2>Parameters</h2>
+          <ul class="tags"><li>effect</li><li title="Takes the whole sound before it gives: no real-time host">whole signal</li></ul>
+          <dl class="params"><div><dt><code>clipLevel</code></dt><dd class="scale" style="--at: 0"></dd><dd class="is">0</dd><dd class="span">0 to 1</dd></div><div><dt><code>order</code></dt><dd class="scale" style="--at: 0.4839"></dd><dd class="is">256</dd><dd class="span">16 to 512</dd></div></dl>
         </section>
         <div class="readme" id="readme">
 <pre><code class="language-js">import declip from &#39;@audio/denoise-declip&#39;
@@ -392,18 +398,29 @@ await declipAsync(data, { fs: 48000 }, (shared, jobs) =&gt; pool.map(jobs, job =
 
   <footer class="foot">
     <div class="wrap">
+      <!-- the foot (the owner, 26 Nov: "Footer note - I think we can make a first column, then multiple nav columns,
+           then bottom-aligned licenses"; 27 Nov: "we don't need sections of about page as own links, just keep about
+           page. I would make comparison a separate page. Remove labels", "Ui shouod be just a link in the footer",
+           "remove "audio" word from it - I wanted only the waveform, in the form like we have in header", then "I
+           meant logo can be at the left, before the navigation (nav font can be bigger), and note - at the right,
+           above the licenses. Licenses don't have to occupy full row, they can be just aligned by the bottom under the
+           note"): at its left the mark alone, drawn live as the header's is (bar.js: the same canvas over the same
+           still), then the pages the menu does not name, what is elsewhere and how to take part, three lists in the
+           body's size; at its right the note that stood in the opening and under it, on the lists' last line, who it
+           is by, the licence, MIT, and the sign of the dedication the work is offered under
+           (github.com/krishnized/license, which leaves the licence's terms as they are). No rule over it and no
+           stripe after it -->
       <div class="cards">
-      <div class="card">
-        <p>Maintenance is funded by sponsorship</p>
-        <ul><li><a href="https://github.com/sponsors/audiojs">become a sponsor</a></li><li><a href="/funding.json">funding details</a></li></ul>
-      </div>
-      <nav class="card" aria-label="Elsewhere">
-        <p>Elsewhere</p>
-        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="/archive/2026/">Archive</a></li></ul>
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span></a>
+      <nav class="map" aria-label="More of the site">
+        <ul><li><a href="/about/">about</a></li><li><a href="/comparison/">comparison</a></li><li><a href="/logo/">the logo</a></li><li><a href="/archive/2026/">archive</a></li></ul>
+        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="https://www.audio-ui.dev">audio/ui</a></li></ul>
+        <ul><li><a href="https://github.com/sponsors/audiojs">sponsor</a></li><li><a href="https://github.com/audiojs">contribute</a></li><li><a href="/funding.json">funding.json</a></li></ul>
       </nav>
-      <!-- (who it is by, the licence, MIT, and the sign of the dedication the work is offered under:
-           github.com/krishnized/license, which leaves the licence's terms as they are) -->
-      <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      <div class="sign">
+        <p class="note">Open audio layer for JavaScript.<br>Fast, portable, modular DSP.<br>No Web Audio, no FFmpeg.</p>
+        <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      </div>
       </div>
     </div>
   </footer>

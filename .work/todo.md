@@ -1,8 +1,9 @@
-## Audarya dhama - speech control demo
-
-* [ ] Normalize intonation
-* [ ] Questions - normalize intonation of questions
-* [ ] Rhythmization
+* [ ] Chrome plugin with processing chain
+* [ ] System audio app with processing chain
+* [ ] Repl VSCODE plugin
+* [ ] Master kirtanmontreals
+* [ ] Master Govindam adi purusam
+* [ ] Harinam player-along
 
 ## Snippets/apps
 
@@ -22,6 +23,7 @@
 * [ ] Comparison: logic, isotope, plugins, pricing
 * [ ] https://openaudio.webprofusion.com/ - plugins collection
 * [ ] In the wild website section?
+* [ ] https://github.com/NVIDIA/audio-flamingo
 
 ## Now (ordered)
 

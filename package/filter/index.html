@@ -19,8 +19,8 @@
   <script>(root => { let theme = new URLSearchParams(location.search).get('theme'); try { theme ??= localStorage.getItem('audiojs-theme') } catch {} if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
   <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/audio/assets/tokens.css">
-  <link rel="stylesheet" href="/bar.css?v=04e1192c">
-  <script type="module" src="/bar.js?v=b2681c93"></script>
+  <link rel="stylesheet" href="/bar.css?v=4f5a8712">
+  <script type="module" src="/bar.js?v=92e3450e"></script>
   <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/home/index.css">
   <link rel="stylesheet" href="/package/package.css">
@@ -36,7 +36,7 @@
     <div class="site-top">
       <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
       <div class="site-menu">
-        <nav aria-label="Sections"><a class="ticked" href="/library/">library</a><a class="ticked" href="/package/?plugins">plugins</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/" aria-current="true">packages</a></nav>
+        <nav aria-label="Sections"><a class="ticked" href="/lib/">library</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/">utils</a><a class="ticked" href="/package/" aria-current="true">packages</a></nav>
         <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
       </div>
     </div>
@@ -58,6 +58,7 @@
           <ul>
             <li><a href="#facts">Facts</a></li>
             <li><a href="#listen">Listen</a></li>
+            <li><a href="#plugin">Plugins</a></li>
             <li><a href="#install">Install</a></li>
             <li><a href="#api">API</a></li>
             <li><a href="#weighting">Weighting</a></li>
@@ -76,7 +77,7 @@
         </nav>
         <article class="dossier">
         <section class="facts" id="facts" aria-label="Facts">
-          <dl><div><dt>Status</dt><dd><span title="Version 1 or later: its interface kept, as semver keeps it">calibrated</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-21">2026-11-21</time></dd></div><div><dt>Family</dt><dd>16 packages under it</dd></div><div><dt>Category</dt><dd><a href="/package/?tag=effects">effects</a></dd></div><div><dt>Standards</dt><dd>IEC 61672-1, ITU-R BS.1770-4, EBU R 128, ITU-R BS.468-4, IEC 60098</dd></div><div><dt>Licence</dt><dd>MIT</dd></div><div><dt>Dependencies</dt><dd>13 packages, all permissive: MIT</dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-18:2026-11-16/@audio/filter" title="npm, 2026-10-18 to 2026-11-16">975</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/ci.yml runs, counted in the source at 0a851e9">112</span> in audiojs/filter's CI, <a href="https://github.com/audiojs/filter/actions/runs/36609640268">passed</a> at 0a851e9, <time datetime="2026-09-29">2026-09-29</time></dd></div></dl>
+          <dl><div><dt>Status</dt><dd><span title="Version 1 or later: its interface kept, as semver keeps it">calibrated</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-21">2026-11-21</time></dd></div><div><dt>Family</dt><dd>16 packages under it: <a href="/package/biquad/">biquad</a>, <a href="/package/filter-biquad/">filter-biquad</a>, <a href="/package/filter-comb/">comb</a>, <a href="/package/filter-dcblocker/">dcblocker</a>, <a href="/package/filter-derivative/">derivative</a>, <a href="/package/filter-diode-ladder/">diode-ladder</a>, <a href="/package/filter-korg35/">korg35</a>, <a href="/package/filter-moog-ladder/">moog-ladder</a>, <a href="/package/filter-oberheim/">oberheim</a>, <a href="/package/filter-preemphasis/">preemphasis</a>, <a href="/package/filter-resonator/">resonator</a>, <a href="/package/filter-spectral-tilt/">spectral-tilt</a>, <a href="/package/filter-variable/">variable</a>, <a href="/package/speech-formant/">speech-formant</a>, <a href="/package/speech-lpc/">speech-lpc</a>, <a href="/package/speech-vocoder/">speech-vocoder</a></dd></div><div><dt>Plugins</dt><dd><a href="#plugin">16 processors</a></dd></div><div><dt>Category</dt><dd><a href="/package/?tag=effects">effects</a></dd></div><div><dt>Standards</dt><dd>IEC 61672-1, ITU-R BS.1770-4, EBU R 128, ITU-R BS.468-4, IEC 60098</dd></div><div><dt>Licence</dt><dd>MIT</dd></div><div><dt>Dependencies</dt><dd>13 packages, all permissive: MIT</dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/@audio/filter" title="npm, 2026-10-24 to 2026-11-22">2,588</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/test.yml runs, counted in the source at 878f618; CI also runs what the source does not show">at least 129</span> in audiojs/filter's CI, <a href="https://github.com/audiojs/filter/actions/runs/44922961350">passed</a> at 878f618, <time datetime="2026-11-21">2026-11-21</time></dd></div></dl>
         </section>
         <section class="listen" id="listen" aria-label="Listen">
           <h2>Listen</h2>
@@ -88,6 +89,10 @@ audio('/samples/music/modern/local-forecast.mp3').moog()</code></pre>
             <button class="still" type="button" aria-label="Load the editor: Local Forecast with Moog"><span class="row"><span>local-forecast.mp3</span><span>Moog</span></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>Load the editor</span></button>
           </div>
           <p class="credit">// &quot;Local Forecast&quot; by Kevin MacLeod (incompetech.com), CC BY 4.0, <a href="https://incompetech.com/music/royalty-free/faq.html">incompetech.com/music/royalty-free/faq.html</a></p>
+        </section>
+        <section class="plugin" id="plugin" aria-label="Plugins">
+          <h2>Plugins</h2>
+          <dl class="kinds"><div><dt><a href="/package/filter-biquad/#plugin"><code>bandpass</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">2 parameters</dd></div><div><dt><a href="/package/filter-biquad/#plugin"><code>highpass</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">2 parameters</dd></div><div><dt><a href="/package/filter-biquad/#plugin"><code>lowpass</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">2 parameters</dd></div><div><dt><a href="/package/filter-comb/#plugin"><code>comb</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">3 parameters</dd></div><div><dt><a href="/package/filter-dcblocker/#plugin"><code>dcblocker</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">1 parameter</dd></div><div><dt><a href="/package/filter-derivative/#plugin"><code>derivative</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li></ul></dd><dd class="n">0 parameters</dd></div><div><dt><a href="/package/filter-derivative/#plugin"><code>integral</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">1 parameter</dd></div><div><dt><a href="/package/filter-diode-ladder/#plugin"><code>diode</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">3 parameters</dd></div><div><dt><a href="/package/filter-korg35/#plugin"><code>korg35</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">4 parameters</dd></div><div><dt><a href="/package/filter-moog-ladder/#plugin"><code>moog</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">5 parameters</dd></div><div><dt><a href="/package/filter-oberheim/#plugin"><code>oberheim</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">3 parameters</dd></div><div><dt><a href="/package/filter-preemphasis/#plugin"><code>deemphasis</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">1 parameter</dd></div><div><dt><a href="/package/filter-preemphasis/#plugin"><code>emphasis</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li></ul></dd><dd class="n">1 parameter</dd></div><div><dt><a href="/package/filter-resonator/#plugin"><code>resonator</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">2 parameters</dd></div><div><dt><a href="/package/filter-spectral-tilt/#plugin"><code>spectral-tilt</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">1 parameter</dd></div><div><dt><a href="/package/filter-variable/#plugin"><code>variable</code></a></dt><dd><ul class="tags"><li>effect</li><li title="Runs as the sound comes, block by block">streaming</li><li title="It rings on after its input stops, by its settings">tail</li></ul></dd><dd class="n">3 parameters</dd></div></dl>
         </section>
         <div class="readme" id="readme">
 <p>Canonical audio filter implementations.<br></p>
@@ -176,8 +181,8 @@ moogLadder(buffer, { fc: 300, resonance: 0.4, fs: 44100, type: &#39;highpass&#39
 </code></pre>
 <p><strong>Patent</strong>: Moog (1965) US3475623[^10]<br>
 <strong>vs Diode ladder</strong>: Moog saturates only at input; diode saturates at each stage — different character at high resonance</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/moog-ladder.svg" alt="Moog ladder resonance sweep" loading="lazy"></div><figcaption>Moog ladder resonance sweep</figcaption></figure>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/moog-ladder-modes.svg" alt="Moog ladder modes" loading="lazy"></div><figcaption>Moog ladder modes</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/moog-ladder.svg" alt="Moog ladder resonance sweep" loading="lazy"></div><figcaption>Moog ladder resonance sweep</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/moog-ladder-modes.svg" alt="Moog ladder modes" loading="lazy"></div><figcaption>Moog ladder modes</figcaption></figure>
 <h3 id="diode-ladder">Diode ladder</h3>
 <p>Roland TB-303 / EMS VCS3 style — per-stage saturation gives the characteristic acid &quot;squelch&quot;.</p>
 <p><strong>Circuit</strong>: Roland TB-303, EMS VCS3, EDP Wasp<br>
@@ -190,7 +195,7 @@ moogLadder(buffer, { fc: 300, resonance: 0.4, fs: 44100, type: &#39;highpass&#39
 let params = { fc: 500, resonance: 0.8, fs: 44100 }
 diodeLadder(buffer, params)
 </code></pre>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/diode-ladder.svg" alt="Diode ladder" loading="lazy"></div><figcaption>Diode ladder</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/diode-ladder.svg" alt="Diode ladder" loading="lazy"></div><figcaption>Diode ladder</figcaption></figure>
 <h3 id="korg35">Korg35</h3>
 <p>Korg MS-10/MS-20, 1978 — 2-pole filter with lowpass and highpass outputs from nonlinear feedback.</p>
 <p><strong>Topology</strong>: 2 cascaded one-pole sections with nonlinear feedback; HP = input − LP<br>
@@ -204,7 +209,7 @@ korg35(buffer, { fc: 1000, resonance: 0.5, type: &#39;highpass&#39;, fs: 44100 }
 <p><strong>Circuit</strong>: Korg MS-10/MS-20 (1978)<br>
 <strong>Analysis</strong>: Stilson &amp; Smith (1996)[^12]; Zavalishin (2012)[^9], Ch. 5<br>
 <strong>vs Moog ladder</strong>: 2-pole (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>12</mn><mtext> </mtext><mtext>dB/oct</mtext></mrow><annotation encoding="application/x-tex">-12\,\text{dB/oct}</annotation></semantics></math></span>) vs 4-pole (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>24</mn><mtext> </mtext><mtext>dB/oct</mtext></mrow><annotation encoding="application/x-tex">-24\,\text{dB/oct}</annotation></semantics></math></span>); Korg35 has both LP and HP taps from one circuit, but no self-oscillation</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/korg35.svg" alt="Korg35 LP and HP" loading="lazy"></div><figcaption>Korg35 LP and HP</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/korg35.svg" alt="Korg35 LP and HP" loading="lazy"></div><figcaption>Korg35 LP and HP</figcaption></figure>
 <h3 id="oberheim">Oberheim</h3>
 <p>Oberheim SEM (1974) — 2-pole state-variable filter with four modes from one circuit.</p>
 <p><strong>Topology</strong>: 2 trapezoidal integrators with nonlinear feedback; multimode output (LP/HP/BP/notch)<br>
@@ -219,7 +224,7 @@ oberheim(buffer, { fc: 1000, resonance: 0.5, type: &#39;notch&#39;,    fs: 44100
 </code></pre>
 <p><strong>Circuit</strong>: Oberheim SEM (1974), Two Voice, Four Voice, Eight Voice<br>
 <strong>vs Moog/Korg</strong>: 2-pole like Korg35 but true state-variable topology; LP/HP/BP/notch from one circuit; warmer resonance character</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/oberheim.svg" alt="Oberheim SEM" loading="lazy"></div><figcaption>Oberheim SEM</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/oberheim.svg" alt="Oberheim SEM" loading="lazy"></div><figcaption>Oberheim SEM</figcaption></figure>
 <h2 id="speech">Speech</h2>
 <p>Filters that model or process the human vocal tract — from vowel synthesis to spectral voice coding.</p>
 <h3 id="formant">Formant</h3>
@@ -240,7 +245,7 @@ formant(excitation, {
 </code></pre>
 <p><strong>Use when</strong>: speech synthesis, singing synthesis, vocal effects, acoustic phonetics<br>
 <strong>Not a substitute for</strong>: LPC synthesis, which estimates formants automatically from a speech signal</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/formant.svg" alt="Formant filter" loading="lazy"></div><figcaption>Formant filter</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/formant.svg" alt="Formant filter" loading="lazy"></div><figcaption>Formant filter</figcaption></figure>
 <h3 id="vocoder">Vocoder</h3>
 <p>Channel vocoder — transfers the spectral envelope of one sound onto the pitched content of another.</p>
 <p>Note: takes two separate buffers, returns a new buffer (does not modify in-place).</p>
@@ -274,7 +279,7 @@ lpcSynthesize(buzz, { coefs, gain })       // speech at new pitch
 </code></pre>
 <p><strong>Origin</strong>: Atal &amp; Hanauer (1971)[^19]; foundation of CELP, GSM, and modern speech codecs<br>
 <strong>Use when</strong>: speech coding, pitch modification, voice conversion, formant estimation, speech analysis</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/lpc.svg" alt="LPC analysis/synthesis" loading="lazy"></div><figcaption>LPC analysis/synthesis</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/lpc.svg" alt="LPC analysis/synthesis" loading="lazy"></div><figcaption>LPC analysis/synthesis</figcaption></figure>
 <h2 id="eq">EQ</h2>
 <p>Studio EQ (graphic, parametric, crossover, shelving, Baxandall, tilt) — moved to its own repo in the 2026-07 family split. Crossfeed moved separately, to spatial.</p>
 <p><strong>EQ now lives at</strong>: <a href="https://github.com/audiojs/eq">github.com/audiojs/eq</a> · <code>npm install @audio/eq</code><br>
@@ -293,7 +298,7 @@ let params = { R: 0.995 }
 dcBlocker(buffer, params)
 </code></pre>
 <p><strong>Use when</strong>: removing DC bias before processing, preventing lowpass filter saturation</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/dc-blocker.svg" alt="DC blocker" loading="lazy"></div><figcaption>DC blocker</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/dc-blocker.svg" alt="DC blocker" loading="lazy"></div><figcaption>DC blocker</figcaption></figure>
 <h3 id="comb-filter">Comb filter</h3>
 <p>Adds a delayed copy of the signal to itself — notches and peaks at harmonics of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mi mathvariant="normal">/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">f_s / D</annotation></semantics></math></span>.</p>
 <p><strong>Feedforward</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo>⋅</mo><msup><mi>z</mi><mrow><mo>−</mo><mi>D</mi></mrow></msup></mrow><annotation encoding="application/x-tex">H(z) = 1 + g \cdot z^{-D}</annotation></semantics></math></span> — dips at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mi>f</mi><mi>s</mi></msub></mrow><mrow><mn>2</mn><mi>D</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f = \frac{(2k+1) f_s}{2D}</annotation></semantics></math></span>, depth depends on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>: a true null only at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>g</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|g|=1</annotation></semantics></math></span>; the default <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">g=0.5</annotation></semantics></math></span> gives a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>6</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">-6\,\text{dB}</annotation></semantics></math></span> dip, not a notch<br>
@@ -303,7 +308,7 @@ dcBlocker(buffer, params)
 comb(buffer, { delay: 100, gain: 0.6, type: &#39;feedback&#39; })
 </code></pre>
 <p><strong>Use when</strong>: flanging, chorus (with modulated delay), Karplus-Strong string synthesis, room mode modeling</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/comb.svg" alt="Comb filter" loading="lazy"></div><figcaption>Comb filter</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/comb.svg" alt="Comb filter" loading="lazy"></div><figcaption>Comb filter</figcaption></figure>
 <h3 id="allpass">Allpass</h3>
 <p>Unity magnitude at all frequencies — shifts phase only. First and second order.</p>
 <p><strong>First order</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>a</mi><mo>+</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mn>1</mn><mo>+</mo><mi>a</mi><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">H(z) = \dfrac{a + z^{-1}}{1 + a z^{-1}}</annotation></semantics></math></span> — pole at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">z = -a</annotation></semantics></math></span>, 180° phase shift at Nyquist<br>
@@ -314,7 +319,7 @@ allpass.first(buffer, { a: 0.5 })                          // coefficient a
 allpass.second(buffer, { fc: 1000, Q: 1, fs: 44100 })      // center fc, quality Q
 </code></pre>
 <p><strong>Use when</strong>: phase equalization, reverb building blocks (Schroeder reverb), stereo widening</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/allpass.svg" alt="Allpass 2nd order" loading="lazy"></div><figcaption>Allpass 2nd order</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/allpass.svg" alt="Allpass 2nd order" loading="lazy"></div><figcaption>Allpass 2nd order</figcaption></figure>
 <h3 id="pre-emphasis-de-emphasis">Pre-emphasis / de-emphasis</h3>
 <p>First-order highpass (emphasis) and its inverse (de-emphasis) — used before and after coding or transmission.</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>α</mi><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">H(z) = 1 - \alpha z^{-1}</annotation></semantics></math></span> (emphasis) &nbsp;/&nbsp; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">H(z) = \dfrac{1}{1 - \alpha z^{-1}}</annotation></semantics></math></span> (de-emphasis)</p>
@@ -326,8 +331,8 @@ emphasis(buffer, { alpha: 0.97 })    // before encoding
 deemphasis(buffer, { alpha: 0.97 })  // after decoding — exact inverse
 </code></pre>
 <p><strong>Use when</strong>: speech coding (GSM, AMR uses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.97</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.97</annotation></semantics></math></span>), tape recording, FM broadcasting</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/emphasis.svg" alt="Pre-emphasis" loading="lazy"></div><figcaption>Pre-emphasis</figcaption></figure>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/deemphasis.svg" alt="De-emphasis" loading="lazy"></div><figcaption>De-emphasis</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/emphasis.svg" alt="Pre-emphasis" loading="lazy"></div><figcaption>Pre-emphasis</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/deemphasis.svg" alt="De-emphasis" loading="lazy"></div><figcaption>De-emphasis</figcaption></figure>
 <h3 id="derivative-integral">Derivative / integral</h3>
 <p>First-difference and running-sum — an exact inverse pair (FFmpeg&#39;s <code>aderivative</code>/<code>aintegral</code>).</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">H_d(z) = 1 - z^{-1}</annotation></semantics></math></span> (derivative) &nbsp;/&nbsp; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">H_i(z) = \dfrac{1}{1 - z^{-1}}</annotation></semantics></math></span> (integral, leak=1)</p>
@@ -354,7 +359,7 @@ lowpass(buffer, { fc: 2000, Q: 1.5, fs: 44100 })        // resonant
 </code></pre>
 <p><strong>Use when</strong>: anti-aliasing, smoothing, removing hiss, synth subtractive filtering<br>
 <strong>vs Moog ladder</strong>: lowpass is a clean linear filter; Moog adds nonlinear saturation and self-oscillation</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/lowpass.svg" alt="Lowpass" loading="lazy"></div><figcaption>Lowpass</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/lowpass.svg" alt="Lowpass" loading="lazy"></div><figcaption>Lowpass</figcaption></figure>
 <h3 id="highpass">Highpass</h3>
 <p>Removes everything below cutoff frequency — DC removal, rumble elimination.</p>
 <p><strong>Order 2</strong> (default): RBJ biquad highpass — <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>12</mn><mtext> </mtext><mtext>dB/oct</mtext></mrow><annotation encoding="application/x-tex">-12\,\text{dB/oct}</annotation></semantics></math></span><br>
@@ -369,7 +374,7 @@ highpass(buffer, { fc: 80, order: 4, fs: 44100 })       // steeper rolloff
 </code></pre>
 <p><strong>Use when</strong>: removing rumble, mic handling noise, subsonic content before dynamics processing<br>
 <strong>vs DC blocker</strong>: highpass has adjustable cutoff and slope; DC blocker is simpler, lighter, fixed near 0 Hz</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/highpass.svg" alt="Highpass" loading="lazy"></div><figcaption>Highpass</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/highpass.svg" alt="Highpass" loading="lazy"></div><figcaption>Highpass</figcaption></figure>
 <h3 id="bandpass">Bandpass</h3>
 <p>Passes frequencies around center frequency, rejects the rest — constant 0 dB peak gain.</p>
 <p><strong>Implementation</strong>: RBJ biquad bandpass (constant peak, Q controls width)</p>
@@ -380,7 +385,7 @@ bandpass(buffer, { fc: 1000, Q: 0.5, fs: 44100 })       // wide
 </code></pre>
 <p><strong>Use when</strong>: isolating frequency regions, radio effect, walkie-talkie simulation, band splitting<br>
 <strong>vs Resonator</strong>: bandpass is RBJ biquad (standard); resonator has constant peak gain — use resonator for modal synthesis</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/bandpass.svg" alt="Bandpass" loading="lazy"></div><figcaption>Bandpass</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/bandpass.svg" alt="Bandpass" loading="lazy"></div><figcaption>Bandpass</figcaption></figure>
 <h3 id="resonator">Resonator</h3>
 <p>Constant peak-gain bandpass — peak amplitude stays fixed regardless of bandwidth.</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>R</mi><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>R</mi><mn>2</mn></msup><msup><mi>z</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">H(z) = \dfrac{\frac{1-R^2}{2}(1 - z^{-2})}{1 - 2R\cos(\omega_0)z^{-1} + R^2 z^{-2}}</annotation></semantics></math></span></p>
@@ -393,7 +398,7 @@ resonator(buffer, { fc: 440, bw: 20, fs: 44100 })
 </code></pre>
 <p><strong>Use when</strong>: additive synthesis (bells, gongs), modal synthesis, formant bank building<br>
 <strong>vs Peaking EQ</strong>: resonator has fixed 0 dB peak; peaking EQ has variable gain — use resonator for synthesis, EQ for mixing</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/resonator.svg" alt="Resonator" loading="lazy"></div><figcaption>Resonator</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/resonator.svg" alt="Resonator" loading="lazy"></div><figcaption>Resonator</figcaption></figure>
 <h3 id="notch">Notch</h3>
 <p>Band-reject filter — unity gain everywhere except a deep null at <code>fc</code>.</p>
 <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>α</mi><mo stretchy="false">)</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">H(z) = \dfrac{1 - 2\cos(\omega_0)z^{-1} + z^{-2}}{1 - 2\cos(\omega_0)z^{-1}(1-\alpha) + (1-2\alpha)z^{-2}}</annotation></semantics></math></span></p>
@@ -406,7 +411,7 @@ notch(buffer, { fc: 1000, Q: 10, fs: 44100 })   // suppress a resonance
 </code></pre>
 <p><strong>Use when</strong>: mains hum removal (50/60 Hz), feedback cancellation, room mode suppression<br>
 <strong>vs Parametric EQ with negative gain</strong>: notch reaches −∞ dB exactly at fc; peaking EQ has finite attenuation</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/notch.svg" alt="Notch" loading="lazy"></div><figcaption>Notch</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/notch.svg" alt="Notch" loading="lazy"></div><figcaption>Notch</figcaption></figure>
 <h3 id="pink-noise">Pink noise</h3>
 <p>Shapes white noise to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">1/f</annotation></semantics></math></span> spectrum — moved to <code>@audio/synth</code> (the <code>@audio/synth-noise</code> atom) in the 2026-07 family split; <code>spectralTilt</code> below (still here) is the general-purpose fractional-slope tool.</p>
 <p><strong>Now lives at</strong>: <a href="https://github.com/audiojs/synth">github.com/audiojs/synth</a> · <code>npm install @audio/synth</code><br>
@@ -422,7 +427,7 @@ spectralTilt(buffer, { slope: -3, fs: 44100 })   // −3 dB/oct: pink noise char
 spectralTilt(buffer, { slope: +3, fs: 44100 })   // +3 dB/oct: pre-emphasis for coding
 </code></pre>
 <p><strong>Use when</strong>: matching microphone/speaker frequency responses, spectral coloring, noise synthesis</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/spectral-tilt.svg" alt="Spectral tilt" loading="lazy"></div><figcaption>Spectral tilt</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/spectral-tilt.svg" alt="Spectral tilt" loading="lazy"></div><figcaption>Spectral tilt</figcaption></figure>
 <h3 id="variable-bandwidth">Variable bandwidth</h3>
 <p>Lowpass with continuously variable bandwidth — smooth parameter automation without discontinuities.</p>
 <p><strong>Implementation</strong>: <code>fc</code>/<code>Q</code> are exponentially smoothed toward their target values with a 5 ms time constant, and biquad coefficients are recomputed from the smoothed values every sample (not once per buffer)<br>
@@ -433,7 +438,7 @@ variableBandwidth(buffer, { fc: 2000, Q: 1.0, fs: 44100 })
 </code></pre>
 <p><strong>Use when</strong>: LFO-modulated filter cutoff, automated EQ sweeps, smooth filter animation<br>
 <strong>vs Direct biquad</strong>: recalculating biquad coefficients per sample causes zipper noise; variable bandwidth avoids this</p>
-<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@878f6187b8584e44591a59ec1d1c2119571f4bd8/plot/variable-bandwidth.svg" alt="Variable bandwidth" loading="lazy"></div><figcaption>Variable bandwidth</figcaption></figure>
+<figure class="plot"><div class="plate"><img src="https://cdn.jsdelivr.net/gh/audiojs/filter@7f6a7c197b362a4c5c85cf59e263e4cc68effaab/plot/variable-bandwidth.svg" alt="Variable bandwidth" loading="lazy"></div><figcaption>Variable bandwidth</figcaption></figure>
 <h2 id="biquad-kernel">Biquad kernel</h2>
 <p><code>highpass</code>/<code>lowpass</code>/<code>bandpass</code>/<code>notch</code>/<code>allpass</code> above are built on <code>@audio/filter-biquad</code>, which itself wraps the shared <code>@audio/biquad</code> kernel — one coefficient/state source for every biquad-shaped atom in the <code>@audio</code> ecosystem (RBJ cookbook coefficients, Web Audio conventions, transposed direct-form-II state).</p>
 <pre><code class="language-js">import { lowpass, peaking, filter, process, state, cascade, magnitude, tail } from &#39;@audio/biquad&#39;
@@ -652,18 +657,29 @@ moogLadder(buffer, { fc: 1000, fs: 48000 })
 
   <footer class="foot">
     <div class="wrap">
+      <!-- the foot (the owner, 26 Nov: "Footer note - I think we can make a first column, then multiple nav columns,
+           then bottom-aligned licenses"; 27 Nov: "we don't need sections of about page as own links, just keep about
+           page. I would make comparison a separate page. Remove labels", "Ui shouod be just a link in the footer",
+           "remove "audio" word from it - I wanted only the waveform, in the form like we have in header", then "I
+           meant logo can be at the left, before the navigation (nav font can be bigger), and note - at the right,
+           above the licenses. Licenses don't have to occupy full row, they can be just aligned by the bottom under the
+           note"): at its left the mark alone, drawn live as the header's is (bar.js: the same canvas over the same
+           still), then the pages the menu does not name, what is elsewhere and how to take part, three lists in the
+           body's size; at its right the note that stood in the opening and under it, on the lists' last line, who it
+           is by, the licence, MIT, and the sign of the dedication the work is offered under
+           (github.com/krishnized/license, which leaves the licence's terms as they are). No rule over it and no
+           stripe after it -->
       <div class="cards">
-      <div class="card">
-        <p>Maintenance is funded by sponsorship</p>
-        <ul><li><a href="https://github.com/sponsors/audiojs">become a sponsor</a></li><li><a href="/funding.json">funding details</a></li></ul>
-      </div>
-      <nav class="card" aria-label="Elsewhere">
-        <p>Elsewhere</p>
-        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="/archive/2026/">Archive</a></li></ul>
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span></a>
+      <nav class="map" aria-label="More of the site">
+        <ul><li><a href="/about/">about</a></li><li><a href="/comparison/">comparison</a></li><li><a href="/logo/">the logo</a></li><li><a href="/archive/2026/">archive</a></li></ul>
+        <ul><li><a href="https://github.com/audiojs">GitHub</a></li><li><a href="https://www.npmjs.com/org/audio">npm</a></li><li><a href="https://x.com/audio_js">X</a></li><li><a href="https://www.audio-ui.dev">audio/ui</a></li></ul>
+        <ul><li><a href="https://github.com/sponsors/audiojs">sponsor</a></li><li><a href="https://github.com/audiojs">contribute</a></li><li><a href="/funding.json">funding.json</a></li></ul>
       </nav>
-      <!-- (who it is by, the licence, MIT, and the sign of the dedication the work is offered under:
-           github.com/krishnized/license, which leaves the licence's terms as they are) -->
-      <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      <div class="sign">
+        <p class="note">Open audio layer for JavaScript.<br>Fast, portable, modular DSP.<br>No Web Audio, no FFmpeg.</p>
+        <p class="rights"><span>by <a href="https://github.com/dy">dy</a></span><a href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
+      </div>
       </div>
     </div>
   </footer>

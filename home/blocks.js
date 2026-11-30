@@ -41,6 +41,17 @@ themes.append(...['dark', 'light'].map(name => {
   }
   return b
 }))
+// In the light style, the opening's ground beside it (the owner, 24 Nov: "light style: there's alternative color for
+// hero"): on the dark as written, or on the sheet's light; kept and read as the site's ground is (the page's head)
+const heroes = Object.assign(document.createElement('div'), { className: 'themes', role: 'group', ariaLabel: 'The opening’s ground' })
+heroes.append(Object.assign(document.createElement('span'), { textContent: 'hero' }), ...['dark', 'light'].map(name => {
+  const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name, ariaPressed: String(name === (document.documentElement.dataset.hero ?? 'dark')) })
+  b.onclick = () => {
+    try { localStorage.setItem('audiojs-hero', name) } catch {}
+    const to = new URL(location); to.searchParams.delete('hero'); location.replace(to)
+  }
+  return b
+}))
 const keys = Object.assign(document.createElement('div'), { className: 'keys' })
-keys.append(themes, key)
+keys.append(...ground === 'light' ? [heroes] : [], themes, key)
 document.body.append(keys)

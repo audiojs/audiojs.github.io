@@ -103,7 +103,7 @@ try {
       '--allowJs', '--checkJs', 'umbrellas.ts', 'target.ts', 'exports.ts', ...readmes])
     console.log(`${mode}: strict installed examples, rejected invalid calls, and every runtime export passed`)
   }
-  writeFileSync(join(consumer, 'native-only.ts'), sources.node.replace("from '@audio/compile'", "from '@audio/compile-vst'"))
+  writeFileSync(join(consumer, 'native-only.ts'), sources.node.replace("from '@audio/plugin'", "from '@audio/plugin-vst'"))
   run(process.execPath, [tsc, '--noEmit', '--strict', '--target', 'ES2022', '--lib', 'ES2022', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', 'native-only.ts'])
   console.log('native adapter declarations: passed without DOM libraries or a native build')
   // Inspect the Node SDK's packed declarations without installing or loading its

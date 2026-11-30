@@ -669,15 +669,16 @@ const D = {
   // white, and taken out, grey, the rest kept, white, their time lines under both; a pass over the voice's lane: at
   // rest the voice as it came at the caret's left, taken out at its right (each lane a strip the field's length; swept:
   // the model takes the whole song; the rest's lane, the same before and after, and the signs on the panel's dark stand
-  // under the caret, so it runs whole down the field: drawn after it, they cut it). Head: what the result is, as the
-  // page names it ("Remove vocals (karaoke)")
+  // under the caret, so it runs whole down the field: drawn after it, they cut it; the lanes begin 7 units past the
+  // signs, at an even unit, between two bars: 2 before, "Vocal remover icons can have distance to the waveforms, they
+  // are stuck now", the owner, 27 Nov). Head: what the result is, as the page names it ("Remove vocals (karaoke)")
   'vocal-remover': () => {
     const P = X1 - X0, rest = s => .62 + .2 * Math.sin(2 * Math.PI * 3 * s) * Math.cos(2 * Math.PI * s) + .18 * hits(8)(s), x0 = X0 + 14, ya = lane(0, 2), yb = lane(1, 2)
     const mic = rounded(X0 + 3, ya - 6, X0 + 7, ya + 2, 2) + `M${X0 + 1.5} ${ya}a3.5 3.5 0 0 0 7 0M${X0 + 5} ${ya + 3.5}V${ya + 7}M${X0 + 3} ${ya + 7}H${X0 + 7}`
     const crotchet = circle(X0 + 4, yb + 5, 2.2) + `M${X0 + 6.2} ${yb + 5}V${yb - 5}l3 1.6`
     return draw({ right: 'KARAOKE' },
       pass(strip(P, ya, WAVE.two, SAID, { seed: 5 }), strip(P, ya, WAVE.two, SAID, { seed: 5, tone: 'g' }), { y1: YM, ps: P, swept: true,
-        also: port(X0, YM, X1, Y1, side(strip(P, yb, WAVE.two, rest, { seed: 9 }), P)) + el('cut', box(X0, Y0, x0 - 3, Y1)) + el('fn', mic + crotchet) })
+        also: port(X0, YM, X1, Y1, side(strip(P, yb, WAVE.two, rest, { seed: 9 }), P)) + el('cut', box(X0, Y0, x0 + 2, Y1)) + el('fn', mic + crotchet) })
       + soft([...timeLines(x0, XM), ...timeLines(XM, X1)]))
   },
   // A song, and the four stems it is split into (the page's: vocals, drums, bass, other), four lanes: the voice's

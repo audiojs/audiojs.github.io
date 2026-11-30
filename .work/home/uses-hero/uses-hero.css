@@ -1,0 +1,52 @@
+/* The cases in the opening (the owner, 22 Nov: "the \"Prepare a podcast take\" etc switch can actually be part of the
+ * main page, because it gets tightly related to hero ... fit so that the hero ends with the bottom tabs switching the
+ * example"; 23 Nov: "there must be a divider line after time/stats", "Each case should be hoverable-tooltip itself";
+ * 24 Nov, of the form with the names beside the code: "Hero is overloaded now ... I would maybe try only two variants
+ * of hero - first - without code section, with 2-3 columns of cases, narrow bottom part ... code section is part of
+ * the widget. Second variant - no code section in the widget, but code section right in the hero as it is now,
+ * denoised", and "I tend to feel like we just need cases as one line under the tabs, decluttered. Code section can go
+ * in code widget dropdown. And cases should not open a file - they should apply a set of ops, like preset, to current
+ * file - it will be immediately visible in the applied ops"). Two forms on the cases' key; this file is what they
+ * share and the first of them; the second, uses-hero-code.css, takes this in.
+ * Both, on a desktop (a window wider than 1100 px and 740 tall or more, where the editor keeps its 20 cells, with a
+ * pointer that hovers: a case's words are its name's card here, which a finger does not open): the first screen is
+ * the opening and the cases together, the opening as much lower as the cases are tall (--cases, whole cells; the part
+ * itself that tall whatever its review key's height); under the editor's time and figures the opening's rule, the
+ * content's width, the cases right under it; the opening's note out of sight ("the header note can be in the about
+ * section description": about's line says its first two lines, a feature its third); no name set large, no words
+ * beside the code, no chevrons. Narrower, lower or under a finger, the cases as written.
+ * This form: the cases one line of names, four cells, from the content's left edge to its right, the room between
+ * them alike; the one in sight in the ink, the others quieter; no code here: it is the editor's own, a press on its
+ * sign away. A name pressed is a preset: its edits made on the sound that is open, in the place of those on it
+ * (--preset, home/index.js), so the editor's row of edits says it at once; pointed at, its card over it, what it does
+ * and the tools it does the work of (--card: top), no recording's credit, a preset opening none */
+@media (min-width: 1101px) and (min-height: 740px) and (hover: hover) {
+  body:has(#uses[data-variant="hero"]) { --cases: calc(4 * var(--dot)); }
+  body:has(#uses[data-variant^="hero"]) .hero { min-height: calc(var(--tall) - var(--head) - var(--edge-top) - var(--cases)); grid-template-rows: auto minmax(calc(20 * var(--dot)), 1fr); }
+  body:has(#uses[data-variant^="hero"]) #slogan .more { display: none; }
+  .sheet.night:has(> #uses[data-variant^="hero"]) { padding-top: 0; }
+  #uses[data-variant^="hero"] { height: var(--cases); }
+  #uses[data-variant^="hero"] .scenes .scene .what { display: none; }
+  #uses[data-variant^="hero"] .scenes .cases label { padding-block: 0; }
+  #uses[data-variant^="hero"] .scenes .cases input:checked + label::before { content: none; }
+  #uses[data-variant^="hero"] .scenes .cases .turn { display: none; }
+  /* (on the site's light ground too the cases are the opening's: on its dark, in the dark's inks, the opening's rule
+   * over them, which the light sheet has none of; no room of the light's over them) */
+  :root[data-theme="light"] .sheet.night > #uses[data-variant^="hero"] { padding-top: 0; background: var(--dark); color: var(--on-dark); color-scheme: dark; --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: var(--dark-rule); --leaf-hot: var(--hot); --tint: oklch(100% 0 0 / .12); }
+  :root[data-theme="light"] .sheet.night:has(> #uses[data-variant^="hero"])::after { content: ''; position: absolute; inset: 0 var(--frame-r) auto var(--frame); height: 1px; background: oklch(100% 0 0 / .24); }
+
+  #uses[data-variant="hero"] .scenes { display: flex; align-items: center; height: var(--cases); }
+  #uses[data-variant="hero"] .scenes::before { content: none; }
+  #uses[data-variant="hero"] .scenes .lang, #uses[data-variant="hero"] .scenes .scene .how { display: none; }
+  #uses[data-variant="hero"] .scenes .cases { --card: top; --preset: 1; flex: 1; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; gap: 0 var(--space-lg); margin-top: 0; border-top: 0; font: var(--type-ui); white-space: nowrap; }
+  #uses[data-variant="hero"] .does .heard { display: none; }
+}
+/* In a short window (740 to 900 px tall; from 1440 px wide, where the sentence clears the menu) the opening's words
+ * are one row (the owner, 23 Nov: "hero-beside is good for shorter screens and proper newline for longer ones"): the
+ * sentence on the title's line, the last of its two lines on the title's baseline (lifted a line off the baseline it
+ * is laid on; its words over the header's box, so the pointer reaches them). The row the sentence stood in goes to
+ * the editor. In a taller window the sentence under the title, as written */
+@media (min-width: 1440px) and (min-height: 740px) and (max-height: 899.98px) and (hover: hover) {
+  body:has(#uses[data-variant^="hero"]) .hero .wrap { grid-template-columns: auto minmax(0, 1fr); }
+  body:has(#uses[data-variant^="hero"]) #slogan .lead { position: relative; z-index: 2; grid-area: 1 / 2; align-self: baseline; justify-self: start; margin-block: -1lh; translate: 0 -1lh; }
+}

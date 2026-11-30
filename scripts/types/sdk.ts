@@ -1,6 +1,6 @@
 import { OfflineAudioContext } from 'web-audio-api'
-import { toWam } from '@audio/compile-wam'
-import { gain } from '@audio/compile-wam/examples/gain.js'
+import { toWam } from '@audio/plugin-wam'
+import { gain } from '@audio/plugin-wam/examples/gain.js'
 const context = new OfflineAudioContext(2, 1024, 48000)
 const plugin = toWam(gain)
 const registered: Promise<void> = plugin.register(context)

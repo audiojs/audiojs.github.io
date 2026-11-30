@@ -361,6 +361,17 @@ const pictures = {
     })()
   },
 
+  // NEURAL
+  // a small network: a sound's frames in at its left, a layer between, the answer out at its right, the one it gives lit
+  neural: {
+    viewBox: VB,
+    svg: (() => {
+      const ins = at(9, 23, 3).map(y => [8, y]), mid = at(8, 24, 3).map(y => [16, y]), out = at(12, 20, 2).map(y => [24, y])
+      const links = (a, b) => a.flatMap(p => b.map(q => `M${p[0]} ${f(p[1])}L${q[0]} ${f(q[1])}`)).join('')
+      return path('hl sf', links(ins, mid) + links(mid, out), 1.25) + path('br rn', dots([...ins, ...mid, out[1]]), 3) + path('br rn cy', dots([out[0]]), 3)
+    })()
+  },
+
   // RENDER
   // a sound written as lines of text, wrapping as words do, with a caret in it: played up to it
   wavearea: {
@@ -439,7 +450,7 @@ const pictures = {
 
   // BUILD
   // a processor written in code, built into a plugin: its panel and its knobs
-  compile: {
+  plugin: {
     viewBox: VB,
     svg: path('br sf rn', pills([[6, 11.5, 9.5], [7.5, 12, 13.5], [7.5, 10.5, 17.5], [6, 9.5, 21.5]], .75), 1.5)
       + box('hl', 14.75, 6.75, 11.5, 18.5, 1.5) + path('hl', ring(20.5, 13.5, 3) + `M20.5 13.5L${polar(20.5, 13.5, 3, -40).map(f).join(' ')}`, 1.5)

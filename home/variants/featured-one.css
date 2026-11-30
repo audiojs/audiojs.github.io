@@ -1,0 +1,4 @@
+/* The few tools in one row (the owner, 23 Nov: "utils block as one or two rows of most needed utils"): the first four,
+ * the others out of sight; on a phone, two across, the first two */
+#featured[data-variant="one"] .tiles li:nth-child(n + 5) { display: none; }
+@media (max-width: 719px) { #featured[data-variant="one"] .tiles li:nth-child(n + 3) { display: none; } }

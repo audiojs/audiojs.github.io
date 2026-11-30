@@ -4,7 +4,7 @@
 // the dossiers, the comparison); util-pages.mjs, run with it (npm run build), renders them in its own.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs'
 import { fileURLToPath } from 'url'
-import { ROOT, sha, hash } from './page-helpers.mjs'
+import { ROOT, sha, hash, forwards } from './page-helpers.mjs'
 
 // the mark's shapes, the playground's own still (audiojs/audio repl/index.html): a sine's two lobes through a cosine
 // window, flat, as its live mark draws them (logo/mark.js, bar.js); in a sprite every still mark draws
@@ -22,7 +22,12 @@ const GH = `<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><pat
 // none yet: theirs is the packages' narrowed to those that are processors, /package/?plugins, which says so at its
 // head (home/index.js); the packages' own, /package/, as npm names a package's page
 // (in the order of the home's doors: the owner, 21 Nov, "library, plugins (since relate to library), editor ...")
-const LINKS = [['/library/', 'library'], ['/package/?plugins', 'plugins'], ['/audio/playground/', 'editor'], ['/util/', 'utils'], ['/package/', 'packages']]
+// (the plugins no section of their own: the owner, 27 Nov, "it feels like plugins are just a subset of packages ... For the
+// lib we could just have plugins as a landing page section, instead of having plugins as top-level citizen": they are
+// a tab of the library's page and a view of the packages', /package/?plugins)
+// (the library named whole, its address short: the owner, 27 Nov, "Rename lib to library, and the domain to just lib -
+// keep domains short, titles proper"; /library/ from 20 Nov till then, never pushed, so nothing forwards from it)
+const LINKS = [['/lib/', 'library'], ['/audio/playground/', 'editor'], ['/util/', 'utils'], ['/package/', 'packages']]
 // on the home the menu leads to the sections' pages as on every page: the parts of those names there are not shown
 // now (home/blocks.js; while they were, a name led to its part: '/modules/': '#modules', '/util/': '#tools', '/lab/':
 // '#lab'), and the overview's rows lead on to the same pages
@@ -85,9 +90,10 @@ const OLD = /^  (<link (rel="preconnect" href="https:\/\/fonts\.(googleapis|gsta
 
 // the home and the hand-written pages, and the modules page, every package's dossier and the comparison between
 // their renders (scripts/modules-page.mjs, scripts/compare-page.mjs: run when a package changes, not when the chrome
-// does), with their paths: a section's own page and the page of each folder under it
-const under = dir => [`${dir}/index.html`, ...existsSync(ROOT + dir) ? readdirSync(ROOT + dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `${dir}/${d.name}/index.html`) : []].filter(f => existsSync(ROOT + f))
-export const pages = () => ['index.html', ...['lab', 'package', 'library', 'comparison', 'about'].flatMap(under)].map(f => [f, '/' + f.replace(/index\.html$/, '')])
+// does), with their paths: a section's own page and the page of each folder under it (the logo's lab, logo/, a page
+// with no section; lab/logo/, which only forwards its address of a while there, none)
+const under = dir => [`${dir}/index.html`, ...existsSync(ROOT + dir) ? readdirSync(ROOT + dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `${dir}/${d.name}/index.html`) : []].filter(f => existsSync(ROOT + f) && !forwards(f))
+export const pages = () => ['index.html', ...['lab', 'logo', 'package', 'lib', 'comparison', 'about', 'editor'].flatMap(under)].map(f => [f, '/' + f.replace(/index\.html$/, '')])
 
 // A page with the chrome as it is now: the head's lines where the first of them was, the header in the old one's place,
 // whichever way that one was laid (on the dark or not). A page with neither is not one of the site's: an error, not

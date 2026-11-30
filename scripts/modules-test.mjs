@@ -46,17 +46,46 @@ const shared = p => JSON.stringify([Object.entries(p.attrs).filter(([k]) => !['u
 check(all.length > 0, `${all.length} dossiers with a Listen`)
 check(all.every(p => p.editors === 1), 'one editor on each')
 check(all.every(p => shared(p) === shared(first)), `its attributes the same on every one, but its sound's kind, line and title: ${shared(first)}`)
-check(all.every(p => p.id && lib.default.plugins[p.id]), 'a script of one call each, its processor in the registry (audio.plugins)')
+// (or a recipe of the library's, audio.recipe (audio.macro for a day): enhance (auto till 27 Nov), chain's, which lands as a
+// group of the ops it plans and is no processor of the registry)
+const recipes = new Set((lib.default.recipe?.() ?? lib.default.macro?.() ?? []).map(m => typeof m === 'string' ? m : m.name))
+check(all.every(p => p.id && (lib.default.plugins[p.id] || recipes.has(p.id))), 'a script of one call each, its processor in the registry (audio.plugins), or a recipe of the library\'s')
 // (its family's, where the registry loads it from: @audio/<family>/audio, one entry a family holding its members'
 // manifests, since audio 2.19.0; @audio/<family>/<name>/audio before)
-const strange = [...parts].filter(([, p]) => lib.default.plugins[p.id] !== `@audio/${p.family}/audio`).map(([name]) => name)
-check(!strange.length, `its processor its family's own, as the registry loads it (@audio/<family>/audio)${strange.length ? `: ${strange.join(', ')}` : ''}`)
+// (a family whose umbrella is not on npm as a package, neural's: the registry loads a processor from its own package,
+// @audio/<family>-<member>/audio, there being no family's entry to load it from)
+const apart = family => existsSync(join(ROOT, 'package', family, 'index.html')) && readFileSync(join(ROOT, 'package', family, 'index.html'), 'utf8').includes('>not published as one<')
+const home = (spec, family) => spec === `@audio/${family}/audio` || apart(family) && new RegExp(`^@audio/${family}-[\\w-]+/audio$`).test(spec)
+const strange = [...parts].filter(([, p]) => !recipes.has(p.id) && !home(lib.default.plugins[p.id], p.family)).map(([name]) => name)
+check(!strange.length, `its processor its family's own, as the registry loads it (@audio/<family>/audio; its own package's where the family's umbrella is not published)${strange.length ? `: ${strange.join(', ')}` : ''}`)
 const unsaid = all.filter(p => {
   if (!p.file) return p.lines.length !== 1 || p.said != null || p.ui.kind != null
   const r = catalogue.find(r => r.file === p.file), line = credit ? credit(r) : p.lines[0]
   return !r || p.lines.length !== 2 || p.lines[0] !== line || text(p.said ?? '') !== line || p.ui.kind !== r.kind || p.ui.about !== r.about
 })
 check(!unsaid.length, `a recording of the catalogue, its credit over the script and under the part as the editor writes it${credit ? '' : ' (no repl/library.js in the checkout: its form as written)'}, its kind and line the catalogue's; a generator none${unsaid.length ? `: ${[...parts].filter(([, p]) => unsaid.includes(p)).map(([n]) => n).join(', ')}` : ''}`)
+
+// A dossier's plugin part (scripts/modules-page.mjs plugin; the owner, 27 Nov: "a really nice single package info IA
+// structuring ... tags for kinds of plugins it is, nested packages"), as written: what a host reads off the package's
+// processors. Each processor tagged once for what it is and once for how it takes a sound; a parameter's default
+// within its range as the row says them, its mark on the scale where that default stands; a family's rows the ways to
+// dossiers that have the part; and one held to the library: the compressor's parameters by name, in the order the
+// registry's own copy declares them (the copy audio installs: a checkout ahead of it would differ, and say so here)
+{ const pages = readdirSync(join(ROOT, 'package'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name), plug = new Map()
+  for (const name of pages) { const part = readFileSync(join(ROOT, 'package', name, 'index.html'), 'utf8').match(/<section class="plugin"[\s\S]*?<\/section>/)?.[0]; if (part) plug.set(name, part) }
+  const num = t => +t.replace('−', '-'), tagged = part => [...part.matchAll(/<ul class="tags">([\s\S]*?)<\/ul>/g)].map(m => [...m[1].matchAll(/<li[^>]*>([^<]+)<\/li>/g)].map(x => x[1]))
+  const rows = part => [...part.matchAll(/<div><dt><code>([^<]+)<\/code>(?:<small[^>]*>fixed<\/small>)?<\/dt><dd class="scale"(?: data-none| style="--at: ([\d.]+)")><\/dd><dd class="is">([^<]*)<\/dd><dd class="span">([^<]*)<\/dd><\/div>/g)].map(([, name, at, is, span]) => ({ name, at, is, span }))
+  const off = [...plug].flatMap(([name, part]) => rows(part).filter(r => { if (r.at == null) return false; const [min, max] = r.span.split(' to ').map(t => num(t.split(' ')[0])), v = num(r.is.split(' ')[0]); return !(min <= v && v <= max) || Math.abs((v - min) / (max - min) - r.at) > 1e-3 }).map(r => `${name} ${r.name}`))
+  const untagged = [...plug].filter(([, part]) => !tagged(part).length || tagged(part).some(t => t.filter(x => ['effect', 'generator', 'instrument'].includes(x)).length !== 1 || t.filter(x => ['streaming', 'whole signal'].includes(x)).length !== 1)).map(([name]) => name)
+  const families = [...plug].filter(([, part]) => part.includes('<dl class="kinds">')), stray = families.flatMap(([name, part]) => [...part.matchAll(/<a href="\/package\/([^/]+)\/#plugin">/g)].filter(m => !plug.get(m[1])?.includes('<dl class="params">') && !plug.get(m[1])?.includes('<ul class="tags">')).map(m => `${name} -> ${m[1]}`))
+  const named = [...plug].filter(([, part]) => part.includes('<dl class="params">')).length
+  await lib.default.use('compressor')
+  const declared = lib.default.op('compressor').params.join(), written = rows(plug.get('dynamics-compressor') ?? '').map(r => r.name).join()
+  check(plug.size > 100 && named > 100 && families.length >= 10, `${plug.size} dossiers with a plugin part: ${named} with their parameters, ${families.length} families listing their plugins`)
+  check(!untagged.length, `each processor tagged once for what it is (effect, generator, instrument) and once for how it takes a sound (streaming, whole signal)${untagged.length ? `: not ${untagged.slice(0, 8).join(', ')}` : ''}`)
+  check(!off.length, `a parameter's default within its range as its row says them, its mark on the scale where the default stands${off.length ? `: not ${off.slice(0, 8).join(', ')}` : ''}`)
+  check(!stray.length, `a family's rows the ways to dossiers that have the part${stray.length ? `: not ${stray.slice(0, 8).join(', ')}` : ''}`)
+  check(written === declared && written.split(',').length > 5, `the compressor's parameters by name, as the library's registry declares them (${written})`) }
 
 // In a browser: a sample across what packages are for
 const SAMPLE = ['effect-chorus', 'dynamics-compressor', 'reverb-freeverb', 'filter-moog-ladder', 'shift-paulstretch', 'denoise-omlsa', 'synth-pluck', 'effect']

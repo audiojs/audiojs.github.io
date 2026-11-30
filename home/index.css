@@ -29,6 +29,9 @@
   --label: oklch(10% 0 0);
   /* under the hand, the ground a word that is a link takes on the sheet */
   --tint: oklch(0% 0 0 / .09);
+  /* the red that marks what fails, deeper where it is words read on the sheet, as the cyan is in two tones (the
+     record red itself is 2.6 to 1 on it: a mark's, not a word's) */
+  --leaf-warn: oklch(47% .18 28);
   /* between the page's parts (between its four columns: bar.css --gap, the lattice's) */
   --part: var(--space-3xl);
   /* a round letter's side bearing at this weight, taken off a name's left */
@@ -131,31 +134,30 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
   .title-mark { grid-area: 1 / 1; float: none; align-self: start; }
   #title { padding-left: calc(.86em * 96 / 101 + .338em); }
   /* (lifted: the opening's room over the words none, the title drawn up by the header's height less its top, so the
-   * mark's top stands on the header's line, where the header's own name stands on every other page; the note
-   * beside the sentence, its last line on the sentence's last line; the title's box as wide as its word and no wider:
+   * mark's top stands on the header's line, where the header's own name stands on every other page; the title's box as wide as its word and no wider:
    * drawn up over the header, a box its column's width lay over the menu's first link, which no pointer then reached) */
   .hero { padding-top: 0; }
   #slogan #title { position: relative; z-index: 2; justify-self: start; margin-top: calc(var(--head-top) - var(--head) - .2 * var(--text-title)); }
   #slogan .title-mark { position: relative; z-index: 2; margin-top: calc(var(--head-top) - var(--head)); }
-  #slogan .more { grid-area: 1 / 2 / span 2; align-self: last baseline; margin-top: 0; }
   #slogan .lead { align-self: last baseline; }
 }
-/* The opening's words, a poster's (the owner's reference, a club night's bill: the title, on its line at the right
- * a smaller block set from the right): the title; under it what audiojs does, a sentence; at the page's right a
- * technical note of what audiojs is, three lines in one face, small and soft, set from the right, its first line's
- * capitals at the height of the title's. Narrower than 900 px one under another: the title, what it does, the note, its lines
- * run together */
-.hero .more { max-width: 34em; margin: var(--space-md) 0 0; font: var(--type-body); color: var(--ink); text-wrap: pretty; }
-.hero .more b { font-weight: inherit; }
+/* The opening's words: the title; under it what audiojs does, a sentence. No note at the page's right (the owner, 24
+ * Nov: "Hero is overloaded now ... the header note can be in the about section description": its words are about's
+ * line and a feature of about's) */
 .lead { max-width: 44em; margin: 0; font: var(--type-group); letter-spacing: var(--track-head); color: var(--ink-2); text-wrap: balance; }
 @media (min-width: 900px) {
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gap); align-items: baseline; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gap); align-items: baseline; }
   .hero h1 { grid-area: 1 / 1; }
   .hero .lead { grid-area: 2 / 1; }
-  /* (its first line's capitals at the height of the title's: each lowered by what its own stand under its line's top) */
-  .hero .more { grid-area: 1 / 2 / span 2; align-self: start; max-width: 30em; margin: calc(var(--rise-tight) * var(--text-title) - var(--rise-text) * 1em) 0 0; text-align: right; }
-  /* (a line a sentence, where the note is written as lines) */
-  .hero .more span { display: block; }
+}
+/* In a short window (under 900 px tall; from 1440 px wide, where the sentence clears the menu) the opening's words are
+ * one row (the owner, 23 Nov: "hero-beside is good for shorter screens and proper newline for longer ones"): the
+ * sentence on the title's line, the last of its two lines on the title's baseline (lifted a line off the baseline it
+ * is laid on; its words over the header's box, so the pointer reaches them). The row the sentence stood in goes to
+ * the editor. In a taller window the sentence under the title */
+@media (min-width: 1440px) and (max-height: 899.98px) {
+  .hero .wrap { grid-template-columns: auto minmax(0, 1fr); }
+  #slogan .lead { position: relative; z-index: 2; grid-area: 1 / 2; align-self: baseline; justify-self: start; margin-block: -1lh; translate: 0 -1lh; }
 }
 /* (what audiojs does, each word the way to it; pointed at or focused, a few rows of what is there, over the word,
  * home/index.js: set in the design system's tooltip (audio's assets/tokens.css, the --popoff- variables: the
@@ -167,17 +169,17 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * popoff's) */
 .lead a { color: var(--ink); transition: color var(--dur-micro); interest-delay: 150ms 250ms; }
 .lead a:hover { color: var(--hot); }
-.hero .does { inset: auto; box-sizing: border-box; width: max-content; max-width: min(460px, calc(100vw - 16px)); margin: 0; padding: var(--space-sm) var(--space-ms); overflow: visible; border: 0; border-radius: var(--popoff-radius, 6px); background: var(--popoff-bg, #242424); color: var(--popoff-soft, #ccc); font: var(--popoff-font, 11.5px/16px var(--font-display)); letter-spacing: 0; text-align: left; filter: var(--popoff-shadow, none); }
+.does { inset: auto; box-sizing: border-box; width: max-content; max-width: min(460px, calc(100vw - 16px)); margin: 0; padding: var(--space-sm) var(--space-ms); overflow: visible; border: 0; border-radius: var(--popoff-radius, 6px); background: var(--popoff-bg, #242424); color: var(--popoff-soft, #ccc); font: var(--popoff-font, 11.5px/16px var(--font-display)); letter-spacing: 0; text-align: left; filter: var(--popoff-shadow, none); }
 /* (a line or two of what is there, at the note's size, 16 px: the owner, 19 Nov, "font size in tooltip is too small - we
  * need it bigger, like the note font-size"; its links the tooltip's bright ink, the rest its muted one) */
-.hero .does { font: var(--type-body); }
-.hero .does p { margin: 0; color: var(--popoff-muted, #999); text-wrap: pretty; }
-.hero .does b { font-weight: inherit; }
-.hero .does a { color: var(--popoff-ink, #fff); }
-.hero .does a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 2px; }
-/* (the note's words that can be checked: links, the scale's heavier weight in the note's own ink, no line under them) */
-.hero .more a { font-weight: 600; transition: color var(--dur-micro); }
-.hero .more a:hover { color: var(--hot); }
+.does { font: var(--type-body); }
+.does p { margin: 0; color: var(--popoff-muted, #999); text-wrap: pretty; }
+.does b { font-weight: inherit; }
+/* (what a press on the word does on the editor under it, a quieter line under what the word is) */
+.does p { color: var(--popoff-soft, #ccc); }
+.does p + p { color: var(--popoff-muted, #999); }
+.does a { color: var(--popoff-ink, #fff); }
+.does a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 2px; }
 /* (the playground from the window's very left edge: the page's left bar, the frame's side (bar.css --edge), is not
  * kept beside it. At the right it ends at the scrollbar, which takes its own room in the window, over the band of the
  * dark past it where the frame is thicker than the track) */
@@ -200,7 +202,9 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * midway between the waveform and the window's foot (the owner, 19 Nov: "The current time is not aligned by the center
  * of bottom area from waveform to the end of the screen - can we center it?"; before, 17 Nov, nearer the waveform, one
  * to two). The picture as tall as it was. Given to the frame as pixels, a length registered, so the element's value
- * is one the frame can read) */
+ * is one the frame can read. The picture takes all the window leaves: capped for a day at 26 cells, air between it
+ * and the bar (27 Nov), then the owner: "maybe I was wrong about the y-stretch of waveform, the empty gap at the bottom
+ * doesn't look proper. Also it's weird that time belongs closer by distance to menu, rather than the waveform") */
 @property --opening-foot { syntax: '<length>'; inherits: true; initial-value: 92px; }
 .hero .scope audio-repl { --opening-foot: calc(60px + var(--space-xl)); }
 
@@ -241,10 +245,10 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * to be pressed, is no wider for it. --reach: how much further it runs at its left, over a sign before the words. Each
  * is padded at its foot to whole cells (--snap; home/index.js pads the same, WORDS). These and the rules above
  * weigh nothing (:where), so a part's own rules, a first row with no rule, an ink, a foot of room, set over them */
-.sheet :where(.faq summary > span, .faq details > p, .eco .words, .eco li[data-module], .eco .nothing, .lab :is(h3, .when, .deck), .uses .say, .uses .cases li > p, .uses .refs, .uses .words, .utils .words > :is(h3, .asks), .utils .tiles .t-name, .compare :is(.key, .from), .features li > div, .numbers li > a, .wild li > *, .road :is(.stage, h3, li > p:last-child), .join .door) { position: relative; padding-bottom: calc(var(--foot, 0px) + var(--snap)); }
-.sheet :where(.faq summary > span, .faq details > p, .eco .words, .eco li[data-module], .eco .nothing, .lab :is(h3, .when, .deck), .uses .say, .uses .cases li > p, .uses .refs, .uses .words, .utils .words > :is(h3, .asks), .utils .tiles .t-name, .compare :is(.key, .from), .features li > div, .numbers li > a, .wild li > *, .road :is(.stage, h3, li > p:last-child), .join .door)::after { content: ''; position: absolute; z-index: -1; grid-column: 1 / -1; left: calc(var(--dot) / -2 - var(--reach, 0px)); top: calc(var(--dot) / -2); width: calc(round(up, 100%, var(--dot)) + var(--dot) + var(--reach, 0px)); height: calc(round(up, 100%, var(--dot)) + var(--dot)); background: var(--leaf); pointer-events: none; }
+.sheet :where(.faq summary > span, .faq details > :is(p, .answer), .eco .words, .eco li[data-module], .eco .nothing, .lab :is(h3, .when, .deck), .uses .say, .uses .cases li > p, .uses .refs, .uses .words, .utils .words > :is(h3, .asks), :is(.utils, .few) .tiles .t-name, .compare :is(.key, .from), .features li > div, .numbers li > a, .wild li > *, .road :is(.stage, h3, li > p:last-child), .join .door) { position: relative; padding-bottom: calc(var(--foot, 0px) + var(--snap)); }
+.sheet :where(.faq summary > span, .faq details > :is(p, .answer), .eco .words, .eco li[data-module], .eco .nothing, .lab :is(h3, .when, .deck), .uses .say, .uses .cases li > p, .uses .refs, .uses .words, .utils .words > :is(h3, .asks), :is(.utils, .few) .tiles .t-name, .compare :is(.key, .from), .features li > div, .numbers li > a, .wild li > *, .road :is(.stage, h3, li > p:last-child), .join .door)::after { content: ''; position: absolute; z-index: -1; grid-column: 1 / -1; left: calc(var(--dot) / -2 - var(--reach, 0px)); top: calc(var(--dot) / -2); width: calc(round(up, 100%, var(--dot)) + var(--dot) + var(--reach, 0px)); height: calc(round(up, 100%, var(--dot)) + var(--dot)); background: var(--leaf); pointer-events: none; }
 
-/* The features, in why, under what audiojs is for; the numbers under their cells: six, three across (two on a
+/* The features, in why, under what audiojs is for; the numbers under their cells: seven, three across (two on a
  * narrower screen), each its sign (a line drawing, 48 px), its name as an item's is (.t-name) and under it what backs
  * it in the page's text, three lines at most, the words that can be checked the way to where; ruled as a table
  * is: a hairline over each row and under the last, one between two cells of a row. In the cross-runtime one the
@@ -263,6 +267,10 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .features ol > li:not(:nth-child(3n + 1))::after { content: ''; }
 /* (the first row's begin at the band's foot, not a pixel into it) */
 .features ol > li:nth-child(-n + 3)::after { top: 0; }
+/* (seven now, the note's last line one of them: the owner, 24 Nov, "No ffmpeg, no web audio can be added as a
+ * feature": the one left over, alone on the last row, takes the row's whole width, so the rule under it closes the
+ * table from side to side) */
+.features ol > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .features li > div { display: grid; grid-template-columns: minmax(0, max-content); }
 .features .sign { display: block; width: 48px; height: 48px; fill: none; stroke: var(--on-leaf); stroke-width: 1.4; }
 .features .sign .dots { stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0 4.86; }
@@ -279,12 +287,15 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
   .features ol > li:not(:nth-child(3n + 1))::after { content: none; }
   .features ol > li:nth-child(even) { padding-left: var(--space-xl); }
   .features ol > li:nth-child(even)::after { content: ''; }
+  .features ol > li:last-child:nth-child(3n + 1) { grid-column: auto; }
+  .features ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
   .features ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; margin-inline: calc(-1 * var(--frame)); padding-inline: var(--frame); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--frame); scrollbar-width: none; -webkit-mask: linear-gradient(to right, transparent, #000 var(--frame), #000 calc(100% - var(--frame)), transparent); mask: linear-gradient(to right, transparent, #000 var(--frame), #000 calc(100% - var(--frame)), transparent); }
   .features ol::-webkit-scrollbar { display: none; }
   .features ol > li, .features ol > li:nth-child(even) { scroll-snap-align: start; padding: var(--space-xl) var(--space-lg) var(--space-xl) 0; }
   .features ol > li::before, .features ol > li:nth-child(even)::after { content: none; }
+  .features ol > li:last-child:nth-child(odd) { grid-column: auto; }
 }
 
 /* The doors, the ways to take part under the road: a door a name and what is behind it: its sign, its name (the link,
@@ -311,7 +322,7 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * its part; the row of tabs scrolled sideways where six tabs do not stand whole */
 /* (a command pressed to copy, wherever it stands: the library's panel, home/index.js) */
 .install { margin: 0; padding: var(--space-sm) var(--space-ms); border: 0; border-radius: var(--radius-sm); background: var(--on-leaf); color: var(--leaf); font: var(--type-code); white-space: nowrap; cursor: copy; transition: background var(--dur-micro), color var(--dur-micro); }
-/* (a tab a sixth of the content in whole cells, thirteen at the least (--way), where a name, a line in two at the
+/* (a tab a fifth of the content in whole cells (a sixth while there were six), thirteen at the least (--way), where a name, a line in two at the
  * most and the square stand: six cannot stand on the page's four columns' edges, so the row is its own. Its words a
  * cell in from its left edge (--in), a cell from its right; the row set out by that cell into the margin, so the first
  * tab's words stand on the content's left edge, and the last tab taking what the content has past five, so the row
@@ -324,10 +335,13 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * its foot on a dot row, the tabs whole cells tall, a pixel of the sheet's ground along it; along its top, the sheet's
  * width, a rule of the dark's own on the row's first pixel (the owner, 17 Nov: "the tabs are full row, with horizontal
  * divider at the top of them"), over the tabs) */
-.uses::before { content: ''; grid-area: 1 / 1; z-index: -1; margin: calc(-1 * var(--dot)) calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); background: var(--dark); box-shadow: 0 1px var(--color-paper); }
-.uses::after { content: ''; grid-area: 1 / 1; z-index: 1; align-self: start; height: 1px; margin: calc(-1 * var(--dot)) calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); background: var(--dark-rule); pointer-events: none; }
-.uses .tabs { --way: max(13 * var(--dot), round(down, var(--content) / 6 + .1px, var(--dot))); --in: var(--dot);
-  grid-area: 1 / 1; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(5, var(--way)) minmax(var(--way), 1fr); margin-left: calc(-1 * var(--in)); }
+/* (the band the blue, the menu's on the home, and the tab chosen the sheet's light: the owner, 28 Nov, "Library page
+ * tabs - I think worth making that line blue background, active one - white. No need for top divider"; the page's
+ * dark with a rule of its own along its top from 17 Nov till then. Five tabs: /api (/audio before: "strange name,
+ * better rename it to /api"), /cli, /plugins, /sdk, /mcp; /app is gone, "App tab should not exist I think?") */
+.uses::before { content: ''; grid-area: 1 / 1; z-index: -1; margin: calc(-1 * var(--dot)) calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); background: var(--pane); box-shadow: 0 1px var(--color-paper); }
+.uses .tabs { --way: max(13 * var(--dot), round(down, var(--content) / 5 + .1px, var(--dot))); --in: var(--dot);
+  grid-area: 1 / 1; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, var(--way)) minmax(var(--way), 1fr); margin-left: calc(-1 * var(--in)); }
 /* (a tab: its ground (::after) and its inks the sheet's where it is the one chosen, so it runs on into the sheet under
  * it; else the dark's (the sheet's tokens given the dark's, as a band's head has them, so its marks, inked in the
  * sheet's names, read on it); a hairline of the dark's own between two, none beside the one chosen, the one under the
@@ -338,13 +352,16 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * step either side of its box alone its words stood low in it: the owner, 18 Nov, "Tab content must be vertically
  * centered within the tab, now moved down") */
 .uses label { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; padding: var(--space-ms) var(--dot) calc(var(--space-lg) + var(--snap)) var(--in); color: var(--on-leaf-3); cursor: pointer; transition: color var(--dur-micro); }
-.uses input:not(:checked) + label { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-hot: var(--hot); color-scheme: dark; }
+.uses input:not(:checked) + label { --leaf: var(--pane); --on-leaf: var(--lit); --on-leaf-2: var(--lit); --on-leaf-3: var(--lit); --leaf-hot: var(--lit); color-scheme: dark; }
 .uses label::after { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--dot)) 0 0; background: var(--leaf); transition: background var(--dur-micro); pointer-events: none; }
-.uses label + input + label::before { content: ''; position: absolute; top: calc(-1 * var(--dot)); bottom: 0; left: -1px; width: 1px; background: var(--dark-rule); }
+.uses label + input + label::before { content: ''; position: absolute; top: calc(-1 * var(--dot)); bottom: 0; left: -1px; width: 1px; background: oklch(100% 0 0 / .24); }
 .uses :is(input:checked, input:focus-visible) + label::before, .uses :is(input:checked, input:focus-visible) + label + input + label::before, .uses label:hover::before, .uses label:hover + input + label::before { display: none; }
-/* (under the pointer or the focus: the cyan a step deeper, the lit ink on it, 4.6 to 1; the one chosen stays light
- * under the pointer, and is the cyan at the focus, as every tab is) */
-.uses input:not(:checked) + label:hover, .uses input:focus-visible + label { --leaf: var(--pane); --on-leaf: var(--lit); --on-leaf-2: var(--lit); --on-leaf-3: var(--lit); --leaf-hot: var(--lit); color-scheme: dark; }
+/* (a tab not chosen: the lit ink on the blue, 4.6 to 1, its line too; under the pointer the blue a fifth into the
+ * dark, the same ink on it. The one chosen stays light under the pointer and at the focus, a ring of its ink inside
+ * it there: the keys choose as they move, so the tab at the focus is the one chosen, and a tab named in the address
+ * (/lib/#use-pkg, the home's menu's way) is focused as it is chosen: as the darker blue it read as not chosen) */
+.uses input:not(:checked) + label:hover, .uses input:not(:checked):focus-visible + label { --leaf: color-mix(in oklab, var(--pane) 80%, var(--dark)); --on-leaf: var(--lit); --on-leaf-2: var(--lit); --on-leaf-3: var(--lit); --leaf-hot: var(--lit); color-scheme: dark; }
+.uses input:checked:focus-visible + label::after { box-shadow: inset 0 0 0 2px var(--on-leaf); }
 /* (a way's name a path, lowercase, its slash first (the owner, 17 Nov: /audio, /cli, /modules, /repl, /mcp, /app), the
  * group's line at its weight, its slash half as strong, the face's side bearing taken off its left; under it, the
  * scale's smallest step of room between (the owner, 17 Nov: "make gap to the description a bit more", a step; 18 Nov:
@@ -366,7 +383,7 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * wider every way than the mark (::before; the mask on ::after, since a mask also cuts what the pointer finds), the gap
  * between two kept) */
 .uses .with { grid-area: 3 / 1; justify-self: start; display: flex; gap: var(--space-xs); margin-top: var(--space-sm); color: var(--on-leaf-3); }
-.uses input:not(:checked) + label:hover .with, .uses input:focus-visible + label .with { color: color-mix(in oklch, var(--lit) 80%, var(--pane)); }
+.uses input:not(:checked) + label .with { color: color-mix(in oklab, var(--lit) 80%, var(--pane)); }
 :is(.uses, .over) .mark { position: relative; display: block; flex: none; inline-size: var(--space-md); block-size: var(--space-md); }
 :is(.uses, .over) .mark::after { content: ''; position: absolute; inset: 0; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 :is(.uses, .over) .mark::before { content: ''; position: absolute; inset: -2px; }
@@ -375,7 +392,7 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .uses > .pick { grid-area: 1 / 1 / 3 / -1; margin-right: calc(-1 * var(--frame-r)); }
 .uses .demos { grid-area: 2 / 1; min-width: 0; }
 .uses .demo { display: none; }
-.uses:has(#use-js:checked) .demo[data-use="js"], .uses:has(#use-pkg:checked) .demo[data-use="pkg"], .uses:has(#use-sh:checked) .demo[data-use="sh"], .uses:has(#use-html:checked) .demo[data-use="html"], .uses:has(#use-mcp:checked) .demo[data-use="mcp"], .uses:has(#use-app:checked) .demo[data-use="app"] { display: block; }
+.uses:has(#use-js:checked) .demo[data-use="js"], .uses:has(#use-pkg:checked) .demo[data-use="pkg"], .uses:has(#use-sh:checked) .demo[data-use="sh"], .uses:has(#use-html:checked) .demo[data-use="html"], .uses:has(#use-mcp:checked) .demo[data-use="mcp"] { display: block; }
 /* (a part of the way a shelf (above), on the page's columns: what it is run with and its least use the three after the
  * title, two where two hold its longest line at 16 px of the mono (a content of 1520 px); its words the second and
  * third, at the page's reading measure in them; its uses a card a column, three across; its links a row) */
@@ -451,8 +468,8 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * the content, no scrollbar, fading at the window's sides, the band still under it; its box from the sheet's top, so
  * the tabs' grounds, which reach up there, are not cut by it; the room at its end an empty track, which every engine
  * scrolls to; the one chosen by the keys brought into sight, home/index.js) */
-@container uses (max-width: 1247px) {
-  .uses .tabs { --way: calc(13 * var(--dot)); grid-template-columns: repeat(5, var(--way)) minmax(var(--way), 1fr) var(--frame-r); margin: calc(-1 * var(--dot)) calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); padding: var(--dot) 0 0 calc(var(--frame) - var(--in)); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: calc(var(--frame) - var(--in)) var(--frame-r); scrollbar-width: none;
+@container uses (max-width: 1039px) {
+  .uses .tabs { --way: calc(13 * var(--dot)); grid-template-columns: repeat(4, var(--way)) minmax(var(--way), 1fr) var(--frame-r); margin: calc(-1 * var(--dot)) calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); padding: var(--dot) 0 0 calc(var(--frame) - var(--in)); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: calc(var(--frame) - var(--in)) var(--frame-r); scrollbar-width: none;
     -webkit-mask: linear-gradient(to right, transparent, #000 calc(var(--frame) - var(--in)), #000 calc(100% - var(--frame-r)), transparent); mask: linear-gradient(to right, transparent, #000 calc(var(--frame) - var(--in)), #000 calc(100% - var(--frame-r)), transparent); }
   .uses .tabs::-webkit-scrollbar { display: none; }
 }
@@ -470,6 +487,11 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * modules had it too while their categories were folds; as shelves they have the tools' own room at their foot, and
  * the tools' step after it) */
 #faq + .part, #faq + .part[hidden] + .part { margin-top: var(--space-xl); }
+/* (as much of the dots under the questions as over them, two cells: the owner, 27 Nov, "FAQ section grid dots
+ * padding-top should be same as padding-bottom, not that the bottom is more"; the home's have no band and no name in
+ * sight, the questions begin the light: "FAQ section light should not have title, it can start light answers right
+ * away", so the room over them is the part's own, where a band's foot gave it) */
+:root:not([data-theme="light"]) .sheet.night > #faq.day { padding-block: var(--space-xl); }
 /* A block's variants, to choose from (home/variants.js, a review's tool): a key at the sheet's right edge, the
  * border come in there as its name's does at the left: the variant showing, named down it, then a key a variant, the
  * one showing lit */
@@ -510,7 +532,7 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .head > p { grid-area: 1 / 2 / auto / span 2; max-width: 62ch; margin-top: calc((var(--name) - 1lh) / 2); }
 /* (the tools' line on a feature's measure, so it stands in two lines, its first sentence the first: the owner, 17 Nov,
  * "two lines by default") */
-#tools > .wrap > .head > p { max-width: 40ch; }
+:is(#tools, #featured) > .wrap > .head > p { max-width: 40ch; }
 /* (the search: its box as tall as its words' line, its padding over and under and its outline) */
 .wrap > .head > .find { grid-row: 1; margin-block: calc((var(--name) - 3 * var(--dot)) / 2); }
 .head > :is(.all, .ways, .pager) { grid-column: 4; justify-self: end; }
@@ -610,17 +632,17 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 @container tray (min-width: 1888px) { .utils .tiles { --across: 8; } }
 @container tray (min-width: 2128px) { .utils .tiles { --across: 9; } }
 @container tray (min-width: 2368px) { .utils .tiles { --across: 10; } }
-.utils .tiles li { min-width: 0; container-type: inline-size; }
-.utils .tiles a { display: block; border-radius: var(--radius-sm); }
-.utils .tiles .pic { --cast: .4; display: block; width: 100%; height: round(var(--tile) * 136 / 216, var(--dot)); pointer-events: none;
+:is(.utils, .few) .tiles li { min-width: 0; container-type: inline-size; }
+:is(.utils, .few) .tiles a { display: block; border-radius: var(--radius-sm); }
+:is(.utils, .few) .tiles .pic { --cast: .4; display: block; width: 100%; height: round(var(--tile) * 136 / 216, var(--dot)); pointer-events: none;
   box-shadow: inset 0 1px 0 var(--color-screen-rule), 0 0 0 1px var(--color-bezel),
     0 calc(var(--cast) * 2px) calc(var(--cast) * 2px) oklch(0% 0 0 / .06), 0 calc(var(--cast) * 12px) calc(var(--cast) * 6px) oklch(0% 0 0 / .09),
     0 calc(var(--cast) * 16px) calc(var(--cast) * 12px) oklch(0% 0 0 / .08), 0 calc(var(--cast) * 24px) calc(var(--cast) * 24px) oklch(0% 0 0 / .07),
     0 calc(var(--cast) * 40px) calc(var(--cast) * 40px) oklch(0% 0 0 / .06); }
-@container (max-width: 191px) { .utils .tiles .pic { height: round(up, var(--tile) * 118 / 216, var(--dot)); } }
-.utils .tiles .t-name { display: block; width: fit-content; padding-top: var(--space-sm); font: var(--type-ui); letter-spacing: var(--track-head); color: var(--on-leaf); text-wrap: pretty; transition: color var(--dur-micro); }
-.utils .tiles a:is(:hover, :focus-visible) .t-name { color: var(--leaf-hot); }
-.utils .tiles a:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: var(--space-xs); }
+@container (max-width: 191px) { :is(.utils, .few) .tiles .pic { height: round(up, var(--tile) * 118 / 216, var(--dot)); } }
+:is(.utils, .few) .tiles .t-name { display: block; width: fit-content; padding-top: var(--space-sm); font: var(--type-ui); letter-spacing: var(--track-head); color: var(--on-leaf); text-wrap: pretty; transition: color var(--dur-micro); }
+:is(.utils, .few) .tiles a:is(:hover, :focus-visible) .t-name { color: var(--leaf-hot); }
+:is(.utils, .few) .tiles a:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: var(--space-xs); }
 @media (max-width: 1100px) {
   :is(.utils, .eco, .uses) .shelf { display: block; }
   :is(.utils, .eco, .uses) .words { top: auto; margin-bottom: var(--space-xl); position: relative; }
@@ -628,6 +650,16 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
   /* (the words over the row: the row from the sheet's left edge to its right, its first tile at rest on the content's
    * left edge, nothing under it to fade) */
   .utils .tray { --in: var(--frame); }
+}
+/* A few of the tools (#featured, index.html; the owner, 23 Nov: "utils block as one or two rows of most needed utils,
+ * a bit like articles light. Not full utils block"): under its band, two cells under it as the articles are, the
+ * devices of the tools' shelves, a tile a column of the page, four across, two cells between two rows; each a device
+ * whole cells tall and its name under it, as on a shelf. On a phone two across, as wide as whole cells let them be,
+ * the first four */
+.few .tiles { --tile: var(--column); display: grid; grid-template-columns: repeat(4, var(--tile)); justify-content: space-between; row-gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
+@media (max-width: 719px) {
+  .few .tiles { --tile: round(down, (var(--content) - var(--dot)) / 2 + .1px, var(--dot)); grid-template-columns: repeat(2, var(--tile)); }
+  .few .tiles li:nth-child(n + 5) { display: none; }
 }
 .state,.desktop .facts { font: var(--type-tiny); letter-spacing: 0; color: var(--on-leaf-3); }
 .state { text-transform: lowercase; }
@@ -840,11 +872,11 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * fill, drawn as the mark's ::before, so the tag a mark reached by the keys shows, its ::after, stands whole */
 .compare { --m-size: 12px; }
 @media (max-width: 720px) { .compare { --m-size: 10px; } }
-.compare .m { position: relative; display: inline-block; width: var(--m-size); height: var(--m-size); border-radius: var(--radius-sm); vertical-align: middle; }
-.compare .m:is([data-m="pass"], [data-m="fail"])::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius-sm); background: var(--on-leaf); mask: var(--cut) center / 100% 100% no-repeat, linear-gradient(#000 0 0); mask-composite: exclude; }
-.compare .m[data-m="pass"] { --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.25 6.25l1.9 1.9 3.6-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-.compare .m[data-m="fail"] { --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.1 4.1l3.8 3.8m0-3.8l-3.8 3.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
-.compare .m[data-m="fail"]::before { background: var(--warn); }
+:is(.compare, .measure) .m { position: relative; display: inline-block; width: var(--m-size); height: var(--m-size); border-radius: var(--radius-sm); vertical-align: middle; }
+:is(.compare, .measure) .m:is([data-m="pass"], [data-m="fail"])::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius-sm); background: var(--on-leaf); mask: var(--cut) center / 100% 100% no-repeat, linear-gradient(#000 0 0); mask-composite: exclude; }
+:is(.compare, .measure) .m[data-m="pass"] { --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.25 6.25l1.9 1.9 3.6-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:is(.compare, .measure) .m[data-m="fail"] { --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.1 4.1l3.8 3.8m0-3.8l-3.8 3.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+:is(.compare, .measure) .m[data-m="fail"]::before { background: var(--warn); }
 .compare .m[data-m="part"] { background: linear-gradient(var(--color-transparent) 50%, var(--on-leaf) 0); box-shadow: inset 0 0 0 1px var(--on-leaf-3); }
 .compare .m[data-m="none"] { box-shadow: inset 0 0 0 1px var(--on-leaf-3); }
 .compare .m[data-m="na"] { background: radial-gradient(circle, var(--on-leaf-3) calc(var(--m-size) / 6), var(--color-transparent) calc(var(--m-size) / 6 + .25px)); }
@@ -884,6 +916,48 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .compare .from { width: fit-content; margin: 0; font: var(--type-small); color: var(--on-leaf-3); }
 .compare .from a { font-weight: 600; color: var(--on-leaf-2); transition: color var(--dur-micro); }
 .compare .from a:hover { color: var(--on-leaf); }
+/* (the wider matrix under the chart: its name a group's, a part's room over it) */
+/* The difference, the comparison's first thing (scripts/compare-page.mjs difference): a row a tool, what it has that
+ * audio has not beside what audio has that it has not; a table of words on the sheet, its rows ruled, each cell's
+ * lines small, a line's kind before it in the third ink; what audio has, a count of the matrix' features with its
+ * bar, then a soft tag a group (.grp: .tag is the heads' own), its features the tag's tooltip */
+.compare .diff { width: 100%; margin: 0 0 var(--space-md); border-collapse: collapse; background: var(--leaf); font: var(--type-small); }
+.compare .diff :is(th, td) { padding: var(--space-ms) var(--gap) var(--space-ms) 0; border-top: 1px solid var(--leaf-rule); text-align: left; vertical-align: top; }
+.compare .diff :is(th, td):last-child { padding-right: 0; }
+.compare .diff thead th { border-top: 0; font: var(--type-small); color: var(--on-leaf-3); }
+.compare .diff tbody th { width: 25%; font: var(--type-ui); }
+.compare .diff tbody th a { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.compare .diff tbody th .logo { height: 14px; width: auto; }
+.compare .diff tbody th small { display: block; margin-top: 2px; font: var(--type-small); color: var(--on-leaf-2); }
+.compare .diff tbody th small + small { color: var(--on-leaf-3); }
+.compare .diff td { width: 37.5%; color: var(--on-leaf-2); }
+.compare .diff td p { margin: 0; }
+.compare .diff td p + p { margin-top: var(--space-xs); }
+.compare .diff .k { display: inline-block; min-width: 6.5em; color: var(--on-leaf-3); }
+/* (a fact of what the tool gives, from its own documentation: the fact in the sheet's ink, its source after it, the
+ * site it is read on, a link; under it what audio has in its place, quieter) */
+.compare .diff .gives { margin-bottom: var(--space-sm); }
+.compare .diff .gives > p:first-child { color: var(--on-leaf); }
+.compare .diff .gives .src { margin-left: var(--space-xs); font: var(--type-tiny); font-weight: 600; color: var(--on-leaf-2); white-space: nowrap; }
+.compare .diff .gives .has { margin-top: 0; color: var(--on-leaf-3); }
+.compare .diff .gives + p { margin-top: var(--space-sm); }
+.compare .diff .none { color: var(--on-leaf-3); }
+.compare .diff td small { color: var(--on-leaf-3); }
+.compare .diff .ours > p:first-child > b { font: var(--type-ui); color: var(--on-leaf); }
+.compare .diff .ours .bar { display: inline-block; vertical-align: middle; width: calc(6 * var(--dot)); height: 6px; margin-left: var(--space-sm); background: linear-gradient(90deg, var(--on-leaf) calc(var(--p) * 100%), var(--tint) 0); }
+.compare .diff .grps { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.compare .diff .grp { padding: 1px var(--space-sm); border-radius: var(--radius-sm); background: var(--tint); white-space: nowrap; }
+.compare .diff .grp b { font-weight: 600; color: var(--on-leaf); }
+@media (max-width: 899px) {
+  .compare .diff, .compare .diff :is(tbody, tr, th, td) { display: block; width: auto; }
+  .compare .diff thead { display: none; }
+  .compare .diff tbody :is(th, td) { padding-right: 0; }
+  .compare .diff tbody td { border-top: 0; padding-top: 0; }
+  .compare .diff td.theirs::before { content: 'It has, audio has not'; display: block; margin-bottom: var(--space-xs); color: var(--on-leaf-3); }
+  .compare .diff td.ours::before { content: 'audio has, it has not'; display: block; margin-bottom: var(--space-xs); color: var(--on-leaf-3); }
+}
+.compare .wider { width: fit-content; margin: var(--part) 0 var(--space-lg); font: var(--type-group); letter-spacing: var(--track-head); }
+.compare .wider + .chart + .from { margin-top: var(--space-md); }
 /* (the tooltips: a tag in the sheet's ink, as its tags are, its corners theirs; the name in the sheet's grey, what it
  * holds under it, softer, a line each) */
 [popover].popoff-tip .popoff-tip-body { white-space: pre-line; font-variant-numeric: tabular-nums; }
@@ -914,14 +988,55 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * ground the sheet's, a pixel more about it, so no dot shows in it nor at its edges; the dots between the two columns,
  * at the sides and in the two cells over the first rows, under the band: the owner, 17 Nov) */
 .faq details { background: var(--leaf); box-shadow: 0 0 0 1px var(--leaf); }
+/* (an answer begins on the row's own left edge, its sign's, no longer where the question's words do; a table in it in
+ * the body's size: the owner, 27 Nov, "left-indent in answers is too much and unnecessary", "The FAQ answers tables -
+ * don't reduce their font, keep it body size") */
+/* (the first question of a column and its last fill no row of the dots past their words: the first's ground begins
+ * under the dot row its room at the top held, the last's ends over the one at its foot ("first and last question
+ * cover extra row of bg dots - disclose them please, it feels a bit much"). The ground a layer of its own there,
+ * a pixel past the row's sides and its inner edge as every row's is) */
+.faq .half > details:is(:first-child, :last-child) { background: none; box-shadow: none; }
+.faq .half > details:is(:first-child, :last-child)::after { content: ''; position: absolute; z-index: -1; inset: -1px; background: var(--leaf); pointer-events: none; }
+.faq .half > details:first-child::after { top: calc(var(--space-md) + 2px); }
+.faq .half > details:last-child::after { bottom: calc(var(--space-md) + 2px); }
+/* (one column: the first half's last question and the second's first are in the column's middle, whole rows) */
+@media (max-width: 1100px) {
+  .faq .half:first-child > details:last-child::after { bottom: -1px; }
+  .faq .half:last-child > details:first-child::after { top: -1px; }
+}
 .faq summary { display: grid; grid-template-columns: var(--space-lg) minmax(0, 1fr); column-gap: var(--space-sm); align-items: start; padding-block: var(--space-md); list-style: none; cursor: pointer; font: var(--type-group); letter-spacing: var(--track-head); text-wrap: balance; }
-.faq summary > span { --reach: var(--space-xl); justify-self: start; transition: color var(--dur-micro); }
-.faq summary:is(:hover, :focus-visible) > span { color: var(--leaf-hot); }
+/* (a question's words keep their ink under the hand: the owner, 27 Nov, "FAQ hover - I don't think question should
+ * become blue"; its sign turns at the press, the keys' ring is its own) */
+.faq summary > span { --reach: var(--space-xl); justify-self: start; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary:focus-visible { outline: 1.5px solid var(--on-leaf); outline-offset: 3px; }
 .faq summary .sign { grid-area: 1 / 1; margin-top: calc((1lh - var(--s)) / 2); }
 .faq details[open] { padding-bottom: var(--space-md); }
-.faq details > p { width: fit-content; max-width: 60ch; margin: 0 0 0 var(--space-xl); color: var(--on-leaf-2); text-wrap: pretty; }
+.faq details > p { width: fit-content; max-width: 60ch; margin: 0; color: var(--on-leaf-2); text-wrap: pretty; }
+/* (an answer said as a table where one says it better: the owner, 26 Nov, "Which formats does it write - needs a
+ * table. Prefer infographics over the text, like speed can be a bar/table". Such an answer is one block of words
+ * (.answer: its lines and its table, cleared and padded to whole cells as an answer's line is). A row a thing and
+ * what is said of it, a hairline between two; the timings a bar each, as long as its time in its row, the shortest
+ * the fastest) */
+.faq details > .answer { width: min(60ch, 100%); margin: 0; color: var(--on-leaf-2); }
+.faq .answer > p { margin: 0; text-wrap: pretty; }
+.faq .answer > table { width: 100%; margin: 0; border-collapse: collapse; }
+.faq .answer > * + * { margin-top: var(--space-sm); }
+.faq table :is(th, td) { padding: var(--space-xs) var(--space-md) var(--space-xs) 0; border-top: 1px solid var(--leaf-rule); text-align: left; vertical-align: top; }
+.faq table tr:first-child > * { border-top: 0; }
+.faq table th { font-weight: 600; color: var(--on-leaf); white-space: nowrap; }
+.faq table th a { color: inherit; }
+/* (the formats, each the way to its package's dossier: the owner, 28 Nov, "worth renaming to decode/encode maybe, and
+ * each make a link to dossier"; a list of names, so in the list's own weight, the sheet's tint under the hand) */
+.faq table.formats td a { font-weight: 400; color: inherit; }
+.faq table.formats td a:hover { color: var(--on-leaf); }
+.faq table.bars thead th { font-weight: 400; color: var(--on-leaf-3); }
+.faq table.bars tbody tr:first-child > * { border-top: 1px solid var(--leaf-rule); }
+.faq table.bars td { position: relative; width: 24%; padding-bottom: var(--space-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.faq table.bars td::after { content: ''; position: absolute; left: 0; bottom: 3px; width: calc(var(--v, 0) * (100% - var(--space-md))); height: 2px; background: var(--on-leaf-3); }
+.faq table.bars td:nth-child(2) { color: var(--on-leaf); }
+.faq table.bars td:nth-child(2)::after { background: var(--leaf-hot); }
+.faq table.bars td.none { color: var(--on-leaf-3); }
 
 /* In numbers: four to a row (two on a narrower screen), two cells between two rows, each the figure and under it
  * what it counts, a link to where it can be checked. About ends with them, no room of their own under them and no rule
@@ -1218,8 +1333,7 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 }
 
 
-/* The foot, black: its two columns on the page's first two of four (who pays for it, elsewhere), and at its bottom
- * right, in the fourth, who it is by, the licence and the sign of the dedication */
+/* The foot, black, in the dark's inks */
 .foot { --on-field: var(--ink); background: var(--dark); }
 .foot .wrap { padding-block: var(--space-3xl); }
 /* The acknowledgements, the foot's first (the owner, 17 Nov: "it can be the footer, black part", after a club night's
@@ -1245,16 +1359,39 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
   .foot .thanks dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
 }
 @media (max-width: 720px) { .foot .thanks { margin-bottom: var(--space-2xl); } .foot .thanks dl { grid-template-columns: minmax(0, 1fr); } }
-.foot .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
-.foot .card { font: var(--type-small); }
-.foot .card p { margin: 0 0 var(--space-sm); color: var(--ink-3); }
-.foot .card ul { display: grid; justify-items: start; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
-.foot .card li:not(:has(a)) { color: var(--ink-2); }
-.foot .card a { transition: color var(--dur-micro); }
-.foot .card a:hover { color: var(--hot); }
-/* (at the foot's bottom right, in the page's last column on the columns' last line: who it is by, the licence,
- * MIT, and the sign of the dedication the work is offered under; on one column, under them, at the right still) */
-.foot .rights { grid-column: -2; justify-self: end; align-self: end; display: flex; align-items: baseline; gap: var(--space-lg); margin: 0; font: var(--type-small); color: var(--ink-2); }
+/* (the foot's own row: at its left the mark alone, drawn live as the header's is (bar.js), then the few links, the
+ * pages the menu does not name, what is elsewhere and how to take part, three lists close together in the body's size,
+ * no label over them; at its right the note that stood in the opening, three lines in the ink, and under it, on the
+ * lists' last line, who it is by, the licence, MIT, and the sign of the dedication the work is offered under. Nothing
+ * ruled over the foot and nothing after it: the owner, 27 Nov, "The footer pwm is not nice. Also divider above the
+ * footer after light faq should not exist", then "I meant logo can be at the left, before the navigation (nav font can
+ * be bigger), and note - at the right, above the licenses. Licenses don't have to occupy full row, they can be just
+ * aligned by the bottom under the note") */
+/* (on the content's grid, not by its own widths: the owner, 27 Nov, "Footer links cols are too close to each other -
+ * they must be aligned by the content grid, not by own content. They can safeli take up first half of screen width":
+ * the page's four columns each in two, eight tracks the page's gap apart, so every second one begins a column of the
+ * page: the mark in the first, the three lists in the next three, the first half; the note and who it is by in the
+ * page's fourth column) */
+.foot .cards { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-xl) var(--gap); align-items: stretch; }
+.foot .site-brand { grid-column: 1; align-self: start; justify-self: start; }
+.foot .map { grid-column: 2 / 5; display: grid; grid-template-columns: subgrid; font: var(--type-body); }
+.foot .sign { grid-column: 7 / -1; }
+/* (narrower than a track holds a link, the page's four columns: the mark and the lists one each, the note under them;
+ * on a phone the mark over the three lists) */
+@media (max-width: 1099px) {
+  .foot .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .foot .sign { grid-column: 2 / -1; }
+}
+@media (max-width: 719px) {
+  .foot .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-md); }
+  .foot .site-brand, .foot .map, .foot .sign { grid-column: 1 / -1; }
+}
+.foot .map ul { display: grid; align-content: start; justify-items: start; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.foot .map a { transition: color var(--dur-micro); }
+.foot .map a:hover { color: var(--hot); }
+.foot .sign { display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: var(--space-lg); }
+.foot .note { margin: 0; font: var(--type-strong); color: var(--ink); }
+.foot .rights { display: flex; align-items: baseline; gap: var(--space-lg); margin: 0; font: var(--type-small); color: var(--ink-2); }
 .foot .rights a { transition: color var(--dur-micro); }
 .foot .rights a:hover { color: var(--hot); }
 .foot .rights .om { font-size: var(--text-lg); line-height: var(--leading-flat); }
@@ -1271,9 +1408,7 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
    * the line under them both) */
   .desktop > * { grid-column: 1 / -1; }
   .window { max-width: 580px; }
-  /* (the foot's columns three across the page's width) */
   .foot .wrap { padding-block: var(--space-2xl); }
-  .foot .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-xl); }
 }
 @media (max-width: 720px) {
   /* (usage on a phone: a tab and most of the next in sight, each with its square, which its thirteen cells hold; what
@@ -1306,129 +1441,322 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
   .eco .find button { padding: 0 var(--space-md); }
   .eco .find button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .faq summary { padding-block: var(--space-md) var(--space-md); }
-  .foot .cards { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .i, .install, .install .prompt { transition: none; }
 }
 
-/* ── The overview, the site's menu at large, on the opening's own dark (the owner, 19 Nov: "The black menu intro is what
- * we need 100%"; as the black prototype's sections were, index3, 10 Nov: no transition, the opening's dark run on into
- * the rows, a hairline over each): a row a part of audiojs (its name and count, a line on it, a few of what it holds,
- * the marks of what it goes with, the way to its page), on the page's four columns. The part's ground from the sheet's very top (the dot
- * of the sheet's own over its first part with it) to the head of the part after it, whose band runs on from it; its
- * rows given the dark's tokens, so what is inked in the sheet's names reads on it. A row is one way on,
- * the link at its right, laid over the whole row; its name is no link of its own ("the menu names may not necessarily
- * be links? Maybe only the right link be the link"). The row under the hand or the keys: no plate ("full-size white is
- * too flashy"; the plate is the workshop's, .work/home/overview/) and nothing on its rule ("it does not belong to the
- * item, it belongs to the divider"): under its name the stripe every link of the site has, the menu's, 4 px ("keep
- * hover style like we have for links - under the main titles, and \"right link\" just becomes blue"; bar.js lays it
- * in the name's .ticked as the row is reached: [data-ticks]), its line up to the full ink and its way on in the cyan */
-/* (over the part after it, whose band lays a pixel of the sheet's ground along its top, for the dots' halves there:
- * none on the dark) */
+/* ── The tools' own page (/util/): every tool in sight, a shelf's tools a grid that wraps, as many across as its row
+ * held, two cells between two rows; no row scrolled sideways, no fade at the sheet's edges (the owner, 27 Nov: "Utils -
+ * please make it masonry instead of horiz scroll as we used to have"). The home's own part of the tools, kept there
+ * not shown, is the row */
+body.under .utils .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr)); gap: calc(2 * var(--dot)) var(--apart); margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; pointer-events: auto; }
+body.under .utils .tiles li, body.under .utils .tiles li:last-child { width: auto; padding-right: 0; }
+body.under .utils .tray::before, body.under .utils .tray::after { content: none; }
+/* ── The plugins' own view (/package/?plugins: home/index.js): no categories, one list in two columns the content's
+ * width, a plugin's kinds in sight under it: its fold open, no chevron to open it by ("we don't need plugins
+ * categories at all, we need different view. I think 2-cols, and we don't need uncollapsers") */
+body.plugins .eco .shelf.flat > .cols { grid-column: 1 / -1; }
+/* (on the packages' own page an umbrella's packages are in sight, no chevron to open them: the owner, 28 Nov,
+ * "Packages collapsers for subpackages make no sense - display unfolded right away"; the plugins' view the same) */
+body.under .eco .fold > summary { display: none; }
+/* The tools' and the packages' pages: the page's name in the header, where the word audio stands after the mark, in
+ * the word's own face and lowercase as it is; its line, or the packages' search and the way to the plugins, on the
+ * content's column, the page's second, where the shelves under it begin; no band of its own, the sheet begins under
+ * the header (the owner, 28 Nov: "I think we could instead of having extra header just place the title instead of
+ * \"Audio\" in logo and description next to it", then "definitely good to have title version, but the page title -
+ * let's try to lowcase it. Also the search or description should be aligned with content, not follow logo
+ * immediately"). From 1100 px of window: narrower, the header's menu takes the row and the band stays as written */
+@media (min-width: 1100px) {
+  body:has(#head.titled) .site-brand .word { display: none; }
+  #head.titled { --mark: 31px; position: absolute; z-index: 3; top: calc(-1 * var(--head)); left: calc(var(--frame) + var(--mark)); right: calc(var(--frame-r) + 27rem); display: flex; align-items: baseline; gap: var(--space-xl); margin: 0; padding: 0; }
+  #head.titled::before { content: none; }
+  #head.titled :is(h1, h2) { flex: none; box-sizing: border-box; width: calc(var(--column) + var(--gap) - var(--mark) - var(--space-xl)); margin: 0; font: 650 24px/1 var(--font-display); letter-spacing: -.05em; text-transform: lowercase; white-space: nowrap; }
+  #head.titled > p { min-width: 0; max-width: 62ch; margin: 0; font: var(--type-body); color: var(--on-leaf-2); text-wrap: balance; }
+  #head.titled > .find { flex: 1; align-self: center; max-width: 26rem; margin: 0; }
+  #head.titled > .all { align-self: center; margin: 0; white-space: nowrap; }
+}
+
+/* ── The sound measured (home/measure.js; the owner, 27 Nov: "it would be meaningful to show exhaustive info, no? Like
+ * table etc."): a sheet over the page, a dialog, in the site's own make: its head a band of the dark, the sound's name
+ * and what it is on one baseline ("speech (kind) must be aligned"); under it the sheet's light, a table in parts, two
+ * columns of them, a part's name a rule's label. A row: what is measured, a bar where it is read on its part's scale,
+ * its figure; the bars of a part in one column on one scale, named over them, the one read first in the sheet's cyan,
+ * a hairline across each bar at a point the scale is read against. The spectrum its bands as bars over lines of
+ * level, the band under the pointer lit and read out; the pauses a strip the sheet's whole width, as long as the
+ * sound, a pause a gap, the time under the pointer read out, pressed the editor's time. The library's verdict against
+ * each delivery spec its mark, the chart's, a check or a cross, what fails in a red deep enough to read on the sheet.
+ * A phone: one column */
+.measure { --m-size: var(--space-ms); box-sizing: border-box; width: min(calc(54 * var(--dot)), calc(100vw - var(--space-xl))); max-height: calc(100dvh - var(--space-xl)); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: var(--radius-sm); background: var(--leaf); color: var(--on-leaf); color-scheme: light; font: var(--type-small); }
+.measure::backdrop { background: oklch(0% 0 0 / .6); }
+.measure > header { position: sticky; top: 0; z-index: 3; display: flex; align-items: baseline; gap: var(--space-sm); padding: var(--space-ms) var(--space-ms) var(--space-ms) var(--space-lg); background: var(--dark); color: var(--on-dark); }
+.measure h2 { min-width: 0; margin: 0; overflow: hidden; font: var(--type-label); letter-spacing: var(--track-head); white-space: nowrap; text-overflow: ellipsis; }
+.measure .kind { flex: none; padding: 3px var(--space-xs); border-radius: var(--radius-sm); background: var(--on-dark); color: var(--dark); font: var(--type-tiny); }
+.measure form { align-self: center; margin-left: auto; }
+.measure button { display: block; width: var(--space-xl); height: var(--space-xl); padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--on-dark-2); font: var(--type-group); line-height: var(--leading-flat); cursor: pointer; transition: color var(--dur-micro), background var(--dur-micro); }
+.measure button:hover { background: oklch(100% 0 0 / .12); color: var(--lit); }
+.measure button:focus-visible { outline: 1.5px solid var(--on-dark); outline-offset: -1.5px; }
+.measure :is(.about, .wait) { margin: 0; padding: var(--space-ms) var(--space-lg) 0; color: var(--on-leaf-2); }
+.measure .wait { padding-bottom: var(--space-xl); }
+.measure .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-xl); padding: 0 var(--space-lg) var(--space-lg); }
+.measure section { padding-top: var(--space-lg); }
+.measure section.wide { grid-column: 1 / -1; }
+.measure h3 { margin: 0; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--on-leaf); font: var(--type-tiny); letter-spacing: var(--track-caps); text-transform: uppercase; }
+/* (a part's rows share their three columns: the names, the bars, the figures) */
+.measure dl { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: var(--space-ms); margin: 0; }
+.measure .row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding-block: var(--space-xs); border-bottom: 1px solid var(--leaf-rule); }
+.measure dt { color: var(--on-leaf-2); cursor: help; }
+.measure dd { margin: 0; }
+.measure .val { color: var(--on-leaf-2); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.measure .val b { font-weight: 600; color: var(--on-leaf); }
+.measure .fails .val, .measure .fails .val b { color: var(--leaf-warn); }
+.measure .val .m { margin-left: var(--space-sm); vertical-align: -1px; }
+.measure .bar { position: relative; height: var(--space-sm); }
+.measure .bar.on { background: var(--tint); }
+.measure .fill { position: absolute; inset: 0 auto 0 0; background: var(--on-leaf); }
+.measure .fill.hot { background: var(--leaf-hot); }
+/* (a hairline across a bar where its scale is read against a point: the sheet's ground at its sides, so it shows on
+ * the bar's ink as on its track) */
+.measure .bar .target { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--on-leaf); outline: 1px solid var(--leaf); }
+/* (the scale over a part's bars: its ends, and a figure over each point it is read against) */
+.measure .scale { padding-block: var(--space-sm) 0; border-bottom: 0; }
+.measure .scale .bar, .measure .ends { display: flex; justify-content: space-between; height: 1lh; font: var(--type-tiny); font-weight: 400; color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+.measure .ends { position: relative; margin-top: var(--space-xs); }
+.measure :is(.scale .bar, .ends) .at { position: absolute; translate: -50% 0; }
+.measure :is(.scale .bar, .ends) .at.before { translate: calc(-100% - 2px) 0; }
+.measure :is(.scale .bar, .ends) .at.after { translate: 2px 0; }
+.measure .key { margin: var(--space-xs) 0 0; font: var(--type-tiny); font-weight: 400; color: var(--on-leaf-3); }
+/* (the spectrum: a gutter of levels, the plot with a line at each, its bars, the frequencies under it; what the
+ * pointer reads, said over the plot) */
+.measure .bands { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-xs); margin: var(--space-ms) 0 var(--space-sm); }
+.measure .levels { position: relative; min-width: 2ch; font: var(--type-tiny); font-weight: 400; color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+.measure .levels span { position: absolute; right: 0; translate: 0 -50%; }
+.measure .levels span:first-child { translate: 0 0; }
+.measure .plot { position: relative; height: calc(6 * var(--dot)); border-bottom: 1px solid var(--on-leaf); background: linear-gradient(var(--leaf-rule) 1px, var(--color-transparent) 0) 0 0 / 100% calc(100% / 3); cursor: crosshair; }
+.measure .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: end; column-gap: 1px; height: 100%; padding-inline: calc(50% / (var(--n) + 1)); }
+.measure .bars i { min-height: 1px; background: var(--on-leaf); }
+.measure .bars i.on { background: var(--leaf-hot); }
+.measure .plot .mark { position: absolute; top: 0; bottom: -3px; width: 2px; margin-left: -1px; background: var(--on-leaf-3); pointer-events: none; }
+.measure .plot .mark.hot { background: var(--leaf-hot); }
+.measure .bands .ends { grid-column: 2; }
+.measure .said { position: absolute; z-index: 2; top: 0; translate: -50% -100%; padding: 1px var(--space-xs); border-radius: var(--radius-sm); background: var(--dark); color: var(--on-dark); font: var(--type-tiny); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.measure .said:empty { display: none; }
+/* (the pauses: a strip as long as the sound, the sheet's whole width; its two figures a half each) */
+.measure .time { margin-top: var(--space-ms); }
+.measure .strip { position: relative; height: var(--space-md); background: var(--on-leaf); cursor: crosshair; }
+.measure .strip i { position: absolute; top: 0; bottom: 0; min-width: 1px; background: var(--leaf); }
+.measure .wide dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); }
+.measure .wide .row { grid-column: auto; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: var(--space-ms); }
+.measure footer { padding: var(--space-ms) var(--space-lg) var(--space-md); border-top: 1px solid var(--leaf-rule); color: var(--on-leaf-2); }
+.measure footer a { font-weight: 600; color: var(--on-leaf); }
+.measure footer a:hover { color: var(--leaf-hot); }
+@media (max-width: 720px) { .measure .parts, .measure .wide dl { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .measure button { transition: none; } }
+
+/* ── The overview, the site's menu at large, on the blue (the owner, 27 Nov, of its ground on a key: "definitely blue
+ * it is"; on the opening's own dark from 19 Nov till then: "The black menu intro is what we need 100%"): the cyan a
+ * step deeper, the tabs' own under the hand (--pane), from the opening's foot to the part after it, the sheet's
+ * width, whichever ground the page is on. On it one ink, the lit white, 4.6 to 1: a quieter one would read under
+ * 4.5, so the line on a part is as light as its name and stands apart by size and weight alone; what is no word to
+ * read (a way's marks, a way not offered yet) a fifth sunk into the blue (mixed in oklab: in oklch, through hue, the
+ * white and the blue met in a pink); a count's tag a shade of the blue darker, where a lighter one would take its
+ * figure under 4.5. A row a part of audiojs, on the page's four columns: its name and figure in the first, a line
+ * on it in the second, beside the name ("it can be next to it in wider screens, under it can be only in smaller
+ * screens ... title description can start with the same left alignment as categories in tools": the second column's
+ * edge, where a tools' shelf begins its tools), and in the page's second half what it leads to ("links columns must
+ * be more grouped and start with the second half of the screen"), a row of tiles scrolled sideways. The row whole
+ * is one way on, its name the link, laid over the row; a tile is a way of its own over that. The row under the hand
+ * or the keys: under its name the stripe every link of the site has, the menu's, 4 px ("keep hover style like we have
+ * for links - under the main titles"; bar.js lays it in the name's .ticked as the row is reached: [data-ticks]) */
+#over { --leaf: var(--pane); --on-leaf: var(--lit); --on-leaf-2: var(--lit); --on-leaf-3: color-mix(in oklab, var(--lit) 80%, var(--pane)); --leaf-rule: oklch(100% 0 0 / .24); --leaf-hot: var(--lit); --tint: oklch(0% 0 0 / .2);
+  margin-bottom: calc(-1 * var(--part)); background: var(--leaf); color: var(--on-leaf); color-scheme: dark; }
 #over .line code { font: var(--type-code); }
-.over .shelf { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding-block: var(--space-xl); border-top: 1px solid var(--leaf-rule); }
-.over .words { grid-area: 1 / 1; }
-.over .line { grid-area: 1 / 2; }
-.over .some { grid-area: 1 / 3; }
-.over .with, .over .all { grid-area: 1 / 4; }
-/* (over the first row, under the opening, a line of one pixel as every row's, as strong as the playground's labelled
- * grid lines over it, rgb(84, 84, 84) on the dark as its picture draws them: the owner, 19 Nov, "Menu top divider line is
- * too heavy ... just keep regular width line, like primary grid line"; 4 px before) */
-.over .shelf:first-child { border-top-color: oklch(100% 0 0 / .24); }
+/* (a row's line and its tiles stand by the name's middle, the first line of each on it, as a part's head sets its
+ * line: the owner, 26 Nov, "can be align it so that the first line of description is centered with the title?") */
+/* (the row on twelve columns of the content, the page's gap between: the name in the first three, the line from the
+ * fourth, a quarter of the way across, the tiles from the seventh, the page's second half: where the page's own four
+ * columns had them. The owner, 28 Nov: "12 col grid is good", then, of the line from the third and the tiles from
+ * the sixth, "I asked you to keep content/description as it initially was in the doors menu.... I meant desc starts
+ * from 4th col, and the content from 7th col") */
+.over .shelf { --name: calc(var(--text-2xl) * var(--leading-tight)); position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; padding-block: var(--space-lg); border-top: 1px solid var(--leaf-rule); }
+.over .shelf > :is(.line, .tray) { margin-top: calc((var(--name) - 1lh) / 2); }
+.over .words { grid-area: 1 / 1 / auto / 4; white-space: nowrap; }
+.over .line { grid-area: 1 / 4 / auto / 7; }
+.over .tray { grid-area: 1 / 7 / auto / -1; }
+/* (its first row and its last as far from the blue's edges, a part's room: no rule over the first, the ground parts
+ * it from the opening) */
+.over .shelf:first-child { padding-top: var(--space-3xl); border-top: 0; }
+.over .shelf:last-child { padding-bottom: var(--space-3xl); }
+/* (the row's name's stripe the thick one, the header's menu's: 4 px, a pulse each 8) */
+.over h3 .ticked { --step: var(--pulse); }
 .over h3 .ticks { top: auto; bottom: calc(-1 * var(--space-sm)); height: var(--space-xs); margin: 0; }
 .over .shelf:is(:hover, :focus-within) h3 .ticks i { scale: 1; transition-delay: calc(var(--p) * var(--dur-short)); animation-play-state: running; }
 @starting-style { .over .shelf:is(:hover, :focus-within) h3 .ticks i { scale: 0 1; } }
-/* (what the part goes with: the marks usage's tabs have, each named by its tooltip; over the row's link, so the
- * pointer finds them. A column of their own, before the way on, from the fourth column's left edge, the way on at its
- * right: the owner, 20 Nov, "the icons must be v3 - a separate column", of the three places tried, under the line, under
- * the link and before it) */
-.over .with { justify-self: start; position: relative; z-index: 1; display: flex; gap: var(--space-sm); color: var(--on-leaf-3); }
+/* (the row's name is its way on, and the row whole its link: the owner, 26 Nov, "remove the arrow at the end"; its
+ * tiles stand over it, each its own) */
+.over .words h3 a::after { content: ''; position: absolute; inset: 0; }
+.over .words h3 a:focus-visible { outline: none; }
+.over .shelf:has(.words h3 a:focus-visible) { outline: 2px solid var(--on-leaf); outline-offset: calc(-1 * var(--space-xs)); }
 .over .words h3 { margin: 0; font: var(--type-block); letter-spacing: var(--track-display); }
-/* (by the name its figure on a tag as a part's head has by its name, the sheet's ink and its ground turned over: the
- * owner, 21 Nov, "I like the white version badge next to Library - I think in the doors menu we can try the same style
- * of badges next to the titles"; no slash before a name: tried that day, then "For the doors - remove slash") */
-/* (every tag one weight, the plugins': "some of the pills like research, utils, packages - they are bold, and plugins
- * pill is not - I like plugins pill") */
+/* (by the name its figure on a tag as a part's head has by its name, the ink its ground: the owner, 21 Nov, "I like
+ * the white version badge next to Library - I think in the doors menu we can try the same style of badges next to
+ * the titles"; every tag one weight, the plugins': "I like plugins pill") */
 .over .words h3 small b { font-weight: inherit; }
 .over .words h3 small { display: inline-block; position: relative; top: calc(var(--rise-tight) * var(--text-2xl)); vertical-align: top; margin-left: .3em; padding: 3px var(--space-xs); border-radius: var(--radius-sm); background: var(--on-leaf); color: var(--leaf); font: var(--type-tiny); letter-spacing: 0; font-variant-numeric: tabular-nums; }
-/* (a line on the part, two lines at the most at every width: the owner, 20 Nov, "we need to make descriptions in menu
- * 2-lines"; balanced, so two are two alike) */
-.over .line { margin: 0; max-width: 40ch; font: var(--type-body); color: var(--on-leaf-2); text-wrap: balance; transition: color var(--dur-micro); }
-.over .shelf:is(:hover, :focus-within) .line { color: var(--on-leaf); }
-/* (a few of what it holds, in the row's third column, not run on as a line: two columns of names, so they stand in
- * columns down the rows: the owner, 19 Nov, "better aligned by columns, not spontaneous list"; a count right after its
- * name where there is one to say, not set at the column's right: "maybe it's worth it but next to the categories
- * names, not aligned by the right"; the library's ways, the editor's and the latest article one column; each over the
- * row's link, a way of its own) */
-.over .some { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--gap); margin: 0; padding: 0; list-style: none; font: var(--type-ui); }
-.over .some li { min-width: 0; white-space: nowrap; }
-/* (a category's count the soft tag the names had: "current menu badge with numbers can be next to the categories -
- * which is now just a number grayed"; an article's day plain) */
-.over .some small { display: inline-block; vertical-align: middle; margin-left: var(--space-sm); padding: 1px var(--space-xs); border-radius: var(--radius-sm); background: var(--tint); font: var(--type-tiny); color: var(--on-leaf-2); font-variant-numeric: tabular-nums; }
-.over .some small.day { padding: 0; background: none; color: var(--on-leaf-3); }
-.over .some a { position: relative; z-index: 1; }
-#over-articles .some, #over-library .some, #over-editor .some { grid-template-columns: minmax(0, 1fr); }
+/* (a line on the part, two lines at every width the columns are in: its measure 30ch, a column's width at 1440 px,
+ * kept in a wider window; balanced, so two are two alike: the owner, 27 Nov, "I want them 2 lines") */
+.over .line { margin: 0; max-width: 30ch; font: var(--type-body); color: var(--on-leaf-2); text-wrap: balance; }
+/* What a row leads to, a row of tiles scrolled sideways, as a tools' shelf is (the owner, 27 Nov: "the utils and
+ * articles go outside to the right, and we can scroll-x the row to scroll to the needed article or tool", then of
+ * the packages' categories "also all and scrollable, not \"see all\""): at rest its first tile on the page's second
+ * half's left edge; the row runs on past the content to the sheet's right edge, so a tile cut there says there is
+ * more, a fade of the blue there while there is (.more) and at the sheet's left while it is scrolled on (.less).
+ * Scrolled on, its tiles pass over the row's name and line to the sheet's left edge on a ground of their own, the
+ * blue, which comes over the words edge first, a fade ("would be nice to have a fade over gradient, not controlling
+ * the opacity of the description/utils. I think it can be just the background fill"): a tile is filled, its room
+ * over, under and after it too, and before the first a gradient into the blue, as wide as the fade and no wider
+ * than the room between the line and the tiles (--gap), so at rest it lies over no word. The row's box takes no
+ * pointer and its tiles do, so the row's own way on is reached under its room; how far the row's room stands from
+ * the sheet's left edge is measured (--in, home/index.js). Every row's tiles are as tall, six cells, a tool's picture
+ * with its name in two lines under it, so every row of the menu is ("ideally all our nav lines have same height"),
+ * and the row's room over and under them a step less than a part's rows have, so a row is as tall as it was with
+ * tiles of four cells and a half. A tile's name
+ * under the hand or the keys is turned over, the lit white its ground and the blue its ink, a rect round its words
+ * ("better to just inverse-highlight (the white rect around text, blue text)"; the links' thin stripe for a day
+ * before), and the row's own stripe under its title is not drawn meanwhile */
+.over .tray { --fade: min(calc(var(--dot) * 3), var(--gap)); --in: 0px; --apart: calc(var(--dot) * 2); position: relative; z-index: 1; min-width: 0; font: var(--type-ui); pointer-events: none; }
+.over .run { display: flex; min-height: calc(6 * var(--dot) + 2 * var(--space-md)); margin: calc(-1 * var(--space-md)) calc(-1 * var(--frame-r)) calc(-1 * var(--space-md)) calc(-1 * var(--in)); padding: 0 var(--frame-r) 0 var(--in); list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; pointer-events: none; }
+.over .run::-webkit-scrollbar { display: none; }
+.over .run li { position: relative; flex: none; width: calc(var(--tile) + var(--apart)); padding: var(--space-md) var(--apart) var(--space-md) 0; background: var(--leaf); pointer-events: auto; }
+.over .run li:last-child { width: var(--tile); padding-right: 0; }
+.over .run li:first-child::before, .over .run.cols li:nth-child(-n + 3)::before { content: ''; position: absolute; inset: 0 100% 0 auto; width: var(--fade); background: linear-gradient(90deg, var(--color-transparent), var(--leaf)); pointer-events: none; }
+.over .run a { display: grid; justify-items: start; align-content: start; }
+.over .run b { font-weight: 600; text-wrap: balance; }
+.over .run a > small { display: block; font: var(--type-small); }
+/* (a rect, square: rounded, the corners of a title's two lines showed the blue between them) */
+.over .run .name { -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color var(--dur-micro), color var(--dur-micro), box-shadow var(--dur-micro); }
+.over .run a:is(:hover, :focus-visible) .name { background: var(--lit); color: var(--pane); box-shadow: 0 0 0 3px var(--lit); }
+.over .shelf:has(.run a:is(:hover, :focus-visible)) h3 .ticks i { scale: 0 1; }
+@media (prefers-reduced-motion: reduce) { .over .run .name { transition: none; } }
+/* (a count, a soft tag after its name; and a way's not being there yet) */
+.over .run .n { display: inline-block; vertical-align: middle; margin-left: var(--space-sm); padding: 1px var(--space-xs); border-radius: var(--radius-sm); background: var(--tint); font: var(--type-tiny); color: var(--on-leaf-2); font-variant-numeric: tabular-nums; }
+.over .tray::before, .over .tray::after { content: ''; position: absolute; z-index: 1; inset-block: calc(-1 * var(--space-md)); width: var(--fade); background: linear-gradient(-90deg, var(--leaf), var(--color-transparent)); pointer-events: none; opacity: 0; transition: opacity var(--dur-short); }
+.over .tray::after { right: calc(-1 * var(--frame-r)); }
+.over .tray::before { left: calc(-1 * var(--in)); width: min(var(--fade), var(--in)); background: linear-gradient(90deg, var(--leaf), var(--color-transparent)); }
+.over .tray.more::after, .over .tray.less::before { opacity: 1; }
+/* The library's tabs, its page's own (/lib/: /api, /cli, /plugins, /sdk, /mcp), each the way to that tab: the owner,
+ * 27 Nov, "the library sections should be more like tabs rather than links grid that you have in the library page";
+ * 28 Nov, "should not try to fit to nav width - they can take full needed width and be scrollable like the other nav
+ * items. Descriptions should not take 1 line only". A tab its name, a path, its slash half as strong, and on the
+ * name's line the marks of what it goes with, each named by its tooltip; under them its line, small, in two lines
+ * (a measure of twenty letters, balanced); as wide as those ask, a hairline between two */
+.over .tabs li, .over .tabs li:last-child { width: auto; padding-right: var(--space-md); }
+.over .tabs li + li { padding-left: var(--space-md); box-shadow: inset 1px 0 var(--leaf-rule); }
+.over .tabs a { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-xs) var(--space-sm); }
+.over .tabs .slash { opacity: .5; }
+.over .tabs a:is(:hover, :focus-visible) .slash { opacity: 1; }
+.over .tabs .with { display: flex; gap: var(--space-xs); color: var(--on-leaf-3); }
+.over .tabs a > small { grid-column: 1 / -1; max-width: 20ch; text-wrap: balance; }
+/* The editor's two ways: open, an arrow after it ("editor link should be open and an arrow, not open in browser"),
+ * and its download, said and not offered, the Mac app being unreleased */
+.over .ways li, .over .ways li:last-child { width: auto; padding-right: var(--gap); }
+.over .ways .go { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.over .ways .go:hover .i { translate: 3px 0; }
+.over .ways .soon { color: var(--on-leaf-3); cursor: default; }
+/* A tool: its device cut small (home/pictures/small.js: the field alone, to its edges, every second bar of a wave),
+ * six cells by three, a unit of the drawing exactly half a pixel, so a bar, 2 units wide at every 4, is a pixel at
+ * every 2, the same on every column of the screen ("The small scale waveform images create antialias effects, I
+ * think we could make bars less frequent"; nine cells by four and a half before: "preview images can be smaller");
+ * its name under it, two lines at the most, in a tile nine cells wide (beside it for a day: the owner, 28 Nov,
+ * "Audio tools - I think we have to keep 2-row names or even under-label would be better").
+ * Drawn on the blue itself ("svg images should not have dark background, they should have transparent background
+ * ... No outline"): no panel, its inks the blue's, the lit white and that sunk into the blue; what a device lights,
+ * the cyan elsewhere, the white too, and a line of it bolder ("Tuner and metronom accent color in images could just
+ * be bolder white, not black", and the white for the lossless check's, the loudness meter's, the latency test's and
+ * the prosody editor's): the metronome's beat as it sounds the bolder one. Its head line and its figures' small
+ * words are not drawn */
+.over .run[data-pics] { --tile: calc(9 * var(--dot)); }
+.over .run[data-pics] a { gap: var(--space-sm); }
+.over .run[data-pics] b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: 3px; margin: -3px; }
+.over .run[data-pics] .pic { width: calc(6 * var(--dot)); }
+.over .run .pic { --dark: var(--pane); --on-dark: var(--lit); --g: color-mix(in oklab, var(--lit) 56%, var(--pane)); --hot: var(--lit); display: block; width: 100%; height: auto; aspect-ratio: 2; border-radius: 0; background: none; pointer-events: none; }
+/* (no hairline round it: the night sheet outlines what is drawn black, and this is not) */
+#over .run .pic { outline: 0; }
+.over .run .pic :is(.chrome, text:not(.big)) { display: none; }
+.over .run .pic :is(.wv, .bd, .dotted) { stroke-width: 2; }
+.over .run .pic .dotted { stroke-dasharray: 0 4; }
+.over .run .pic .ln.hot { stroke-width: 3; }
+@keyframes over-light { 0% { stroke-width: 3; } 25%, 100% { stroke-width: 1.5; } }
+.over .run a:is(:hover, :focus-visible) .pic .beat path { animation-name: over-light; }
+/* An article: its cover at its left ("images on the left can be valuable"), five cells by three, cut to that box
+ * and screened onto the blue ("The research images likely need screen blend mode"): a cover is drawn light on the
+ * page's dark, so its ground, taken to black by a step of contrast, leaves the blue as it is and its figure stands
+ * on it as the tools' do; beside it its title, two lines at the most, and under the title its day and how long it
+ * takes to read */
+.over .reads { --tile: calc(16 * var(--dot)); }
+.over .reads a { grid-template-columns: calc(5 * var(--dot)) minmax(0, 1fr); column-gap: var(--space-ms); row-gap: 2px; align-items: start; }
+.over .reads .pic { grid-row: 1 / span 2; width: 100%; height: calc(3 * var(--dot)); aspect-ratio: auto; object-fit: cover; filter: contrast(1.3); mix-blend-mode: screen; }
+.over .reads b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: 3px; margin: -3px; }
+/* The packages' categories, every one, in columns of three, each with its count ("make categories columns also all
+ * and scrollable"): a column nine cells, filled a column after another */
+.over .cols { --tile: calc(9 * var(--dot)); display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: calc(var(--tile) + var(--apart)); padding-block: var(--space-md); }
+.over .cols li, .over .cols li:last-child { display: flex; align-items: center; width: auto; padding: 2px var(--apart) 2px 0; white-space: nowrap; }
+/* (a column's ground over and under its three, the row's room there: a shadow, which takes no room of its own) */
+.over .cols li:nth-child(3n + 1) { box-shadow: 0 calc(-1 * var(--space-md)) var(--leaf); }
+.over .cols li:nth-child(3n) { box-shadow: 0 var(--space-md) var(--leaf); }
 /* a row not shown is not laid (its display, a grid's, stood over the attribute's own: the research row was in sight
    for a day while the page said it was not, 22 Nov) */
 #over .shelf[hidden] { display: none; }
-.over .some a:hover { color: var(--leaf-hot); }
-.over .all { justify-self: end; display: inline-flex; align-items: center; gap: var(--space-sm); font: var(--type-label); white-space: nowrap; transition: color var(--dur-micro); }
-.over .shelf:is(:hover, :focus-within) .all { color: var(--leaf-hot); }
-.over .all .i { width: 14px; height: 14px; }
-.over .all::after { content: ''; position: absolute; inset: 0; }
-.over .all:focus-visible { outline: none; }
-.over .shelf:has(.all:focus-visible) { outline: 2px solid var(--on-leaf); outline-offset: var(--space-xs); }
-/* Narrower than the page's four columns hold a line in two lines, still rows (the owner, 20 Nov: "Small screens should
- * not become tall - keep description 2nd col - keep menu items more like rows. Links can become inline"; one under
- * another before): the name, in the page's first column where that holds the widest of
- * them, so the line stands on the second column's edge as a head's line does; the line in the second
- * column, what the row holds under it run on as a line, a comma between two; the marks' column; the way on. The
- * columns are the rows' own in common (subgrid), so each stands on one edge down the rows */
+/* Narrower than the page's four columns hold a line in two lines (the owner, 27 Nov: "under it can be only in smaller
+ * screens"), still rows ("Small screens should not become tall ... keep menu items more like rows", 20 Nov): the line
+ * under the name, the two a column as wide as the line's measure, and beside them the row's tiles. The columns are
+ * the rows' own in common (subgrid), so each stands on one edge down the rows */
 @media (max-width: 1339px) {
-  .over .shelves { display: grid; grid-template-columns: minmax(max-content, var(--column)) minmax(0, 1fr) max-content max-content; column-gap: var(--gap); }
-  .over .shelf { grid-column: 1 / -1; grid-template-columns: subgrid; row-gap: var(--space-xs); }
-  .over .words { grid-area: 1 / 1 / span 2; }
-  .over .line { max-width: 62ch; }
-  .over .some { grid-area: 2 / 2; display: block; }
-  .over .some li { display: inline; white-space: normal; }
-  .over .some li:not(:last-child)::after { content: ', '; color: var(--on-leaf-3); }
-  .over .some a, .over .some small { white-space: nowrap; }
-  .over .with { grid-area: 1 / 3; }
+  .over .shelves { display: grid; grid-template-columns: minmax(0, 30ch) minmax(0, 1fr); column-gap: var(--gap); }
+  .over .shelf { grid-column: 1 / -1; grid-template-columns: subgrid; grid-template-rows: auto 1fr; row-gap: var(--space-ms); }
+  .over .words { grid-area: 1 / 1; }
+  .over .line { grid-area: 2 / 1; }
+  .over .shelf > .line { margin-top: 0; }
+  .over .tray { grid-area: 1 / 2 / span 2; }
 }
-/* (the way on its arrow alone, at every width, its words a screen reader's: the owner, 20 Nov, "I like how index2 used
- * instead of \"All 24 utils\" just and arrow-link"; the row whole is the link) */
-.over .all span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* (on a phone no marks, unnamed where nothing hovers, and no arrow, whose room the line needs to stand in two lines
- * down to a 360 px window: the row whole is the way on; the name a label's, its count under it, the words small) */
+/* (on a phone, which has no column for a line under a name: the name a label's, its figure under it, the line beside
+ * the name and the row's tiles under the line, the line small) */
 @media (max-width: 719px) {
   .over .shelves { grid-template-columns: min-content minmax(0, 1fr); column-gap: var(--space-md); }
-  .over .shelf { padding-block: var(--space-lg); }
+  .over .shelf { --name: calc(var(--text-lg) * var(--leading-snug)); row-gap: var(--space-xs); }
+  .over .shelf:first-child { padding-top: var(--space-2xl); }
+  .over .shelf:last-child { padding-bottom: var(--space-2xl); }
+  .over .words { grid-area: 1 / 1 / span 2; }
+  .over .line { grid-area: 1 / 2; max-width: 62ch; font: var(--type-small); }
+  .over .shelf > .line { margin-top: calc((var(--name) - 1lh) / 2); }
+  .over .tray { grid-area: 2 / 2; }
+  /* (the tiles' ground begins at their row's top, the line standing right over it; a step of room under the line) */
+  .over .shelf > .tray { margin-top: var(--space-sm); }
+  .over .run { margin-top: 0; }
+  .over .run li { padding-top: 0; }
+  .over .cols { padding-top: 0; }
+  .over .cols li:nth-child(3n + 1) { box-shadow: none; }
+  .over .tray::before, .over .tray::after { top: 0; }
   .over .words h3 { font: var(--type-label); }
   .over .words h3 small { display: table; top: 0; margin: var(--space-ms) 0 0; }
-  .over .line, .over .some { font: var(--type-small); }
-  /* (a count plain on a phone, as it was: on tags the packages' six run to a third line at 390 px) */
-  .over .some small { margin-left: var(--space-xs); padding: 0; background: none; color: var(--on-leaf-3); }
-  .over .with, .over .all .i { display: none; }
-  .over .all { grid-area: 1 / 2; }
 }
-@media (prefers-reduced-motion: reduce) { .over .line, .over .all { transition: none; } }
 
 /* ── The home on the dark (.sheet.night; the owner, 20 Nov: the home in index3's order, "articles in dark style (the
  * light style will come to main pages)", "FAQ can be dark in main page as well"): the sheet's tokens given the dark's,
  * so every part on it reads as it does on the light, written once; one flat tone, no dots (the dark has no grain), a
  * part's band one with the ground, a rule of the dark's own over its head, the content's width, in the band's place.
- * The pages under the home keep the light sheet; the address says otherwise on either (?theme=light, ?theme=dark:
- * scripts/bar.mjs READS sets it on the root before anything is drawn), a first hand of the two grounds for the whole
- * site: a tool's page, a dossier's and an article's rail are not on it yet. What is drawn black on the light (a tool's device, a module's icon's
+ * The pages under the home keep the light sheet, whatever ground is chosen (the owner, 27 Nov: "the secondary pages
+ * must have light content background": a dark kept from the home's key, ?theme=dark, turned every sheet dark for five
+ * days); the choice (?theme=light, the key: scripts/bar.mjs READS sets it on the root before anything is drawn) is
+ * the home's alone. What is drawn black on the light (a tool's device, a module's icon's
  * square, a code panel) is outlined here by a hairline, its ground the page's own */
 /* (the dark's tokens are given to what is on the sheet, not to the sheet: a part may stay on the light there, below) */
-:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet { background: var(--dark); color: var(--on-dark); color-scheme: dark; }
-:is(:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet) > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: var(--dark-rule); --leaf-hot: var(--hot); --tint: oklch(100% 0 0 / .12);
+:root:not([data-theme="light"]) .sheet.night { background: var(--dark); color: var(--on-dark); color-scheme: dark; }
+:root:not([data-theme="light"]) .sheet.night > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: var(--dark-rule); --leaf-hot: var(--hot); --tint: oklch(100% 0 0 / .12);
   --color-paper: var(--leaf); --color-ink: var(--on-leaf); --color-soft-ink: var(--on-leaf-2); --color-muted: var(--on-leaf-3); --color-rule: var(--leaf-rule); }
-:is(:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet)::before { display: none; }
-:is(:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet) > .part:not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) > .wrap > .head:has(> :is(h1, h2))::before { inset: 0; box-shadow: none; border-top: 1px solid var(--leaf-rule); }
-:is(:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet) > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) :is(.pic, pre, .first, .stage):not(.scenes *) { outline: 1px solid var(--leaf-rule); outline-offset: -1px; }
+:root:not([data-theme="light"]) .sheet.night::before { display: none; }
+:root:not([data-theme="light"]) .sheet.night > .part:not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) > .wrap > .head:has(> :is(h1, h2))::before { inset: 0; box-shadow: none; border-top: 1px solid var(--leaf-rule); }
+:root:not([data-theme="light"]) .sheet.night > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) :is(.pic, pre, .first, .stage):not(.scenes *) { outline: 1px solid var(--leaf-rule); outline-offset: -1px; }
 /* A part on the light in the home's dark (the owner, 22 Nov: "Articles block can be enabled after about block - let's
  * try light vs dark variants", "FAQ block also tbh it feels like the white content version looked better"): one marked
  * day (as written) and not turned dark on its key, or turned light on it (home/variants.js: a ground is no layout,
@@ -1442,20 +1770,27 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
    we try adding light mode") or their own ("a variant \"light\" for the \"repair a recording\" in dark mode": the
    cases' key): the sheet's ground, no dot under a word. The cases, with no band of their own, keep a step of room
    over their first line */
-:root[data-theme="light"] .sheet.night > :is(#uses, #over, #numbers) { background: var(--leaf); }
+:root[data-theme="light"] .sheet.night > :is(#uses, #numbers) { background: var(--leaf); }
 :root[data-theme="light"] .sheet.night > #uses, :root:not([data-theme="light"]) .sheet.night > #uses[data-variant="light"] { padding-top: var(--space-2xl); }
 :root:not([data-theme="light"]) .sheet.night > #uses[data-variant="light"] { background: var(--leaf); }
 /* (its band under the dark: no pixel of the light along the band's top, which the light sheet lays there for its dots) */
 :root:not([data-theme="light"]) .sheet.night > .part:not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) + .part:is(.day:not([data-variant="dark"]), [data-variant="light"]) > .wrap > .head:has(> :is(h1, h2))::before { box-shadow: 0 1px var(--color-paper); }
 /* (a runtime's mark, a picture in its owner's colours: on the light, greyed and multiplied into the sheet; here turned
  * over too and screened onto the dark, so each is light on it: the owner, 21 Nov, "Cross-runtime block icons must be
- * proper (light in dark theme)") */
-:is(:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet) :is(.features .marks img, .rt img) { filter: grayscale(1) invert(1) contrast(1.15); mix-blend-mode: screen; }
+ * proper (light in dark theme)"; not in a part on the light there, about's on its key: the owner, 23 Nov, "Try about
+ * content light variant") */
+:root:not([data-theme="light"]) .sheet.night > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) :is(.features .marks img, .rt img) { filter: grayscale(1) invert(1) contrast(1.15); mix-blend-mode: screen; }
 /* (no rule under about's last row here: the head of the part after it is ruled over, and the two stood a step apart;
  * the owner, 21 Nov: "About bottom divider is not necessary") */
-:is(:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet) .features ol > li:nth-last-child(-n + 3)::before { content: none; }
+/* (the last row: its first cell, the one of every third among the last three, and those after it; two across, of
+ * every second among the last two) */
+@media (min-width: 1101px) {
+  :root:not([data-theme="light"]) .sheet.night > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) .features ol > li:nth-child(3n + 1):nth-last-child(-n + 3)::before,
+  :root:not([data-theme="light"]) .sheet.night > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) .features ol > li:nth-child(3n + 1):nth-last-child(-n + 3) ~ li::before { content: none; }
+}
 @media (min-width: 721px) and (max-width: 1100px) {
-  :is(:root:not([data-theme="light"]) .sheet.night, :root[data-theme="dark"] .sheet) .features ol > li:nth-last-child(3)::before { content: ''; }
+  :root:not([data-theme="light"]) .sheet.night > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) .features ol > li:nth-child(odd):nth-last-child(-n + 2)::before,
+  :root:not([data-theme="light"]) .sheet.night > :not(:is(.day:not([data-variant="dark"]), [data-variant="light"])) .features ol > li:nth-child(odd):nth-last-child(-n + 2) ~ li::before { content: none; }
 }
 
 /* (the acknowledgements are about's page's: the owner, 20 Nov, "Acknowledgement goes to about page"; kept in the
@@ -1468,7 +1803,13 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
  * of its own over its first row: this is it */
 :is(:root:not([data-theme="light"]) .sheet.night)::after { content: ''; position: absolute; inset: 0 var(--frame-r) auto var(--frame); height: 1px; background: oklch(100% 0 0 / .24); }
 :root:not([data-theme="light"]) .sheet.night { padding-top: var(--space-2xl); }
+/* (the menu, where it is the first part in sight, is the blue from the sheet's very top, the opening's foot, and the
+ * opening's rule is not drawn: the ground parts them. Its first row a part's room under the blue's top: the owner,
+ * 27 Nov, "I feel like menu can start at some gap from the hero ... now it's a bit too immediate") */
 :root:not([data-theme="light"]) .sheet.night > #over:not(.part:not([hidden]) ~ .part) { margin-top: calc(-1 * var(--space-2xl)); }
+/* (on the light ground too: the sheet's own cell of room over its first part is the blue's) */
+:root[data-theme="light"] .sheet.night > #over:not(.part:not([hidden]) ~ .part) { margin-top: calc(-1 * var(--dot)); }
+:is(:root:not([data-theme="light"]) .sheet.night):has(> #over:not([hidden]):not(.part:not([hidden]) ~ .part))::after { content: none; }
 :root:not([data-theme="light"]) .sheet.night > .part:not(.part:not([hidden]) ~ .part) > .wrap > .head:has(> :is(h1, h2))::before { border-top: 0; }
 
 /* The library at work (#uses, index.html), no head: a case half and half, what it does in the page's first two
@@ -1509,13 +1850,16 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .scenes .what .heard b { font-weight: 600; color: var(--on-leaf-2); }
 .scenes .what .heard a { color: inherit; text-decoration: underline; text-decoration-color: var(--leaf-rule); text-underline-offset: 3px; }
 .scenes .what .heard a:hover { color: var(--leaf-hot); text-decoration-color: currentColor; }
-/* (the sign that says a case's second lines in a tooltip, home/index.js: not in sight but where a form of the cases hides
- * those lines, home/variants/uses-hero.css) */
-.scenes .what .info { display: none; }
 .scenes .lang { grid-area: 1 / 3 / 2 / -1; display: flex; gap: var(--space-lg); padding-bottom: var(--space-lg); font: var(--type-ui); }
 .scenes .lang label { display: flex; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-xs); border-bottom: 1px solid transparent; }
 .scenes .lang input:checked + label { border-bottom-color: currentColor; }
 .scenes .lang .i { width: 14px; height: 14px; stroke-width: 1.3; }
+/* (at the ways' right end the way to the editor with the case in sight, as it stands: the owner, 24 Nov, "there might
+ * be some button maybe opening the example in repl"; a link on the ways' line, quiet as a way not chosen, the page's
+ * out-arrow after it: it opens a tab of its own, as the editor's own way on does) */
+.scenes .open { grid-area: 1 / 3 / 2 / -1; justify-self: end; align-self: start; display: flex; align-items: center; gap: var(--space-xs); font: var(--type-ui); color: var(--on-leaf-3); transition: color var(--dur-micro); }
+.scenes .open:is(:hover, :focus-visible) { color: var(--leaf-hot); }
+.scenes .open .i { width: var(--space-ms); height: var(--space-ms); }
 .scenes .how { grid-area: 2 / 3 / 3 / -1; min-width: 0; color: var(--on-leaf); }
 .scenes .how > * { display: none; }
 .scenes:has(#lang-js:checked) .how > .js, .scenes:has(#lang-sh:checked) .how > .sh, .scenes:has(#lang-ai:checked) .how > .ai { display: block; }
@@ -1544,6 +1888,12 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .scenes .how audio-code { overflow: visible; }
 .scenes .how audio-code:has(:focus-visible) { outline: 1px solid var(--on-leaf-3); outline-offset: var(--space-sm); }
 .scenes .how pre code { font: inherit; }
+/* (what scrolls in the code, down a printout longer than its room or along a line longer than its pane, shows no
+ * scrollbar till the code is pointed at or holds the focus, and the two are one make, thin, no track: the owner, 24
+ * Nov, "the scroll must be transparent (not visible in idle state, only on hover/scroll - use default css, not js),
+ * second h and v scroll must be same style") */
+.scenes .how, .scenes .how audio-code .cm-scroller { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.scenes .how:is(:hover, :focus-within), .scenes .how:is(:hover, :focus-within) audio-code .cm-scroller { scrollbar-color: var(--on-leaf-3) transparent; }
 .scenes .cases { grid-area: 3 / 1 / 4 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-xl); margin-top: var(--space-xl); border-top: 1px solid var(--leaf-rule); font: var(--type-ui); }
 .scenes .cases label { position: relative; padding-block: var(--space-md) var(--space-xs); }
 .scenes .cases input:checked + label::before { content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: currentColor; }
@@ -1561,18 +1911,22 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
   .scenes .what { grid-area: 1 / 1; margin-bottom: var(--space-xl); }
   /* (the rule across, over the ways, where the code is under what it does) */
   .scenes .lang { grid-area: 2 / 1; padding-top: var(--space-lg); border-top: 1px solid var(--leaf-rule); }
+  .scenes .open { grid-area: 2 / 1; padding-top: var(--space-lg); }
   .scenes .how { grid-area: 3 / 1; min-height: calc(9 * var(--dot)); }
   .scenes .cases { grid-area: 4 / 1; margin-top: var(--space-xl); }
 }
 @media (max-width: 720px) {
   .scenes .lang { gap: var(--space-md); }
+  /* (the way to the editor under the code: the three ways leave it no room on their line) */
+  .scenes .open { grid-area: 4 / 1; justify-self: start; padding-top: var(--space-md); }
+  .scenes .cases { grid-area: 5 / 1; }
   .scenes .how pre { font-size: var(--text-sm); }
   .scenes .how audio-code { --font-size-code: var(--text-sm); }
   .scenes .cases { gap: 0 var(--space-lg); font: var(--type-small); }
   /* (no chevrons: every case's name is a press, and they would stand on a row of their own) */
   .scenes .cases .turn { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .scenes fieldset label { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .scenes fieldset label, .scenes .open { transition: none; } }
 
 /* The editor (#editor, index.html): the editor itself, embedded, the content's width, its room kept from the first */
 .app .stage { border-radius: var(--radius-sm); overflow: hidden; }
@@ -1598,8 +1952,25 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .blocks a { display: block; margin: 0 var(--space-xs) var(--space-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); color: var(--ink-3); }
 .blocks a:hover { color: var(--lit); }
 .blocks a[aria-pressed="true"] { background: var(--lit); color: var(--label); }
+/* The opening on the light, in the site's light style, a trial on its key (the owner, 24 Nov, of a bill on grey paper,
+ * black curves on a squared sheet: "light style: there's alternative color for hero"): its ground and the header's the
+ * sheet's own light, its words in the sheet's inks, its one colour the sheet's deeper cyan; the editor reads the
+ * page's ground under it and, that being light, wears its own light theme (audio's repl/themes/paper.json). The frame
+ * at the window's sides and top stays the dark, the page a sheet in it */
+:root[data-hero="light"] .site-bar.on-dark { --on-field: var(--on-leaf); --menu: var(--on-leaf-3); --menu-lit: var(--on-leaf); --menu-rule: var(--leaf-rule); --gh-lit: var(--leaf-hot); background: var(--leaf); color: var(--on-leaf); color-scheme: light; }
+/* (the editor within the frame there: from the left bar to the right side, the sheet's width, not from the window's
+ * very left under where the bar would be, which on the dark nobody sees and on the light cut the bar off at the
+ * editor's top. Its two insets, written with --edge and --bar, are the lattice's margins alone then: both none on the
+ * element, and the sheet's width its frame's own) */
+:root[data-hero="light"] .hero .scope { margin-inline: 0; }
+:root[data-hero="light"] .hero .scope audio-repl { --edge: 0px; --bar: 0px; --S: 100vw; }
+/* (and under the opening the rule the dark style has there, the content's width, in the sheet's rule: "I think we
+ * should have a divider after the hero widget, only then content") */
+:root[data-hero="light"] .sheet.night::after { content: ''; position: absolute; inset: 0 var(--frame-r) auto var(--frame); height: 1px; background: var(--leaf-rule); }
+:root[data-hero="light"] .board { --ink: var(--on-leaf); --ink-2: var(--on-leaf-2); --ink-3: var(--on-leaf-3); --rule: var(--leaf-rule); --hot: var(--leaf-hot); background: var(--leaf); color: var(--on-leaf); color-scheme: light; }
 .themes { display: flex; background: var(--dark); color: var(--ink-3); border-radius: var(--radius-sm); }
 .themes button { padding: var(--space-xs) var(--space-sm); border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; letter-spacing: var(--track-caps); text-transform: uppercase; cursor: pointer; }
+.themes span { align-self: center; padding-left: var(--space-sm); letter-spacing: var(--track-caps); text-transform: uppercase; opacity: .6; }
 .themes button:hover { color: var(--lit); }
 .themes button[aria-pressed="true"] { color: var(--lit); }
 @media (max-width: 720px) { .keys { display: none; } }

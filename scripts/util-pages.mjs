@@ -2,8 +2,9 @@
 // Run: node scripts/util-pages.mjs
 // Pages live inline below and as one module each in scripts/pages/ (export default { slug, … }, same shape).
 import { writeFileSync, readFileSync, mkdirSync, readdirSync, existsSync } from 'fs'
-import { ROOT, sha, hash, drop, pkg, esc, src, faq } from './page-helpers.mjs'
+import { ROOT, sha, hash, drop, pkg, esc, src, faq, forwards } from './page-helpers.mjs'
 import { write as section } from './section-pages.mjs'
+import { write as menu } from './home-menu.mjs'
 import { bar, chrome } from './bar.mjs'
 import { icon } from './util-icons.mjs'
 import { preview, draw, SET, DRAWN } from './util-previews.mjs'
@@ -912,6 +913,11 @@ const shelves = () => {
 // (a shelf's asks, a line: each the way to its tool, parted by commas)
 const asked = asks => asks.length ? `<p class="asks">${asks.map(([ask, slug]) => `<a href="/util/${slug}/">${ask}</a>`).join(', ')}</p>` : ''
 const shelfId = name => name.toLowerCase().replace(/\W+/g, '-')
+// The home's few (#featured, index.html: "one or two rows of most needed utils", the owner, 23 Nov): eight, the first
+// four its first row and a phone's. Picked by what is asked of an audio tool most, as the shelves' asks are, not from
+// measured search counts: files in and out first (a converter, a video's sound, vocals out, noise out), then what is
+// used live (speech to text, a tuner, a metronome, a recorder). The owner's to settle
+const FEATURED = ['convert-audio', 'extract-audio', 'vocal-remover', 'denoise', 'transcribe', 'tuner', 'metronome', 'recorder']
 // a utility's rail: every utility by its shelf, its own marked; the index's, the shelves and how many each holds
 const rail = current => `<nav class="site-rail" aria-label="Tools">${shelves().map(([name, ps]) => `
       <h2>${name}</h2>
@@ -952,20 +958,22 @@ ${p.body}
 const today = new Date().toISOString().slice(0, 10)
 // modules/: every package's dossier (scripts/modules-page.mjs)
 const modules = existsSync(`${ROOT}package`) ? readdirSync(`${ROOT}package`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}package/${d.name}/index.html`)).map(d => d.name).sort() : []
-// lab/: its front page and every article folder that has a page
-const lab = existsSync(`${ROOT}lab/index.html`) ? readdirSync(`${ROOT}lab`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}lab/${d.name}/index.html`)).map(d => d.name).sort() : null
+// lab/: its front page and every article folder that has a page (not one that only forwards: lab/logo/, to /logo/)
+const lab = existsSync(`${ROOT}lab/index.html`) ? readdirSync(`${ROOT}lab`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}lab/${d.name}/index.html`) && !forwards(`lab/${d.name}/index.html`)).map(d => d.name).sort() : null
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 ${existsSync(`${ROOT}comparison/index.html`) ? `
   <url><loc>${SITE}/comparison/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>` : ''}
   <url><loc>${SITE}/about/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>${SITE}/lib/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>${SITE}/package/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${modules.map(m => `
   <url><loc>${SITE}/package/${m}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('')}
   <url><loc>${SITE}/util/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${pages.map(p => `
   <url><loc>${SITE}/util/${p.slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('')}${lab ? `
   <url><loc>${SITE}/lab/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>${lab.map(slug => `
-  <url><loc>${SITE}/lab/${slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('')}` : ''}
+  <url><loc>${SITE}/lab/${slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('')}` : ''}${existsSync(`${ROOT}logo/index.html`) ? `
+  <url><loc>${SITE}/logo/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>` : ''}
 </urlset>
 `
 const robots = () => `User-agent: *
@@ -1028,11 +1036,22 @@ for (const p of pages) { mkdirSync(`${ROOT}util/${p.slug}`, { recursive: true })
   if (!at.test(home) || !sheets.test(home)) throw Error('index.html: no tools part (section#tools), or no stylesheet of the pictures in its head')
   home = home.replace(at, () => part)
   if (!home.includes(own)) home = home.replace(sheets, m => `${own}\n  ${m}`)
+  // (the few, #featured: its list alone, between its markers; the section's own tag, shown or not, and its key are the
+  // page's, so home/blocks.js and a hand's edit of them stand across a build)
+  const few = /(<!-- featured: -->)[\s\S]*?(<!-- \/featured -->)/, chosen = FEATURED.map(slug => pages.find(p => p.slug === slug) ?? slug)
+  const gone = chosen.filter(p => typeof p === 'string' || !preview(p.slug)).map(p => p.slug ?? p)
+  if (gone.length) throw Error(`FEATURED: no such tool, or none drawn: ${gone.join(', ')}`)
+  if (!few.test(home)) throw Error('index.html: no markers for the few tools (<!-- featured: --> … <!-- /featured -->)')
+  home = home.replace(few, (_, from, to) => `${from}${chosen.map(p => `
+        <li><a href="/util/${p.slug}/">${preview(p.slug)}<span class="t-name">${esc(p.name)}</span></a></li>`).join('')}
+      ${to}`)
   // (and a picture wherever else the page asks for one by its key, from the set its block names: the plugins' and the
   // applications' panels, the recipes' icons)
   home = draw(home)
   writeFileSync(`${ROOT}index.html`, home.replace(/(<b data-utils>)\d+(<\/b>)/g, `$1${pages.length}$2`))
 }
+// (the home's menu names the tools the home features: its lists written again, scripts/home-menu.mjs)
+menu()
 section('util')
 writeFileSync(`${ROOT}sitemap.xml`, sitemap())
 writeFileSync(`${ROOT}robots.txt`, robots())

@@ -28,9 +28,9 @@ import { snap } from '@audio/tune'
 import { glottis } from '@audio/voice'
 import window, { apply, cola, hann } from '@audio/window'
 import hannSubpath from 'window-function/hann'
-import { toWam, type ProcessorFactory } from '@audio/compile'
-import { gain } from '@audio/compile-wam/examples/gain.js'
-import { compressor } from '@audio/compile-wam/examples/compressor.js'
+import { toWam, type Context, type Process, type Processor } from '@audio/plugin'
+import { gain } from '@audio/plugin-wam/examples/gain.js'
+import { compressor } from '@audio/plugin-wam/examples/compressor.js'
 
 const data = new Float32Array(2048)
 const ampOptions: AmpTubeOptions = { fs: 48000, gain: 0.3 }
@@ -43,7 +43,12 @@ for (const process of Object.values(monoEffects)) {
 }
 const stereoEffects: [Float32Array, Float64Array][] = [pingPong(data, new Float64Array(data.length)), rotary(data, new Float64Array(data.length))]
 const mixedEffects: Float64Array = mixEffects([])
-const delayTail: number = delayProcessor.tail({ sampleRate: 48000, params: { time: Float32Array.of(0.25), feedback: Float32Array.of(0.3) } })
+// The contract's Setting (CONTRACT.md 1.0: sampleRate, params, buffers optional, transport). effect-delay's published
+// header was written by the generator as it was before the contract (buffers required, no transport): the line below is
+// the contract's, refused by that header until the family's headers are regenerated (the generator is mended, audiojs/plugin
+// 6f0ae92; the library's session, 23 Nov). When this directive turns unused the header is right: take the directive out
+// @ts-expect-error effect-delay's header predates contract 1.0's Setting
+const delayTail: number = delayProcessor.tail({ sampleRate: 48000, params: { time: Float32Array.of(0.25), feedback: Float32Array.of(0.3) }, transport: { playing: false, bpm: 120, beat: 0, barStart: 0, timeSig: [4, 4] } })
 // Older umbrella option names remain usable, including their original fields.
 const compressorOptions: CompressorOpts = { detector: 'rms', rmsWindow: 64, sampleRate: 48000 }
 const gateOptions: GateOpts = { lookahead: 5, closeThreshold: -48, rmsWindow: 256 }
@@ -76,8 +81,9 @@ const feedback = defeedback({ fs: 48000, pnpr: 18, ramp: 256 })
 const same: Float32Array = feedback.process(data)
 feedback.notches().map(notch => notch.freq + notch.gain)
 feedback.reset()
-const atom = feedbackAtom({ sampleRate: 48000, params: { notches: data, q: data, strength: data } })
-atom([[data]], [[data]])
+// (Q since 1.2.0, the catalogue's shared name, `q` its alias for hosts; all three live, read every block: 914f85d)
+const atom = feedbackAtom({ sampleRate: 48000, params: { notches: data, Q: data, strength: data } })
+atom([[data]], [[data]], { notches: data, Q: data, strength: data })
 const seconds: number = latency(data, data).seconds
 const notes: number[] = parseMidi(new Uint8Array()).notes.map(note => note.midi)
 const chromaFrame: Float64Array = chroma(data)
@@ -101,11 +107,14 @@ const applied: Float32Array = apply(data, win)
 const overlap: boolean = cola(win, 512, { squared: true }).ok
 const sample: number = hann(0, 2048)
 const subpathSample: number = hannSubpath(0, 2048)
-const factory: ProcessorFactory<{ value: Float32Array }> = ctx => (inputs, outputs, params) => {
+// (contract 1.0: the factory is a Processor, what it returns a Process; `params` is the one property a Processor must
+// have, so the value is built whole, and a number says its min, max and default)
+type OneValue = { value: Float32Array }
+const make = (ctx: Context<OneValue>): Process<OneValue> => (inputs, outputs, params) => {
   outputs[0][0].set(inputs[0][0])
   const value: number = params.value[0]
 }
-factory.params = { value: { type: 'number', min: 0, max: 1 } }
+const factory: Processor<OneValue> = Object.assign(make, { params: { value: { type: 'number' as const, min: 0, max: 1, default: 0 } } })
 const plugin = toWam(factory)
 const gainPlugin = toWam(gain)
 const compressorPlugin = toWam(compressor)
@@ -139,7 +148,7 @@ delay(data, { time: '250ms' })
 gate(data, { attack: 'fast' })
 // @ts-expect-error a streaming write requires a chunk; flush has its own method
 stream.write()
-// @ts-expect-error a frame processor must return magnitude and phase
+// (a frame processor that edited magnitude and phase in place returns nothing: @audio/stft's own header says so)
 stftBatch(data, () => undefined)
 // @ts-expect-error invalid scale name
 snapHz(440, { scale: 'unknown-scale' })

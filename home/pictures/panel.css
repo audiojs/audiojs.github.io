@@ -14,15 +14,17 @@
  * their floor, and the head that holds the readouts (.chrome) goes whole where the device is too small to hold them at
  * 8 px (a tile under 192 px wide: a phone's two across). Every rule under the block that names the set (data-pics).
  * What moves, pointed at, is listed under Motion, below */
+/* (a tone between the ink and the ground is mixed in oklab, by lightness alone between two greys: mixed in oklch,
+ * through hue, a white of hue 0 and a coloured ground, the home's blue menu's, meet in a purple) */
 [data-pics="panel"] .pic {
   --tone: var(--on-dark);
-  --g: color-mix(in oklch, var(--on-dark) 46%, var(--dark));
+  --g: color-mix(in oklab, var(--on-dark) 46%, var(--dark));
   border-radius: var(--radius-sm); background: var(--dark);
 }
 [data-pics="panel"] .pic path { fill: var(--tone); }
 [data-pics="panel"] .pic .g { --tone: var(--g); }
-[data-pics="panel"] .pic .l1 { --tone: color-mix(in oklch, var(--on-dark) 62%, var(--dark)); }
-[data-pics="panel"] .pic .l2 { --tone: color-mix(in oklch, var(--on-dark) 32%, var(--dark)); }
+[data-pics="panel"] .pic .l1 { --tone: color-mix(in oklab, var(--on-dark) 62%, var(--dark)); }
+[data-pics="panel"] .pic .l2 { --tone: color-mix(in oklab, var(--on-dark) 32%, var(--dark)); }
 [data-pics="panel"] .pic .hot { --tone: var(--hot); }
 [data-pics="panel"] .pic .rec { --tone: var(--warn); }
 [data-pics="panel"] .pic .cut { --tone: var(--dark); }

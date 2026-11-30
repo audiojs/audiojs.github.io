@@ -14,6 +14,7 @@ import { Marked } from 'marked'
 import katex from 'katex'
 import { ROOT, esc, between } from './page-helpers.mjs'
 import { write as section, sprite, foot } from './section-pages.mjs'
+import { write as menu } from './home-menu.mjs'
 import { bar, chrome } from './bar.mjs'
 import { AUDIO } from './serve.mjs'
 import { number, counted, writeDownloads, days, years, starred } from './trust.mjs'
@@ -35,9 +36,10 @@ const CATEGORIES = {
   repair: ['denoise', 'defeedback', 'vocals', 'chain'],
   'time & pitch': ['stretch', 'shift', 'tune', 'scrub', 'sinusoidal'],
   synthesis: ['synth', 'voice'],
+  neural: ['neural'],
   render: ['wavearea', 'gl-waveform', 'gl-spectrogram', 'wavefont', 'linefont'],
   platform: ['web-audio-api', 'audio-buffer', 'mic', 'speaker'],
-  build: ['compile', 'assert', 'test'],
+  build: ['plugin', 'assert', 'test'],
   dsp: ['digital-filter', 'fourier-transform', 'window-function', 'periodic-function', 'a-weighting', 'stft', 'window', 'resample', 'note']
 }
 // What each does, said on the home in a line: its package's own description, which is that line now (the owner, 18
@@ -48,23 +50,29 @@ const CATEGORIES = {
 // description still runs on past a dash or a colon (some twenty packages whose line needed no new words: decode,
 // loudness, stretch…), the home says what stands before it (brief), as it did; those are still to be cut. LINES
 // holds only the few whose own description is still the long one: shift, a round writing in its checkout that day, and
-// compile, whose line and name the owner questions. A line goes from here as its package's description is cut; a line
-// here for a module that is not on the home stops the script
-const LINES = { shift: 'Pitch shifting', compile: 'Processor contract and targets' }
+// plugin (compile till 23 Nov: the owner, 18 Nov, "let's do the rename of compile to plugin"), whose line he questioned
+// with its name. A line goes from here as its package's description is cut; a line here for a module that is not on the
+// home stops the script
+const LINES = { shift: 'Pitch shifting', plugin: 'Processor contract and targets', neural: 'Denoising, stems, speech and pitch models' }
 
 // A package: its name, its page's (the name without the scope), its name in its family (a family's own and a library
 // by theirs whole), what it does, its version, its checkout
 const packageOf = (dir, family, whole) => {
   const p = json(join(dir, 'package.json')), short = p.name.replace(/^@audio\//, '')
-  return { name: p.name, short, family, dir, label: whole ? short : short.replace(new RegExp(`^${family}-`), ''), description: (p.description ?? '').trim(), version: p.version, license: p.license ?? '', deprecated: p.deprecated, keywords: (p.keywords ?? []).filter(k => !['audio', 'dsp', family].includes(k)), readme: readme(dir) }
+  return { name: p.name, short, family, dir, private: !!p.private, label: whole ? short : short.replace(new RegExp(`^${family}-`), ''), description: (p.description ?? '').trim(), version: p.version, license: p.license ?? '', deprecated: p.deprecated, keywords: (p.keywords ?? []).filter(k => !['audio', 'dsp', family].includes(k)), readme: readme(dir) }
 }
 const families = new Map([['audio', [packageOf(AUDIO, 'audio', true)]]])
 for (const repo of readdirSync(FAMILIES).sort()) {
   const dir = join(FAMILIES, repo), head = join(dir, 'package.json')
-  if (!existsSync(head) || json(head).private || !json(head).name) continue
+  // (a family whose own package is private is left out, but one the categories name: an umbrella that is not on npm
+  // as one package, its packages each on their own: @audio/neural, listed since 27 Nov, the owner: "Where's neural? I
+  // don't see that in packages neither in plugins")
+  if (!existsSync(head) || !json(head).name || json(head).private && !Object.values(CATEGORIES).flat().includes(json(head).name.replace(/^@audio\//, ''))) continue
   const atoms = existsSync(join(dir, 'packages')) ? readdirSync(join(dir, 'packages')).sort().map(a => join(dir, 'packages', a))
     .filter(a => existsSync(join(a, 'package.json')) && (p => p.name && !p.private && !(p.os && p.cpu))(json(join(a, 'package.json')))) : []
-  families.set(repo, [packageOf(dir, repo, true), ...atoms.map(a => packageOf(a, repo, false))])
+  // (a family by its own package's name, not by its checkout's folder: @audio/plugin's is still .../@audio/compile)
+  const id = json(head).name.replace(/^@audio\//, '')
+  families.set(id, [packageOf(dir, id, true), ...atoms.map(a => packageOf(a, id, false))])
 }
 // the libraries, what the categories name that is no family: each a family of one, read from its own repo
 const filed = Object.values(CATEGORIES).flat()
@@ -157,7 +165,7 @@ const body = p => (ids = reserved(), reading = p, md).parse(p.readme.replace(/^#
   .replace(/^<img\b[^>]*>$/gm, figure)
 // Its standing: deprecated; calibrated, a version 1 or later, its interface kept as semver keeps it; pending calibration,
 // a version 0, its interface free to change. Each with what it means, for the reader who asks
-const standing = p => p.deprecated ? ['deprecated', `Deprecated: ${p.deprecated}`] : +p.version.split('.')[0] >= 1 ? ['calibrated', 'Version 1 or later: its interface kept, as semver keeps it'] : ['pending calibration', 'Version 0: its interface may still change']
+const standing = p => p.private ? ['not published as one', 'An umbrella that is not on npm as a package: each of its packages is, on its own'] : p.deprecated ? ['deprecated', `Deprecated: ${p.deprecated}`] : +p.version.split('.')[0] >= 1 ? ['calibrated', 'Version 1 or later: its interface kept, as semver keeps it'] : ['pending calibration', 'Version 0: its interface may still change']
 // the standards its README names, as their bodies number them (one named both with and without its part or revision,
 // once, as named most closely), the first five
 const STANDARD = /\b(?:ISO\/IEC ?\d{4,5}(?:-\d+)*|ITU-R ?(?:BS|BT)\. ?\d+(?:-\d+)?|ITU-R ?468|EBU ?R ?\d+|EBU ?Tech ?\d+|IEC ?\d{4,5}(?:-\d+)*|ISO ?\d{3,5}(?:-\d+)*|AES ?-?\d+(?:-\d+)?|ANSI ?S\d+(?:\.\d+)*|RFC ?\d{3,4}|IEEE ?\d{3,4}(?:\.\d+)?)\b/g
@@ -172,7 +180,8 @@ const titled = p => { const scope = p.name.match(/^@[\w-]+\//)?.[0] ?? ''; retur
 
 // (no list of packages beside a dossier: the owner, 20 Nov, "the list of modules on the left makes no sense, it can be
 // thousands. Main packages search page is enough"; what stands in its first column is the page's own contents)
-const tagged = c => all.filter(p => categoryOf(p) === c).length
+// (how many packages a category holds: those on npm, an umbrella that is not one of them left out)
+const tagged = c => all.filter(p => !p.private && categoryOf(p) === c).length
 const HOME = readFileSync(`${ROOT}index.html`, 'utf8'), SPRITE = sprite(HOME), FOOT = foot(HOME)
 // (the ids the page's chrome holds, its signs', the header's and the foot's, kept from a README's headings)
 taken = [...`${SPRITE}${bar('/package/')}${FOOT}`.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
@@ -307,14 +316,18 @@ const library = (await import(pathToFileURL(join(AUDIO, 'audio.js')).href)).defa
 const { labelOf } = await import(pathToFileURL(join(AUDIO, 'repl/ops.js')).href)
 const registry = Object.keys(library.plugins)
 // a package's manifest as the library hosts it: each processor { id, gen: no input bus, key: a further one, notes:
-// played by notes }, and whether it holds stats or codecs; null where the package has none
+// played by notes }, with what a host reads off it for its dossier's plugin part (its parameters as declared, whether
+// it runs as the sound comes or takes it whole, its latency and tail where it declares one: the contract's fields,
+// @audio/plugin's CONTRACT.md), and whether the manifest holds stats or codecs; null where the package has none
 const manifest = async p => {
   const at = json(join(p.dir, 'package.json')).exports?.['./audio']
   if (!at) return null
   const xs = Object.values(await import(pathToFileURL(join(p.dir, typeof at === 'string' ? at : at.default)).href))
+  const lag = v => typeof v === 'function' ? 'set' : v > 0 ? v : 0
   return {
     ops: xs.filter(x => typeof x === 'function' && Object.hasOwn(x, 'params') && typeof x.params === 'object')
-      .map(x => { const buses = sideBuses(x.channels?.inputs); return { id: idOf(x), gen: !buses.length, key: buses.length > 1, notes: !!x.events?.in?.includes('note') } }),
+      .map(x => { const buses = sideBuses(x.channels?.inputs); return { id: idOf(x), gen: !buses.length, key: buses.length > 1, notes: !!x.events?.in?.includes('note'),
+        params: Object.entries(x.params).map(([name, d]) => ({ name, ...d })), whole: x.streaming === false, latency: lag(x.latency), tail: lag(x.tail) } }),
     stats: xs.some(x => typeof x?.stat === 'string'), codecs: xs.some(x => typeof x?.codec === 'string')
   }
 }
@@ -325,7 +338,7 @@ const HEARD = [
   ['speech/gettysburg-address.mp3', 'deesser', 'leveler', 'tune'],
   // a wax cylinder of 1890, a voice under hiss and crackle: old media, whose crackle and wavering speed these two take
   // out, and the repairs, which are made for a voice (the owner, 17 Nov: no recording of the Apollo flights on the site)
-  ['historic/florence-nightingale.mp3', 'decrackle', 'dewow', 'repair'],
+  ['historic/florence-nightingale.mp3', 'decrackle', 'dewow', 'repair', 'neural'],
   // solo piano: a change of time or pitch, heard on notes that ring
   ['music/classical/goldberg-aria.mp3', 'time & pitch'],
   // a band in stereo, drums to flute: the effects and the rest, and a stereo mix's centre, which isolate keeps
@@ -348,6 +361,7 @@ for (const p of all) {
   if (!m) { p.unheard = 'no manifest'; continue }
   if (m.failed) { p.unheard = 'a manifest Node could not load'; console.warn(`modules: ${p.name}'s manifest: ${m.failed}`); continue }
   p.plugin = m.ops.length > 0
+  p.ops = m.ops
   const why = o => !registry.includes(o.id) ? 'not in the registry' : !/^[\w$]+$/.test(o.id) ? 'a name with dashes' : NEEDS_KEY.includes(o.id) ? 'needs a second sound' : o.notes ? 'needs notes' : ''
   const ops = m.ops.filter(o => !why(o)).sort((a, b) => registry.indexOf(a.id) - registry.indexOf(b.id))
   if (ops.length) { const [o] = ops; p.heard = { id: o.id, gen: o.gen, recording: o.gen ? null : recording(o.id, categoryOf(p)) }; continue }
@@ -387,6 +401,46 @@ const listen = p => {
         </section>`
 }
 
+// A package's plugin part (the owner, 27 Nov: "it feels like plugins are just a subset of packages. Maybe we should just
+// make a really nice single package info IA structuring? Like tags for kinds of plugins it is, nested packages etc.";
+// before, of the plugins: "Plugins can have streaming or not param - they have really many params, they may have
+// proper dossiers"): what a host reads off its processors, the manifest's own. A processor's tags: what it is (an
+// instrument is played by notes, a generator has no input, the rest are effects), whether it runs as the sound comes
+// or takes it whole, a key input, a latency or a tail it declares. Then a row a parameter: its name as a script
+// writes it, its range as a scale with its default marked, the default with its unit, the range; an enum its
+// values, the default the heavier; one read once as the processor is built marked fixed. A family's own dossier
+// lists its plugins instead, a row each: the processor, its package's dossier, its tags, how many parameters
+const minus = v => String(v).replace(/^-/, '\u2212')
+const amount = v => typeof v === 'number' ? minus(+v.toPrecision(6)) : esc(String(v))
+const kind = o => o.notes ? 'instrument' : o.gen ? 'generator' : 'effect'
+const tags = o => [kind(o), o.whole ? ['whole signal', 'Takes the whole sound before it gives: no real-time host'] : ['streaming', 'Runs as the sound comes, block by block'], o.key && ['key input', 'A second input it listens to'],
+  o.latency && ['latency', o.latency === 'set' ? 'Its output lags its input, by its settings' : `Its output lags its input by ${o.latency} samples`], o.tail && ['tail', o.tail === 'set' ? 'It rings on after its input stops, by its settings' : `It rings on ${o.tail} s after its input stops`]]
+  .filter(Boolean).map(t => typeof t === 'string' ? `<li>${t}</li>` : `<li title="${esc(t[1])}">${t[0]}</li>`).join('')
+const param = d => {
+  const unit = d.unit ? ` ${esc(d.unit)}` : '', fixed = d.restart || d.flags?.includes?.('restart') ? '<small title="Read once, as the processor is built">fixed</small>' : ''
+  const head = `<dt><code>${esc(d.name)}</code>${fixed}</dt>`
+  if (Array.isArray(d.values)) return `<div>${head}<dd class="of">${d.values.map(v => v === d.default ? `<b>${esc(String(v))}</b>` : esc(String(v))).join(', ')}</dd></div>`
+  if (d.type === 'bool' || d.type === 'boolean' || typeof d.default === 'boolean') return `<div>${head}<dd class="of">${d.default ? '<b>on</b>, off' : 'on, <b>off</b>'}</dd></div>`
+  const ranged = Number.isFinite(d.min) && Number.isFinite(d.max) && d.max > d.min, at = ranged && Number.isFinite(d.default) ? Math.min(1, Math.max(0, (d.default - d.min) / (d.max - d.min))) : null
+  return `<div>${head}<dd class="scale"${at == null ? ' data-none' : ` style="--at: ${+at.toFixed(4)}"`}></dd><dd class="is">${d.default == null ? '' : `${amount(d.default)}${unit}`}</dd><dd class="span">${ranged ? `${amount(d.min)} to ${amount(d.max)}${unit}` : ''}</dd></div>`
+}
+const plugin = p => {
+  const u = unitOf.get(p), kin = p === u.head ? u.kin.filter(q => q.ops?.length) : []
+  if (kin.length) return `
+        <section class="plugin" id="plugin" aria-label="Plugins">
+          <h2>Plugins</h2>
+          <dl class="kinds">${kin.flatMap(q => q.ops.map(o => `<div><dt><a href="/package/${q.short}/#plugin"><code>${esc(o.id)}</code></a></dt><dd><ul class="tags">${tags(o)}</ul></dd><dd class="n">${o.params.length} ${o.params.length === 1 ? 'parameter' : 'parameters'}</dd></div>`)).join('')}</dl>
+        </section>`
+  if (!p.ops?.length) return ''
+  return `
+        <section class="plugin" id="plugin" aria-label="${p.ops.length > 1 ? 'Plugins' : 'Plugin'}">
+          <h2>${p.ops.length > 1 ? 'Plugins' : 'Parameters'}</h2>${p.ops.map(o => `${p.ops.length > 1 ? `
+          <h3><code>${esc(o.id)}</code></h3>` : ''}
+          <ul class="tags">${tags(o)}</ul>${o.params.length ? `
+          <dl class="params">${o.params.map(param).join('')}</dl>` : ''}`).join('')}
+        </section>`
+}
+
 // A dossier, a package's page: npm's view of it and more, in the site's own make (the owner, 20 Nov: "we provide an
 // upgrade over npm view for package specific ecosystem"; a technical file in the mono, a rail of every package beside
 // it, before). Its head a part's, a band of the dark: its name, its scope quieter, and its version on a tag; what it
@@ -403,22 +457,26 @@ const dossier = p => {
   const facts = [
     ['Status', `<span title="${esc(meaning)}">${state}</span>`],
     updated && ['Updated', `<time datetime="${updated}">${updated}</time>`],
-    p !== u.head ? ['Family', `<a href="/package/${u.head.short}/">${esc(u.head.short)}</a>, ${under(u)}`] : u.kin.length && ['Family', under(u)],
+    // (a family's packages by name, each the way to its dossier: "nested packages")
+    p !== u.head ? ['Family', `<a href="/package/${u.head.short}/">${esc(u.head.short)}</a>, ${under(u)}`] : u.kin.length && ['Family', `${under(u)}: ${u.kin.map(q => `<a href="/package/${q.short}/">${esc(q.label)}</a>`).join(', ')}`],
+    p.ops?.length === 1 && ['Plugin', `<a href="#plugin"><code>${esc(p.ops[0].id)}</code></a>, ${kind(p.ops[0])}, ${p.ops[0].whole ? 'whole signal' : 'streaming'}, ${p.ops[0].params.length} ${p.ops[0].params.length === 1 ? 'parameter' : 'parameters'}`],
+    p.ops?.length > 1 && ['Plugins', `<a href="#plugin">${p.ops.length} processors</a>`],
     u.category && ['Category', `<a href="/package/?tag=${slug(u.category)}">${esc(u.category)}</a>`],
     cites.length && ['Standards', cites.join(', ')],
     ...trusted(p)
   ].filter(Boolean)
-  const hear = listen(p), held = breakdown(p)
+  const hear = listen(p), held = breakdown(p), plug = plugin(p)
   // (in its head what it does in a line, what stands before a description's first dash or colon; a longer one whole
   // over its facts)
-  const said = p.description.split(/\s[\u2014\u2013]\s|:\s|;\s|\s\(/)[0], whole = said !== p.description
-  const parts = [['facts', 'Facts'], hear && ['listen', 'Listen'], held && ['licences', 'Licences'], ...[...text.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(m => [m[1], m[2].replace(/<[^>]+>/g, '')])].filter(Boolean)
+  // (a family's own, where the home says a line of its own for it, LINES: that line, the description whole over the facts)
+  const said = p === u.head && LINES[u.id] || p.description.split(/\s[\u2014\u2013]\s|:\s|;\s|\s\(/)[0], whole = said !== p.description
+  const parts = [['facts', 'Facts'], hear && ['listen', 'Listen'], plug && ['plugin', /<h2>([^<]+)<\/h2>/.exec(plug)[1]], held && ['licences', 'Licences'], ...[...text.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(m => [m[1], m[2].replace(/<[^>]+>/g, '')])].filter(Boolean)
   return `<section class="part" aria-labelledby="pkg-title">
       <div class="pkg wrap" data-family="${p.family}">
       <header class="head">
-        <h1 id="pkg-title">${titled(p)}<small><a href="https://www.npmjs.com/package/${p.name}" title="${esc(p.name)} ${esc(p.version)} on npm">${esc(p.version)}</a></small></h1>
-        <p>${esc(said)}</p>
-        <button class="install" type="button" aria-label="Copy npm i ${p.name}"><span class="prompt" aria-hidden="true">$</span> npm i ${p.name}</button>
+        <h1 id="pkg-title">${titled(p)}${p.private ? '' : `<small><a href="https://www.npmjs.com/package/${p.name}" title="${esc(p.name)} ${esc(p.version)} on npm">${esc(p.version)}</a></small>`}</h1>
+        <p>${esc(said)}</p>${p.private ? '' : `
+        <button class="install" type="button" aria-label="Copy npm i ${p.name}"><span class="prompt" aria-hidden="true">$</span> npm i ${p.name}</button>`}
       </header>
       <div class="file">
         <nav class="contents" aria-label="On this page">
@@ -431,7 +489,7 @@ const dossier = p => {
         <p class="whole">${esc(p.description)}</p>` : ''}
         <section class="facts${lead ? ' pictured' : ''}" id="facts" aria-label="Facts">
           <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${lead}
-        </section>${hear}${held}
+        </section>${hear}${plug}${held}
         <div class="readme" id="readme">
 ${text}
         </div>
@@ -441,7 +499,7 @@ ${text}
     </section>`
 }
 
-const count = all.length
+const count = all.filter(p => !p.private).length
 
 // the dossiers made afresh: a package gone from the checkouts leaves no page behind (index.js and modules.css, written
 // by hand, stay)
@@ -484,6 +542,16 @@ rmSync(`${ROOT}modules`, { recursive: true, force: true })
 mkdirSync(`${ROOT}modules`, { recursive: true })
 writeFileSync(`${ROOT}modules/index.html`, moved('/package/'))
 for (const p of all) mkdirSync(`${ROOT}modules/${p.short}`, { recursive: true }), writeFileSync(`${ROOT}modules/${p.short}/index.html`, moved(`/package/${p.short}/`))
+// A package renamed or retired keeps its old address, which is indexed and linked: /modules/<old>/ forwards to the
+// dossier of what took its place. @audio/compile and its two are @audio/plugin's (on npm 23 Nov; the owner, 18 Nov:
+// "let's do the rename of compile to plugin"); audio-decode, deprecated on npm for @audio/decode, is decode's. (No
+// stub under /package/: those three stood there only in commits never pushed.) A name here that is a package again,
+// or one forwarded to no package, stops the script
+const RENAMED = { compile: 'plugin', 'compile-wam': 'plugin-wam', 'compile-vst': 'plugin-vst', 'audio-decode': 'decode' }
+for (const [was, now] of Object.entries(RENAMED)) {
+  if (byName.has(was) || !byName.has(now)) throw Error(`modules: RENAMED: ${was} to ${now}: ${byName.has(was) ? `${was} is a package here again` : `${now} is no package here`}`)
+  mkdirSync(`${ROOT}modules/${was}`, { recursive: true }), writeFileSync(`${ROOT}modules/${was}/index.html`, moved(`/package/${now}/`))
+}
 // how many dossiers a reader can listen in, and why the others cannot: a processor the editor cannot hold is named
 {
   const none = Object.groupBy(all.filter(p => !p.heard), p => p.unheard)
@@ -554,7 +622,7 @@ const drawing = id => `<svg class="pic" viewBox="${drawn.pictures[id].viewBox}" 
           <li data-module="${u.id}" data-category="${slug(u.category)}"${members(u).some(plays) ? ' data-plugin' : ''}${plays(p) ? ' data-own' : ''}><a href="/package/${p.short}/" aria-describedby="mod-${u.id}-about">${drawing(u.id)}<span class="name">${esc(p.short)}</span></a>
             <p class="what">${esc(LINES[u.id] ?? brief(p))}</p>${n ? `
             <details class="fold"><summary>${chevron}<span class="vh">${called}</span></summary><ul class="kin" aria-label="${called}">${u.kin.map(kin).join(' ')}</ul></details>` : ''}
-            <div class="floater" id="mod-${u.id}" hidden><p class="of">${esc(p.version)}${n ? `, ${many(n)}` : ''}</p><p id="mod-${u.id}-about">${does(p)}</p><p class="get"><code>npm i ${p.name}</code></p>${use ? `<pre class="use"><code>${use.map(said).join('\n')}</code></pre>` : ''}</div></li>` }
+            <div class="floater" id="mod-${u.id}" hidden><p class="of">${p.private ? many(n) : `${esc(p.version)}${n ? `, ${many(n)}` : ''}`}</p><p id="mod-${u.id}-about">${does(p)}</p><p class="get">${p.private ? `Each on npm by its own name: <code>npm i ${u.kin[0]?.name ?? p.name}</code>` : `<code>npm i ${p.name}</code>`}</p>${use ? `<pre class="use"><code>${use.map(said).join('\n')}</code></pre>` : ''}</div></li>` }
   // (a category's modules in two columns, a list each, in CATEGORIES' order (the owner, 17 Nov: "2 cols"), cut where
   // the two come nearest as tall: every row one height, its line one line and its packages folded (18 Nov), so the
   // first column takes half of them, the odd one over)
@@ -580,7 +648,7 @@ const drawing = id => `<svg class="pic" viewBox="${drawn.pictures[id].viewBox}" 
       </div>
       `
   // (and audio's version, the badge by the overview's library: the checkout's)
-  writeFileSync(f, organised(downloaded(between(home, 'modules', field).replace(/(<b data-modules>)\d+(<\/b>)/g, `$1${count}$2`).replace(/(<b data-version>)[^<]*(<\/b>)/g, `$1${byName.get('audio').version}$2`).replace(/(title=")\d+( packages" data-modules-tip)/g, `$1${count}$2`))))
+  writeFileSync(f, organised(downloaded(between(home, 'modules', field).replace(/(<b data-modules>)\d+(<\/b>)/g, `$1${count}$2`).replace(/(<b data-version>)[^<]*(<\/b>)/g, `$1${byName.get('audio').version}$2`))))
 }
 // The catalogue as data, /package/catalog.json: every category and how many packages it holds, every unit (a family's
 // own package or a library) with its category, its npm name and version, what it does and its family's other packages:
@@ -590,5 +658,7 @@ writeFileSync(`${ROOT}package/catalog.json`, JSON.stringify({
   categories: Object.keys(CATEGORIES).map(c => ({ tag: slug(c), name: c, n: tagged(c) })),
   units: units.map(u => ({ id: u.id, href: `/package/${u.head.short}/`, tag: slug(u.category ?? ''), npm: u.head.name, ver: u.head.version, description: u.head.description, kin: u.kin.map(q => ({ href: `/package/${q.short}/`, name: q.label, description: q.description })) })),
 }, null, 1) + '\n')
+// (the home's menu names the plugins and the categories: its lists written again, scripts/home-menu.mjs)
+menu()
 section('package')
 console.log(`modules: ${count} packages in ${units.length} units, ${Object.keys(CATEGORIES).length} categories`)

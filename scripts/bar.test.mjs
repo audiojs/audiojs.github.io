@@ -11,11 +11,11 @@ const classes = path => bar(path).match(/<header class="([^"]*)">/)[1]
 
 test('the header lies on the dark on every page; the home\'s name the mark alone (its word out of sight: the title says it)', () => {
   assert.equal(classes('/'), 'site-bar on-dark wordless')
-  for (const path of ['/lab/logo/', '/lab/', '/lab/waveform/', '/package/', '/package/biquad/', '/util/', '/util/loudness/', '/comparison/', '/about/']) assert.equal(classes(path), 'site-bar on-dark', path)
+  for (const path of ['/logo/', '/lab/', '/lab/waveform/', '/package/', '/package/biquad/', '/util/', '/util/loudness/', '/comparison/', '/about/']) assert.equal(classes(path), 'site-bar on-dark', path)
 })
 
 test('the header is the name, then the menu: the sections and GitHub; no words of where the page is', () => {
-  for (const path of ['/', '/util/', '/util/loudness/', '/package/biquad/', '/lab/logo/', '/comparison/']) {
+  for (const path of ['/', '/util/', '/util/loudness/', '/package/biquad/', '/logo/', '/comparison/']) {
     const parts = [...bar(path).matchAll(/class="(site-brand|site-menu|site-gh|site-at)"|<(nav) /g)].map(m => m[1] ?? m[2])
     assert.deepEqual(parts, ['site-brand', 'site-menu', 'nav', 'site-gh'], path)
     // (along its top edge first, the page's loading and its work: bar.js lays its ticks, then its border)
@@ -39,7 +39,7 @@ const page = (header, head = '  <link rel="stylesheet" href="/audio/assets/token
   `<!DOCTYPE html>\n<html>\n<head>\n  <title>t</title>\n${head}  <link rel="stylesheet" href="own.css">\n</head>\n<body>\n  ${header}\n  <main>kept</main>\n</body>\n</html>\n`
 
 test('a page refreshed takes the chrome as it is; refreshed again, it is the same, whichever way its header lies', () => {
-  for (const path of ['/', '/lab/logo/', '/lab/waveform/']) for (const was of ['<header class="site-bar"><nav>old</nav></header>', '<header class="site-bar on-dark"><nav>old</nav></header>']) {
+  for (const path of ['/', '/logo/', '/lab/waveform/']) for (const was of ['<header class="site-bar"><nav>old</nav></header>', '<header class="site-bar on-dark"><nav>old</nav></header>']) {
     const once = refresh(page(was), path)
     assert.ok(once.includes(bar(path)) && once.includes(chrome()) && !once.includes('old</nav>') && !once.includes('?v=old'), `${path} from ${was.slice(0, 36)}`)
     assert.ok(once.includes('<main>kept</main>') && once.includes('href="own.css"'), 'the page\'s own left as it was')

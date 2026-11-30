@@ -6,16 +6,17 @@
 // row scrolled sideways. A column says its tool's platform, what it is made for, how it is installed, whether it streams, edits non-destructively and undoes, and its licence (the document's cells, a dash
 // where it has none); how many of the suite's features it passes, folded one bar, unfolded a row a group; how much
 // faster or slower than audio it ran what the document timed for both, folded the median, unfolded a row an operation.
-// A tool's name, a link to its site, says what it is in its title; the tools the suite does not run are the page's.
-// And the whole document as a page (comparison/index.html), set as a dossier. Nothing here is written by hand but
-// which tools come first. Run after either changes: npm run compare
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
+// A tool's name, a link to its site, says what it is in its title; the tools the suite does not run are the
+// document's, which the chart's foot and the page's head link to. The chart's page is /comparison/, the block on a
+// page of its own (scripts/section-pages.mjs). Nothing here is written by hand but which tools come first. Run after
+// either changes: npm run compare
+import { readFileSync, writeFileSync, existsSync } from 'fs'
 import { join, resolve } from 'path'
 import { homedir } from 'os'
 import { Marked } from 'marked'
 import { ROOT, esc, between } from './page-helpers.mjs'
 import { write as section } from './section-pages.mjs'
-import { bar, chrome, STILL } from './bar.mjs'
+import { STILL } from './bar.mjs'
 import { AUDIO } from './serve.mjs'
 
 const source = join(AUDIO, 'docs/comparison.md'), TEST = join(resolve(process.env.AUDIO_ROOT || join(homedir(), 'projects/@audio')), 'test')
@@ -197,16 +198,87 @@ const home = () => {
   // their owners')
   const key = `
       <p class="key">${MARKS.map(([m, said]) => `<span><i class="m" data-m="${m}" aria-hidden="true"></i>${said}</span>`).join('')}<span><b class="nd" aria-hidden="true">–</b>no data</span></p>
-      <p class="from">From <a href="/comparison/">docs/comparison.md</a>${timedOn ? `, timed ${timedOn}` : ''}, and <a href="/test/">the conformance suite</a>, run ${when}; not a certification. Names and marks are their owners'.</p>`
-  return chart + key
+      <p class="from">From <a href="${REPO}/blob/HEAD/docs/comparison.md">docs/comparison.md</a>${timedOn ? `, timed ${timedOn}` : ''}, and <a href="/test/">the conformance suite</a>, run ${when}; not a certification. Names and marks are their owners'.</p>`
+  return difference() + chart + key + wider()
+}
+// The wider matrix (the owner, 27 Nov: "We need wider tool matrix"): every tool the document's matrix has a column
+// for, the suite's or not (pydub, aubio, Essentia, MATLAB among them), by what the document says each offers, not by
+// what was measured: its name, what it is made for, its language and its licence, then what it offers, folded how
+// many of the document's features it has and a bar of them, unfolded a row a group of the matrix (I/O, editing, time
+// and pitch… the matrix' own, its Identity and Misc left out: words about the tool, said in the rows over it), a mark
+// a feature: has, where the cell names a way (the names in the mark's title), partial or not applicable as the cell
+// says, has not where it is a dash, a no, or left to the reader's own code. Under it, what it is
+const wider = () => {
+  const groups = [...new Set(features.map(f => f.group))].filter(g => !['Identity', 'Misc'].includes(g)), all = features.filter(f => groups.includes(f.group))
+  const state = cell => /^partial\b/i.test(bare(cell)) ? 'part' : /^n\/a\b/i.test(bare(cell)) ? 'na' : lacks(cell) ? 'none' : 'pass'
+  const said = { pass: 'has', part: 'partial', na: 'not applicable', none: 'has not' }
+  const tr = (key, label, draw, style = '') => `<div class="tr ${key}"${style}><span class="ax">${label}</span>${tools.map(draw).join('')}</div>`
+  const name = t => { const site = link(fact(t, 'Link')), lines = [t, bare(fact(t, 'Scope')), `Language: ${bare(fact(t, 'Language'))}`, `Runs in: ${bare(fact(t, 'Platform'))}`, `API: ${bare(fact(t, 'API style'))}`], shown = logo(t) + esc(t)
+    return `<span class="c tx nm${t === tools[0] ? ' own' : ''}">${site ? `<a href="${esc(site)}" title="${tip(lines)}">${shown}</a>` : `<span title="${tip(lines)}">${shown}</span>`}</span>` }
+  const text = row => t => fact(t, row) ? words(inline(fact(t, row).replace(/\s*\([^)]*\)$/, '')), bare(fact(t, row))) : dash()
+  const count = t => all.filter(f => state(f.of[t]) === 'pass').length, part = t => all.filter(f => state(f.of[t]) === 'part').length
+  const offers = t => `<span class="c"><span class="sum" title="${tip([`${count(t)} of ${all.length} features, as the document lists them`, part(t) && `${part(t)} partial`, ...groups.map(g => { const fs = all.filter(f => f.group === g); return `${g}: ${fs.filter(f => state(f.of[t]) === 'pass').length} of ${fs.length}` })])}"><b>${count(t)}</b> / ${all.length}</span><i class="bar" style="--p: ${share(count(t), all.length)}; --f: 0" aria-hidden="true"></i></span>`
+  const group = g => t => `<span class="c">${all.filter(f => f.group === g).map(f => mark(state(f.of[t]), [`${g}: ${f.name}`, state(f.of[t]) === 'none' ? said.none : bare(f.of[t])])).join('')}</span>`
+  const rows = [tr('names', '', name), tr('made', 'Made for', text('Scope')), tr('lang', 'Language', text('Language')), tr('lic', 'Licence', text('License')),
+    `<details class="tr fold feat" open><summary aria-label="Offers: a row each"><span class="ax">Offers<i class="sign" aria-hidden="true"></i></span>${tools.map(offers).join('')}</summary>${groups.map(g => { const n = all.filter(f => f.group === g).length; return `
+          ${tr('sub', esc(g), group(g), ` style="--per: ${n > 9 ? Math.ceil(n / 2) : n}"`)}` }).join('')}
+        </details>`]
+  return `
+      <h3 class="wider" id="matrix">By its own documentation</h3>
+      <div class="chart" role="region" aria-label="audio beside ${tools.length - 1} tools, by what the document says each offers, a column each" tabindex="0" style="--n: ${tools.length}; --rows: ${rows.length}">
+        <i class="fade" aria-hidden="true"></i>${rows.map((r, i) => `
+        ${r.replace(/^<(div|details) class="tr ([^"]+)"/, `<$1 class="tr $2" style="grid-row: ${i + 1}"`)}`).join('')}
+      </div>
+      <p class="from">What each tool offers, as <a href="${REPO}/blob/HEAD/docs/comparison.md#comparison-matrix">docs/comparison.md</a> lists it from the tools' own documentation: ${all.length} features in ${groups.length} groups, a mark's tooltip the names it goes by there. Not measured: the chart above is.</p>`
+}
+
+// The difference, the page's first thing (the owner, 28 Nov: "The how does it compare page is strange - it doesn't
+// explain the difference, like what other item gives audiojs doesn't", then "go on with comparison doc, what each tool
+// gives, with sources"): a row a tool of the document's matrix: what it is made for; what it has that audio has not;
+// what audio has that it has not. All of it the document's. What a tool gives: the document's own part of that name,
+// a fact a row, each from the tool's own documentation, with what audio has in its place and the source's address:
+// here a line a fact, audio's side under it, quieter, the source a link after it; then the features of the matrix the
+// tool has and audio has not, where it ran faster than audio in the document's timings and by how much, and what it
+// works with (the matrix' Integrations). What audio has that it has not: the matrix' features, a count with its bar,
+// a soft tag a group, its names the tag's tooltip. The matrix lists audio's own features, so it alone shows little of
+// what a tool does beyond audio: that is what the part of what each gives is for, and the page says it is not all
+const GIVEN = 'What each gives that audio does not'
+const given = tables(part(GIVEN))[0].rows.map(([tool, gives, ours, source]) => ({ tool: bare(tool), gives, ours, source: link(source ?? '') }))
+{ const strange = given.filter(g => !tools.includes(g.tool)), bare = given.filter(g => !g.gives || !g.ours || !g.source)
+  if (strange.length) throw Error(`compare: "${GIVEN}" names a tool the matrix has no column for: ${strange.map(g => g.tool).join(', ')}`)
+  if (bare.length) throw Error(`compare: "${GIVEN}": a fact without what audio has in its place or without its source: ${bare.map(g => `${g.tool}: ${g.gives.slice(0, 40)}`).join('; ')}`) }
+const difference = () => {
+  const groups = [...new Set(features.map(f => f.group))].filter(g => !['Identity', 'Misc'].includes(g)), all = features.filter(f => groups.includes(f.group)), mine = tools[0]
+  const has = cell => !lacks(cell) && !/^n\/a\b/i.test(bare(cell))
+  const tags = fs => groups.map(g => [g, fs.filter(f => f.group === g)]).filter(([, of]) => of.length).map(([g, of]) => `<span class="grp" title="${tip([g, ...of.map(f => f.name)])}">${esc(g)} <b>${of.length}</b></span>`).join('')
+  const host = url => new URL(url).hostname.replace(/^www\./, '')
+  const rows = tools.slice(1).map(t => {
+    const theirs = all.filter(f => has(f.of[t]) && !has(f.of[mine])), ours = all.filter(f => has(f.of[mine]) && !has(f.of[t])), site = link(fact(t, 'Link'))
+    const faster = timed.includes(t) ? speed.rows.flatMap(([op, own, ...rest]) => { const time = rest[timed.indexOf(t)]; return time && !lacks(time) && ms(time) && ms(own) && ms(own) / ms(time) >= 1.05 ? [[bare(op), ms(own) / ms(time), bare(time), bare(own)]] : [] }) : []
+    const timedFor = timed.includes(t) ? speed.rows.filter(([, own, ...rest]) => { const time = rest[timed.indexOf(t)]; return time && !lacks(time) && ms(time) && ms(own) }).length : 0
+    const world = fact(t, 'Integrations'), lines = [
+      ...given.filter(g => g.tool === t).map(g => `<div class="gives"><p>${inline(g.gives)} <a class="src" href="${esc(g.source)}" title="${tip(['Its source', g.source])}">${esc(host(g.source))}</a></p><p class="has"><span class="k">audio</span>${inline(g.ours)}</p></div>`),
+      theirs.length ? `<p><span class="k">Features</span>${theirs.map(f => `<span title="${tip([`${f.group}: ${f.name}`, bare(f.of[t])])}">${esc(f.name)}</span>`).join(', ')}</p>` : '',
+      faster.length ? `<p><span class="k">Faster</span>${faster.map(([op, f, time, own]) => `<span title="${tip([op, `${time}, audio ${own}`])}">${esc(op)} ${x(f)}</span>`).join(', ')} <small>of ${timedFor} timed</small></p>` : timedFor ? `<p class="none"><span class="k">Faster</span>in none of the ${timedFor} timed</p>` : '',
+      has(world) ? `<p><span class="k">Works with</span>${inline(world)}</p>` : '']
+    return `
+          <tr><th scope="row">${site ? `<a href="${esc(site)}">${logo(t)}${esc(t)}</a>` : `${logo(t)}${esc(t)}`}<small>${inline(fact(t, 'Scope'))}</small><small>${[bare(fact(t, 'Language')), bare(fact(t, 'License'))].filter(Boolean).map(esc).join(', ')}</small></th><td class="theirs">${lines.join('')}</td><td class="ours"><p><b>${ours.length}</b> of ${all.length}<i class="bar" style="--p: ${share(ours.length, all.length)}"></i></p><p class="grps">${tags(ours)}</p></td></tr>` })
+  return `
+      <table class="diff" id="difference">
+        <thead><tr><th scope="col">Tool, made for</th><th scope="col">It has, audio has not</th><th scope="col">audio has, it has not</th></tr></thead>
+        <tbody>${rows.join('')}
+        </tbody>
+      </table>
+      <p class="from">Read off <a href="${REPO}/blob/HEAD/docs/comparison.md#${slug(GIVEN)}">docs/comparison.md</a>: what each tool gives, ${given.length} facts from the tools' own documentation, each with its source and what audio has in its place, not all there is; then its matrix of ${all.length} features, its timings${timedOn ? ` of ${timedOn}` : ''} and what it says each tool works with. The matrix lists what audio does, so the right column counts audio's own list.</p>`
 }
 
 // The home: its chart between its markers
 {
   const f = `${ROOT}index.html`
   writeFileSync(f, between(readFileSync(f, 'utf8'), 'compared', home() + '\n      '))
-  // (and the page that shows it, /about/: the home's own blocks on a page, scripts/section-pages.mjs)
-  section('about')
+  // (and the page that shows it, /comparison/: the home's own block on a page, scripts/section-pages.mjs; the whole
+  // document set as a dossier stood there till 27 Nov: "now it's just rendered markdown - verbose, hard to make sense")
+  section('comparison')
   console.log(`compare: the home's chart, audio beside ${row.length - 1} tools measured by the suite ${when}`)
   // (what the document leaves unsaid of a tool the suite measured: a dash in its column, to be written there)
   const gaps = row.map(c => [c.name, [!c.scope && 'Scope', !c.where && 'Platform', !c.packaging && 'Packaging', ...c.edits.filter(([, , w]) => !w).map(([n]) => n), !c.licence && 'License', !c.own && !c.median && 'Performance'].filter(Boolean)]).filter(([, g]) => g.length)
@@ -214,58 +286,4 @@ const home = () => {
   // (the tools with no mark of their own kept: their names alone)
   const unmarked = row.map(thing).filter(name => !logo(name))
   if (unmarked.length) console.log(`compare: no mark in ${TOOLS} for ${unmarked.join(', ')}`)
-}
-
-// The page: the whole document, its parts in the rail
-{
-  const body = md.parse(text.replace(/^# [^\n]*\n/, '')), parts = [...body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, html]) => [id, html.replace(/<[^>]+>/g, '')])
-  const title = text.match(/^# ([^\n]+)/)[1], lead = text.split('\n').find(l => l.trim() && !l.startsWith('#')), description = 'audio beside pydub, librosa, aubio, Essentia, Pedalboard, SoX, FFmpeg, Audacity and MATLAB, feature by feature; the tools of another kind; what was measured, and what it means.'
-  mkdirSync(`${ROOT}comparison`, { recursive: true })
-  writeFileSync(`${ROOT}comparison/index.html`, `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(title)} – audiojs</title>
-  <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#0d1014">
-  <link rel="canonical" href="https://audio.js.org/comparison/">
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://audio.js.org/comparison/">
-  <meta property="og:title" content="${esc(title)}">
-  <meta property="og:description" content="${esc(description)}">
-  <meta property="og:site_name" content="audiojs">
-  <meta property="og:image" content="https://audio.js.org/icon-512.png">
-${chrome()}  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/comparison/comparison.css">
-</head>
-<body>
-  ${bar('/comparison/')}
-  <div class="site-page">
-    <nav class="site-rail" aria-label="Contents">
-      <ul>${parts.map(([id, name]) => `
-        <li><a href="#${id}"><span class="ticked">${esc(name)}</span></a></li>`).join('')}
-      </ul>
-    </nav>
-    <main class="site-main">
-      <article class="dossier">
-        <header class="file">
-          <nav class="trail" aria-label="Breadcrumb"><a class="ticked" href="/">audio</a> / <span aria-current="page">comparison</span></nav>
-          <h1>${inline(title)}</h1>
-          <p class="lead">${inline(lead)}</p>
-        </header>
-        <div class="readme">
-${body.replace(`<p>${inline(lead)}</p>\n`, '')}
-          <p>The document: <a href="${REPO}/blob/HEAD/docs/comparison.md">docs/comparison.md</a> in audiojs/audio. This page is made from it.</p>
-        </div>
-      </article>
-    </main>
-  </div>
-</body>
-</html>
-`)
-  console.log(`compare: comparison/index.html, ${parts.length} parts, ${features.length} features of ${tools.length} tools`)
 }
