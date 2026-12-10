@@ -1,4 +1,4 @@
-// What the playground hears of a sound before it names it (audiojs/audio repl/worker.js kind): the stretches kind.js
+// What the playground hears of a sound before it names it (audiojs/audio app/worker.js kind): the stretches kind.js
 // names (spans: the whole of it up to a minute in equal parts of 10 s at most, else six stretches of 10 s spread evenly
 // from its start to its end), each its channels' mean. The same in the page and in readings.mjs.
 import { called, spans } from './kind.js'

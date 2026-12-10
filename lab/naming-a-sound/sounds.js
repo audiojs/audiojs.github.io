@@ -4,7 +4,7 @@ import { RATE, sound } from '../kit.js'
 
 export { RATE }
 const seconds = s => new Float32Array(Math.round(s * RATE))
-// seeded, so the noise is the same everywhere (Numerical Recipes' LCG, as audiojs/audio's test/repl/kind.test.js)
+// seeded, so the noise is the same everywhere (Numerical Recipes' LCG, as audiojs/audio's test/app/kind.test.js)
 const random = (s = 9) => () => (s = (s * 1664525 + 1013904223) % 4294967296, s / 4294967296 - .5)
 
 export const SOUNDS = {
@@ -22,7 +22,7 @@ export const SOUNDS = {
   } },
   silence: { name: 'Silence', make: () => seconds(2) },
   // a band, 5 s: plucked chords (C, Am, F, G) over a bass two octaves down, a tick on each half second; @audio/neural-
-  // denoise's own test signal, as audiojs/audio's test/repl/kind.test.js makes it
+  // denoise's own test signal, as audiojs/audio's test/app/kind.test.js makes it
   band: { name: 'A band (plucked chords)', make() {
     const out = seconds(5), chords = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], hz = m => 440 * 2 ** ((m - 69) / 12), r = random(9)
     for (let b = 0; b * .5 < 5; b++) {

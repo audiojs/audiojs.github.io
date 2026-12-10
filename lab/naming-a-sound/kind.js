@@ -79,14 +79,14 @@ export function likest(tags) {
 export const called = tags => likest(tags)[0]?.[0] ?? ''
 
 // What each kind of sound is commonly given next: the edits an embedded editor suggests for a sound of the reader's,
-// and for the page's own where the page names none (repl/editor/menus.js suggested), by the word for it, in the order
-// they go in a chain, each a call as an embedding page's ops write it (repl/editor/config.js quickOf); '', the general
-// row: a sound with no word, or a word with no row. Each a step of the recipes (repl/recipes.js; their sources,
+// and for the page's own where the page names none (app/editor/menus.js suggested), by the word for it, in the order
+// they go in a chain, each a call as an embedding page's ops write it (app/editor/config.js quickOf); '', the general
+// row: a sound with no word, or a word with no row. Each a step of the recipes (app/recipes.js; their sources,
 // .work/recipes.md), its values a preset of the library's (fn/specs.js, fn/check.js its sources) or the edit's own
 // default. A word heard here and not in it (silence, an instrument, a bird, rain) has no practice named for it yet
 export const NEXT = {
   // the edits any sound is given: trimmed (the library's threshold), normalized (its peak to 0 dBFS, the library's),
-  // faded in and out (0.5 s each, a fade's own settings as its card opens: repl/ops.js)
+  // faded in and out (0.5 s each, a fade's own settings as its card opens: app/ops.js)
   '': ['trim', 'normalize', 'fade(0.5, 0.5)'],
   // the Podcast voice and Narration recipes' order: the rumble, handling and plosive thumps under a voice, below 80 Hz;
   // the noise (DeepFilterNet3, 18 dB down, fn/deepfilter.js); every pause to 0.3 s (shrink's own); Apple Podcasts'
@@ -100,7 +100,7 @@ export const NEXT = {
   // (deepfilter's own `music: 'pass'`); the episode at Apple Podcasts' −16 LUFS, which is of the whole of it
   'speech and music': ['deepfilter', "normalize('podcast')"]
 }
-// The recipes each kind is offered first (repl/recipes.js offered, by name), as NEXT gives its edits: the same kinds,
+// The recipes each kind is offered first (app/recipes.js offered, by name), as NEXT gives its edits: the same kinds,
 // a sound with no word or a word with no row offered the general row (''), the rest of the recipes after the row in
 // their own order. A voice: cleaned, its platforms, enhanced; music: mastered for streaming, to a reference, warm, a
 // record, a damaged take; a voice over a bed: the episode, the voice, the master; wind or hum heard: the clean-up of a

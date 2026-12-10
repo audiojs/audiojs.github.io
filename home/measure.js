@@ -1,6 +1,6 @@
 // The sound measured, on a sheet over the page (the owner, 27 Nov: "The analyze doesn't display info modal - why? I
 // think it would be meaningful to show exhaustive info, no? Like table etc."): what the opening's editor holds, as its
-// engine measures it (the element's measure(), audiojs/audio repl/embed.js: each figure a stat of the library by its
+// engine measures it (the element's measure(), audiojs/audio app/embed.js: each figure a stat of the library by its
 // name, README Analysis), set as a table in parts. A figure read on a scale has a bar of its own in its row, every bar
 // of a part on one scale, named over them ("loudness is noisy in a sense not clear what is what": its three readings
 // stood as three marks on one line; a row a bar now); the loudness bars cross the delivery targets the library checks
