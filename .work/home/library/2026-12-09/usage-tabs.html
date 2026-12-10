@@ -1,0 +1,165 @@
+    <!-- usage (the part that was start, its id and its classes still): the ways audiojs is used (the owner, 17 Nov:
+         the library or its polyfill, single packages, the CLI, the editor, agents, the desktop app). Its name for a
+         screen reader and the page's outline alone (.vh). Its six ways one row of square tabs on the page's dark, from
+         the sheet's top, a rule along it (the owner, 17 Nov: "make across look like tabs", "the tabs are full row"):
+         each tab its name, a path, and under it its line, and at its right a square of the marks of what the way goes
+         with, two by two (the owner, 17 Nov: "make square layout for the icons"; the marks home/ways/, each named, its
+         tooltip what it stands for; which and whose, home/ways/README.md); the one chosen the sheet's light, running on
+         into the sheet under it (a press or the arrows: radios, no script). Under the row the way chosen, its parts as
+         rows, as the tools' and the modules' categories are: a part's title at the left, what it is at its right on the
+         page's columns: what it is installed or run with and its least use, on a black panel (what is audiojs's lit; the
+         library's the command that installs audio, pressed to copy, over its import); a few words on the way (the
+         library's: what audio adds to its packages; the packages': how they are named and found); its main uses, one to
+         four, as cards, a card a column: each a line of what it is for over its code, the README's own calls; its links,
+         each address checked. The titles are the owner's to settle. The packages' code is their READMEs' (@audio/decode,
+         @audio/loudness, @audio/stretch, web-audio-api); the Mac app's is desktop/README.md's: it is not released, it
+         builds from a checkout of audio, so its link is its source. The code's panels dark and flat, a terminal's as wide
+         as its line; on a key of their own the trial of its lines numbered (plain, numbers). Its earlier forms (a list
+         down the first column, a row of pulses, the tabs with drawings, the way in three columns, the code grey or
+         outlined, the code with a cast) are the workshop's (.work/home/usage/) -->
+    <section class="part" id="start" aria-labelledby="start-title" data-block="usage" hidden>
+      <div class="begin wrap">
+      <h2 class="vh" id="start-title">Usage</h2>
+      <!-- the ways, and their code's panels dark (the owner, 17 Nov: "The code sections must be dark"), flat (18 Nov:
+           "make them flat, it's not device"); on a key of their own (home/variants.js) a trial (18 Nov: "Code section -
+           would worth adding line numbers maybe?"): plain, as written, or numbers, a file's lines numbered at its left
+           (home/variants/code-numbers.css) -->
+      <div class="uses" id="code">
+        <div class="tabs">
+          <input type="radio" name="use" id="use-js" checked><label for="use-js"><h3><span class="slash">/</span>api</h3><p>JavaScript</p><span class="with"><i class="mark" role="img" aria-label="Node.js" title="Node.js&#10;Runs in Node" style="--src: url(/home/ways/node.svg)"></i><i class="mark" role="img" aria-label="Deno" title="Deno&#10;Runs in Deno" style="--src: url(/home/ways/deno.svg)"></i><i class="mark" role="img" aria-label="Bun" title="Bun&#10;Runs in Bun" style="--src: url(/home/ways/bun.svg)"></i><i class="mark" role="img" aria-label="Browsers" title="Browsers&#10;Runs in a browser" style="--src: url(/home/ways/browser.svg)"></i></span></label>
+          <input type="radio" name="use" id="use-sh"><label for="use-sh"><h3><span class="slash">/</span>cli</h3><p>Terminal</p><span class="with"><i class="mark" role="img" aria-label="macOS" title="macOS&#10;Plays and records natively on macOS" style="--src: url(/home/ways/macos.svg)"></i><i class="mark" role="img" aria-label="Linux" title="Linux&#10;The same on Linux, x64 and arm64, and on Windows, x64" style="--src: url(/home/ways/linux.svg)"></i><i class="mark" role="img" aria-label="GitHub Actions" title="GitHub Actions&#10;Runs as a step in CI" style="--src: url(/home/ways/github-actions.svg)"></i></span></label>
+          <input type="radio" name="use" id="use-pkg"><label for="use-pkg"><h3><span class="slash">/</span>plugins</h3><p>Extensions</p><span class="with"><i class="mark" role="img" aria-label="audio" title="audio&#10;A processor the library and the editor play" style="--src: url(/home/ways/audio.svg)"></i><i class="mark" role="img" aria-label="AudioWorklet" title="AudioWorklet&#10;The same processor in a browser’s audio thread" style="--src: url(/home/ways/browser.svg)"></i><i class="mark" role="img" aria-label="CLAP, experimental, macOS" title="CLAP, experimental, macOS&#10;Built to a CLAP or a VST3 plugin, from source" style="--src: url(/home/ways/clap.svg)"></i></span></label>
+          <input type="radio" name="use" id="use-mcp"><label for="use-mcp"><h3><span class="slash">/</span>mcp</h3><p>Agents</p><span class="with"><i class="mark" role="img" aria-label="Claude Code" title="Claude Code&#10;An agent it serves" style="--src: url(/home/ways/claude.svg)"></i><i class="mark" role="img" aria-label="Codex" title="Codex&#10;OpenAI&#x27;s agent" style="--src: url(/home/ways/openai.svg)"></i><i class="mark" role="img" aria-label="Gemini CLI" title="Gemini CLI&#10;Google&#x27;s agent" style="--src: url(/home/ways/gemini.svg)"></i><i class="mark" role="img" aria-label="And others" title="And others&#10;Cursor, Kimi Code, Pi, OpenCode, Zed, Qwen Code, Factory Droid and any MCP agent" style="--src: url(/home/ways/more.svg)"></i></span></label>
+          <input type="radio" name="use" id="use-html"><label for="use-html"><h3><span class="slash">/</span>sdk</h3><p>Web-components</p><span class="with"><i class="mark" role="img" aria-label="In a page" title="In a page&#10;Custom elements, one script tag" style="--src: url(/home/ways/embed.svg)"></i><i class="mark" role="img" aria-label="Browsers" title="Browsers&#10;Runs in a browser" style="--src: url(/home/ways/browser.svg)"></i></span></label>
+        </div>
+        <div class="demos">
+          <div class="demo" data-use="js">
+            <div class="shelf"><div class="words"><h4>Install</h4></div><div class="run">
+              <button class="install first" type="button" data-says="sh" aria-label="Copy npm i audio"><span class="prompt" aria-hidden="true">$</span> npm i audio</button>
+              <pre class="first" data-says="js"><code>import audio from 'audio'
+await audio('voice.wav').trim().normalize('podcast').save('clean.mp3')</code></pre>
+            </div></div>
+            <div class="shelf"><div class="words"><h4>How it works</h4></div><p class="say">A sound is a chain of edits. Nothing is rendered until it is played, saved or measured. On top of its packages it adds paging (no 2 GB limit), streaming (it plays and encodes while it decodes) and non-destructive edits (infinite undo).</p></div>
+            <div class="shelf"><div class="words"><h4>Examples</h4></div>
+              <ol class="cases">
+                <li><p>Clean a take, and prove it meets Apple's podcast spec.</p><pre><code>let voice = audio('voice.wav')
+  .trim().normalize('podcast')
+await voice.save('clean.mp3')
+let { pass, rules } =
+  await voice.check('podcast')</code></pre></li>
+                <li><p>Master a song to a reference track: its tone, width and loudness.</p><pre><code>audio('mix.wav')
+  .master(await audio('ref.wav'))
+  .save('master.wav')</code></pre></li>
+                <li><p>Tighten the pauses of a talking-head video; the same cuts go to the video editor.</p><pre><code>let talk = audio('talk.mp4')
+  .shrink(0.3)
+await talk.save('talk.m4a')
+await talk.save('talk.edl')</code></pre></li>
+                <li><p>The page's Audio element in Node, Bun and Deno: one import, the same events and promises.</p><pre><code>import 'audio/polyfill'
+let song = new Audio('song.mp3')
+await song.play()
+song.currentTime = 30</code></pre></li>
+              </ol>
+            </div>
+            <div class="shelf"><div class="words"><h4>Links</h4></div><ul class="refs"><li><a class="out" href="/package/audio/">docs<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/audio/#api">API<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/audio/#audio-anywhere">polyfill<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="https://www.npmjs.com/package/audio">npm<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="https://github.com/audiojs/audio">source<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul></div>
+          </div>
+          <div class="demo" data-use="sh">
+            <div class="shelf"><div class="words"><h4>Run</h4></div><div class="run">
+              <pre class="first" data-says="sh"><code>npx audio voice.wav trim normalize podcast save clean.mp3</code></pre>
+            </div></div>
+            <div class="shelf"><div class="words"><h4>How it works</h4></div><p class="say">A source, its edits in order, a sink. With no sink, a file opens in the terminal's player.</p></div>
+            <div class="shelf"><div class="words"><h4>Examples</h4></div>
+              <ol class="cases">
+                <li><p>Check a file against a delivery spec. A fail exits 1, so the line guards a build.</p><pre><code>$ audio clean.mp3 check podcast
+  ✓ Loudness -16.44 LUFS  -17 to -15
+  ✓ True peak -1.18 dBTP  ≤ -1
+  pass</code></pre></li>
+                <li><p>Play a hook on a loop; play with effects applied live.</p><pre><code>$ audio song.mp3 30s..45s play loop
+$ audio song.mp3 normalize \
+    broadcast highpass 80hz play</code></pre></li>
+                <li><p>Split an album at its cue sheet, each track tagged.</p><pre><code>$ audio album.wav split \
+    --cue album.cue \
+    save '{i} - {title}.mp3'</code></pre></li>
+              </ol>
+            </div>
+            <div class="shelf"><div class="words"><h4>Links</h4></div><ul class="refs"><li><a class="out" href="/package/audio/#cli-1">commands<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/audio/#batch">batch<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/audio/#check-in-ci">check in CI<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul></div>
+          </div>
+          <div class="demo" data-use="pkg">
+            <div class="shelf"><div class="words"><h4>Use</h4></div><div class="run">
+              <pre class="first" data-says="js"><code>import audio from 'audio'
+await audio('take.wav').compressor(-30, 8).save('out.wav')</code></pre>
+            </div></div>
+            <div class="shelf"><div class="words"><h4>How it works</h4></div><p class="say">A plugin is a processor from an <code>@audio</code> package: an effect, a repair, a synth. Its family installs with audio and loads at the first render that calls it. A value takes its parameter’s unit. The same processor runs in an AudioWorklet and, experimental and on macOS, builds to VST3 and CLAP.</p></div>
+            <div class="shelf"><div class="words"><h4>Examples</h4></div>
+              <ol class="cases">
+                <li><p>By its name, a value in its parameter’s unit.</p><pre><code>audio('take.wav')
+  .compressor({ attack: '10ms' })
+  .delay({ time: '250ms' })</code></pre></li>
+                <li><p>One of your own: a block processor, by a name of yours.</p><pre><code>audio.op('invert', (inp, out) => {
+  for (let c = 0; c < inp.length; c++)
+    out[c].set(inp[c].map(v => -v))
+})
+audio('take.wav').invert()</code></pre></li>
+                <li><p>The contract: a function that returns a function, its parameters on it.</p><pre><code>export const gain = (ctx) =>
+  (inputs, outputs, params) => { … }
+gain.params = {
+  gain: { type: 'number', min: -60,
+    max: 24, default: 0, unit: 'dB' },
+}</code></pre></li>
+              </ol>
+            </div>
+            <div class="shelf"><div class="words"><h4>Links</h4></div><ul class="refs"><li><a class="out" href="/package/?plugins">all plugins<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="https://github.com/audiojs/audio/blob/HEAD/docs/plugins.md">writing one<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/plugin/">@audio/plugin<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/">every package<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul></div>
+          </div>
+          <div class="demo" data-use="html">
+            <div class="shelf"><div class="words"><h4>Use</h4></div><div class="run">
+              <pre class="first" data-says="html"><code>&lt;script type="module"
+  src="https://audio.js.org/audio/elements/index.js"&gt;&lt;/script&gt;</code></pre>
+            </div></div>
+            <div class="shelf"><div class="words"><h4>How it works</h4></div><p class="say">The editor in parts: custom elements a page composes, each the HTML face of a module the editor itself runs on, in the page's own DOM and styled by it. A sound's script runs in a worker; the page's thread stays free.</p></div>
+            <div class="shelf"><div class="words"><h4>Examples</h4></div>
+              <ol class="cases">
+                <li><p>A sound as a script makes it, with its picture and its parts</p><pre><code>&lt;audio-clip&gt;
+  &lt;audio src="take.mp3"
+    data-name="take.mp3"&gt;&lt;/audio&gt;
+  &lt;audio-code&gt;
+    &lt;pre&gt;&lt;code&gt;audio('take.mp3')
+  .trim()
+  .save('clean.mp3')&lt;/code&gt;&lt;/pre&gt;
+  &lt;/audio-code&gt;
+  &lt;audio-wave&gt;&lt;/audio-wave&gt;
+  &lt;audio-play&gt;&lt;/audio-play&gt;
+  &lt;audio-save&gt;&lt;/audio-save&gt;
+&lt;/audio-clip&gt;</code></pre></li>
+                <li><p>A script alone, coloured as the editor colours it, editable</p><pre><code>&lt;audio-code&gt;
+  &lt;pre&gt;&lt;code&gt;audio('take.mp3')
+  .normalize('podcast')&lt;/code&gt;&lt;/pre&gt;
+&lt;/audio-code&gt;</code></pre></li>
+                <li><p>The editor whole, in any page: the element's text is its script</p><pre><code>&lt;!-- audio/app/embed.js loaded --&gt;
+&lt;audio-app height="320"&gt;
+  &lt;pre&gt;audio('chime.wav').trim()&lt;/pre&gt;
+&lt;/audio-app&gt;</code></pre></li>
+              </ol>
+            </div>
+            <div class="shelf"><div class="words"><h4>Links</h4></div><ul class="refs"><li><a class="out" href="https://github.com/audiojs/audio/tree/HEAD/elements">every element<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="https://github.com/audiojs/audio/blob/HEAD/app/README.md">the editor's options<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/audio/app/">open the editor<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul></div>
+          </div>
+          <div class="demo" data-use="mcp">
+            <div class="shelf"><div class="words"><h4>Connect</h4></div><div class="run">
+              <pre class="first" data-says="mcp"><code>npx add-mcp "npx -y audio --mcp"</code></pre>
+            </div></div>
+            <div class="shelf"><div class="words"><h4>What it does</h4></div><p class="say">An agent measures, edits and plays sound with the same calls a script makes: Claude Code, Codex, Cursor, Gemini CLI, Zed and others.</p></div>
+            <div class="shelf"><div class="words"><h4>Examples</h4></div>
+              <ol class="cases">
+                <li><p>Ask for the result, not the steps.</p><pre><code>&gt; make ~/Desktop/interview.m4a
+  podcast-ready and tell me the
+  loudness before and after</code></pre></li>
+                <li><p>The same as an agent skill.</p><pre><code>$ npx skills add audiojs/audio</code></pre></li>
+                <li><p>Your own agent inside the editor: it measures, looks at, edits and plays the sound that is open there.</p><pre><code>$ npx audio --bridge
+audio bridge on http://127.0.0.1:7777</code></pre></li>
+              </ol>
+            </div>
+            <div class="shelf"><div class="words"><h4>Links</h4></div><ul class="refs"><li><a class="out" href="/package/audio/#mcp">MCP<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/audio/#skill">skill<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out" href="/package/audio/#the-repl-and-agents">agents in the editor<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+

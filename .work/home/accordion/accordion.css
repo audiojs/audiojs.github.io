@@ -1,0 +1,49 @@
+/* (Later the same day the menu unfolds again, three rows of five, by their categories: home/accordion.js and
+ * home/index.css hold that form. This is the one before it: five rows, each with a label and a chevron at its end,
+ * the tools' row and the research's with nothing else in them, the library's unfolding usage and the editor's the
+ * editor.) */
+/* The home's menu as an accordion, a form tried on 30 Nov and not kept (the owner, that day: "I think I was wrong
+ * about turning the menu into dropdowns of that sort. Maybe only utils and research made sense as uncollapsible
+ * ones, still unsure. Let's get back to menu as it was with just blocks on the main page"). A row pressed turned the
+ * page's dark and its part stood under it, its own head not shown; one open at a time; under the menu the questions.
+ * These are the rules home/index.css held for it, beside accordion.js (home/index.js: `accordion(#over)`). What else
+ * it took, to bring it back:
+ *   index.html         a part says its row, data-door="over-library|over-editor|over-utils|over-articles|over-modules"
+ *                      (#start, #editor, #tools by scripts/util-pages.mjs, #lab, #modules), written for the dark (no
+ *                      `day`); a row's last child <span class="opens" aria-hidden="true"><span>Show all <b>24</b></span>
+ *                      <span>Hide</span></span> (Show usage, Show editor); the tools' row and the research's no tiles
+ *   home/index.css     the blue's inks on a row, not the part (#over .shelf { --leaf: var(--pane) … }, #over out of the
+ *                      night sheet's tokens), the tiles to the tenth column (.over .tray { grid-area: 1 / 7 / auto / 11 }),
+ *                      and [data-door] beside [hidden] wherever a rule asks for a part in sight before another
+ *                      (.part:not([hidden], [data-door]) ~ .part, with its copy under @media (scripting: none))
+ *   scripts/bar.mjs    HERE = { '/lib/': '#start', '/util/': '#tools', '/package/': '#modules' }
+ *   scripts/section-pages.mjs  data-door taken off a part on its own page
+ */
+.over .opens { grid-area: 1 / 11 / auto / -1; justify-self: end; display: flex; align-items: center; gap: var(--space-sm); margin-top: calc((var(--name) - 1lh) / 2); font: var(--type-ui); color: var(--on-leaf); white-space: nowrap; pointer-events: none; }
+.over .opens b { font-weight: inherit; font-variant-numeric: tabular-nums; }
+.over .opens::after { content: ''; width: .4em; height: .4em; margin: 0 2px 3px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate var(--dur-short) var(--ease-out); }
+.over .shelf[data-open] .opens::after { margin-bottom: -3px; rotate: -135deg; }
+.over .shelf:not([data-open]) .opens > :last-child, .over .shelf[data-open] .opens > :first-child { display: none; }
+@media (scripting: none) { .over .opens { display: none; } }
+@media (prefers-reduced-motion: reduce) { .over .opens::after { transition: none; } }
+/* (the row open: the dark from the sheet's left edge to its right, its inks the dark's; under it the room its part
+ * stands in, which grows as it opens and goes as it shuts) */
+#over .shelf[data-open] { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: var(--dark-rule); --tint: oklch(100% 0 0 / .12); isolation: isolate; margin-bottom: var(--kept, 0px); border-top-color: var(--color-transparent); }
+#over .shelf[data-open]::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); background: var(--dark); }
+#over .shelf[data-open] .tray { display: none; }
+/* (a part a row unfolds: not shown till its row is open, where a script runs; open, set over the room under its row) */
+@media (scripting: enabled) { .sheet.night > .part[data-door]:not([data-open]) { display: none; } }
+.sheet.night.folds > .part[data-door]:not([data-open]) { display: none; }
+.sheet.night > .part[data-door][data-open] { position: absolute; z-index: 1; inset: var(--at, 0px) 0 auto 0; margin: 0; padding-bottom: var(--space-2xl); background: var(--dark); }
+.sheet.night > .part[data-door][data-open] > .wrap > .head, .sheet.night > .part[data-door][data-open] > .pick { display: none; }
+.sheet.night > :is(#lab, #editor)[data-door][data-open] > .wrap { padding-top: var(--space-xl); }
+.sheet.night > #lab[data-door] .lab { --per-page: 99; }
+@media (max-width: 1339px) {
+  .over .shelves { grid-template-columns: minmax(0, 30ch) minmax(0, 1fr) auto; }
+  .over .opens { grid-area: 1 / 3; margin-top: calc((var(--name) - 1lh) / 2); }
+}
+@media (max-width: 719px) {
+  .over .opens { display: none; }
+  .over .words h3 .ticked::after { content: ''; display: inline-block; width: .34em; height: .34em; margin: 0 2px 0 var(--space-sm); border: solid currentColor; border-width: 0 2px 2px 0; vertical-align: .22em; rotate: 45deg; }
+  .over .shelf[data-open] .words h3 .ticked::after { vertical-align: 0; rotate: -135deg; }
+}

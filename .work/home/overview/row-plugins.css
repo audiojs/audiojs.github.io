@@ -1,0 +1,9 @@
+/* (the workshop's since 4 Dec 2026: home/variants/over-plugins.css till then, the menu's key's third form, ?over=plugins.
+ * The row, #over-plugins, and its part, #plugins, are in the page still, written by their generators, and not laid:
+ * home/index.css `#over .shelf[data-kept] { display: none }`, which was `#over:not([data-variant="plugins"]) .shelf[data-kept]`.
+ * To have the form back: that selector, this file as home/variants/over-plugins.css, `plugins` among #over's data-variants) */
+/* The plugins a row of the menu again, between the editor's and the tools', and its part under it, a card a family by
+ * category (scripts/home-plugins.mjs): the menu's other form, on its key (?over=plugins), while the trial without
+ * them stands (the owner, 30 Nov: "Shall we try - removing plugins from menu and enriching packages?"). The row is
+ * kept in the page (data-kept) and home/index.css leaves it out while this form is not the one shown; nothing else
+ * is this form's own, so this file holds no rule: the key loads a stylesheet by a form's name */

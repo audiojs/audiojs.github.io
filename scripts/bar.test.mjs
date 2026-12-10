@@ -23,10 +23,19 @@ test('the header is the name, then the menu: the sections and GitHub; no words o
   }
   // (a folder that only begins as a section's does is not that section)
   assert.doesNotMatch(bar('/utility/'), /aria-current/)
+  // (the menu the same five on every page, the home's too, the editor last: the owner, 1 Dec, "ok i think menu should
+  // include library, tools, research, packages, editor"; the words whole, the addresses short; the home's the editor
+  // alone for a day before, four with no research on the other pages)
+  const links = path => [...bar(path).match(/<nav aria-label="Sections">([\s\S]*?)<\/nav>/)[1].matchAll(/<a class="ticked" href="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map(m => `${m[2]} ${m[1]}`).join()
+  // (the editor's the way to its own page, /editor/, its four ways and the way on to the editor itself: 5 Dec; the
+  // editor's own address till then)
+  for (const path of ['/', '/util/', '/package/biquad/', '/lab/', '/about/', '/editor/']) assert.equal(links(path), 'library /lib/,tools /util/,research /lab/,packages /package/,editor /editor/', path)
+  assert.match(bar('/editor/'), /<a class="ticked" href="\/editor\/" data-name="editor" aria-current="page">editor<\/a>/)
+  assert.match(bar('/lab/waveform/'), /<a class="ticked" href="\/lab\/" data-name="research" aria-current="true">research<\/a>/)
 })
 
 test('it marks the page\'s section, the page itself where it is the section\'s own', () => {
-  const current = path => [...bar(path).matchAll(/<a class="ticked" href="([^"]*)" aria-current="(\w+)">/g)].map(m => `${m[1]} ${m[2]}`).join()
+  const current = path => [...bar(path).matchAll(/<a class="ticked" href="([^"]*)" data-name="[a-z]+" aria-current="(\w+)">/g)].map(m => `${m[1]} ${m[2]}`).join()
   assert.equal(current('/util/'), '/util/ page')
   assert.equal(current('/util/loudness/'), '/util/ true')
   assert.equal(current('/comparison/'), '')
@@ -106,6 +115,8 @@ test('the chrome and the home set their type, their space and their corners by t
     [/^font: 650 24px\/1 var\(--font-display\)$/, 'the name beside the mark: the logo\'s word, not a style'],
     [/^letter-spacing: -\.05em$/, 'the logo\'s word'],
     [/^font-size: clamp\(var\(--text-xs\), calc\(\(100cqw - var\(--across, 1\) \* 72px \+ 32px\) \/ \(var\(--across, 1\) \* 22\.8\)\), var\(--text-sm\)\)$/, 'a card\'s code, as large as its card lets its longest line be, between two sizes of the scale: the column less the cards\' gaps, a cell each a card is rounded down by, and their paddings, over the cards\' 38 letters'],
+    [/^font-weight: 500$/, 'the opening\'s note, between the scale\'s two weights: the owner, 2 Dec, "wants to be bolder" of 400 and, of 600, "a bit too bold"; nothing else on the page is at it'],
+    [/^font-weight: 700$/, 'the header\'s menu\'s current section, a step over the menu\'s own 600: the owner, 9 Dec, "just make it bolder and whiter, no need for active rect around it"; nothing else is at it'],
     [/^--edge-wide: 22px$/, 'the frame in a window from 1728 px, its sides and its top: the owner\'s 22, 18 Nov ("on bigger screens (mbp 16) it can become 22"), between the scale\'s 16 and 24; under it the frame is the scrollbar\'s width, measured'],
   ]
   const token = v => /^(?:var\(--[\w-]+(?:, [^()]*(?:\([^()]*\))?[^()]*)?\)|inherit|0)$/.test(v)
@@ -129,3 +140,19 @@ test('the chrome and the home set their type, their space and their corners by t
   assert.deepEqual([...new Set([...bar.matchAll(/--(text|leading|track|space|radius)-(\w+):/g)].map(m => `${m[1]}-${m[2]}`))], ['text-xs', 'text-xl', 'text-2xl', 'text-title', 'leading-flat', 'leading-tight', 'leading-snug', 'leading-text', 'track-display', 'track-head', 'track-caps', 'space-ms'])
 })
 
+// The page GitHub Pages serves for an address the site has not (404.html, at the root): the old audiojs.dev home's
+// cover, the tape box (archive/2026/index.html, frozen), its rules as they are there, 404 where the box says 20-20k;
+// no chrome of the site's, not indexed, every address in it from the root (it is served at any depth)
+test('the 404 page: the archive\'s cover, its rules as they are there; no chrome, not indexed, its addresses from the root', () => {
+  const page = readFileSync(`${ROOT}404.html`, 'utf8'), old = readFileSync(`${ROOT}archive/2026/index.html`, 'utf8')
+  const cover = old.slice(old.indexOf('      :root {'), old.indexOf('      .intro {')).trimEnd()
+  assert.ok(cover.length > 4000 && page.includes(cover), 'the cover\'s rules, from :root to the caption\'s, as the archive has them')
+  assert.match(page, /<div class="freq">404<\/div>/); assert.equal((page.match(/class="freq"/g) ?? []).length, 1)
+  assert.match(page, /<meta name="robots" content="noindex">/); assert.match(page, /<title>404 · audiojs<\/title>/)
+  assert.doesNotMatch(page, /\/bar\.(js|css)|site-bar|class="tools"|sprae/, 'no chrome of the site\'s, no list of tools, no library to draw the stripes')
+  for (const part of ['<div class="pro">For Professional Use</div>', '<span class="name">audio</span>', '<span class="js">JS</span>', 'id="stripeBlock"', 'class="seal"', 'class="caption"']) assert.ok(page.includes(part), part)
+  const ways = [...page.matchAll(/ href="([^"]+)"/g)].map(m => m[1]).filter(h => !/^https:\/\/fonts\./.test(h))
+  assert.ok(ways.length >= 8 && ways.every(h => /^(\/|https:\/\/github\.com\/audiojs$)/.test(h)), `every address from the root: ${ways.join(' ')}`)
+  for (const h of ways.filter(h => h.startsWith('/') && !/^\/(audio\/|favicon|icon-|apple-touch)/.test(h))) assert.doesNotThrow(() => readFileSync(`${ROOT}${h.slice(1)}${h.endsWith('/') ? 'index.html' : ''}`), `${h}: a page of the site`)
+  assert.doesNotMatch(readFileSync(`${ROOT}sitemap.xml`, 'utf8'), /404/)
+})

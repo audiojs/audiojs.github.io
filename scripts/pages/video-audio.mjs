@@ -7,7 +7,7 @@ const DECODE = src('@audio/decode', '4.1.1')
 
 export default {
   order: 15,
-  slug: 'video-audio', name: 'Remove or replace video audio', short: 'Strip the audio track, or swap in AAC, Opus, ALAC or FLAC — the video is never re-encoded',
+  slug: 'video-audio', name: 'Video audio replacer', short: 'Strip the audio track, or swap in AAC, Opus, ALAC or FLAC — the video is never re-encoded',
   title: 'Remove or replace video audio: free, in your browser',
   description: 'Remove the audio track from an MP4, MOV, M4V or 3GP video, or replace it with AAC, Opus, ALAC or FLAC. No re-encode, no upload, runs in your browser.',
   lead: 'Drop a video. Remove its audio track, or replace it with a file of your own — the video stream is never re-encoded.',

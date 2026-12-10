@@ -4,7 +4,7 @@ const LOSSY = src('@audio/measure-lossy', '0.1.0')
 
 export default {
   slug: 'lossless-check', order: 95,
-  name: 'Lossless audio checker', short: 'Detect a fake lossless FLAC or WAV: spectral cutoff, edge sharpness, spectral holes',
+  name: 'Lossless checker', short: 'Detect a fake lossless FLAC or WAV: spectral cutoff, edge sharpness, spectral holes',
   title: 'Is this FLAC really lossless? Detect MP3/AAC transcodes',
   description: 'Check whether a FLAC or WAV is really lossless, or an upsampled/transcoded MP3, AAC, Vorbis or Opus file. Spectral-cutoff analysis in your browser, no upload.',
   lead: 'Drop a FLAC or WAV. See exactly where its spectrum stops, and whether that edge looks like a codec lowpass.',

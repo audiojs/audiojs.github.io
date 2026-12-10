@@ -5,8 +5,8 @@ import { fileURLToPath } from 'url'
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const sha = text => createHash('sha256').update(text).digest('hex').slice(0, 8)
-// a page that only forwards an old address to where its page is now (Pages cannot redirect: playground.html,
-// modules/, lab/logo/): no page of the site's, so it has no chrome, no frame and no line in the sitemap
+// a page that only forwards an old address to where its page is now (Pages cannot redirect: modules/,
+// lab/logo/; the editor's old addresses forwarded so too till 2 Dec): no page of the site's, so it has no chrome, no frame and no line in the sitemap
 export const forwards = f => /<meta http-equiv="refresh"/.test(readFileSync(ROOT + f, 'utf8'))
 // A page's text with what stands between a pair of its markers (<!-- name: … --> and <!-- /name -->) written anew.
 // Each marker must stand once, the opening first: a second comment opening the same way would be taken for it, and

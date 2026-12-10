@@ -1,0 +1,9 @@
+/* The packages unfolded, a line down each section's left in the place of the rule across over it (home/index.css, 1
+ * Dec, for a round, on the owner's "vertical lines I meant in packages, not in plugins - for sections"; then "ok
+ * vertical lines in packages create too much noise. let's try variants between horiz label and vertical label and
+ * horiz separator"). In the place of the section's rules, inside the same media query (min-width: 1101px) */
+.sheet.night > #modules[data-door] .shelf { --spine: var(--space-ms); display: block; break-inside: avoid; padding: 0 0 calc(var(--space-xl) - var(--space-ms)); }
+/* (the section's line: from its first icon's top to its last module's foot, a step before the modules' left edge) */
+.sheet.night > #modules[data-door] .shelf::before, .sheet.night > #modules[data-door] .shelf:not(.shelf:not([hidden]) ~ .shelf)::before { display: block; inset: var(--space-xs) auto var(--space-xl) calc(-1 * var(--spine)); width: 1px; height: auto; border: 0; background: var(--leaf-rule); }
+/* (the name upright at the line's left, its end at the line's top) */
+.sheet.night > #modules[data-door] .shelf > .words { position: absolute; top: var(--space-xs); right: calc(100% + var(--spine) + var(--space-sm)); display: block; margin: 0; padding: 0; writing-mode: vertical-rl; rotate: .5turn; white-space: nowrap; }

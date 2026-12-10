@@ -1,0 +1,45 @@
+/* The menu's hover rect come as the site's pulses (30 Nov, two rounds; the owner then: "it seems I was wrong about
+ * rect hover style - just immediate full-hover rect is fine, that animation is out of place"). What it took, beside
+ * these rules in home/index.css:
+ *   scripts/home-menu.mjs  a category's name a label, <span class="name ticked"><span class="ink">name</span></span>;
+ *                          a tab whole one, <a class="ticked" …>, its word past the slash and its line each a
+ *                          <… class="ink">
+ *   bar.js                 lays a link's own label and its row's both (kept: the row's name's stripe needs it)
+ *   .impeccable/config.json  gradient-text ignored for home/index.css and index.html (the two flat inks through the
+ *                          letters, parted at a hard stop, read as gradient text by the detector)
+ * The rules as they stood: */
+/* A tab or a category under the hand or the keys: its rect, the lit white, its ink the row's ground, come as the
+ * site's pulses do (the owner, 30 Nov: "the hover effect must be not the immediate inverse rectangle, but pwm wave
+ * like we do for progress - animating to the right, same on unhover"; then, of a stripe under the name tried for
+ * it, "Full hovered rect should be a pwm stripe that turns into that rect, not some underline"; the rect at once
+ * from 29 Nov till then). A row of pulses as tall as the rect and as wide (bar.js lays it in the label, .ticked:
+ * a tab whole, a category's name), one in each 8 px, on from the left a pulse after another till they stand whole,
+ * the rect; let go, thinned from the left, gone off to the right. Whole, the rect is the label's own ground too:
+ * the pulses need not meet to the pixel. The words' ink turns with the pulses, from the left: each is painted
+ * through its letters in two inks, parted where the pulses are half come (--ink-a, --ink-b, moved by ink-on and
+ * ink-off while a row of pulses is laid; unregistered, they turn at once midway) */
+@property --ink-a { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@property --ink-b { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@keyframes ink-on { from { --ink-a: 0%; --ink-b: 0%; } to { --ink-a: 0%; --ink-b: 100%; } }
+@keyframes ink-off { from { --ink-a: 0%; --ink-b: 100%; } to { --ink-a: 100%; --ink-b: 100%; } }
+.over .run .ticked { --step: var(--pulse); --ink-a: 0%; --ink-b: 0%; isolation: isolate; }
+.over .run .ticks { inset: 0; z-index: -1; height: auto; margin: 0; }
+.over .cols .ticks { inset: -3px; }
+/* (each pulse half a pixel over the next: side by side to the pixel they left a hairline of the ground between two) */
+.over .run .ticks i { flex: 1 0 0; width: auto; margin-right: -.5px; background: var(--lit); animation-name: none; }
+/* (a pulse is half come a twelfth of its time after it begins, its ease being steep: the inks part there) */
+.over .run .ticked:has(> .ticks) { animation: ink-off var(--dur-short) linear calc(var(--dur-short) / 12) both; }
+.over .run a:is(:hover, :focus-visible) .ticked:has(> .ticks), .over .run a.ticked:is(:hover, :focus-visible):has(> .ticks) { animation-name: ink-on; }
+.over .run .ticked:has(> .ticks) .ink { background: linear-gradient(90deg, var(--on-leaf) var(--ink-a), var(--leaf) var(--ink-a), var(--leaf) var(--ink-b), var(--on-leaf) var(--ink-b)) no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* (a tab's words are shorter than the tab: their inks parted along the tab's width, not their own, so the parting
+ * keeps the pulses' pace; its slash, half as strong, no run of words: its ink turned once the pulses over it are
+ * come, WebKit paints no words of an element set apart, as one of an opacity is, through its parent's letters) */
+.over .tabs .ticked:has(> .ticks) .ink { background-size: calc(var(--tile) - var(--gap) + 2 * var(--pad)) 100%; }
+.over .tabs a:is(:hover, :focus-visible) .slash { color: var(--leaf); transition: color 0s calc(var(--dur-short) / 4); }
+.over .tabs a:is(:hover, :focus-visible) { background: var(--lit); transition: background-color 0s calc(2 * var(--dur-short)); }
+.over .cols a:is(:hover, :focus-visible) .name { background: var(--lit); box-shadow: 0 0 0 3px var(--lit); transition: background-color 0s calc(2 * var(--dur-short)), box-shadow 0s calc(2 * var(--dur-short)); }
+@media (prefers-reduced-motion: reduce) {
+  .over .run .ticks i { transform: none; }
+  .over .run .ticked:has(> .ticks) { animation-duration: 1ms; animation-delay: 0s; }
+  .over .tabs a:is(:hover, :focus-visible), .over .tabs a:is(:hover, :focus-visible) .slash, .over .cols a:is(:hover, :focus-visible) .name { transition: none; }
+}

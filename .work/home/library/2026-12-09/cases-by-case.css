@@ -1,0 +1,95 @@
+/* The library's cases said three ways by one switch, as home/index.css had them till 9 Dec 2026: the rules that
+ * went with that form (what the editor's ways share stayed) */
+/* The library at work (#uses, index.html), what the menu's library row unfolds, no head, on the page's four columns
+ * as the row over it is. Its cases an accordion in the first two (the owner, 1 Dec: "Same for library - I think we
+ * can try accordion-style - when we click on a title, it opens description under it"; the names down the first
+ * column and what the chosen one does in the second for a round; a reel scrolled sideways with a mark a case and two
+ * chevrons under it before that, .work/home/library/; the names as "accordion-vertical tabs" on the left were his
+ * own of 24 Nov): a case its name, a press, the one chosen in the ink and opened under its name: what it does. Its
+ * room grows as the one before it goes, over --dur-short.
+ * The case itself in the other two columns, plain on the page's ground, no box round it (21 Nov: "the demo block
+ * should not have outline"), said in the mode the row's tab chooses, a script, a terminal's lines, a request to an
+ * agent. The code is as tall as it is, and the part with it ("I think we can adjust the height of the row depending
+ * on the opened tab - it can be autoheight"; one room of fifteen cells whatever it held, scrolled, for a day). It
+ * begins on the page's third column's left edge, where the row's tabs, the header's menu and the opening's note
+ * begin, a rule across over it, its half's width, as the cases have theirs over the first name; nothing ruled down
+ * its side ("editor and library - we can have 2 dividers per column, and also let's remove vertical dividers
+ * maybe?"; its own left edge ruled, as tall as the code, the code a step in from it, till then: "tab should be
+ * aligned with the divider of the code", "I don't liek that we have divider lower than the code"). Radios and
+ * labels, no script. On a phone the cases, then the code under them */
+.scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; align-content: start; --code-hot: var(--leaf-hot); --code-quiet: var(--on-leaf-3); }
+.scenes fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.scenes fieldset input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.scenes fieldset label { cursor: pointer; color: var(--on-leaf-3); transition: color var(--dur-micro); }
+.scenes fieldset label:hover { color: var(--leaf-hot); }
+.scenes fieldset input:checked + label { color: var(--on-leaf); }
+.scenes fieldset input:focus-visible + label { outline: 1.5px solid var(--on-leaf); outline-offset: 3px; }
+/* (the ways a case is said, the part's own labels: on the library's page; the menu's library row's tabs chose the
+ * way while that row unfolded the part, and the labels were not shown there) */
+.scenes .lang { grid-area: 1 / 1 / auto / -1; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); padding-bottom: var(--space-lg); font: var(--type-ui); }
+.scenes .lang label { display: flex; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-xs); border-bottom: 1px solid transparent; }
+.scenes .lang input:checked + label { border-bottom-color: currentColor; }
+.scenes .lang .i { width: 14px; height: 14px; stroke-width: 1.3; }
+/* (a thing with a name and a line on it, in what a row of the menu unfolds: an article of the research, a case of
+ * the library, an element of the editor's. One pair of styles for all three, the owner, 2 Dec: "case names can be
+ * bigger, like article names in research tab? We need to unify semantics of these design tokens": the name --type-item
+ * with a head's tracking, the line on it --type-item-line: the menu's own size over the small one, and from a 1728 px
+ * window a label's over the body's, where a column holds them) */
+.sheet { --type-item: var(--type-ui); --type-item-line: var(--type-small); --name-line: calc(var(--text-md) * var(--leading-snug)); }
+@media (min-width: 1728px) { .sheet { --type-item: var(--type-label); --type-item-line: var(--type-body); --name-line: calc(var(--text-lg) * var(--leading-snug)); } }
+/* (the cases: a name a line, nothing ruled between them (the owner, 1 Dec: "library - we dont need dividers between
+ * cases"); over the first the part's rule over this half, the list's own top edge. The one chosen says what it does
+ * and has the way to the editor with it, the editor's address with its script, home/index.js.
+ * On the page's four columns, from 1340 px (2 Dec: "what if in wider screens at least we place description in the
+ * next column to the selected case?"): the names down the first column, a row each of one height, and what the chosen
+ * one does in the second, from the list's top down, its first line on the first name's baseline; under it the way to
+ * the editor (""Open in editor" button can be under the description or at the right of it in smaller screens").
+ * The list's rows are as many as it has names (--n, said on the list in the page) and one more under them, which
+ * takes what a description runs past the last name: so no name's row grows with it.
+ * Narrower, an accordion (1 Dec: "when we click on a title, it opens description under it"): the one chosen opened
+ * under its name, its words' room a grid's one row, none shut and its whole height open, so it runs between the two
+ * with no height named; the way to the editor at the description's right where the two stand side by side, a
+ * phone's width, else under it. Before: the way under the case's code (1 Dec, "likely needs to be under the code"),
+ * at the description's right in the page's second column, under the description) */
+/* The names in the page's first half, two columns of them, filled a column after another (--rows, said on the list),
+ * and in the other half the chosen one: what it does, then its code (the owner, 4 Dec: "would be cool to have a second
+ * column of cases, wouldn't it? More extended than the slogan?", and of the names, the description and the code each
+ * a column, "Editor - I don't like 3 columns. Same for library. But idk what to do": the description is the code's
+ * own line now, over it, and the page's first half the names'). A rule a column: one over each column of names, the
+ * list's own two, and the scene's over its half ("it either must be 1+1+2 dividers"). The names' list keeps no words
+ * of a case: a name's description stood under it, an accordion, narrower than 1340 px, and in the next column from
+ * there, till then */
+.scenes .cases { grid-area: 2 / 1 / auto / 3; position: relative; display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), calc(1lh + 2 * var(--space-xs))); column-gap: var(--gap); align-content: start; padding-top: var(--space-sm); border-top: 1px solid var(--color-transparent); font: var(--type-item); }
+.scenes .cases::before, .scenes .cases::after { content: ''; position: absolute; top: -1px; width: calc((100% - var(--gap)) / 2); border-top: 1px solid var(--leaf-rule); pointer-events: none; }
+.scenes .cases::before { left: 0; }
+.scenes .cases::after { right: 0; }
+.scenes .cases label { display: block; justify-self: start; padding-block: var(--space-xs); letter-spacing: var(--track-head); }
+/* (what the chosen one does: the item's line, its first line's middle on the first name's line's, the code a step
+ * under it) */
+.scenes .say { max-width: 60ch; margin: calc(var(--space-ms) + (var(--name-line) - 1lh) / 2) 0 0; font: var(--type-item-line); color: var(--on-leaf-2); text-wrap: pretty; }
+.scenes .say p { margin: 0; }
+/* (one case's code in sight, the one chosen: from the page's third column, the part's rule over this half its own
+ * top edge) */
+.scenes .scene { grid-area: 2 / 3 / auto / -1; align-self: stretch; display: none; min-width: 0; border-top: 1px solid var(--leaf-rule); }
+/* (a case of the library, its way to the editor: a quiet line at the code's foot, in its right corner, the foot of the
+ * part where the names run lower than the code; the owner, 4 Dec, "Open in editor is too bold buttom, I think it can
+ * be just in the corner at bottom-right of the code maybe?"; a button's outline under the description till then) */
+.scenes .scene > .open { align-self: flex-end; margin-top: auto; padding: var(--space-sm) 0 0; border: 0; border-radius: 0; font: var(--type-small); color: var(--on-leaf-3); }
+.scenes .scene > .open:is(:hover, :focus-visible) { border: 0; background: none; color: var(--on-leaf); }
+.scenes .scene > .open .i { width: var(--space-sm); height: var(--space-sm); }
+.scenes:has(#case-decode:checked) .scene[data-case="decode"], .scenes:has(#case-analyze:checked) .scene[data-case="analyze"], .scenes:has(#case-edit:checked) .scene[data-case="edit"], .scenes:has(#case-play:checked) .scene[data-case="play"], .scenes:has(#case-process:checked) .scene[data-case="process"], .scenes:has(#case-master:checked) .scene[data-case="master"], .scenes:has(#case-enhance:checked) .scene[data-case="enhance"], .scenes:has(#case-deslop:checked) .scene[data-case="deslop"], .scenes:has(#case-encode:checked) .scene[data-case="encode"] { display: flex; flex-direction: column; }
+.scenes .what { min-width: 0; }
+.scenes .what p { max-width: 44ch; margin: 0; color: var(--on-leaf-2); text-wrap: pretty; }
+/* (the way on, under the description, of the editor's ways and of a case of the library alike. The owner, 1 Dec,
+ * "open the editor is also a cta in /web under the description, not in the corner"; a quiet link at the part's foot,
+ * right, till then. A button's outline, turned
+ * over under the hand as a category of the menu is; the editor's own, the one it is all for, filled) */
+.scenes .open { display: inline-flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-md); padding: var(--space-sm) var(--space-ms); border: 1px solid var(--on-leaf-3); border-radius: var(--radius-sm); font: var(--type-ui); color: var(--on-leaf); transition: background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro); }
+.scenes .open:is(:hover, :focus-visible), .scenes .open.main { border-color: var(--on-leaf); background: var(--on-leaf); color: var(--leaf); }
+.scenes .open.main:is(:hover, :focus-visible) { border-color: var(--leaf-hot); background: var(--leaf-hot); }
+.scenes .open .i { width: var(--space-ms); height: var(--space-ms); }
+/* (the code a step and a half under its rule, as the first case's name is under its own; its first line's middle on
+ * that name's line's, the two lines' half difference down: --name-line, a name's line as the item's style has it) */
+.scenes .how { min-width: 0; margin-top: var(--space-md); color: var(--on-leaf); }
+.scenes .how > * { display: none; }
+.scenes:has(#lang-js:checked) .how > .js, .scenes:has(#lang-sh:checked) .how > .sh, .scenes:has(#lang-ai:checked) .how > .ai { display: block; }

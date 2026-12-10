@@ -1,8 +1,9 @@
 # Usage's marks
 
-The small marks at the right of each of usage's tabs on the home (`#start`), four at most a tab, two by two, and by
-the library's ways in the home's menu (`#over`: api, cli, mcp, sdk; the other rows have none since 27 Nov): what each
-way of using audiojs runs on or with. A mark stands only for something audiojs does today; the line that makes
+The small marks at the right of each of usage's tabs on the home (`#start`), four at most a tab, two by two: what each
+way of using audiojs runs on or with. (The home's menu, `#over`, has none since 4 Dec 2026: "I would remove the icons
+maybe, they are nice but a little bit excessive"; a mark after each of the library's and the editor's tabs there from
+2 Dec till then.) A mark stands only for something audiojs does today; the line that makes
 it true is in the tabs' note (`/audio`, `/cli`, `/modules`, `/repl`, `/mcp`, `/app`) and below.
 
 Each file is one ink: `fill` (or `stroke`) `currentColor`, a square viewBox about what it draws, so a tab sets it in
@@ -24,6 +25,8 @@ shown to name what audiojs runs on or with; any owner who wants theirs removed: 
 | `wasm.svg` | WebAssembly, its icon | https://github.com/carlosbaraza/web-assembly-logo, `dist/icon/web-assembly-icon-black.svg` (the logo chosen in WebAssembly/design#980, the icon https://webassembly.org/favicon.ico shows) | as published, black | its README: "The presented work is entirely Creative Commons licensed. Meaning that anyone could use it, as it is my will to distribute it free of charges." Its LICENSE: CC0 1.0 Universal. |
 | `clap.svg` | CLAP, its icon | https://github.com/free-audio/clap, `artwork/CLAP Icon.svg` | as published | CLAP Logo Guidelines (`artwork/CLAP Logo Guidelines.pdf`): "Make it look good! Use any fill color you like as long as the logo is clearly visible on the desired background." The repository: MIT. |
 | `embed.svg` | a page's code, for embedding | the site's own drawing | – | the site's own |
+| `desktop.svg` | a screen on its foot, for the app on a desktop (the menu's editor row, its app tab, till 4 Dec 2026: in no page now) | the site's own drawing, 2 Dec 2026 | – | the site's own |
+| `frame.svg` | a frame in a page, for the editor embedded as an iframe (the menu's editor row, its embed tab, till 4 Dec 2026: in no page now) | the site's own drawing, 2 Dec 2026 | – | the site's own |
 | `claude.svg` | Claude, its mark, for Claude Code | https://claude.com/icon.svg | one path, as drawn (its orange set to the ink) | Anthropic Consumer Terms (https://www.anthropic.com/legal/consumer-terms): "Use of our brand. You may not, without our prior written permission, use our name, logos, or other trademarks in connection with products or services other than the Services, or in any other way that implies our affiliation, endorsement, or sponsorship. To seek permission, please email us at marketing@anthropic.com." |
 | `openai.svg` | OpenAI's mark, for Codex | https://chatgpt.com/ (its icon, `/cdn/assets/favicon.6a33781f61.svg`, black or white as the system's scheme is) | one path, as drawn | none read: https://openai.com/brand/ refused automated reading (403). |
 | `gemini.svg` | Gemini, its sparkle, for Gemini CLI | the outline of https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png, the icon https://gemini.google.com/ gives | traced from its opaque part (65 points); its gradient of colours dropped | Google Brand Terms (https://about.google/brand-resource-center/brand-terms/): "To use Google logos or products in your work, click here to submit a request." "If granted permission to use Google Brand Features, please do so in accordance with our Terms." |
@@ -33,6 +36,7 @@ shown to name what audiojs runs on or with; any owner who wants theirs removed: 
 | `cli.svg` | a terminal's prompt, for the command line | the site's own drawing (the page's sprite, `#p-cli`) | – | the site's own |
 | `agent.svg` | a four-pointed spark, for agents | the site's own drawing (the page's sprite, `#p-agent`) | – | the site's own |
 | `audio.svg` | audiojs's own mark, for a processor the library and the editor play as it is | the site's own (`#mark`) | – | the site's own |
+| `plug.svg` | a plug, the sign of a package that holds a plugin in the home's packages, unfolded: on the menu's key (`?over=plug`) till 4 Dec 2026, where the page as written has the word on a pill; the workshop's now, `.work/home/overview/sign-plug.css` | the site's own drawing | – | the site's own |
 
 ## What its owner's terms ask
 

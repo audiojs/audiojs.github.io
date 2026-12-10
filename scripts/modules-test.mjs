@@ -3,7 +3,7 @@
 // what is said of its sound (its kind, its line, its title), its script a recording of the catalogue (samples/index.json)
 // and the package's own processor at its defaults (a family's own dossier, one of its family's), as the library's registry
 // holds it (audio.plugins), or a generator on silence; the
-// recording's credit over the script and under the part, as the editor writes it (repl/library.js credit).
+// recording's credit over the script and under the part, as the editor writes it (app/library.js credit).
 // In a browser, a sample across what packages are for (an effect, dynamics, a reverb, a filter, time and pitch, a
 // repair, a generator, a family's own dossier): the part there, its room kept; before a press no frame and nothing of
 // the editor asked for; pressed, the editor in its place, nothing on the page moved, the processor's call in its chain
@@ -23,9 +23,9 @@ try { pw = await import('playwright') } catch { console.error('playwright is not
 const engines = process.argv.slice(2).length ? process.argv.slice(2) : ['chromium']
 let failed = 0
 const check = (ok, msg) => { console.log((ok ? '  ok ' : '  FAIL ') + msg); if (!ok) failed++ }
-const lib = await import(pathToFileURL(join(AUDIO, 'audio.js')).href), { labelOf } = await import(pathToFileURL(join(AUDIO, 'repl/ops.js')).href)
-// the editor's own credit, where the checkout has it (repl/library.js); else the form it writes, as modules-page.mjs has it
-const LIBRARY = join(AUDIO, 'repl/library.js')
+const lib = await import(pathToFileURL(join(AUDIO, 'audio.js')).href), { labelOf } = await import(pathToFileURL(join(AUDIO, 'app/ops.js')).href)
+// the editor's own credit, where the checkout has it (app/library.js); else the form it writes, as modules-page.mjs has it
+const LIBRARY = join(AUDIO, 'app/library.js')
 const credit = existsSync(LIBRARY) ? (await import(pathToFileURL(LIBRARY).href)).credit : null
 const catalogue = JSON.parse(readFileSync(join(ROOT, 'samples/index.json'), 'utf8'))
 const text = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
@@ -36,10 +36,10 @@ console.log('dossiers, as written')
 const parts = new Map()
 for (const name of readdirSync(join(ROOT, 'package'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)) {
   const html = readFileSync(join(ROOT, 'package', name, 'index.html'), 'utf8'), part = html.match(/<section class="listen"[\s\S]*?<\/section>/)?.[0]
-  if (!part) { if (html.includes('<audio-repl')) check(false, `${name}: an editor outside its Listen`); continue }
-  const attrs = Object.fromEntries([...part.match(/<audio-repl ([^>]*)>/)[1].matchAll(/([\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(([, k, a, b]) => [k, text(a ?? b)]))
+  if (!part) { if (html.includes('<audio-app')) check(false, `${name}: an editor outside its Listen`); continue }
+  const attrs = Object.fromEntries([...part.match(/<audio-app ([^>]*)>/)[1].matchAll(/([\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(([, k, a, b]) => [k, text(a ?? b)]))
   const lines = text(part.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]).split('\n'), [, file, , id] = lines.at(-1).match(SCRIPT) ?? []
-  parts.set(name, { attrs, ui: JSON.parse(attrs.ui), lines, file, id, family: html.match(/<div class="pkg wrap" data-family="([^"]+)"/)?.[1], said: part.match(/<p class="credit">([\s\S]*?)<\/p>/)?.[1].replace(/<[^>]+>/g, ''), editors: html.match(/<audio-repl\b/g).length })
+  parts.set(name, { attrs, ui: JSON.parse(attrs.ui), lines, file, id, family: html.match(/<div class="pkg wrap" data-family="([^"]+)"/)?.[1], said: part.match(/<p class="credit">([\s\S]*?)<\/p>/)?.[1].replace(/<[^>]+>/g, ''), editors: html.match(/<audio-app\b/g).length })
 }
 const all = [...parts.values()], [first] = all
 const shared = p => JSON.stringify([Object.entries(p.attrs).filter(([k]) => !['ui', 'title'].includes(k)), Object.entries(p.ui).filter(([k]) => !['kind', 'about'].includes(k))])
@@ -63,7 +63,7 @@ const unsaid = all.filter(p => {
   const r = catalogue.find(r => r.file === p.file), line = credit ? credit(r) : p.lines[0]
   return !r || p.lines.length !== 2 || p.lines[0] !== line || text(p.said ?? '') !== line || p.ui.kind !== r.kind || p.ui.about !== r.about
 })
-check(!unsaid.length, `a recording of the catalogue, its credit over the script and under the part as the editor writes it${credit ? '' : ' (no repl/library.js in the checkout: its form as written)'}, its kind and line the catalogue's; a generator none${unsaid.length ? `: ${[...parts].filter(([, p]) => unsaid.includes(p)).map(([n]) => n).join(', ')}` : ''}`)
+check(!unsaid.length, `a recording of the catalogue, its credit over the script and under the part as the editor writes it${credit ? '' : ' (no app/library.js in the checkout: its form as written)'}, its kind and line the catalogue's; a generator none${unsaid.length ? `: ${[...parts].filter(([, p]) => unsaid.includes(p)).map(([n]) => n).join(', ')}` : ''}`)
 
 // A dossier's plugin part (scripts/modules-page.mjs plugin; the owner, 27 Nov: "a really nice single package info IA
 // structuring ... tags for kinds of plugins it is, nested packages"), as written: what a host reads off the package's
@@ -119,9 +119,9 @@ async function listen(browser, name, phone) {
     check(page.frames().length === 1 && !asked.length, `${at}: before a press, no frame and nothing of the editor asked for${asked.length ? `: ${asked.join(', ')}` : ''}`)
     check(await overflow(page) <= 0, `${at}: no overflow before a press`)
     await press(page.locator('.listen .still'))
-    const f = page.frameLocator('.listen audio-repl iframe')
+    const f = page.frameLocator('.listen audio-app iframe')
     await f.locator('.readout[data-of="all"]').waitFor({ state: 'attached', timeout: 180000 })
-    await page.waitForFunction(() => document.querySelector('.listen audio-repl')?.hasAttribute('data-ready'), null, { timeout: 180000 })
+    await page.waitForFunction(() => document.querySelector('.listen audio-app')?.hasAttribute('data-ready'), null, { timeout: 180000 })
     check(JSON.stringify(await box()) === JSON.stringify(was), `${at}: pressed, the editor in its place, nothing on the page moved`)
     check(await overflow(page) <= 0, `${at}: no overflow with the editor in`)
     const made = () => f.locator('.chain-step > .chain-edit').allTextContents()

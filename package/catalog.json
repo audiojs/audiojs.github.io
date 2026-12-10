@@ -43,7 +43,7 @@
   {
    "tag": "platform",
    "name": "platform",
-   "n": 5
+   "n": 15
   },
   {
    "tag": "build",
@@ -1083,7 +1083,33 @@
    "npm": "@audio/mic",
    "ver": "2.0.0",
    "description": "Capture audio from microphone in browser/node",
-   "kin": []
+   "kin": [
+    {
+     "href": "/package/mic-darwin-arm64/",
+     "name": "darwin-arm64",
+     "description": "audio-mic native addon for macOS ARM64"
+    },
+    {
+     "href": "/package/mic-darwin-x64/",
+     "name": "darwin-x64",
+     "description": "audio-mic native addon for macOS x64"
+    },
+    {
+     "href": "/package/mic-linux-arm64/",
+     "name": "linux-arm64",
+     "description": "audio-mic native addon for Linux ARM64"
+    },
+    {
+     "href": "/package/mic-linux-x64/",
+     "name": "linux-x64",
+     "description": "audio-mic native addon for Linux x64"
+    },
+    {
+     "href": "/package/mic-win32-x64/",
+     "name": "win32-x64",
+     "description": "audio-mic native addon for Windows x64"
+    }
+   ]
   },
   {
    "id": "midi",
@@ -1673,6 +1699,31 @@
      "href": "/package/audio-speaker/",
      "name": "audio-speaker",
      "description": "Output audio data to speaker in browser/node — unscoped alias of @audio/speaker"
+    },
+    {
+     "href": "/package/speaker-darwin-arm64/",
+     "name": "darwin-arm64",
+     "description": "audio-speaker native addon for darwin arm64"
+    },
+    {
+     "href": "/package/speaker-darwin-x64/",
+     "name": "darwin-x64",
+     "description": "audio-speaker native addon for darwin x64"
+    },
+    {
+     "href": "/package/speaker-linux-arm64/",
+     "name": "linux-arm64",
+     "description": "audio-speaker native addon for linux arm64"
+    },
+    {
+     "href": "/package/speaker-linux-x64/",
+     "name": "linux-x64",
+     "description": "audio-speaker native addon for linux x64"
+    },
+    {
+     "href": "/package/speaker-win32-x64/",
+     "name": "win32-x64",
+     "description": "audio-speaker native addon for win32 x64"
     }
    ]
   },

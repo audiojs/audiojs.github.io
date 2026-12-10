@@ -1,0 +1,27 @@
+/* Kept from the menu's key, where it stood on 1 Dec 2026 as ?over=upright (home/variants/over-upright.css) beside the
+ * name on its rule's line. Both went that day on the owner's "about the divider labels by the right - I don't like
+ * it. Overall it feels a bit off, as if we don't need these labels, since they are already in the header and we can
+ * filter them easily ... dividers for more apparency but not labeled": a section has a rule over it and no name now
+ * (home/index.css). The rules of the name on its rule's line, at its left and then at its right, were written into
+ * home/index.css and are not kept apart: git has neither, they stood between two commits */
+/* A category's name upright at its things' left, in the room before them, read from the bottom up, and a rule
+ * across over it: the packages' sections and the tools' shelves in what their rows unfold, the other form on the
+ * menu's key (?over=upright), beside the one written in, the name on its rule's line (home/index.css). The owner,
+ * 30 Nov, of the packages: "Packages section labels - let's try vertical label style, from the bottom-up?"; 1 Dec,
+ * of the tools: "What if we make vertical names for categories?" */
+@media (min-width: 1101px) {
+  .sheet:has(> #over[data-variant="upright"]) > :is(#tools, #modules)[data-door] .shelf > .words { position: absolute; top: var(--space-md); right: calc(100% + var(--space-ms)); margin: 0; writing-mode: vertical-rl; rotate: .5turn; white-space: nowrap; }
+  .sheet:has(> #over[data-variant="upright"]) > :is(#tools, #modules)[data-door] .shelf > .words h3 { display: block; font: var(--type-tiny); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--on-leaf-3); }
+  .sheet:has(> #over[data-variant="upright"]) > :is(#tools, #modules)[data-door] .shelf > .words h3::after { content: none; }
+  /* (the packages: a rule a column wide over each section, a step of room under it) */
+  .sheet:has(> #over[data-variant="upright"]) > #modules[data-door] .shelf { padding-top: var(--space-md); }
+  .sheet:has(> #over[data-variant="upright"]) > #modules[data-door]:not([data-only]) .shelf::before { display: block; }
+  /* (the tools: a rule across over each shelf but the first, its devices a step under it; a name scrolled over
+   * fades as it did beside its tools, home/index.js) */
+  .sheet:has(> #over[data-variant="upright"]) > #tools[data-door] .shelf { padding-top: var(--space-lg); }
+  .sheet:has(> #over[data-variant="upright"]) > #tools[data-door] .shelf:not(.shelf:not([hidden]) ~ .shelf) { padding-top: 0; }
+  .sheet:has(> #over[data-variant="upright"]) > #tools[data-door] .shelf:not(.shelf:not([hidden]) ~ .shelf) > .words { top: 0; }
+  .sheet:has(> #over[data-variant="upright"]) > #tools[data-door] .shelf > .words { top: var(--space-lg); }
+  .sheet:has(> #over[data-variant="upright"]) > #tools[data-door] .shelf.shelf ~ .shelf::before { display: block; }
+  .sheet:has(> #over[data-variant="upright"]) > #tools[data-door] .shelf > .words > * { opacity: calc(1 - var(--under, 0)); }
+}

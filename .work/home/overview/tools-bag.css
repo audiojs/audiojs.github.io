@@ -1,0 +1,18 @@
+/* The tools unfolded as a bag, a trial on the menu's key (?over=bag; the owner, 30 Nov: "I would try a variant of
+ * tools view without categories, just a bag of tools - 8 items in a row"): what the tools' row unfolds is every tool
+ * in one grid from the content's left edge, under the row's name, eight across, two to a column of the page with the
+ * page's gap between, so every second tool stands on a column's left edge as the row's categories and the library's
+ * tabs do; no shelf's name, no searches, no rule between shelves; in the shelves' order. The row's categories are a
+ * filter still: one pressed, its tools alone. A device and its name as in the shelves' form (home/index.css), a
+ * device no wider than nine cells; narrower than the page's four columns stand, as many across as hold seven cells
+ * and a half each, two cells between */
+.sheet:has(> #over[data-variant="bag"]) > #tools[data-door] .shelves { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(7.5 * var(--dot)), 1fr)); gap: var(--space-xl) calc(2 * var(--dot)); padding-block: 0 var(--space-xl); }
+.sheet:has(> #over[data-variant="bag"]) > #tools[data-door] :is(.shelf:not([hidden]), .tray, .tiles) { display: contents; }
+.sheet:has(> #over[data-variant="bag"]) > #tools[data-door] .shelf > .words, .sheet:has(> #over[data-variant="bag"]) > #tools[data-door] .shelf::before { display: none; }
+.sheet:has(> #over[data-variant="bag"]) > #tools[data-door] .tiles li, .sheet:has(> #over[data-variant="bag"]) > #tools[data-door] .tiles li:last-child { width: auto; padding-right: 0; }
+/* (a device as wide as its place, a tool's own box, so the eighth ends on the content's right edge: 120 px at a 1440 px
+ * window, where the shelves' six are 136) */
+.sheet:has(> #over[data-variant="bag"]) > #tools[data-door] .tiles .pic { --wide: min(100cqw, 9 * var(--dot)); }
+@media (min-width: 1101px) {
+  .sheet:has(> #over[data-variant="bag"]) > #tools[data-door] .shelves { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gap); }
+}

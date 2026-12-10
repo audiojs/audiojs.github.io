@@ -8,12 +8,12 @@ import { heard, joined, calledAt, source, NAMED } from './listen.js'
 import { SOUNDS, RATE } from './sounds.js'
 
 const R = JSON.parse(readFileSync(new URL('readings.json', import.meta.url)))
-const PLAYGROUND = new URL('../../../audio/repl/kind.js', import.meta.url)
+const PLAYGROUND = new URL('../../../audio/app/kind.js', import.meta.url)
 const peak = x => x.reduce((m, v) => Math.max(m, Math.abs(v)), 0)
 
-test('kind.js is audiojs/audio\'s repl/kind.js, as the checkout beside this one has it', t => {
+test('kind.js is audiojs/audio\'s app/kind.js, as the checkout beside this one has it', t => {
   if (!existsSync(PLAYGROUND)) return t.skip('no audiojs/audio checkout beside this one')
-  assert.equal(readFileSync(new URL('kind.js', import.meta.url), 'utf8'), readFileSync(PLAYGROUND, 'utf8'), 'copy repl/kind.js here again, and run readings.mjs')
+  assert.equal(readFileSync(new URL('kind.js', import.meta.url), 'utf8'), readFileSync(PLAYGROUND, 'utf8'), 'copy app/kind.js here again, and run readings.mjs')
 })
 
 test('NAMED is called()\'s bar; calledAt moves it and keeps the order', () => {

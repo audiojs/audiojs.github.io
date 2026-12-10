@@ -29,7 +29,7 @@
       {
         "@type": "WebApplication",
         "@id": "https://audio.js.org/util/key-bpm/#app",
-        "name": "Key finder",
+        "name": "Key and chord finder",
         "url": "https://audio.js.org/util/key-bpm/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -70,7 +70,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Key finder",
+            "name": "Key and chord finder",
             "item": "https://audio.js.org/util/key-bpm/"
           }
         ]
@@ -116,11 +116,11 @@
   }
   </script>
   <link rel="preconnect" href="https://esm.sh">
-  <script>(root => { let theme = new URLSearchParams(location.search).get('theme'); try { theme ??= localStorage.getItem('audiojs-theme') } catch {} if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })(document.documentElement)</script>
+  <script>(root => { const theme = new URLSearchParams(location.search).get('theme'); if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove(); root.style.setProperty('--W', innerWidth + 'px') })(document.documentElement)</script>
   <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/audio/assets/tokens.css">
-  <link rel="stylesheet" href="/bar.css?v=4f5a8712">
-  <script type="module" src="/bar.js?v=92e3450e"></script>
+  <link rel="stylesheet" href="/bar.css?v=33c5fcd5">
+  <script type="module" src="/bar.js?v=d20d4485"></script>
   <link rel="stylesheet" href="/util/util.css?v=a30e1bf6">
   <link rel="modulepreload" href="/util/util.js?v=d22290aa">
 </head>
@@ -128,29 +128,29 @@
   <header class="site-bar on-dark">
     <div class="site-load" aria-hidden="true"></div>
     <div class="site-top">
-      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
+      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor"><use href="#mark"/></svg><canvas hidden></canvas></span><span class="word">audio</span></a>
       <div class="site-menu">
-        <nav aria-label="Sections"><a class="ticked" href="/lib/">library</a><a class="ticked" href="/audio/playground/">editor</a><a class="ticked" href="/util/" aria-current="true">utils</a><a class="ticked" href="/package/">packages</a></nav>
+        <nav aria-label="Sections"><a class="ticked" href="/lib/" data-name="library">library</a><a class="ticked" href="/util/" data-name="tools" aria-current="true">tools</a><a class="ticked" href="/lab/" data-name="research">research</a><a class="ticked" href="/package/" data-name="packages">packages</a><a class="ticked" href="/editor/" data-name="editor">editor</a></nav>
         <a class="site-gh" href="https://github.com/audiojs" aria-label="audiojs on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C12.1381 15.0539 13.5182 14.0332 14.4958 12.6716C15.4735 11.3101 15.9996 9.6762 16 8C16 3.58 12.42 0 8 0Z"/></svg></a>
       </div>
     </div>
-    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.4159C5.08842 50.4159 8.70378 49.9251 17.0681 24.9808C27.8621 -7.20948 35.9058 -10.5986 47.7771 50.4159H0Z"/><path d="M95.5543 50.416C90.4658 50.416 86.8505 50.9067 78.4862 75.8511C67.6922 108.041 59.6484 111.43 47.7771 50.416H95.5543Z"/></g></svg>
+    <svg class="site-sprite" aria-hidden="true"><g id="mark"><path d="M0 50.5C2 50.5 4 48.66 6 45.31C8 41.97 10 37.13 12 31.7C14 26.27 16 20.27 18 14.84C20 9.42 22 4.59 24 1.38C26 -1.84 28 -3.42 30 -2.86C32 -2.3 34 0.41 36 5.12C38 9.83 40 16.53 42 24.43C44 32.33 46 41.41 48 50.5C50 59.59 52 68.67 54 76.57C56 84.47 58 91.17 60 95.88C62 100.59 64 103.3 66 103.86C68 104.42 70 102.84 72 99.62C74 96.41 76 91.58 78 86.16C80 80.73 82 74.73 84 69.3C86 63.87 88 59.03 90 55.69C92 52.34 94 50.5 96 50.5Z"/></g></svg>
   </header>
   <div class="site-page">
     <nav class="site-rail" aria-label="Tools">
       <h2>Convert</h2>
-      <ul><li><a href="/util/convert-audio/"><span class="ticked">Audio converter</span></a></li><li><a href="/util/extract-audio/"><span class="ticked">Extract audio from video</span></a></li><li><a href="/util/video-audio/"><span class="ticked">Remove or replace video audio</span></a></li><li><a href="/util/midi-to-mp3/"><span class="ticked">MIDI to MP3</span></a></li><li><a href="/util/audio-to-midi/"><span class="ticked">Audio to MIDI converter</span></a></li></ul>
+      <ul><li><a href="/util/convert-audio/"><span class="ticked">Format converter</span></a></li><li><a href="/util/extract-audio/"><span class="ticked">Audio extractor</span></a></li><li><a href="/util/video-audio/"><span class="ticked">Video audio replacer</span></a></li><li><a href="/util/midi-to-mp3/"><span class="ticked">MIDI to MP3</span></a></li><li><a href="/util/audio-to-midi/"><span class="ticked">Audio to MIDI</span></a></li></ul>
       <h2>Analyze</h2>
-      <ul><li><a href="/util/loudness/"><span class="ticked">Loudness meter and normalizer</span></a></li><li><a href="/util/lossless-check/"><span class="ticked">Lossless audio checker</span></a></li><li><a href="/util/bpm/"><span class="ticked">BPM finder</span></a></li><li><a href="/util/key-bpm/" aria-current="page"><span class="ticked">Key finder</span></a></li><li><a href="/util/tuner/"><span class="ticked">Tuner</span></a></li><li><a href="/util/spectrogram/"><span class="ticked">Spectrogram</span></a></li><li><a href="/util/measure/"><span class="ticked">Room and speaker measurement</span></a></li><li><a href="/util/latency/"><span class="ticked">Audio latency test</span></a></li><li><a href="/util/transcribe/"><span class="ticked">Transcribe audio to text and subtitles</span></a></li></ul>
+      <ul><li><a href="/util/loudness/"><span class="ticked">Loudness normalizer</span></a></li><li><a href="/util/lossless-check/"><span class="ticked">Lossless checker</span></a></li><li><a href="/util/bpm/"><span class="ticked">BPM finder</span></a></li><li><a href="/util/key-bpm/" aria-current="page"><span class="ticked">Key and chord finder</span></a></li><li><a href="/util/tuner/"><span class="ticked">Tuner</span></a></li><li><a href="/util/spectrogram/"><span class="ticked">Spectrogram</span></a></li><li><a href="/util/measure/"><span class="ticked">Room/speaker test</span></a></li><li><a href="/util/latency/"><span class="ticked">Latency test</span></a></li><li><a href="/util/transcribe/"><span class="ticked">Transcriber</span></a></li></ul>
       <h2>Edit</h2>
-      <ul><li><a href="/util/denoise/"><span class="ticked">Noise remover</span></a></li><li><a href="/util/dewow/"><span class="ticked">Wow and flutter fixer</span></a></li><li><a href="/util/pitch-tempo/"><span class="ticked">Pitch and tempo changer</span></a></li><li><a href="/util/desilence/"><span class="ticked">Remove silence from audio</span></a></li><li><a href="/util/vocal-remover/"><span class="ticked">Vocal remover</span></a></li><li><a href="/util/stem-splitter/"><span class="ticked">Stem splitter</span></a></li><li><a href="/util/prosody/"><span class="ticked">Speech prosody editor</span></a></li></ul>
+      <ul><li><a href="/util/denoise/"><span class="ticked">Noise remover</span></a></li><li><a href="/util/dewow/"><span class="ticked">Wow and flutter fixer</span></a></li><li><a href="/util/pitch-tempo/"><span class="ticked">Pitch/tempo change</span></a></li><li><a href="/util/desilence/"><span class="ticked">Silence remover</span></a></li><li><a href="/util/vocal-remover/"><span class="ticked">Vocal remover</span></a></li><li><a href="/util/stem-splitter/"><span class="ticked">Stem splitter</span></a></li><li><a href="/util/prosody/"><span class="ticked">Speech prosody editor</span></a></li></ul>
       <h2>Make</h2>
-      <ul><li><a href="/util/metronome/"><span class="ticked">Metronome</span></a></li><li><a href="/util/recorder/"><span class="ticked">Audio recorder</span></a></li><li><a href="/util/tone-generator/"><span class="ticked">Tone generator</span></a></li></ul>
+      <ul><li><a href="/util/metronome/"><span class="ticked">Metronome</span></a></li><li><a href="/util/recorder/"><span class="ticked">Recorder</span></a></li><li><a href="/util/tone-generator/"><span class="ticked">Tone generator</span></a></li></ul>
     </nav>
   <main class="site-main inner">
     <section class="hero">
       <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7.5 7v19M12.5 6v19M4 14l12-3M4 22l12-3"/><path d="M26.5 22.5V7l3 2"/><circle cx="23.5" cy="22.5" r="3"/></svg>
-      <h1>Key finder</h1>
+      <h1>Key and chord finder</h1>
       <p>Drop a song. Get its key, Camelot code and chords in seconds.</p>
     </section>
 
@@ -181,29 +181,29 @@
       <div class="more">
         <h3>More audio tools</h3>
         <ul>
-          <li><a href="/util/extract-audio/">Extract audio from video</a></li>
-          <li><a href="/util/video-audio/">Remove or replace video audio</a></li>
-          <li><a href="/util/convert-audio/">Audio converter</a></li>
-          <li><a href="/util/loudness/">Loudness meter and normalizer</a></li>
+          <li><a href="/util/extract-audio/">Audio extractor</a></li>
+          <li><a href="/util/video-audio/">Video audio replacer</a></li>
+          <li><a href="/util/convert-audio/">Format converter</a></li>
+          <li><a href="/util/loudness/">Loudness normalizer</a></li>
           <li><a href="/util/denoise/">Noise remover</a></li>
-          <li><a href="/util/desilence/">Remove silence from audio</a></li>
+          <li><a href="/util/desilence/">Silence remover</a></li>
           <li><a href="/util/dewow/">Wow and flutter fixer</a></li>
-          <li><a href="/util/transcribe/">Transcribe audio to text and subtitles</a></li>
+          <li><a href="/util/transcribe/">Transcriber</a></li>
           <li><a href="/util/bpm/">BPM finder</a></li>
           <li><a href="/util/vocal-remover/">Vocal remover</a></li>
           <li><a href="/util/stem-splitter/">Stem splitter</a></li>
-          <li><a href="/util/pitch-tempo/">Pitch and tempo changer</a></li>
+          <li><a href="/util/pitch-tempo/">Pitch/tempo change</a></li>
           <li><a href="/util/midi-to-mp3/">MIDI to MP3</a></li>
-          <li><a href="/util/audio-to-midi/">Audio to MIDI converter</a></li>
+          <li><a href="/util/audio-to-midi/">Audio to MIDI</a></li>
           <li><a href="/util/tuner/">Tuner</a></li>
           <li><a href="/util/metronome/">Metronome</a></li>
           <li><a href="/util/tone-generator/">Tone generator</a></li>
           <li><a href="/util/prosody/">Speech prosody editor</a></li>
-          <li><a href="/util/recorder/">Audio recorder</a></li>
-          <li><a href="/util/lossless-check/">Lossless audio checker</a></li>
+          <li><a href="/util/recorder/">Recorder</a></li>
+          <li><a href="/util/lossless-check/">Lossless checker</a></li>
           <li><a href="/util/spectrogram/">Spectrogram</a></li>
-          <li><a href="/util/measure/">Room and speaker measurement</a></li>
-          <li><a href="/util/latency/">Audio latency test</a></li>
+          <li><a href="/util/measure/">Room/speaker test</a></li>
+          <li><a href="/util/latency/">Latency test</a></li>
         </ul>
       </div>
     </section>

@@ -19,7 +19,7 @@ const MODEL = 'https://cdn.jsdelivr.net/npm/@spotify/basic-pitch@1.0.1/model/mod
 
 export default {
   slug: 'audio-to-midi', order: 76,
-  name: 'Audio to MIDI converter', short: 'Songs, chords, piano, guitar or voice to MIDI, MusicXML and ABC, with Spotify’s Basic Pitch',
+  name: 'Audio to MIDI', short: 'Songs, chords, piano, guitar or voice to MIDI, MusicXML and ABC, with Spotify’s Basic Pitch',
   title: 'Audio to MIDI converter: song, piano, guitar or voice to MIDI, free in your browser',
   description: 'Convert a song, piano, guitar or voice to MIDI in your browser with Spotify’s Basic Pitch: chords, not just melodies. Tempo, key and sheet music too. No upload.',
   lead: 'Drop a song, a piano or guitar recording, or a sung melody. Get MIDI, MusicXML and ABC files, see the notes, and hear what was recognized.',

@@ -5,7 +5,7 @@ const DESILENCE = src('@audio/denoise-desilence', '0.1.0')
 
 export default {
   order: 45,
-  slug: 'desilence', name: 'Remove silence from audio', short: 'Podcast smart speed, silence removal, trim start/end — voice activity detection',
+  slug: 'desilence', name: 'Silence remover', short: 'Podcast smart speed, silence removal, trim start/end — voice activity detection',
   title: 'Remove silence from audio online, free, no upload',
   description: 'Shorten long pauses for podcast smart speed, remove silence between takes, or trim the start and end. Runs in your browser; nothing is uploaded.',
   lead: 'Drop a recording. Shorten or cut its pauses, or trim just the start and end, and save.',

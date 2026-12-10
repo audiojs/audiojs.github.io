@@ -1,0 +1,177 @@
+/* The library's cases as a reel, and the editor's four ways as a script each, as home/index.css had them from 30 Nov
+ * to 1 Dec 2026: a case a page of a row scrolled sideways, a mark a case and a chevron each way under it, the code's
+ * room fifteen cells whatever it holds, a rule down the middle of the page the part's whole height. Gone on the
+ * owner's "I don't like the slider that we have in library. The location of left/right, the preview rectangles - it
+ * all looks not systematic", "it can be autoheight", "I don't liek that we have divider lower than the code" (1 Dec).
+ * The markup they styled: .scenes > fieldset.lang, .reel > .scene (.what, .how), fieldset.cases (the radios, a label
+ * a mark, span.turn the chevrons), a.open; home/index.js kept the radios and the reel one (its block is at the foot
+ * of this file, in a comment). The last two rules are of the editor embedded whole on a recording, 20 Nov
+ * (.work/home/editor/) */
+/* The library at work (#uses, index.html), what the menu's library row unfolds, no head: its cases a reel scrolled
+ * sideways, a case a page of it, the content's width, stopping on each (scroll-snap, the page's and a finger's own;
+ * the owner, 30 Nov: "Essentially it's like library block that we already have, but as a subsection of library -
+ * just the title with description, the code kind on the right, and horiz flipper", then "The cases must be
+ * scroll-snappable (everywhere where there's scroll, it must have scroll-snap)"). A case half and half: what it
+ * does in the page's first two columns, its name a group's; the case itself in the other two, plain on the page's
+ * ground, no box round it (21 Nov: "the demo block should not have outline - I would keep it plain over the
+ * background"), said in the mode the row's tab chooses, a script, a terminal's lines, a request to an agent, the
+ * page's elements ("The library modes should be switchable by tabs - active tab displays API in current mode ...
+ * We don't need separate JavaScript, Terminal, Agents tabs": the ways' own radios are the part's still, their
+ * labels in sight only where no script runs and the row's tabs lead to the library's page). The code one size in
+ * every mode and its room one height, fifteen cells, ten lines, whatever the mode and the case, so a tab chosen
+ * changes the code and nothing else: no word and no row of the page moves (the owner, 30 Nov: "somehow CLI enlarges
+ * code section without a reason, why? ... The CLI code should not be smaller than the API. Ideally there should not
+ * be height jumps between tabs, or at the very least there should not be text jump - we update only code content";
+ * the reel as tall as the tallest case in the mode chosen till then, a terminal's printout the tallest, and a
+ * terminal's lines and the page's elements in the small code size). What is longer than its room, a terminal's
+ * printout, the page's elements, scrolls in it, its foot faded while there is more below. Under it the flipper, a mark
+ * a case and a chevron each way (the cases' radios; home/index.js keeps them and the reel one), and at the right the
+ * way to the editor with the case in sight. Narrower than 1100 px what it does over the code */
+.scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); --code-hot: var(--leaf-hot); --code-quiet: var(--on-leaf-3); }
+.scenes .reel { position: relative; grid-area: 2 / 1 / auto / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; column-gap: var(--gap); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.scenes .reel::-webkit-scrollbar { display: none; }
+.scenes .scene { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-content: start; min-height: calc(10 * var(--dot)); scroll-snap-align: start; scroll-snap-stop: always; }
+/* (left of the code a rule down the middle of the page, between the two halves, the case's height: the owner, 21 Nov,
+ * "add a divider like in index 2 at the left of the code"; in the gap's middle, so the code stays on the page's third
+ * column) */
+/* (the part's own, not a case's: it stands while the cases pass under the hand. The owner, 1 Dec: "The library
+ * swipes - tbh I don't like that the divider also swipes"; each case's own till then, moving with it) */
+.scenes::before { content: ''; grid-area: 2 / 1 / auto / -1; justify-self: center; position: relative; z-index: 1; width: 1px; background: var(--leaf-rule); pointer-events: none; }
+.scenes fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.scenes fieldset input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.scenes fieldset label { cursor: pointer; color: var(--on-leaf-3); transition: color var(--dur-micro); }
+.scenes fieldset label:hover { color: var(--leaf-hot); }
+.scenes fieldset input:checked + label { color: var(--on-leaf); }
+.scenes fieldset input:focus-visible + label { outline: 1.5px solid var(--on-leaf); outline-offset: 3px; }
+.scenes .what { grid-column: 1 / 3; min-width: 0; }
+/* (a case's name a group's, as an article's is in what the research's row unfolds: under a row's own name, a part's
+ * size read as a second title; what it does under it, and no more: the tools it does the work of and its
+ * recording's credit are kept in the page, not shown, "just the title with description". Nothing plays here: the
+ * editor a case is opened in credits its recording) */
+.scenes .what h3 { margin: 0 0 var(--space-sm) calc(-1 * var(--face-bearing)); font: var(--type-group); letter-spacing: var(--track-head); text-wrap: balance; }
+.scenes .what :is(.like, .heard) { display: none; }
+.scenes .what p { max-width: 40ch; margin: 0; color: var(--on-leaf-2); text-wrap: pretty; }
+.scenes .what .like { margin-top: var(--space-md); font: var(--type-small); color: var(--on-leaf-3); }
+.scenes .what .like a { color: inherit; text-decoration: underline; text-decoration-color: var(--leaf-rule); text-underline-offset: 3px; }
+.scenes .what .like a:hover { color: var(--leaf-hot); text-decoration-color: currentColor; }
+/* (the recording the case runs on, by the name the script gives it, credited as samples/README.md gives it: where a
+ * recording plays its credit goes with it) */
+.scenes .what .heard { margin-top: var(--space-sm); font: var(--type-small); color: var(--on-leaf-3); }
+.scenes .what .heard b { font-weight: 600; color: var(--on-leaf-2); }
+.scenes .what .heard a { color: inherit; text-decoration: underline; text-decoration-color: var(--leaf-rule); text-underline-offset: 3px; }
+.scenes .what .heard a:hover { color: var(--leaf-hot); text-decoration-color: currentColor; }
+.scenes .lang { grid-area: 1 / 1 / auto / -1; display: flex; gap: var(--space-lg); padding-bottom: var(--space-lg); font: var(--type-ui); }
+/* (where the menu's row chooses the mode, home/accordion.js: the ways' own labels not in sight, their radios the part's still) */
+.sheet.folds > [data-door] .lang { display: none; }
+.scenes .lang label { display: flex; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-xs); border-bottom: 1px solid transparent; }
+.scenes .lang input:checked + label { border-bottom-color: currentColor; }
+.scenes .lang .i { width: 14px; height: 14px; stroke-width: 1.3; }
+/* (at the ways' right end the way to the editor with the case in sight, as it stands: the owner, 24 Nov, "there might
+ * be some button maybe opening the example in repl"; a link on the ways' line, quiet as a way not chosen, the page's
+ * out-arrow after it: it opens a tab of its own, as the editor's own way on does) */
+.scenes .open { grid-area: 3 / 3 / auto / -1; justify-self: end; align-self: center; display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-md); font: var(--type-ui); color: var(--on-leaf-3); transition: color var(--dur-micro); }
+.scenes .open:is(:hover, :focus-visible) { color: var(--leaf-hot); }
+.scenes .open .i { width: var(--space-ms); height: var(--space-ms); }
+.scenes .how { grid-column: 3 / -1; min-width: 0; color: var(--on-leaf); }
+/* (its room, where the two halves stand side by side; under what it does, a narrower window's, as tall as it is) */
+@media (min-width: 1101px) { .scenes .how { height: calc(15 * var(--dot)); overflow: hidden auto; } }
+/* (its foot faded while more of it is below, gone at its end: by where it is scrolled, the stylesheet's own; no fade
+ * where a browser has no scroll timeline, the scrollbar under the hand saying it there) */
+@property --more { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes how-more { 0%, 85% { --more: 32px; } 100% { --more: 0px; } }
+@supports (animation-timeline: scroll()) {
+  .scenes .how { -webkit-mask-image: linear-gradient(#000 calc(100% - var(--more)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--more)), transparent); animation: how-more linear both; animation-timeline: scroll(self block); }
+}
+.scenes .how > * { display: none; }
+.scenes:has(#lang-js:checked) .how > .js, .scenes:has(#lang-sh:checked) .how > .sh, .scenes:has(#lang-ai:checked) .how > .ai { display: block; }
+/* The editor's four ways (#editor, what the menu's editor row unfolds: the owner, 1 Dec, "I think in editor we could
+ * cover the web, app, embed and elements(sdk)"): laid as a case of the library's is, what the way is in the page's
+ * first half and its least use in the second, in the code's own room; one in sight, the one the row's tab chooses
+ * (its radio, the part's mode: home/accordion.js); under the code, at the right, the way on to it */
+.ways .scene { grid-area: 2 / 1 / auto / -1; display: none; }
+.ways:has(#way-web:checked) .scene[data-way="web"], .ways:has(#way-desktop:checked) .scene[data-way="desktop"], .ways:has(#way-embed:checked) .scene[data-way="embed"], .ways:has(#way-elements:checked) .scene[data-way="elements"] { display: grid; }
+.ways .how > * { display: block; }
+.ways .scene > .open { grid-area: 2 / 3 / auto / -1; }
+/* (no panel under the code: none of the outline the dark gives a black panel either) */
+.scenes .how pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--type-code); font-size: var(--text-md); tab-size: 2; }
+/* (the script, the editor's own code block, audio's <audio-code>: plain on the page's ground as the other two, no
+ * slab under it, no numbers down its side, its lines from the tabs' left edge, at the code's size here; its words in
+ * the page's three inks, as the other two ways are marked, by the editor's own reading of them, a property of its
+ * skin's a word: what is called in the cyan, audio and its methods; what parts the words, and a comment, in the third
+ * ink; every other word the text's own, the page wearing its own skin (index.html data-worn), so the editor's, greys
+ * alone, leaves. The owner, 21 Nov: "why did syntax highlight disappear? It must be there") */
+.scenes .how audio-code { --color-screen: transparent; --font-size-code: var(--text-md); border-radius: 0;
+  --color-screen-ink: var(--on-leaf); --color-syntax-source: var(--on-leaf); --color-screen-bright: var(--on-leaf); --color-screen-accent: var(--leaf-hot);
+  --color-syntax-call: var(--code-hot); --color-syntax-alias: var(--code-hot);
+  --color-syntax-comment: var(--code-quiet); --color-syntax-block-comment: var(--code-quiet); --color-syntax-doc: var(--code-quiet);
+  --color-syntax-paren: var(--code-quiet); --color-syntax-bracket: var(--code-quiet); --color-syntax-brace: var(--code-quiet); --color-syntax-pattern-brace: var(--code-quiet); --color-syntax-pattern-bracket: var(--code-quiet);
+  --color-syntax-call-dot: var(--code-quiet); --color-syntax-dot: var(--code-quiet); --color-syntax-comma: var(--code-quiet); --color-syntax-semicolon: var(--code-quiet); --color-syntax-key-colon: var(--code-quiet);
+  --color-syntax-quote-begin: var(--code-quiet); --color-syntax-quote-end: var(--code-quiet); --color-syntax-assignment: var(--code-quiet); --color-syntax-arithmetic: var(--code-quiet); }
+.scenes .how audio-code .cm-gutters { display: none; }
+.scenes .how audio-code .cm-editor .cm-content { padding: 0; }
+.scenes .how audio-code .cm-editor .cm-line { padding: 0; }
+.scenes .how audio-code .cm-scroller { line-height: var(--leading-text); }
+.scenes .how audio-code .cm-activeLine { background: none; }
+/* (the keys in it: a thin ring a step out from its words, the element's own lies on them here, where it has no slab) */
+.scenes .how audio-code { overflow: visible; }
+.scenes .how audio-code:has(:focus-visible) { outline: 1px solid var(--on-leaf-3); outline-offset: var(--space-sm); }
+.scenes .how pre code { font: inherit; }
+/* (what scrolls in the code, down a printout longer than its room or along a line longer than its pane, shows no
+ * scrollbar till the code is pointed at or holds the focus, and the two are one make, thin, no track: the owner, 24
+ * Nov, "the scroll must be transparent (not visible in idle state, only on hover/scroll - use default css, not js),
+ * second h and v scroll must be same style") */
+.scenes .how, .scenes .how audio-code .cm-scroller { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.scenes .how:is(:hover, :focus-within), .scenes .how:is(:hover, :focus-within) audio-code .cm-scroller { scrollbar-color: var(--on-leaf-3) transparent; }
+/* The cases' flipper, at the foot of what a case does (the owner, 30 Nov, of the cases as what the library's row
+ * unfolds: "just the title with description, the code kind on the right, and horiz flipper"; the cases by name on a
+ * rule under the two halves till then, 21 Nov, and of those, 24 Nov, "I am not sure about the bottom tabs - they
+ * conflict with the title/description"): a mark a case, a small square, the one in sight filled, each a press and
+ * named for a screen reader and by its tooltip's place, its own words; after them the case before and the next, a
+ * chevron each (labels of the radios, the pair of the case in sight shown: no script; the arrows move the radios) */
+.scenes .cases { grid-area: 3 / 1 / auto / 3; align-self: center; justify-self: start; display: flex; align-items: center; margin: var(--space-md) 0 0 calc(-1 * var(--space-xs)); font: var(--type-ui); }
+/* (a mark's box a finger's room, its square drawn in its middle; its words out of sight, its name still) */
+.scenes .cases > label { position: relative; flex: none; width: var(--space-md); height: var(--space-lg); overflow: hidden; white-space: nowrap; text-indent: 100%; }
+.scenes .cases > label::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; width: var(--space-sm); height: var(--space-sm); margin: auto; border: 1px solid var(--on-leaf-3); transition: border-color var(--dur-micro), background-color var(--dur-micro); }
+.scenes .cases > label:hover::before { border-color: var(--leaf-hot); }
+.scenes .cases > input:checked + label::before { border-color: var(--on-leaf); background: var(--on-leaf); }
+.scenes .cases .turn { display: flex; gap: var(--space-xs); margin-left: var(--space-md); }
+.scenes .cases .turn label { display: none; place-items: center; width: calc(2 * var(--dot)); height: calc(2 * var(--dot)); color: var(--on-leaf-2); }
+.scenes .cases .turn label:nth-child(odd) .i { rotate: .5turn; }
+.scenes .cases .turn .i { width: var(--space-ms); height: var(--space-ms); }
+.scenes:has(#case-podcast:checked) .turn [data-of="podcast"], .scenes:has(#case-repair:checked) .turn [data-of="repair"], .scenes:has(#case-master:checked) .turn [data-of="master"], .scenes:has(#case-key:checked) .turn [data-of="key"], .scenes:has(#case-deslop:checked) .turn [data-of="deslop"] { display: grid; }
+@media (max-width: 1100px) {
+  .scenes .scene { grid-template-columns: minmax(0, 1fr); }
+  .scenes::before { content: none; }
+  .ways .scene > .open { grid-area: auto / 1; justify-self: start; }
+  .scenes :is(.what, .how) { grid-column: 1; }
+  /* (the rule across, over the code, where the code is under what it does) */
+  .scenes .how { min-height: calc(9 * var(--dot)); margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--leaf-rule); }
+}
+@media (max-width: 720px) {
+  .scenes .lang { gap: var(--space-md); }
+  .scenes .how pre { font-size: var(--text-sm); }
+  .scenes .how audio-code { --font-size-code: var(--text-sm); }
+}
+/* (where no script runs the reel is scrolled by hand alone: its marks and chevrons, which a script keeps one with it, not shown) */
+@media (scripting: none) { .scenes .cases { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scenes fieldset label, .scenes .open { transition: none; } }
+
+/* The editor (#editor, index.html): the editor itself, embedded, the content's width, its room kept from the first */
+.app .stage { border-radius: var(--radius-sm); overflow: hidden; }
+.app .stage audio-repl { display: block; height: 480px; margin: 0; }
+
+
+/* home/index.js, the reel and its radios kept one:
+{ const scenes = $('#uses .scenes'), reel = scenes?.querySelector('.reel')
+  if (reel) { const cases = [...scenes.querySelectorAll('.cases > input')], pages = [...reel.children]
+    const left = i => pages[i].offsetLeft - pages[0].offsetLeft
+    const at = () => pages.reduce((near, _, i) => Math.abs(left(i) - reel.scrollLeft) < Math.abs(left(near) - reel.scrollLeft) ? i : near, 0)
+    let going = null, wait = 0
+    const go = (i, how) => { going = i; clearTimeout(wait); wait = setTimeout(() => going = null, 1200); reel.scrollTo({ left: left(i), behavior: how }) }
+    for (const [i, c] of cases.entries()) c.addEventListener('change', () => { if (c.checked && reel.clientWidth && at() !== i) go(i, still() ? 'instant' : 'smooth') })
+    reel.addEventListener('scroll', () => { const i = at()
+      if (going != null) { if (i === going && Math.abs(left(i) - reel.scrollLeft) < 2) going = null; return }
+      if (!cases[i].checked) cases[i].checked = true, cases[i].dispatchEvent(new Event('change', { bubbles: true })) }, { passive: true })
+    reel.addEventListener('scrollend', () => going = null)
+    new ResizeObserver(() => { const i = cases.findIndex(c => c.checked); if (reel.clientWidth && i >= 0 && Math.abs(left(i) - reel.scrollLeft) > 1) go(i, 'instant') }).observe(reel) } }
+*/

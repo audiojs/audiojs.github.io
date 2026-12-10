@@ -160,7 +160,10 @@ const device = ({ left, right, mark }, figure) => {
   if (l.x + 8 > r.x) throw Error(`panel: the head's readouts run into each other: ${JSON.stringify([left, right])}`)
   return g('chrome', mark ? mark.svg ?? el(mark.cls, mark.d) : '', l.out, r.out) + figure
 }
-const draw = (o, figure) => ({ viewBox: `0 0 ${W} ${H}`, svg: device(o, figure) })
+// (lead: how far past the field's left edge the figure begins, in units, where the drawing keeps room there for an
+// axis' figures or about a scale: none for most. Where a device is shown with no such figures and its figure is to
+// stand on an edge, the room is taken back by it: the home's menu's tools, home/index.css)
+const draw = ({ lead = 0, ...o }, figure) => ({ viewBox: `0 0 ${W} ${H}`, svg: device(o, figure), lead })
 
 // THE GRIDS: lines of one quiet strength, plain: each simply stops where it ends, no fade, no frame. lines: [x0, y0,
 // x1, y1], each across or down; a line down at an even unit, so it falls between a wave's bars, never on one
@@ -240,13 +243,17 @@ const film = (x0, x1, y) => {
 // each side of it, so the result's box stands still and even about the caret whatever runs in it: panel.css cuts it at
 // that box's middle, the caret's, and a swipe at its thirds, the field's edges); both in a viewport of the field, so
 // what runs past it is out of sight. At rest: the source at the caret's left, the result at its right, the caret the
-// divider. In motion, two kinds, one drawing (panel.css, home/variants/tools-swipe.css): stream, the caret still and
+// divider. In motion, two kinds, one drawing (panel.css; the stream no device's since 2 Dec, below): stream, the caret still and
 // what runs moving on to the right at one pace, smoothly, what passes the caret coming out converted; swipe, all
 // still and the caret passing over the field, the result written behind it. Stream says the tool works as the sound
 // runs: the converter, the video pair and the MIDI pair stream as written and swipe on the tools' key; the tools that
 // take the whole sound before they give (swept: the stem splitter's model, the vocal remover's, the noise remover's
 // estimate of the noise, the flutter fixer's track of the partials over the whole take) swipe in both forms (the
-// owner, 17 Nov: "stem splitter is not realtime"). also: what stands in the field over both and under the caret (a
+// owner, 17 Nov: "stem splitter is not realtime"). Since 2 Dec every pass swipes, the converter, the video pair and
+// the MIDI pair too, and the recorder beside them: a wave's outline run over its still bars, the stream's way, read
+// as bars that flicker ("the waveform bars flicker kind of, change their height - it should simply slide, not change
+// height ... maybe for these we should use swipe form instead of streaming"), and a bar slid shimmers between two
+// columns of pixels (17 Nov); a swipe moves the caret alone. also: what stands in the field over both and under the caret (a
 // lane that is the same before and after, the signs at a lane's head), so the caret is whole over all of it
 const SPEED = 24
 // (dots alone, a noise's specks, run by whole dots, a step the bars' pitch, so none stands between two columns of
@@ -331,7 +338,7 @@ const D = {
   'convert-audio': () => {
     const P = X1 - X0
     return draw({ left: 'WAV', right: 'MP3 256 kbps' },
-      pass(strip(P, YM, WAVE.one, ACROSS, { seed: 11 }), strip(P, YM, WAVE.one, ACROSS, { seed: 11, dots: true }), { ps: P })
+      pass(strip(P, YM, WAVE.one, ACROSS, { seed: 11 }), strip(P, YM, WAVE.one, ACROSS, { seed: 11, dots: true }), { ps: P, swept: true })
       + soft([...timeLines(X0, XM), ...timeLines(XM, X1)]))
   },
   // A video, a film strip on its side, and the sound drawn out of it, its time lines under it; a pass: at rest the film
@@ -339,13 +346,13 @@ const D = {
   // Head: what the two are, a video it reads (MP4, its page's list) and the MP3 it saves at 256 kbps (the format
   // menu's own words)
   'extract-audio': () => draw({ left: 'MP4', right: 'MP3 256 kbps' },
-    pass(film(X0 - FILM, X1, YM), [...strip(XM - X0, YM, WAVE.one, SAID, { seed: 23 }), soft([...timeLines(X0, XM), ...timeLines(XM, X1)])], { ps: FILM, pr: XM - X0 })),
+    pass(film(X0 - FILM, X1, YM), [...strip(XM - X0, YM, WAVE.one, SAID, { seed: 23 }), soft([...timeLines(X0, XM), ...timeLines(XM, X1)])], { ps: FILM, pr: XM - X0, swept: true })),
   // Extract's other way: the new sound, white as every wave (the owner, 17 Nov: "why is waveform blue?"), its time
   // lines under it, and the video it goes into, a film
   // strip; a pass: at rest the sound at the caret's left, the film at its right. Head: the codec the new sound is
   // written in (AAC, the first of its codec menu) and the video it writes (MP4, its page's word)
   'video-audio': () => draw({ left: 'AAC', right: 'MP4' },
-    pass([...strip(XM - X0, YM, WAVE.one, ACROSS, { seed: 9 }), soft([...timeLines(X0, XM), ...timeLines(XM, X1)])], film(X0 - FILM, X1, YM), { ps: XM - X0, pr: FILM })),
+    pass([...strip(XM - X0, YM, WAVE.one, ACROSS, { seed: 9 }), soft([...timeLines(X0, XM), ...timeLines(XM, X1)])], film(X0 - FILM, X1, YM), { ps: XM - X0, pr: FILM, swept: true })),
   // Notes, a melody over a bass, each a thin bar on its semitone's row of a piano roll, two octaves of thin rows (the
   // black keys' rows a stripe), the roll as tall as the wave's grid, the notes a phrase within an octave and a half
   // about the wave's axis (the owner, 17 Nov: less stretched); and the sound they make, each note struck where it
@@ -358,7 +365,7 @@ const D = {
     const on = [...MEL, ...BASS].map(([a]) => a / 30).filter((a, i, all) => all.indexOf(a) === i).map(a => [a, a ? .62 + .38 * rnd(a * 40) : 1])
     const notes = [-30, 0, 30].flatMap(o => [...MEL, ...BASS].map(([a, b, r]) => note(x(a + o) + .5, x(b + o) - .5, foot - r * rh, rh * .6))).join('')
     return draw({ left: 'MID', right: 'MP3 256 kbps' },
-      pass([stripes(X0, X1, foot, rh, 48, rows), el('', notes)], [...strip(P, YM, WAVE.one, struck(on, .045), { seed: 3 }), soft([...timeLines(X0, XM), ...timeLines(XM, X1)])]))
+      pass([stripes(X0, X1, foot, rh, 48, rows), el('', notes)], [...strip(P, YM, WAVE.one, struck(on, .045), { seed: 3 }), soft([...timeLines(X0, XM), ...timeLines(XM, X1)])], { swept: true }))
   },
   // A sung line, its time lines under it, and the notes found in it, each a thin bar on its semitone's row of a piano
   // roll, two octaves of thin rows (the black keys' rows a stripe), where it was sung and as long, the roll as tall as
@@ -370,7 +377,7 @@ const D = {
     const sung = s => .35 + .65 * Math.abs(Math.sin(s * 9.4 + .3)) * (.6 + .4 * rnd(Math.round(s * 30)))
     return draw({ right: 'MID' },
       pass([...strip(P, YM, WAVE.one, sung, { seed: 31 }), soft([...timeLines(X0, XM), ...timeLines(XM, X1)])],
-        [stripes(X0, X1, foot, rh, 48, rows), el('', [-1, 0, 1].flatMap(o => SUNG.map(([a, b, r]) => note(x(a + o) + .5, x(b + o) - .5, foot - r * rh, rh * .6))).join(''))]))
+        [stripes(X0, X1, foot, rh, 48, rows), el('', [-1, 0, 1].flatMap(o => SUNG.map(([a, b, r]) => note(x(a + o) + .5, x(b + o) - .5, foot - r * rh, rh * .6))).join(''))], { swept: true }))
   },
   // ANALYZE The loudness meter and normaliser: the take, its wave across the field, its time lines under it; beside
   // it at the field's right edge a meter standing up, a track the field's height from −40 LUFS at its foot to 0 at its
@@ -497,14 +504,14 @@ const D = {
   // adjusted one"); at its right the cents, in the page's own form (a + before cents over 0, c.cents.toFixed(0)), +3 at
   // rest, the app panel's example (app-v1)
   'tuner': () => {
-    const cents = 3, unit = (XM - X0 - 12) / 50, x = c => XM + c * unit, foot = Y1 - 16, T = 1.9, every = .1
+    const cents = 3, IN = 12, unit = (XM - X0 - IN) / 50, x = c => XM + c * unit, foot = Y1 - 16, T = 1.9, every = .1
     // (the needle's path, units off +3: panel.css panel-waver, its first move easing out, the others in-out)
     const needle = along([[0, 0, EASE.out], [.22, 5], [.47, -4.5], [.7, 3], [.88, -1.5], [1, 0]])
     const at = c => `${c > 0 ? '+' : ''}${c.toFixed(0)} cents`, said = []
     for (let k = 0; k < Math.round(T / every); k++) { const v = at(cents + needle(k * every / T) / unit), [a, b] = [k * every, (k + 1) * every]; said.at(-1)?.[0] === v ? said.at(-1)[2] = b : said.push([v, a, b]) }
     let tk = ''
     for (let c = -50; c <= 50; c += 5) if (c) tk += `M${n(x(c))} ${foot}V${foot - (c % 25 ? 8 : 14)}`
-    return draw({ left: 'A4 440 Hz', right: { rest: at(cents), T, said } },
+    return draw({ left: 'A4 440 Hz', right: { rest: at(cents), T, said }, lead: IN },
       big(XM, BIGB, 'A', 'middle') + t(XM + 12, BIGB, '4') + el('fn g', tk) + el('ln', `M${XM} ${foot}V${foot - 20}`)
       + `<g class="waver" style="--T: ${T}s">${el('ln hot', `M${n(x(cents))} ${foot}V${foot - 26}`)}</g>`
       + [-50, 0, 50].map(c => t(x(c), Y1, c > 0 ? `+${c}` : num(c), { a: 'middle', tone: 'g' })).join(''))
@@ -539,7 +546,7 @@ const D = {
         from = i, was = now
       }
     }
-    return draw({ left: 'LINEAR', right: 'STFT' },
+    return draw({ left: 'LINEAR', right: 'STFT', lead: x0 - X0 },
       soft(rowLines(x0, X1, [1000, 2000].map(fy))) + [1, 2].map(k => t(x0 - 4, fy(k * 1000) + 3.2, `${k}k`, { a: 'end', tone: 'g' })).join('')
       + written(x0, X1, ...['l2', 'l1', ''].map(k => el(k, segs[k]))))
   },
@@ -718,7 +725,7 @@ const D = {
       const pitch = m => u => y(c + m + d * (u - .5) + .3 * Math.sin(u * 6 + k * 2)), block = m => rounded(a, y(c + m) - rh * .3, b, y(c + m) + rh * .3, .6)
       if (k === lift) { ghost += block(0); lifted += block(dm); liftedLine += curve(a, b, pitch(dm)) } else { notes += block(0); contour += curve(a, b, pitch(dm)) }
     })
-    return draw({ left: said(m => `${named(m)} ${hz(m).toFixed(1)} Hz`), right: said(m => `${named(from)} → ${named(m)}`) },
+    return draw({ left: said(m => `${named(m)} ${hz(m).toFixed(1)} Hz`), right: said(m => `${named(from)} → ${named(m)}`), lead: x0 - X0 },
       stripes(x0, X1, y(lo), rh, lo, rows) + [48, 55, 60, 67].map(m => t(x0 - 4, y(m) + 3.2, named(m), { a: 'end', tone: 'g' })).join('')
       + el('g', notes + ghost) + el('ln', contour) + tried(DRAG.slice(0, 4).map(([, m]) => m === to ? 'none' : `translateY(${n((to - m) * rh)}px)`), el('hot', lifted) + el('ln', liftedLine), 'drag', T))
   },
@@ -736,24 +743,29 @@ const D = {
     return draw({ left: 'BPM', right: { rest: '1 / 4', T: 2, said: [1, 2, 3, 4].map((b, k) => [`${b} / 4`, k * .5, (k + 1) * .5]) } },
       big(X0, BIGB, '120') + el('fn g', between) + `<g class="beat" style="--T: 2s">${[0, 4, 8, 12].map(i => el(ink('ln', !i && 'hot'), `M${n(sx(i))} ${base}V${base - 36}`)).join('')}</g>`)
   },
-  // A take written as it comes in, in the left half, alone, its time lines each second (14 units) counted back from
-  // the head at the middle, red; past it the silence still to come, its zeros a dotted line on to the field's edge (in
-  // motion it keeps recording: the take runs on under the head, smoothly, its outline over still bars (strip), 14 units
-  // a second, a phrase a period, 56 units, 4 s, so the run meets itself; the time counting up a second at a time with
-  // it, 0:07 to 0:10, and from 0:07 again as the run meets itself; the record key blinking). Head: the record key and
-  // the time it has run as the page shows it (0:07: seven seconds of take, the head's 94 units of it in sight)
+  // A take written as it comes in, in the left half, alone, its time lines each second (14 units) counted from the
+  // head at the middle, red; past it the silence still to come, its zeros a dotted line on to the field's edge (in
+  // motion a swipe, as a pass's: the head at the field's left edge at once, passing to its right, the take written
+  // behind it over the silence's dots, held, cut back; the time counting with it a second a line, 0:00 to 0:13, the
+  // head's place in the take, which began four units before the field's left edge, so the middle is its 0:07; the
+  // record key blinking. Till 2 Dec the take ran on under a head held at the middle, its outline over still bars:
+  // "the waveform bars flicker kind of, change their height"). Head: the record key and the time it has run as the
+  // page shows it (0:07: seven seconds of take, the head's 94 units of it in sight)
   'recorder': () => {
     let zeros = ''
-    for (let x = XM + 3; x < X1; x += 3) zeros += circle(x, YM, .5)
-    const P = 56, phrase = voice([[.1, .06, .8], [.26, .07, 1], [.42, .05, .6], [.58, .07, .9], [.75, .06, .7], [.9, .04, .55]])
-    const [still, outline] = strip(P, YM, WAVE.one, phrase, { seed: 7, from: X0, to: XM + P, x1: XM }), back = [], on = []
-    for (let x = XM - 14; x > X0 + 1; x -= 14) back.push([x, GY0, x, GY1])
-    for (let x = XM + 14; x < X1 - 1; x += 14) on.push([x, GY0, x, GY1])
-    // (the time a second at a time with the run, 0:07 to 0:10 in its four seconds)
-    const time = [7, 8, 9, 10].map((v, k) => [`0:${String(v).padStart(2, '0')}`, k, k + 1])
-    return draw({ left: { rest: '0:07', T: 4, said: time }, mark: { w: 10, cls: 'rec', d: circle(M + 3.2, HB - 3.3, 3.2) } },
-      port(X0, Y0, XM, Y1, still + `<g class="take" style="--T: 4s; --P: ${P}px">${outline}</g>`) + soft([...back, ...on]) + el('g', zeros)
-      + g('pen', el('fn rec', `M${XM} ${Y0 + 1}V${Y1}`), el('rec', circle(XM, Y0 + 1, 2))))
+    for (let x = X0 + 3; x < X1; x += 3) zeros += circle(x, YM, .5)
+    // (the phrase begun at its first syllable's height, so the take in sight begins loud on the field's left edge: it
+    // began in the pause before it, four units of near nothing, which read as room kept there; the owner, 30 Nov)
+    const P = 56, SEC = 14, LOOP = 3.6, PASSING = .6, said = voice([[.1, .06, .8], [.26, .07, 1], [.42, .05, .6], [.58, .07, .9], [.75, .06, .7], [.9, .04, .55]]), phrase = s => said((s + .09) % 1)
+    const take = strip(P, YM, WAVE.one, phrase, { seed: 7, from: X0, to: X1 }), lines = []
+    for (let x = XM - SEC * Math.floor((XM - X0 - 1) / SEC); x < X1 - 1; x += SEC) lines.push([x, GY0, x, GY1])
+    // (the time a second at a time with the head: second k begins as the head stands 14 k units into the take, which
+    // began 7 s before the middle; the head passes the field over the loop's first six tenths, panel.css panel-sweep)
+    const at = k => k ? (XM - 7 * SEC + k * SEC - X0) / (X1 - X0) * PASSING * LOOP : 0, last = Math.floor((X1 - XM) / SEC) + 7
+    const time = Array.from({ length: last + 1 }, (_, k) => [`0:${String(k).padStart(2, '0')}`, at(k), k < last ? at(k + 1) : LOOP])
+    return draw({ left: { rest: '0:07', T: LOOP, said: time }, mark: { w: 10, cls: 'rec', d: circle(M + 3.2, HB - 3.3, 3.2) } },
+      g('swept taped', port(X0, Y0, X1, Y1, g('src', el('g', zeros)) + g('res', el('cut', box(2 * X0 - X1, Y0, 2 * X1 - X0, Y1)), take.join('')))
+        + soft(lines) + `<g class="playhead" style="--half: ${XM - X0}px">${g('pen', el('fn rec', `M${XM} ${Y0 + 1}V${Y1}`), el('rec', circle(XM, Y0 + 1, 2)))}</g>`))
   },
   // A tone, its default (a sine, A4, 440 Hz): two periods and a little more over 5 ms, its time lines each ms (in
   // motion it is set to the notes of A major in turn, as one sets its Note: from A4 it glides at once, smoothly, to C♯5,

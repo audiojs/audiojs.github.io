@@ -1,0 +1,20 @@
+/* A module's plugin line, the first hand (home/index.css, 1 Dec, for a round): a line of its own under what the
+ * module does, a pill with how many plugins the family holds, how many of them stream, and a word a target with the
+ * dot of its state, as the plugins' cards have them (scripts/modules-page.mjs wrote
+ * <p class="plug"><b class="is">16 plugins</b><span class="flow">streaming</span><span class="runs"><span class="on">wam</span>
+ * <span class="exp">vst3</span><span class="exp">clap</span><span class="soon">au</span></span></p>). The owner: "It
+ * makes no sense to write \"26\" and then 25 plugins ... one signal of plugins and streaming is enough - hovering on
+ * it can display wam, vst3, clap, au ... just put a pill \"plugin\" next to the title? With \"streaming\" keyword.
+ * It must clean up the content" */
+.eco li[data-module] > .plug { grid-area: 2 / 3 / auto / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-ms); margin: var(--space-xs) 0 var(--space-xs); font: var(--type-tiny); font-weight: 400; color: var(--on-leaf-3); white-space: nowrap; }
+.eco .plug .is { padding: 3px var(--space-sm); border-radius: var(--radius-sm); background: oklch(0% 0 0 / .07); font: var(--type-tiny); color: var(--on-leaf-2); font-variant-numeric: tabular-nums; }
+.eco .plug .runs { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-ms); }
+.eco .plug .runs > span { display: flex; align-items: center; gap: var(--space-xs); cursor: help; }
+.eco .plug .runs > span::before { content: ''; flex: none; box-sizing: border-box; width: var(--space-sm); height: var(--space-sm); border: 1px solid currentColor; border-radius: var(--radius-pill); }
+.eco .plug .runs .on { color: var(--on-leaf-2); }
+.eco .plug .runs .on::before { background: currentColor; }
+.eco .plug .runs .exp::before { background: linear-gradient(90deg, currentColor 50%, var(--color-transparent) 50%); }
+.eco .plug .runs .off::before { content: none; }
+/* (in what the home's packages row unfolds: the third line of a module, the packages under it the fourth) */
+.sheet.night > #modules[data-door] li[data-module] > .plug { grid-area: 3 / 2 / auto / -1; }
+.sheet.night > #modules[data-door] .plug .is { background: oklch(100% 0 0 / .1); }

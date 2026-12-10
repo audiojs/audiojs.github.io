@@ -99,9 +99,9 @@
  * recording's credit, as the editor writes it */
 .listen .player { position: relative; height: 320px; border-radius: var(--radius-sm); overflow: hidden; background: var(--dark); color: var(--on-dark); container-type: inline-size; }
 .listen .player:focus { outline: none; }
-.listen audio-repl { position: absolute; inset: 0; height: auto; margin: 0; }
-.listen audio-repl > pre { margin: 0; padding: var(--space-md); overflow: auto; white-space: pre-wrap; font: var(--type-code); }
-.listen .player[data-failed] audio-repl > pre { visibility: visible; }
+.listen audio-app { position: absolute; inset: 0; height: auto; margin: 0; }
+.listen audio-app > pre { margin: 0; padding: var(--space-md); overflow: auto; white-space: pre-wrap; font: var(--type-code); }
+.listen .player[data-failed] audio-app > pre { visibility: visible; }
 .listen .still { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; width: 100%; padding: 0 var(--space-md); border: 0; background: var(--dark); color: var(--on-dark); font: var(--type-body); text-align: left; cursor: pointer; }
 .listen .still .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-ms); min-height: 36px; }
 .listen .still .row > span + span { padding-left: var(--space-ms); border-left: 1px solid var(--dark-rule); font-weight: 600; }

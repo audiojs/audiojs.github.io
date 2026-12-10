@@ -10,7 +10,7 @@ import('/audio/logo/mark.js').then(({ mark, sways }) => {
   // (the header's, and the foot's where a page has one: the same mark drawn the same way, so the two are one form (the
   // owner, 27 Nov: "Footer logo is still different from header logo": the foot's was the still); the tab's icon follows
   // the header's alone)
-  const its = [mark(document.querySelector('.site-top .site-brand')), ...[...document.querySelectorAll('.foot .site-brand')].map(a => mark(a, { favicon: false }))].filter(Boolean)
+  const its = [mark(document.querySelector('.site-top .site-brand')), ...[...document.querySelectorAll('.foot .site-brand, .foot .install .mark')].map(a => mark(a, { favicon: false }))].filter(Boolean)
   document.addEventListener('mark', ({ detail: { mode, turn } }) => {
     for (const it of its) { if (mode) it.set({ ...(sways[mode] ?? sways.rest), axis: 0 }); if (turn) it.turn(turn) }
   }, true)
@@ -25,10 +25,12 @@ import('/audio/logo/mark.js').then(({ mark, sways }) => {
 // bar.css) is taken out, so none of its ticks stays on a layer of its own, held, under every link once pointed at
 const PITCH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pulse')) || 8
 const ticked = e => {
-  // (a link's own label, else that of the row it stands in: [data-ticks], the home's overview's rows, a row its stripe)
+  // (a link's own label, and that of the row it stands in: [data-ticks], the home's menu's rows, a row its stripe under
+  // its name wherever in it the pointer is, over a link of its own too)
   const within = q => { const at = e.target.closest?.(q); return at && (at.matches('.ticked') ? at : at.querySelector('.ticked')) }
-  const label = within('a, button, label') ?? within('[data-ticks]')
-  if (!label) return
+  for (const label of new Set([within('a, button, label'), within('[data-ticks]')])) if (label) lay(label)
+}
+const lay = label => {
   const pitch = parseFloat(getComputedStyle(label).getPropertyValue('--step')) || PITCH
   const lines = [...label.getClientRects()], counts = lines.map(r => Math.max(1, Math.floor(r.width / pitch))), rows = [...label.querySelectorAll(':scope > .ticks')]
   // (a wrapped label is no one box for bar.css to hang a row from: each row under its own line, from the first line's corner)
@@ -84,10 +86,11 @@ if (parts.length) {
 }
 
 // How wide the window's scrollbar is (bar.css --bar), for the frame of the dark at the page's sides and top, at least
-// as thick (--edge): the page's head reads it first (scripts/bar.mjs READS, the same line); here again where the window changes, a zoom too
+// as thick (--edge), and how wide the window is (--W, which that frame turns on: the window's own, where 100vw may
+// be it less a kept scrollbar): the page's head reads both first (scripts/bar.mjs READS, the same line); here again where the window changes, a zoom too
 // (off a box that keeps a scrollbar's room as the page does, not off the window, which on a phone is wider than a
 // page with a thing run past it)
-addEventListener('resize', () => { const root = document.documentElement, box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove() })
+addEventListener('resize', () => { const root = document.documentElement, box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove(); root.style.setProperty('--W', innerWidth + 'px') })
 
 // The page's top edge (bar.css .site-load, the header's first thing): while the page loads or works, a stripe along its
 // very top, the links' own (.ticks), as far along as the work is done; done, it goes off to its right as a link's does
@@ -95,7 +98,7 @@ addEventListener('resize', () => { const root = document.documentElement, box = 
 // load in 1 part? Also the first part (left) is loaded too quickly always"): no share is known of a page's load, so
 // the stripe comes on from nothing at an even pace that slows as it nears its end (it never gets there on its own),
 // and is whole when all the page waits for is in: its fonts, all it asks for (the window's load) and on the home the
-// embedded playground's sound (audio-repl's data-ready). A page done within a moment (SHOW) never shows it. Later, the
+// embedded playground's sound (audio-app's data-ready). A page done within a moment (SHOW) never shows it. Later, the
 // work the page reports: on the home the playground's (its progress event: { p } a share, { p: null } busy, { done:
 // true }; its mark, working, where it says no figure). Where motion is reduced, or no script runs: the plain bar
 const strip = document.querySelector('.site-bar .site-load')
@@ -147,7 +150,7 @@ if (strip && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   new ResizeObserver(lay).observe(row)
   // the page's own load, in sight from SHOW after it was asked for
   began = 1; wait = setTimeout(() => { shown = true; paint() }, Math.max(0, SHOW - performance.now())); drift()
-  const repl = document.querySelector('audio-repl')
+  const repl = document.querySelector('audio-app')
   let loading = true
   Promise.all([
     document.fonts?.ready,

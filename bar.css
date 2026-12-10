@@ -33,7 +33,21 @@
   /* the name's ink, the sheet's (on the dark, the home's header and every foot set their own) */
   --on-field: var(--on-leaf);
   /* a row of the names in the header, and the header, one of them under its top (four on a phone, the names a table) */
-  --pulse: 8px; --pulse-thin: 4px; --row: 28px; --head-top: var(--space-xl); --head: calc(var(--head-top) + var(--row));
+  /* (the stripes' own, to set here: a pulse's step, --pulse, 8 px, of what fills a larger room, the header's menu's
+   * names', the home's rows' names', a progress bar's, the foot's figure's; --pulse-thin, 6 px, of a smaller link's
+   * stripe, a link in a page and the foot's; how many waves of the sine stand along a label, --waves; and how long
+   * a wave takes to pass, --stripe. The owner, 1 Dec, of a pulse in each 8 px, half a wave along, a turn in 1.8 s:
+   * "the pulses are a bit too blocky, like maybe we need 4-5-6px maybe instead of 8? Also the wave phase is maybe a
+   * bit too frequent ... maybe we could let it adjustable via css?"; then, with every stripe on 4 px: "pulse width
+   * should match the filled area width. For big areas 8px is good ... overall I think we should stick to 8px
+   * everywhere as it used to be. Smaller pulses worked well for smaller links, like in footer - 6px worked better
+   * there for pulse-thin - but the footer bg stripes must be 8px") */
+  --waves: .35; --stripe: 2.4s;
+  /* (and the dots' own: how far apart they stand is the lattice's cell, --dot, the design system's 16 px, which every
+   * length set in cells follows, so it is no free choice; a dot's radius, --dot-r, and its ink, --dot-ink, are.
+   * "I wonder if we can make dot grid also controllable via css var") */
+  --dot-r: 1px; --dot-ink: var(--color-grid);
+  --pulse: 8px; --pulse-thin: 6px; --row: 28px; --head-top: var(--space-xl); --head: calc(var(--head-top) + var(--row));
   /* Type. Its sizes are the design system's (--text-sm 13 px, --text-md 16, --text-lg 18, --text-heading, a part's
    * name, --text-title, the page's) and three it has none for: a count's, a group's name's, a block's name's. Two
    * weights, 400 and 600. Four leadings: a control's line, a name's, a label's, what is read. Three trackings:
@@ -85,13 +99,14 @@
 /* The lattice: the sheet's dot grid as the page's measure (the owner, 17 Nov: "the grid should still play its role of
  * making content and spacing guidelines"). A cell is the dots' pitch, --dot (16 px): a dot column on the content's
  * left edge, a dot row on the sheet's top. Across, the content's two edges, its four columns and the gaps between them
- * stand on dot columns, whole cells at every width: the gap the cells nearest 3.6 % of the sheet's width, between 24
- * and 64 px, a tie going down; a margin wanted, the cells nearest 4.45 % of it, between 12 and 64 px; the content as wide as four
+ * stand on dot columns, whole cells at every width: the gap two cells, 32 px, one on a phone's sheet (the owner, 2 Dec:
+ * "gaps between columns are a bit too big, can we keep it to 2 grid units?"; the cells nearest 3.6 % of the sheet's
+ * width till then, three at a 1440 px window and four from a 1584 px sheet); a margin wanted, the cells nearest 4.45 % of it, between 12 and 64 px; the content as wide as four
  * equal columns of whole cells and their three gaps make it, the nearest that to the sheet less the two margins
  * wanted, so a margin stands within a cell of the one wanted; on a phone's sheet (under 720 px), where there are no
  * four columns, the whole cells the sheet holds less the margins. The content at the most --lattice-most, the one
- * place it is set (108 cells, 1728 px, the owner's number, 17 Nov: four columns of 24 and gaps of 4, the gap running on
- * to 4 cells in a sheet from 1584 px so that width is whole cells; a most, not a content that grows on): in a window that holds it, it is that wide and stands centred, the sheet still the window's width, its
+ * place it is set (106 cells, 1696 px: four columns of 25 and gaps of 2, the most in whole cells that is no wider than
+ * the owner's number of 17 Nov, 1728 px, which was four columns of 24 and gaps of 4; a most, not a content that grows on): in a window that holds it, it is that wide and stands centred, the sheet still the window's width, its
  * dots at both sides. What is left over is the two margins', the
  * left taking the smaller half (--frame, --frame-r). Written once, a function of a sheet's width (--S, unregistered, so
  * it is carried as written): for the page on body, its sheet being the root's width less the frame at its sides
@@ -104,9 +119,9 @@
 @property --gap { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @property --content { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @property --column { syntax: '<length>'; inherits: true; initial-value: 0px; }
-:where(body, audio-repl) {
-  --lattice-most: calc(108 * var(--dot));
-  --lattice-gap: max(var(--dot), round(clamp(var(--space-lg), .036 * var(--S), var(--space-3xl)) - 1px, var(--dot)));
+:where(body, audio-app) {
+  --lattice-most: calc(106 * var(--dot));
+  --lattice-gap: max(var(--dot), round(clamp(var(--space-lg), .036 * var(--S), var(--space-xl)) - 1px, var(--dot)));
   --lattice-want: max(var(--dot), round(clamp(var(--space-ms), .0445 * var(--S), var(--space-3xl)), var(--dot)));
   /* (the two margins together, the sheet less the content: four columns, the content the step of four cells nearest
    * the sheet less the margins wanted and the gaps, and the gaps; one, the whole cells under the sheet less the
@@ -116,9 +131,13 @@
   --lattice-one: calc(var(--S) - round(down, var(--S) - 2 * var(--lattice-want), var(--dot)));
   --lattice-wide: clamp(0px, (var(--S) - 720px) * 1000, 1px);
   --lattice-out: max(var(--lattice-four) - 1000000 * (1px - var(--lattice-wide)), var(--lattice-one) - 1000000 * var(--lattice-wide), var(--S) - var(--lattice-most));
-  /* (the smaller half, to the pixel: nearest a quarter pixel under, so a half a float's hair short of a whole pixel
-   * is not taken a pixel down) */
-  --lattice-left: round(var(--lattice-out) / 2 - .25px, 1px);
+  /* (the left margin: on a sheet of four columns half a cell and whole cells, the nearest such to half of what is left
+   * over, so the dots, a column of them on the content's left edge, begin half a cell in from the sheet's left edge at
+   * every width, and what is over is the right margin's: the owner, 4 Dec, "The grid should not align by center - it
+   * must start from the left edge of the screen" (the two margins alike to the pixel till then, the dots' first column
+   * wherever that put it: 17 px in at a 1440 px window, 10 at 1728). A phone's sheet: the smaller half, to the pixel,
+   * nearest a quarter pixel under, so a half a float's hair short of a whole pixel is not taken a pixel down) */
+  --lattice-left: max(round(var(--lattice-out) / 2 - var(--dot) / 2, var(--dot)) + var(--dot) / 2 - 1000000 * (1px - var(--lattice-wide)), round(var(--lattice-out) / 2 - .25px, 1px) - 1000000 * var(--lattice-wide));
   --lattice-right: calc(var(--lattice-out) - var(--lattice-left));
 }
 body {
@@ -127,9 +146,9 @@ body {
   --content: calc(var(--S) - var(--lattice-out)); --column: calc((var(--content) - 3 * var(--gap)) / 4);
   /* the dot grid, the sheet's ground: a dot each cell, a column on the content's left edge, the first row on the
    * sheet's top */
-  --dots: radial-gradient(circle, var(--color-grid) 1px, var(--color-transparent) 1px) calc(var(--frame) - var(--dot) / 2) calc(var(--dot) / -2) / var(--dot) var(--dot);
+  --dots: radial-gradient(circle, var(--dot-ink) var(--dot-r), var(--color-transparent) var(--dot-r)) calc(var(--frame) - var(--dot) / 2) calc(var(--dot) / -2) / var(--dot) var(--dot);
 }
-audio-repl { --W: calc(100vw + var(--bar, 0px)); --S: calc(100vw - 2 * var(--edge) + var(--bar, 0px)); }
+audio-app { --W: calc(100vw + var(--bar, 0px)); --S: calc(100vw - 2 * var(--edge) + var(--bar, 0px)); }
 /* The frame: the page stands in a band of its dark on three sides, a bar at its left, a bar along its top (.site-load,
  * below) and at its right the scrollbar's track (the owner, 17 Nov: "same width as scrollbar and sidebar. It gives
  * special CIA charm"). --bar is the scrollbar's width (the page's head reads it before anything is drawn, scripts/bar.mjs
@@ -139,12 +158,14 @@ audio-repl { --W: calc(100vw + var(--bar, 0px)); --S: calc(100vw - 2 * var(--edg
  * on bigger screens (mbp 16) it can become 22, in smaller screens (when less than 1728 for content) - it can become a
  * scrollbar width"; 22 px the one length of the frame off the space scale, named in scripts/bar.test.mjs; the sizes it
  * was chosen from, a workshop's, .work/home/border/). None where a scrollbar takes no room (a Mac with a trackpad, a
- * phone: --bar 0), and none with no script. The window's width (--W) is taken by arithmetic, not a media query, and
+ * phone: --bar 0), and none with no script. The window's width (--W: the head's line gives it, scripts/bar.mjs
+ * READS, and bar.js at every resize; 100vw here only till then, which is the window less a kept scrollbar in a
+ * browser that takes the gutter out of the viewport's units) is taken by arithmetic, not a media query, and
  * the sides are an expression, unregistered, written once for the page and for an embedded playground: its frame
  * reads them as it is made (index.html, its inset) and works them out in its own width, the window's less the
  * scrollbar, so it follows a resize across 1728 px too */
 :root { --W: 100vw; --wide-window: 1728px; --edge-wide: 22px; }
-:where(:root, audio-repl) { --edge: min(max(var(--bar, 0px), clamp(0px, (var(--W) - var(--wide-window) + 1px) * 1000, var(--edge-wide))), var(--bar, 0px) * 1000); --edge-top: var(--edge); }
+:where(:root, audio-app) { --edge: min(max(var(--bar, 0px), clamp(0px, (var(--W) - var(--wide-window) + 1px) * 1000, var(--edge-wide))), var(--bar, 0px) * 1000); --edge-top: var(--edge); }
 /* every page on the dark, its scrollbar's track the dark, the scrollbar's room kept whether or not the page scrolls;
  * the frame's sides its padding. (Not scrollbar-gutter's both-edges: with it Chromium places what is fixed in the
  * window, a tooltip, a floater, as far off where its script puts it as the bar is wide. Nor a scroller's own empty
@@ -180,19 +201,37 @@ html { container-type: inline-size; padding-left: var(--edge); padding-right: ca
 /* (none over a page's light sheet, a tool's or an article's: the sheet's own top edge parts it) */
 .site-bar:has(+ .site-page) .site-top::after { display: none; }
 .site-menu { display: flex; align-items: flex-start; margin-left: auto; color: var(--menu); }
+/* (from the page's half, its third column, where a row of the home's menu has what it leads to and the opening its
+ * note: the sections' names from that edge, GitHub at the content's right; the owner, 1 Dec, "I think we need to
+ * align the note from the half of the screen, not by the right. Maybe we should align our menu the same way?"; set
+ * to the content's right edge till then, and still where the half is narrower than the names, under 1100 px) */
+@media (min-width: 1100px) {
+  .site-menu { flex: none; width: calc(2 * var(--column) + var(--gap)); }
+  .site-bar nav { margin-right: 0; }
+  .site-bar .site-gh { margin-left: auto; }
+}
 /* (GitHub two steps of the scale past the menu's last word, further than the words stand from each other, so it reads
  * as a mark of its own and not part of the word: the owner, 17 Nov, "Distance from the editor to github must be more") */
 .site-bar nav { display: flex; gap: 0 clamp(var(--space-lg), 2.8vw, var(--space-2xl)); margin-right: var(--space-2xl); font: var(--type-ui); line-height: var(--row); }
 .site-bar nav a { transition: color var(--dur-micro); }
 .site-bar nav a:is(:hover, [aria-current]) { color: var(--menu-lit); }
+/* (the section a page is in: its name in the lit ink and heavier, the others a step quieter there, nothing round it; the
+ * owner, 9 Dec, "The top menu (active item) - just make it bolder and whiter, no need for active rect around it"; a
+ * rect of the lit ink its ground from 4 Dec till then, the lit ink alone before. A name is as wide as it is at that
+ * weight on every page (its ::after, the name again at 600, no height, unseen: data-name, scripts/bar.mjs), so
+ * nothing of the menu moves from a page to the next) */
+.site-bar.on-dark nav:has([aria-current]) a:not(:hover, [aria-current]) { color: var(--on-dark-2); }
+.site-bar nav a[aria-current] { font-weight: 700; }
+.site-bar nav a[data-name] { display: inline-grid; }
+.site-bar nav a[data-name]::after { content: attr(data-name); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; pointer-events: none; user-select: none; }
 .site-bar nav .ticks { top: auto; bottom: -3px; height: 4px; margin: 0; }
 .site-bar .site-gh { display: grid; place-items: center; height: var(--row); padding: 0 0 1px; color: var(--menu-lit); transition: color var(--dur-micro); }
 .site-bar .site-gh:hover { color: var(--gh-lit); }
 .site-gh svg { display: block; width: 17px; height: 17px; }
-/* An embedded playground (/audio/playground/embed.js) before its script comes: its room kept, its text (for where scripts
+/* An embedded playground (/audio/app/embed.js) before its script comes: its room kept, its text (for where scripts
  * don't run) out of sight; the script puts a waveform's bars there till the playground's sound is in */
-audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320px); }
-@media (scripting: enabled) { audio-repl:not(:defined) > pre { visibility: hidden; } }
+audio-app:not(:defined) { display: block; height: var(--audio-app-height, 320px); }
+@media (scripting: enabled) { audio-app:not(:defined) > pre { visibility: hidden; } }
 /* the mark's shapes, drawn by every still mark on the page (<use href="#mark">) */
 .site-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -232,8 +271,8 @@ audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320p
 .site-load .ticks i.on { scale: 1; transition-delay: 0s; }
 
 @media (max-width: 720px) {
-  /* (the menu a table: a row a section, four) */
-  :root { --head-top: var(--space-md); --head: calc(var(--head-top) + 4 * var(--row)); }
+  /* (the menu a table: a row a section, five) */
+  :root { --head-top: var(--space-md); --head: calc(var(--head-top) + 5 * var(--row)); }
   .site-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-xl); align-items: baseline; }
   .site-menu { display: grid; margin: 0; }
   .site-bar nav { grid-area: 1 / 1; display: grid; grid-auto-rows: var(--row); justify-items: start; gap: 0; margin: 0; background: linear-gradient(var(--color-transparent) calc(100% - 1px), var(--menu-rule) 0) 0 0 / 100% var(--row); }
@@ -263,7 +302,10 @@ audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320p
   .site-rail { position: sticky; top: var(--space-lg); max-height: calc(100dvh - 2 * var(--space-lg)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent; }
 }
 @media (max-width: 1099px) {
-  .site-rail { display: flex; gap: var(--space-lg); margin-inline: calc(-1 * var(--frame)) calc(-1 * var(--frame-r)); padding: var(--space-xs) var(--frame-r) var(--space-sm) var(--frame); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .site-rail { display: flex; gap: var(--space-lg); margin-inline: calc(-1 * var(--frame)) calc(-1 * var(--frame-r)); padding: var(--space-xs) var(--frame-r) var(--space-sm) var(--frame); overflow-x: auto; white-space: nowrap; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: var(--frame); }
+  /* (what scrolls sideways stops on a thing: the row on a way of it. The owner, 30 Nov: "everywhere where there's
+   * scroll, it must have scroll-snap") */
+  .site-rail li { scroll-snap-align: start; }
   .site-rail h2 { display: none; }
   .site-rail ul { display: contents; }
   .site-rail a { padding-block: var(--space-sm); }
@@ -287,9 +329,10 @@ audio-repl:not(:defined) { display: block; height: var(--audio-repl-height, 320p
  * changed depending on element width - each pulse is either fixed number of px (ideally aligned with the dotgrid)"): a
  * row holds the whole steps its width does, from its left edge, what is left over at its right empty. The scripts that
  * lay a row read the step here (bar.js, util/util.js, home/index.js). A thin stripe, the 1 px under a link in a page,
- * steps twice as often, --pulse-thin, 4 px, a quarter cell (the owner, 27 Nov: "Can we make thin pwm twice more
- * frequent grid?"); a label says its stripe's step (--step: the thin one unless its stripe is the 4 px one, the
- * header's menu's and the home's rows' names'), which bar.js reads off it and a tick is as wide as */
+ * steps oftener, --pulse-thin, 6 px (the owner, 27 Nov: "Can we make thin pwm twice more frequent grid?", 4 px till
+ * 1 Dec, then "6px worked better there for pulse-thin"); a label says its stripe's step (--step: the thin one unless
+ * it fills a larger room, the header's menu's names and the home's rows' names: "For big areas 8px is good"), which
+ * bar.js reads off it and a tick is as wide as */
 .ticked { position: relative; --step: var(--pulse-thin); }
 .site-bar nav .ticked { --step: var(--pulse); }
 .ticks { position: absolute; left: 0; right: 0; top: 100%; display: flex; height: 1px; margin-top: var(--space-xs); overflow: clip; pointer-events: none; }

@@ -1,0 +1,15 @@
+/* The menu's other ground, on its key for an hour on 1 Dec 2026 as ?over=dark (#over data-variants="blue dark
+ * plugins"), its rules in home/index.css: a ground is no layout and had no stylesheet of its own (home/variants.js
+ * GROUNDS). Off the key on the owner's "Blue version is the best" */
+/* The menu on the page's dark, a row the blue under the hand or the keys, from the sheet's left edge to its right:
+ * its other ground, on the menu's key (?over=dark; a ground is no layout and has no stylesheet of its own,
+ * home/variants.js), beside the one written in, the blue whole (
+ * the owner, 1 Dec: "I wonder what if we make menu block dark by default, and only when we hover on row full row
+ * becomes blue?"). A row open is the dark, as written; the opening's rule stands over the menu again, the ground
+ * no longer parting the two */
+#over[data-variant="dark"] { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: var(--dark-rule); --tint: oklch(100% 0 0 / .12); }
+#over[data-variant="dark"] .shelf:not([data-open]):is(:hover, :has(a:focus-visible)) { --leaf: var(--pane); --on-leaf: var(--lit); --on-leaf-2: var(--lit); --on-leaf-3: color-mix(in oklab, var(--lit) 80%, var(--pane)); --leaf-rule: oklch(100% 0 0 / .24); --tint: oklch(0% 0 0 / .2); isolation: isolate; border-top-color: var(--color-transparent); }
+#over[data-variant="dark"] .shelf:not([data-open]):is(:hover, :has(a:focus-visible))::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); background: var(--pane); }
+#over[data-variant="dark"] .shelf:not([data-open]):is(:hover, :has(a:focus-visible)) + .shelf { border-top-color: var(--color-transparent); }
+/* (as particular as the rule that takes the opening's rule away where the menu is the blue, further down) */
+:is(:root:not([data-theme="light"]) .sheet.night):has(> #over[data-variant="dark"]:not([hidden]):not(.part:not([hidden]) ~ .part))::after { content: ''; }

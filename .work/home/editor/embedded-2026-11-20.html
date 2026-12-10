@@ -1,0 +1,23 @@
+<!-- The editor's part of the home as it was from 20 Nov to 1 Dec 2026, kept in the page and not shown from 21 Nov:
+     its head, then the editor embedded on Bach's Goldberg Aria, its script beside its spectrogram (index.html #editor;
+     home/index.css .app). The owner, 1 Dec: "The editor menu item - I feel like we can have multiple tabs for that
+     too ... I think in editor we could cover the web, app, embed and elements(sdk)": the part is the row's four ways
+     now, a mode each -->
+    <section class="part" id="editor" aria-labelledby="editor-title" data-block="editor" hidden>
+      <div class="app wrap">
+      <header class="head">
+        <h2 id="editor-title">Editor</h2>
+        <p>Playground repl app for editing audio in browser or desktop</p>
+        <a class="all" href="/audio/playground/"><span>Open the editor</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></a>
+      </header>
+      <div class="stage">
+        <audio-repl panel="code" display="spec" background="page" ui='{"font":"sans","kind":"music","about":"Bach, Goldberg Variations: the Aria, on piano\nKimiko Ishizaka, CC0, an excerpt"}' height="480" title="audio editor: Bach's Goldberg Aria, its script beside its spectrogram, to play and edit">
+<pre><code>// "Goldberg Variations, Aria" by Kimiko Ishizaka, CC0, an excerpt
+audio('/samples/music/classical/goldberg-aria.mp3')
+  .trim(-40)
+  .normalize(-14)
+  .fade(.5, 2)</code></pre>
+        </audio-repl>
+      </div>
+      </div>
+    </section>

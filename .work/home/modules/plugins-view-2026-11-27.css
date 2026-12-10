@@ -1,0 +1,12 @@
+/* home/index.css's rules for the plugins' own view, cut from it on 5 Dec 2026 (with the two lines of body.plugins
+ * that stood among the page's rules) */
+/* ── The plugins' own view (/package/?plugins: home/index.js): no categories, one list in two columns the content's
+ * width, a plugin's kinds in sight under it: its fold open, no chevron to open it by ("we don't need plugins
+ * categories at all, we need different view. I think 2-cols, and we don't need uncollapsers") */
+body.plugins .eco .shelf.flat > .cols { grid-column: 1 / -1; }
+/* (on the packages' own page an umbrella's packages are in sight, no chevron to open them: the owner, 28 Nov,
+ * "Packages collapsers for subpackages make no sense - display unfolded right away"; the plugins' view the same) */
+/* (and in what a row of the home's menu unfolds with a category of it alone: 30 Nov, "I don't like uncollapse within
+ * submenu - just show content right away"; home/index.js opens them there. The part whole, every module in sight, an
+ * umbrella opens by its chevron: "The packages must be openable if there's an umbrella") */
+body.under.plugins .eco .fold > summary { display: none; }

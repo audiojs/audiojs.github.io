@@ -4,7 +4,7 @@
 // part in sight marked. (The line that installs it is copied by the home's script, as every .install is.)
 for (const still of document.querySelectorAll('.listen .still')) still.onclick = () => {
   const player = still.parentElement
-  import('/audio/playground/embed.js').catch(() => { player.dataset.failed = '' })
+  import('/audio/app/embed.js').catch(() => { player.dataset.failed = '' })
   still.remove()
   player.focus({ preventScroll: true })
 }

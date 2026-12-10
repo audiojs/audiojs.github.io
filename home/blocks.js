@@ -2,7 +2,7 @@
 // Nov: "I would not want to \"just\" remove these parts from home - likely we still will need to design them later in
 // shorter forms. Can we just provide a toggle to each of the blocks on the main - so that we can later add variants to
 // them, but for now we can disable them?" A block is a section named by data-block, shown as it is written (`hidden`
-// or not); the address says which stand otherwise (?show=usage,modules, ?hide=faq), so a link shows the page as it
+// or not); the address says which stand otherwise (?show=library,modules, ?hide=faq), so a link shows the page as it
 // was chosen, and a phone, which has no key, takes it there. This runs before the page's own script (its line in the
 // head comes first), so what that measures is the page as chosen. The key, at the window's foot: a link a block, the
 // address with that block the other way, the page loaded anew there (what the page lays out once it lays out for the
@@ -25,33 +25,9 @@ function toggled(name) {
 const key = Object.assign(document.createElement('details'), { className: 'blocks' })
 key.append(Object.assign(document.createElement('summary'), { textContent: 'Blocks' }), ...blocks.map(b =>
   Object.assign(document.createElement('a'), { href: toggled(b.dataset.block), textContent: b.dataset.block, ariaPressed: String(!b.hidden) })))
-// The site's ground, light or dark, beside it (the owner, 22 Nov: "maybe we need to make dark and light website style
-// tbh instead of mixing light content with dark headers ... Can we try adding light mode"): a press keeps the choice
-// in the browser, where every page's head reads it before anything is drawn (scripts/bar.mjs READS), and loads the
-// page anew on it, an address that names a ground giving way to the choice. Dark, every sheet is the dark's; light,
-// the light sheet under the dark bands, as the pages under the home are written. A trial: a tool's page, an article
-// and a dossier's own parts are not on the dark yet
-const ground = document.documentElement.dataset.theme ?? (document.querySelector('.sheet.night') ? 'dark' : 'light')
-const themes = Object.assign(document.createElement('div'), { className: 'themes', role: 'group', ariaLabel: 'The site’s ground' })
-themes.append(...['dark', 'light'].map(name => {
-  const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name, ariaPressed: String(name === ground) })
-  b.onclick = () => {
-    try { localStorage.setItem('audiojs-theme', name) } catch {}
-    const to = new URL(location); to.searchParams.delete('theme'); location.replace(to)
-  }
-  return b
-}))
-// In the light style, the opening's ground beside it (the owner, 24 Nov: "light style: there's alternative color for
-// hero"): on the dark as written, or on the sheet's light; kept and read as the site's ground is (the page's head)
-const heroes = Object.assign(document.createElement('div'), { className: 'themes', role: 'group', ariaLabel: 'The opening’s ground' })
-heroes.append(Object.assign(document.createElement('span'), { textContent: 'hero' }), ...['dark', 'light'].map(name => {
-  const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name, ariaPressed: String(name === (document.documentElement.dataset.hero ?? 'dark')) })
-  b.onclick = () => {
-    try { localStorage.setItem('audiojs-hero', name) } catch {}
-    const to = new URL(location); to.searchParams.delete('hero'); location.replace(to)
-  }
-  return b
-}))
+// (No key of the site's ground beside it: the owner, 30 Nov, "The light/dark - keep dark style (as it is now), remove
+// the selector"; dark and light, and in the light the opening's own ground, stood here from 22 Nov. The address
+// still says a ground to who asks, ?theme=light, ?hero=light: the page's head)
 const keys = Object.assign(document.createElement('div'), { className: 'keys' })
-keys.append(...ground === 'light' ? [heroes] : [], themes, key)
+keys.append(key)
 document.body.append(keys)

@@ -1,0 +1,166 @@
+/* Usage's tabs and the parts under them, as home/index.css had them till 9 Dec 2026 (beside what other parts share:
+ * .install, .mark, the shelves' own rules) */
+/* Usage: the ways audiojs is used (the owner, 17 Nov: the ways across, "make across look like tabs", then "we don't
+ * need illustrations under the tabs"). Its name for a screen reader and the page's outline alone (.vh). The six ways
+ * (/audio the library, /cli, /modules the packages, /repl the editor, /mcp for agents, /app the Mac app) one row of
+ * large square tabs on the page's dark, the sheet's width, from the sheet's very top, a rule of the dark's own along
+ * its top: each tab two lines of words at its left, its name, a path, and its line, and at its right a square of the
+ * marks of what the way goes with, two by two. The one chosen is the sheet's own light and runs on into the sheet
+ * under it, an open folder; the others the dark, in the dark's inks; under the pointer or the focus a tab is the cyan
+ * a step deeper (--pane) with white words. A press or the arrows choose (radios: no script). Under the row, the way
+ * chosen, its parts as rows, as the tools' and the modules' categories are (the shelves, below): a part's title in the
+ * page's first column, what it is in the others, on the page's columns: what it is run with and its least use (on a
+ * black panel, what is audiojs's in the cyan; the library's the command that installs audio over it, pressed to
+ * copy), a few words on it, its main uses as cards, a card a column, and its links. Narrower than 1100 px a title over
+ * its part; the row of tabs scrolled sideways where six tabs do not stand whole */
+/* (a tab a fifth of the content in whole cells (a sixth while there were six), thirteen at the least (--way), where a name, a line in two at the
+ * most and the square stand: six cannot stand on the page's four columns' edges, so the row is its own. Its words a
+ * cell in from its left edge (--in), a cell from its right; the row set out by that cell into the margin, so the first
+ * tab's words stand on the content's left edge, and the last tab taking what the content has past five, so the row
+ * ends on its right edge. Where a sixth of the content is under thirteen cells (a content under 78, some 1340 px of
+ * window), a tab thirteen cells and the row scrolled sideways (below)) */
+#start > .wrap { padding-top: 0; }
+.uses { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); container: uses / inline-size; }
+.uses input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* (the band: the page's dark under the row, the sheet's width, from the sheet's very top, over the dot of room there;
+ * its foot on a dot row, the tabs whole cells tall, a pixel of the sheet's ground along it; along its top, the sheet's
+ * width, a rule of the dark's own on the row's first pixel (the owner, 17 Nov: "the tabs are full row, with horizontal
+ * divider at the top of them"), over the tabs) */
+/* (the band the blue, the menu's on the home, and the tab chosen the sheet's light: the owner, 28 Nov, "Library page
+ * tabs - I think worth making that line blue background, active one - white. No need for top divider"; the page's
+ * dark with a rule of its own along its top from 17 Nov till then. Five tabs: /api (/audio before: "strange name,
+ * better rename it to /api"), /cli, /plugins, /sdk, /mcp; /app is gone, "App tab should not exist I think?") */
+.uses::before { content: ''; grid-area: 1 / 1; z-index: -1; margin: calc(-1 * var(--dot)) calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); background: var(--pane); box-shadow: 0 1px var(--color-paper); }
+.uses .tabs { --way: max(13 * var(--dot), round(down, var(--content) / 5 + .1px, var(--dot))); --in: var(--dot);
+  grid-area: 1 / 1; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, var(--way)) minmax(var(--way), 1fr); margin-left: calc(-1 * var(--in)); }
+/* (a tab: its ground (::after) and its inks the sheet's where it is the one chosen, so it runs on into the sheet under
+ * it; else the dark's (the sheet's tokens given the dark's, as a band's head has them, so its marks, inked in the
+ * sheet's names, read on it); a hairline of the dark's own between two, none beside the one chosen, the one under the
+ * pointer or the focus; square, one row, each ground from the band's top, over the sheet's dot of room there, to its
+ * foot; as tall as its words and their room, whole cells) */
+/* (what it holds midway in it: its ground begins a cell over its box, at the band's top, so the room over its name is
+ * that cell and the step here, and under its marks a step and what brings it to whole cells, 28 px each way; with a
+ * step either side of its box alone its words stood low in it: the owner, 18 Nov, "Tab content must be vertically
+ * centered within the tab, now moved down") */
+.uses label { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; padding: var(--space-ms) var(--dot) calc(var(--space-lg) + var(--snap)) var(--in); color: var(--on-leaf-3); cursor: pointer; transition: color var(--dur-micro); }
+.uses input:not(:checked) + label { --leaf: var(--pane); --on-leaf: var(--lit); --on-leaf-2: var(--lit); --on-leaf-3: var(--lit); --leaf-hot: var(--lit); color-scheme: dark; }
+.uses label::after { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--dot)) 0 0; background: var(--leaf); transition: background var(--dur-micro); pointer-events: none; }
+.uses label + input + label::before { content: ''; position: absolute; top: calc(-1 * var(--dot)); bottom: 0; left: -1px; width: 1px; background: oklch(100% 0 0 / .24); }
+.uses :is(input:checked, input:focus-visible) + label::before, .uses :is(input:checked, input:focus-visible) + label + input + label::before, .uses label:hover::before, .uses label:hover + input + label::before { display: none; }
+/* (a tab not chosen: the lit ink on the blue, 4.6 to 1, its line too; under the pointer the blue a fifth into the
+ * dark, the same ink on it. The one chosen stays light under the pointer and at the focus, a ring of its ink inside
+ * it there: the keys choose as they move, so the tab at the focus is the one chosen, and a tab named in the address
+ * (/lib/#use-pkg, the home's menu's way) is focused as it is chosen: as the darker blue it read as not chosen) */
+.uses input:not(:checked) + label:hover, .uses input:not(:checked):focus-visible + label { --leaf: color-mix(in oklab, var(--pane) 80%, var(--dark)); --on-leaf: var(--lit); --on-leaf-2: var(--lit); --on-leaf-3: var(--lit); --leaf-hot: var(--lit); color-scheme: dark; }
+.uses input:checked:focus-visible + label::after { box-shadow: inset 0 0 0 2px var(--on-leaf); }
+/* (a way's name a path, lowercase, its slash first (the owner, 17 Nov: /audio, /cli, /modules, /repl, /mcp, /app), the
+ * group's line at its weight, its slash half as strong, the face's side bearing taken off its left; under it, the
+ * scale's smallest step of room between (the owner, 17 Nov: "make gap to the description a bit more", a step; 18 Nov:
+ * "reduce distance from tabs title to description and reduce lh of description text a notch"), its line, the small at
+ * a label's leading, the tab's whole width) */
+.uses label h3 { grid-area: 1 / 1; margin: 0 0 0 calc(-1 * var(--face-bearing)); font: var(--type-group); letter-spacing: var(--track-head); white-space: nowrap; color: var(--on-leaf-2); transition: color var(--dur-micro); }
+.uses label h3 .slash { opacity: .5; }
+.uses label p { grid-area: 2 / 1; margin: var(--space-xs) 0 0; font: var(--type-small); line-height: var(--leading-snug); color: var(--on-leaf-3); text-wrap: pretty; }
+.uses input:checked + label h3 { color: var(--on-leaf); }
+.uses input:checked + label p { color: var(--on-leaf-2); }
+/* (what the way goes with: its marks in a row under the tab's line, from the words' left edge, a step under it (the
+ * owner, 17 Nov: "make square layout for the icons", then "Keep them small, favicons size or less, these are secondary
+ * icons"; 18 Nov: "better display icons inline if place allows", a row on the name's line at the tab's right end, then
+ * "I think icons in tabs can be under description - can we try?": a trial; the row on the name's line is the
+ * workshop's, .work/home/usage/tabs-inline.css): 16 px each, a small step between, in their listed order.
+ * Which marks and whose they are, home/ways/ and its README. Each a mask of its file in the tab's quiet ink, the one
+ * its line has: the dark's, the sheet's; on the cyan the lit ink sunk a fifth into it, quieter than the words there
+ * (3.5 to 1 to their 4.6); each named, its tooltip its name and what it stands for, reached on a hit area two pixels
+ * wider every way than the mark (::before; the mask on ::after, since a mask also cuts what the pointer finds), the gap
+ * between two kept) */
+.uses .with { grid-area: 3 / 1; justify-self: start; display: flex; gap: var(--space-xs); margin-top: var(--space-sm); color: var(--on-leaf-3); }
+.uses input:not(:checked) + label .with { color: color-mix(in oklab, var(--lit) 80%, var(--pane)); }
+/* (what the way chosen shows, its rows straight under the band, each with its own room (the shelves'); the code's key
+ * beside both, so it never makes the row taller) */
+.uses > .pick { grid-area: 1 / 1 / 3 / -1; margin-right: calc(-1 * var(--frame-r)); }
+.uses .demos { grid-area: 2 / 1; min-width: 0; }
+.uses .demo { display: none; }
+.uses:has(#use-js:checked) .demo[data-use="js"], .uses:has(#use-pkg:checked) .demo[data-use="pkg"], .uses:has(#use-sh:checked) .demo[data-use="sh"], .uses:has(#use-html:checked) .demo[data-use="html"], .uses:has(#use-mcp:checked) .demo[data-use="mcp"] { display: block; }
+/* (a part of the way a shelf (above), on the page's columns: what it is run with and its least use the three after the
+ * title, two where two hold its longest line at 16 px of the mono (a content of 1520 px); its words the second and
+ * third, at the page's reading measure in them; its uses a card a column, three across; its links a row) */
+.uses .run { grid-column: 2 / -1; min-width: 0; container: run / inline-size; }
+.uses .say { grid-column: 2 / span 2; }
+.uses .cases { grid-column: 2 / -1; }
+.uses .refs { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); width: fit-content; margin: 0; padding-inline: 0; list-style: none; }
+.uses .refs .out { font: var(--type-strong); color: var(--on-leaf-2); transition: color var(--dur-micro), background-color var(--dur-micro), box-shadow var(--dur-micro); }
+.uses .refs .out:hover { color: var(--on-leaf); }
+@container uses (min-width: 1520px) { .uses .run { grid-column: 2 / span 2; } }
+/* (code: a panel, a tag's corners, the page's dark (the owner, 17 Nov: "The code sections must be dark"), flat: code
+ * is printed on the sheet, not a device standing on it, so nothing lifts it, no cast under it, no edge along its top,
+ * no ring round it (the owner, 18 Nov: "make them flat, it's not device"); the tools' devices and the modules' floater
+ * keep theirs. Marked by lighthigh, home/index.js: what is audio's in the cyan, what recedes in the third ink, the rest
+ * the panel's own ink; with no script, all in the panel's own. The cast, the edge and the ring it had are the
+ * workshop's, .work/home/usage/code-cast.css) */
+.uses { --code-ground: var(--dark); --code-ink: var(--ink); --code-hot: var(--hot); --code-quiet: var(--ink-3); --code-scheme: dark; }
+.uses :where(pre, .run > .install) { position: relative; box-sizing: border-box; margin: 0; padding: var(--space-ms) var(--space-md); overflow-x: auto; border-radius: var(--radius-sm); background: var(--code-ground); color: var(--code-ink); color-scheme: var(--code-scheme); font: var(--type-code); white-space: pre; scrollbar-width: none; }
+.uses pre::-webkit-scrollbar { display: none; }
+/* (its least use, large: 16 px of the mono where its longest line, 70 letters, stands whole (736 px of its part), the
+ * small code size under that (--pad, its room on every side). Nothing on it says what it speaks: a terminal's line
+ * is told by its prompt and its narrow panel, code by its marking (the owner, 18 Nov: "js/sh is not necessary, it
+ * should be visually indicated and I think it's already clear"; the labels that stood in its top right corner, sh,
+ * js, mcp, editor, are gone, data-says staying on the panel for the script that marks its code and sizes it)) */
+.uses .first { --pad: var(--space-lg); padding: var(--pad) var(--pad) calc(var(--pad) + var(--snap)); font-size: var(--text-sm); }
+.uses .first.chain span + span::before { content: '| '; color: var(--code-quiet); }
+.uses .first .field { color: var(--code-quiet); }
+@container run (min-width: 736px) { .uses .first { font-size: var(--text-md); } }
+/* (a terminal's panel, the command that installs and the CLI's, an agent's and the app's first line: as wide as its
+ * longest line and its room, on whole cells (--chars, that line's letters, set by home/index.js; with no script as
+ * wide as its line), its left edge the column's, at most the column's width, a longer line scrolled in it. A terminal's
+ * line is short, and the row's width round it was mostly dark (the owner, 18 Nov: "Better limit code section width
+ * for terminal to be smaller"); a script's panel keeps the row's width) */
+.uses .run > :is(.install, pre[data-says="sh"], pre[data-says="mcp"]) { width: fit-content; max-width: 100%; min-width: min(100%, round(up, var(--chars) * 1ch + 2 * var(--pad), var(--dot))); }
+/* (the command that installs audio, the library's first: a terminal's line on a black panel of the code's, over its
+ * least use, pressed to copy (home/index.js: every .install). Under the hand nothing turns blue (the owner, 18 Nov:
+ * "When we hover on npm i audio - don't make it blue, looks weird"): the pointer says it copies, its prompt comes up to
+ * the words' ink and the words to the lit white, a step each; pressed, it says Copied. Reached by the keys the same,
+ * its ring in the sheet's ink, which stands off the sheet: the panel's own light ink would not) */
+.uses .run > .install { display: block; margin-bottom: var(--space-md); padding-bottom: calc(var(--space-ms) + var(--snap)); text-align: left; }
+.uses .run > .install .prompt { color: var(--code-quiet); transition: color var(--dur-micro); }
+.uses .run > .install:is(:hover, :focus-visible) { background: var(--code-ground); color: var(--lit); }
+.uses .run > .install:is(:hover, :focus-visible) .prompt { color: var(--code-ink); }
+.uses .run > .install:focus-visible { outline-color: var(--on-leaf); }
+/* (a few words on the way, read as a page is, at the page's measure) */
+.uses .say { width: fit-content; max-width: 62ch; margin: 0; font: var(--type-lead); color: var(--on-leaf-2); text-wrap: pretty; }
+/* (a package's name in them in their own type, never broken at its hyphen or its slash) */
+.uses .say code { font: inherit; white-space: nowrap; }
+/* (its uses as cards, a card a column of the page's, three across, the panels of a row beginning and ending on one
+ * line whatever the lines over them take (subgrid); narrower, as many as stand at eighteen cells each, two cells apart.
+ * A card's code as large as lets its longest line, the README's 38 letters, stand whole in it: 11 px at the least, 13
+ * at the most. The part's row is the measure (a container): a card a quarter of it where the cards are the page's
+ * columns (--across 4); narrower, as many across as stand (a container itself on a card would undo its subgrid)) */
+.uses .shelf { container: part / inline-size; }
+.uses .cases { --across: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-xl) var(--gap); margin: 0; padding: 0; list-style: none; }
+.uses .cases li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
+/* (a way with one use, that one two columns wide: its lines are the longer, an element's) */
+.uses .cases li:only-child { grid-column: span 2; }
+.uses .cases p { --foot: var(--space-sm); width: fit-content; margin: 0; font: var(--type-strong); color: var(--on-leaf); text-wrap: pretty; }
+.uses .cases pre { padding: var(--space-ms) var(--space-ms) calc(var(--space-ms) + var(--snap)); font-size: clamp(var(--text-xs), calc((100cqw - var(--across, 1) * 72px + 32px) / (var(--across, 1) * 22.8)), var(--text-sm)); }
+/* (where a column of the page is narrower than a card of 38 letters at 11 px, 275 px, a content under 78 cells, some
+ * 1340 px of window, the shelves' narrow form: a part's title over it; its least use at a code line's measure, 56
+ * cells; its cards as many across as stand at eighteen cells each, two cells apart, measured as many) */
+@container uses (max-width: 1247px) {
+  .uses .shelf { display: block; }
+  .uses .shelf > .words { position: relative; top: auto; margin-bottom: var(--space-xl); }
+  .uses .run { max-width: calc(56 * var(--dot)); }
+  .uses .cases { --across: 1; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(18 * var(--dot))), 1fr)); column-gap: var(--space-xl); }
+}
+@container part (min-width: 608px) and (max-width: 1247px) { .uses .cases { --across: 2; } }
+@container part (min-width: 928px) and (max-width: 1247px) { .uses .cases { --across: 3; } }
+/* (the row scrolled sideways from the window's left edge to its right where six tabs of thirteen cells are wider than
+ * the content, no scrollbar, fading at the window's sides, the band still under it; its box from the sheet's top, so
+ * the tabs' grounds, which reach up there, are not cut by it; the room at its end an empty track, which every engine
+ * scrolls to; the one chosen by the keys brought into sight, home/index.js) */
+@container uses (max-width: 1039px) {
+  .uses .tabs { --way: calc(13 * var(--dot)); grid-template-columns: repeat(4, var(--way)) minmax(var(--way), 1fr) var(--frame-r); margin: calc(-1 * var(--dot)) calc(-1 * var(--frame-r)) 0 calc(-1 * var(--frame)); padding: var(--dot) 0 0 calc(var(--frame) - var(--in)); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: calc(var(--frame) - var(--in)) var(--frame-r); scrollbar-width: none;
+    -webkit-mask: linear-gradient(to right, transparent, #000 calc(var(--frame) - var(--in)), #000 calc(100% - var(--frame-r)), transparent); mask: linear-gradient(to right, transparent, #000 calc(var(--frame) - var(--in)), #000 calc(100% - var(--frame-r)), transparent); }
+  .uses .tabs::-webkit-scrollbar { display: none; }
+  /* (the row stops on a tab's left edge: "everywhere where there's scroll, it must have scroll-snap") */
+  .uses .tabs { scroll-snap-type: x proximity; }
+  .uses .tabs label { scroll-snap-align: start; }
+}

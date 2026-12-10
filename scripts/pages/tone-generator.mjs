@@ -577,13 +577,13 @@ export default {
     <h3>The same sounds in code</h3>
     <p>The <a href="https://github.com/audiojs/audio" target="_blank" rel="noopener"><code>audio</code></a> library makes these in a line. A tone is a function of time, <code>audio.from(t =&gt; 0.25 * Math.sin(2 * Math.PI * 440 * t), { duration: 2 })</code>; a sweep is a generator. Edit the numbers below and play.</p>
     <figure class="repl">
-      <audio-repl panel="code" display="spec" height="320">
+      <audio-app panel="code" display="spec" height="320">
 <pre><code>audio.from(8).chirp({
   f0: 20,
   f1: 20000,
   amp: 0.25,
 })</code></pre>
-      </audio-repl>
+      </audio-app>
       <figcaption>A logarithmic sweep from 20 Hz to 20 kHz over 8 seconds, peak 0.25 (−12 dBFS). Add a line <code>method: 'linear',</code> to hear the difference.</figcaption>
     </figure>
     <h3>References</h3>
@@ -604,5 +604,5 @@ export default {
       <li id="r14">A. Farina, “Simultaneous measurement of impulse response and distortion with a swept-sine technique,” AES 108th Convention (2000), preprint 5093.</li>
       <li id="r15">MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/ChannelMergerNode">ChannelMergerNode</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode">OscillatorNode</a>: Baseline, widely available.</li>
     </ol>
-    <script type="module" src="https://audio.js.org/audio/playground/embed.js"></script>`,
+    <script type="module" src="https://audio.js.org/audio/app/embed.js"></script>`,
 }

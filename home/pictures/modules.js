@@ -65,11 +65,13 @@ const decay = (x, x0, tau) => x < x0 ? 0 : Math.exp(-(x - x0) / tau)
 
 const pictures = {
   // CODECS
-  // a file, and the sound in it drawn out beside it
+  // the blocks a sound was packed into, and the sound drawn out of them: encode's, the other way, the sound the
+  // one in the ink here (the owner, 1 Dec: "decode icon must be on par with encode, now it's a bit strange"; a file
+  // and bars beside it till then, a drawing of another make)
   decode: {
     viewBox: VB,
-    svg: path('hl', 'M6.75 7H11.5L14.25 9.75V25H6.75ZM11.5 7V9.75H14.25')
-      + path('br rn', peaks(at(17.5, 25.5, 5), x => [3, 7.5, 4.5, 8.5, 2.5][Math.round((x - 17.5) / 2)]), 1.5)
+    svg: [[6, 12.67, 2.5], [12.67, 19.33, 1.5], [19.33, 26, 3]].map(([a, b, w]) => box('fl sf', (a + b) / 2 - w / 2, 7, w, 6, .5)).join('')
+      + path('br rn', peaks(at(7, 25, 8), x => 3.6 * said((x - 7) / 18, x * 5), 21), 1.5)
   },
   // a sound cut into frames, each packed into a block much smaller than it
   encode: {

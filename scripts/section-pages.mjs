@@ -11,26 +11,27 @@
 // scripts/compare-page.mjs) or by hand (the articles, about, the roadmap, in the wild), and each of those calls this
 // once the home is written; node scripts/section-pages.mjs writes them all (npm run build runs it).
 import { readFileSync, writeFileSync, mkdirSync } from 'fs'
+import { preview } from './util-previews.mjs'
+import { thinned } from '../home/pictures/small.js'
 import { fileURLToPath } from 'url'
 import { ROOT, sha } from './page-helpers.mjs'
 import { bar, chrome } from './bar.mjs'
 
 const SITE = 'https://audio.js.org'
-// A question of a page's own, where the home has none to say it: its answer a fact the site or a package states (the
-// figures: the lab's own description, "Every figure is live"). The tools' and the packages' pages have no questions
-// (the owner, 28 Nov: "I don't think utils/packages need faq"; a row of them at the page's foot from 27 Nov till then)
-const OWN = {
-  live: ['Are the figures live?', 'Yes. Every figure is drawn in your browser as you read, on your own sound where the article asks for one.'],
-  correct: ['Can I correct an article or ask for one?', 'Yes: <a href="https://github.com/audiojs/audiojs.github.io/issues">open an issue</a> on the site’s repository.'],
-}
+// The tools', the packages', the library's, the lab's and the editor's pages have no questions (the owner, 28 Nov: "I
+// don't think utils/packages need faq"; 4 Dec, of the library's, "We are going to need to hide FAQ"; 5 Dec, "Research
+// page should not have faq": its three, two of them the page's own, went with it); about's and the comparison's
+// are the home's own, by their ids
 // A page: its address, its head's words, the home's blocks it shows (by id, in order), its questions (the home's by
-// their id, faq-…, or one of OWN; none: no part of them), and whether its foot holds the acknowledgements (about's:
+// their id, faq-…; none: no part of them), what its head loads beside the site's own (the editor's: audio's
+// elements, which its page runs), and whether its foot holds the acknowledgements (about's:
 // "everything there")
 const PAGES = {
   util: { path: '/util/', title: 'Free audio tools that run in your browser – audiojs', description: 'Free audio tools in your browser: convert, extract, normalize, denoise, split songs into stems, transcribe, tune, generate tones. Your audio is never uploaded.', blocks: ['tools'], faq: [] },
-  lib: { path: '/lib/', title: 'audio, the library – audiojs', description: 'audio: load, edit, measure and save sound in JavaScript, in a script, the terminal, the editor or through an agent. How to install it, how it works, examples.', blocks: ['start'], faq: ['faq-web-audio', 'faq-ffmpeg', 'faq-formats', 'faq-speed', 'faq-size', 'faq-types'] },
+  lib: { path: '/lib/', title: 'audio, the library – audiojs', description: 'audio: load, edit, measure and save sound in JavaScript, in a terminal or through an agent, and its plugins. How to install it, how it works, what it does, each with its code.', blocks: ['uses'], faq: [], scripts: ['/audio/elements/index.js'] },
   package: { path: '/package/', title: 'Packages – audiojs', description: m => `Every package of audiojs, by what it is for: ${m} packages, from decoding and loudness to filters, time stretching and synthesis, each its own install, each with its dossier.`, blocks: ['modules'], faq: [] },
-  lab: { path: '/lab/', title: 'Lab – audiojs', description: 'Articles on how sound is drawn, measured, set and heard: waveforms, spectrograms, words under a waveform, scrubbing. Every figure is live.', blocks: ['lab'], faq: ['live', 'faq-upload', 'correct'] },
+  lab: { path: '/lab/', title: 'Lab – audiojs', description: 'Articles on how sound is drawn, measured, set and heard: waveforms, spectrograms, words under a waveform, scrubbing. Every figure is live.', blocks: ['lab'], faq: [] },
+  editor: { path: '/editor/', title: 'Editor – audiojs', description: 'The audiojs editor, four ways: in the browser at its own address, as a desktop app, in a frame on your own page, and as web components. Open a file or record, edit it step by step, save it; nothing is uploaded.', blocks: ['editor'], faq: [], scripts: ['/audio/app/embed.js', '/audio/elements/index.js'] },
   about: { path: '/about/', title: 'About – audiojs', description: 'What audiojs is for, what backs it, its roadmap and what others have built on it.', blocks: ['about', 'numbers', 'road', 'wild'], faq: ['faq-web-audio', 'faq-ffmpeg', 'faq-speed', 'faq-compare', 'faq-size', 'faq-licence'], thanks: true },
   comparison: { path: '/comparison/', title: 'audio beside FFmpeg, SoX, librosa and other audio tools – audiojs', description: 'audio beside FFmpeg, SoX, librosa, Pedalboard, Audacity, Web Audio and SciPy, tool by tool: platform, install, streaming, undo, the features a conformance suite found in each, speed and licence.', blocks: ['compare'], faq: ['faq-compare', 'faq-speed', 'faq-ffmpeg', 'faq-web-audio'] },
 }
@@ -41,24 +42,44 @@ const part = (home, id) => one(home, new RegExp(`    <section class="part[^"]*" 
 // What a block says on its own page: in sight, no way to the page it is on (the modules' the way to audio, the one
 // package the block leaves out; the articles' no pages: the lab holds them whole at one address), its ways down the home
 // (#faq, #modules…) the ways to those pages
-const HOME = { '#start': '/lib/', '#modules': '/package/', '#tools': '/util/', '#lab': '/lab/', '#about': '/about/', '#road': '/about/#road', '#wild': '/about/#wild', '#compare': '/comparison/', '#runtimes': '/about/#runtimes' }
+const HOME = { '#editor': '/editor/', '#uses': '/lib/', '#modules': '/package/', '#tools': '/util/', '#lab': '/lab/', '#about': '/about/', '#road': '/about/#road', '#wild': '/about/#wild', '#compare': '/comparison/', '#runtimes': '/about/#runtimes' }
 const shown = (html, name, here) => {
   // (a ground chosen on a key, light or dark, is the home's alone: these pages are on the light)
-  html = html.replace(/(<section class="part[^"]*"[^>]*?) hidden/, '$1').replace(/ data-block="[^"]*"/, '').replace(/ data-variants="(?:dark light|light dark)"/, '')
-  // (the library's page is named for what it is, not for the home's part: its name a screen reader's and the outline's)
-  if (name === 'lib') html = html.replace(/(<h2 class="vh" id="start-title">)[^<]*(<\/h2>)/, '$1Library$2')
-  // (the packages' page: the way at its head's side the plugins among them, the packages narrowed to those that hold a
-  // processor (home/index.js turns it back to all of them on that view): the owner, 28 Nov, "`audio, the library` link
-  // from packages page makes no sense"; and every umbrella's packages in sight, no fold to open: "Packages collapsers
-  // for subpackages make no sense - display unfolded right away")
-  if (name === 'package') html = html.replace(/<a class="all" href="\/package\/"><span>All packages<\/span>/, '<a class="all" href="/package/?plugins"><span>Plugins</span>').replace(/<details class="fold">/g, '<details class="fold" open>')
+  html = html.replace(/(<section class="part[^"]*"[^>]*?) hidden/, '$1').replace(/ data-block="[^"]*"/, '').replace(/ data-door="[^"]*"/, '').replace(/ data-variants="(?:dark light|light dark)"/, '')
+  // (the library's page: each of its ways named in the address, /lib/#cli, the home's menu's ways to them: the id is
+  // the page's alone, the home having a part named plugins already)
+  if (name === 'lib') html = html.replace(/<div class="scene" data-way="([a-z]+)"/g, '<div class="scene" id="$1" data-way="$1"')
+  // (the packages' page: at its head, under its name and its search, its categories, a filter, each with how many
+  // packages it holds, and last the plugins, the packages that hold a processor, of whatever category (home/index.js
+  // narrows the part in place: ?tag= a category, ?plugins those, both together; the owner, 5 Dec, "Plugins page
+  // plugins link makes no sense. Better have filterable categories"; the way to the plugins among them at the
+  // head's side from 28 Nov till then, and on that view the way back)
+  // (and no key of the part's column forms, the home's block's own: they were set for its rows as the home has them)
+  if (name === 'package') html = html.replace(' data-variants="two three names"', '')
+  if (name === 'package') { const cats = [...html.matchAll(/<div class="shelf" data-category="([\w-]+)">\s*<div class="words">\s*<h3><a href="[^"]*">([^<]*)<\/a><small>(\d+)/g)]
+    const plugins = [...html.matchAll(/<li data-module="[\w-]+" data-category="[\w-]+" data-plugin( data-own)?>([\s\S]*?)<\/li>\n/g)].reduce((n, [, own, rest]) => n + (own ? 1 : 0) + (rest.match(/<a href="\/package\/[\w-]+\/" data-what="[^"]*" data-plugin/g) ?? []).length, 0)
+    if (!cats.length || !plugins) throw Error('section-pages: the packages part has no categories, or no plugins, to filter by')
+    html = html.replace(/\s*<a class="all" href="\/package\/"><span>All packages<\/span>[\s\S]*?<\/a>/, `\n        <nav class="kinds" aria-label="Packages by category">${cats.map(([, id, word, n]) => `<a href="/package/?tag=${id}" data-tag="${id}">${word}<small>${n}</small></a>`).join('')}<a href="/package/?plugins" data-view="plugin">plugins<small>${plugins}</small></a></nav>`) }
   // (the tools' and the packages' pages: the page's name in the header, where the word audio stands, lowercase as
   // that word is, its line or its search on the content's column; no band of its own (home/index.css #head.titled).
   // The owner, 28 Nov: "definitely good to have title version, but the page title - let's try to lowcase it. Also the
   // search or description should be aligned with content, not follow logo immediately"; on a key with the band as
   // written and the band on the blue for a day before)
-  if (['util', 'package'].includes(name)) html = html.replace('<header class="head">', '<header class="head titled" id="head">')
-  if (name === 'lab') html = html.replace(/\s*<nav class="pager"[\s\S]*?<\/nav>/, '')
+  // (a head of its own again, a part's band, its name, its line or its search, its way: the owner, 4 Dec, "we should
+  // not cram the header into top nav bar and just have proper header for \"Packages\" with search, filter etc.";
+  // and an umbrella's packages folded as written, opened by its chevron: "hide the subpackages by default and
+  // uncollapse in the same tree style as current main page dropdown does")
+  // (the tools' own page: each tool's device whole, its head line and its readouts with it, where the home's block has
+  // it cut small; the owner, 4 Dec: "Currently these tool images are kind of small icon images - but for bigger screens
+  // we may want to reveal more details, have a peek into UI")
+  if (name === 'util') html = html.replace(/(<a href="\/util\/([\w-]+)\/">)<svg class="pic"[\s\S]*?(<span class="t-name">)/g, (all, a, slug, name) => preview(slug) ? a + thinned(preview(slug)) + name : all)
+  // (the lab's page: no pages; in their place at the head's side its articles' kinds, a filter, each with how many it
+  // holds (home/index.js narrows the list to one, ?tag=), and each article says its kind by its day: the owner, 4 Dec,
+  // "maybe would worth having a tag for articles and having filter by tags in the header?"; no all among them, 5 Dec:
+  // "No \"all\" is needed in categories filter": the kind shown, pressed again, shows every article)
+  if (name === 'lab') { const kinds = html.match(/<ol[^>]* data-tags="([^"]*)"/)?.[1].split(' ') ?? [], n = k => (html.match(new RegExp(`<li data-tag="${k}"`, 'g')) ?? []).length
+    html = html.replace(/\s*<nav class="pager"[\s\S]*?<\/nav>/, kinds.length ? `\n        <nav class="kinds" aria-label="Articles by kind">${kinds.map(k => `<a href="/lab/?tag=${k}" data-tag="${k}">${k}<small>${n(k)}</small></a>`).join('')}</nav>` : '')
+      .replace(/<li data-tag="([\w-]+)">([\s\S]*?)<\/time><span>([^<]*)<\/span><\/p>/g, (_, k, before, read) => `<li data-tag="${k}">${before}</time><span>${read}</span><span class="kind">${k}</span></p>`) }
   if (name === 'about') html = html.replace(/\s*<a class="all" href="\/about\/">[\s\S]*?<\/a>/, '')
   // (the comparison's own page: its way to itself the way to the document it is made from, every tool feature by feature)
   // and its features and its timings unfolded, a row a group and a row an operation: the page is for reading them
@@ -72,7 +93,7 @@ const named = html => html.replace(/<h2((?: class="vh")? id="[a-z-]+-title")>([\
 // the page's questions, set as the home's FAQ is, in two columns; a page with none has no part of them
 const asked = (home, ids) => {
   if (!ids.length) return ''
-  const qs = ids.map(id => OWN[id] ? `<details id="faq-${id}"><summary><span>${OWN[id][0]}</span><i class="sign" aria-hidden="true"></i></summary><p>${OWN[id][1]}</p></details>` : one(home, new RegExp(`<details id="${id}">[\\s\\S]*?</details>`), `question #${id}`))
+  const qs = ids.map(id => one(home, new RegExp(`<details id="${id}">[\\s\\S]*?</details>`), `question #${id}`))
   const half = Math.ceil(qs.length / 2), col = list => `        <div class="half">\n${list.map(q => `          ${q}`).join('\n')}\n        </div>`
   return `    <section class="part" id="faq" aria-labelledby="faq-title">
       <div class="faq wrap">
@@ -96,8 +117,10 @@ export function section(name, home = readFileSync(`${ROOT}index.html`, 'utf8')) 
   const p = PAGES[name], count = home.match(/<b data-modules>(\d+)<\/b>/)?.[1], description = typeof p.description === 'function' ? p.description(count) : p.description
   const blocks = p.blocks.map((id, i) => { const html = shown(part(home, id), name, [...p.blocks, 'faq']); return i ? html : named(html) })
   const text = s => s.replace(/&/g, '&amp;')
+  // (a page that loads audio's elements wears its own colours for a script's words, as the home does, data-worn: the
+  // editor's own are light greys, for its dark)
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${p.scripts ? ' data-worn' : ''}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -122,7 +145,7 @@ ${chrome()}  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="
   <link rel="stylesheet" href="${v('home/pictures/panel.css')}">
   <link rel="stylesheet" href="${v('home/pictures/modules.css')}">
   <script type="module" src="${v('home/index.js')}"></script>
-  <script type="module" src="${v('home/variants.js')}"></script>
+  <script type="module" src="${v('home/variants.js')}"></script>${(p.scripts ?? []).map(src => `\n  <script type="module" src="${src}"></script>`).join('')}
 </head>
 <body class="under">
   <a class="skip" href="#main">Skip to content</a>

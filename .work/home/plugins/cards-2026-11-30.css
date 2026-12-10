@@ -1,0 +1,18 @@
+/* The plugins' cards, forms not chosen (30 Nov): `figure`, the family's drawing at the card's head, six cells, its
+ * name and the rest under it; `text`, no drawing, a rule over each card; and a mark a processor, a small square
+ * filled where it streams and hollow where it takes the whole sound, with a key to the marks under the cards. The
+ * owner: "v2 is the most meaningful" (rows, the drawing at the words' left: written into home/index.css), "Legend at
+ * the bottom is a bit meaningless", "I am not sure about squares in cards". Rules as they stood, over .plugs's */
+/* figure */
+.plugs article { --fig: calc(6 * var(--dot)); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; align-content: start; }
+.plugs .fig { width: var(--fig); height: var(--fig); margin-bottom: var(--space-md); }
+/* text */
+.plugs .fig { display: none; }
+.plugs article { padding-top: var(--space-ms); border-top: 1px solid var(--leaf-rule); }
+/* a mark a processor, and the key's */
+.plugs .ops { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-xs); margin: var(--space-ms) 0 0; padding: 0; list-style: none; font: var(--type-small); }
+.plugs .ops li { position: relative; display: flex; align-items: center; gap: var(--space-xs); }
+.plugs .ops li::before, .plugs .m { content: ''; flex: none; box-sizing: border-box; width: var(--space-sm); height: var(--space-sm); border: 1px solid var(--on-leaf-2); background: var(--on-leaf-2); }
+.plugs .ops .whole::before, .plugs .m.whole { border-color: var(--on-leaf-3); background: none; }
+.plugs .ops a { position: absolute; inset: -2px; overflow: hidden; white-space: nowrap; text-indent: 100%; }
+.plugs .key { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: 0; padding-top: var(--space-md); font: var(--type-tiny); color: var(--on-leaf-3); }

@@ -1,0 +1,7 @@
+/* The packages unfolded, a section's name across, under its rule, a row of its own over its modules (home/index.css,
+ * 30 Nov, for an hour: the owner then, "Packages section labels - let's try vertical label style, from the
+ * bottom-up?"). In the place of the rules that set the name upright, inside the same media query (min-width: 1101px) */
+.sheet.night > #modules[data-door] .shelf { display: block; break-inside: avoid; padding: 0 0 calc(var(--space-xl) - var(--space-ms)); }
+.sheet.night > #modules[data-door] .shelf > .words { position: static; margin: 0; padding-block: var(--space-ms); }
+.sheet.night > #modules[data-door] .shelf > .words h3 { margin: 0; font: var(--type-small); font-weight: 600; letter-spacing: 0; color: var(--on-leaf-2); }
+.sheet.night > #modules[data-door] .shelf > .words h3 small { display: none; }

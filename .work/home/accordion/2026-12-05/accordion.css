@@ -1,0 +1,465 @@
+/* The home's menu as an accordion, its last form (30 Nov to 4 Dec 2026): a row of the menu unfolding its part under
+ * itself on the dark (the library's cases by mode, the editor's four ways, the tools by shelf, the research a slider,
+ * the packages by category in four columns with their trees), a category a filter, the chevron at a row's end. Taken
+ * out on 5 Dec (the owner, 4 Dec: "Overall I am getting unsure about dropdowns thing. Maybe we should lead to
+ * dedicated pages right away and better focus on poilishing page by page specifics"; 5 Dec: "go on with the editor
+ * page and home rows leading to pages"). These are home/index.css's rules as they stood, in the file's order, cut
+ * from it whole; accordion.js beside this is home/accordion.js as it stood; what else it took is in README.md.
+ * Its checks were scripts/home-test.mjs's quick block's, in git before this day's commit. */
+.sheet.night > #plugins[data-door][data-only] .ops { display: block; }
+
+.over .cols a[aria-expanded="true"] { background: var(--lit); color: var(--leaf); box-shadow: var(--space-xs) 0 0 var(--lit), calc(-1 * var(--space-xs)) 0 0 var(--lit); }
+
+/* (a row that unfolds takes the hand anywhere: pressed where no way of its own lies, it opens on its first category,
+ * or shuts, home/accordion.js) */
+.sheet.folds .over .shelf:has(> .chev) { cursor: pointer; }
+/* (a row of tabs: none of them is ever scrolled under the row's chevron, which has no patch of the row's ground there;
+ * the last tab's rect, under the hand or chosen, lies under it, and chosen, the chevron is in that rect's ink) */
+.over .shelf:has(> .tray > .single) > .chev { background: none; box-shadow: none; }
+.over .shelf:has(> .tray > .single > li:nth-child(4) a[aria-expanded="true"]) > .chev::before { border-color: var(--leaf); }
+
+/* A chevron at the right end of a row that unfolds, on the content's right edge, always in sight (the owner, 30 Nov:
+ * "when we hover on a row or a category - we can see a chevron at the right of the row", then "Chevron must be
+ * within content container", then "chevron next to the tools, research, packages - must be visible always"; under
+ * the hand or the keys alone till then), saying how its row stands: down, shut; up, open (1 Dec: a category is a
+ * filter now and shuts nothing, the row alone does, home/accordion.js; the chevron said what a press under the hand
+ * would do till then, up over what was shown, down over another category). On a patch of the row's ground, for
+ * where a row's tiles run under it, a narrower window's (.chev, the row's last child) */
+.over .chev { --chev: var(--space-sm); position: absolute; z-index: 2; top: calc(var(--room) - var(--trim) + (var(--name) - var(--chev)) / 2); right: 2px; width: var(--chev); height: var(--chev); background: var(--leaf); box-shadow: 0 0 0 var(--space-sm) var(--leaf); opacity: 0; pointer-events: none; transition: opacity var(--dur-micro); }
+.over .chev::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border: solid var(--on-leaf); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -25%; transition: rotate var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out); }
+.sheet.folds .over .shelf > .chev { opacity: 1; }
+/* (up while its row is open) */
+.sheet.folds .over .shelf[data-open] .chev::before { rotate: -135deg; translate: 0 25%; }
+@media (prefers-reduced-motion: reduce) { .over .chev, .over .chev::before { transition: none; } }
+
+/* One menu with submenus (the owner, 30 Nov, last: "I feel like turning utils, packages and research into unfoldable
+ * is inevitable ... So instead of previews same-line give categories, like in packages ... Click on the category
+ * unfolds the section in black style ... Essentially it's one menu with submenus, that's it, simple. Last comes
+ * questions"; the menu an accordion of five rows with a label at each row's end for a day before, then the parts
+ * under the menu for another: .work/home/accordion/). The tools' row, the research's and the packages' each hold
+ * their part's categories, and unfold that part under themselves (home/accordion.js): a category pressed, the part
+ * with that category alone, the category lit in its row; pressed again, shut; another, the first folds and then it
+ * opens. The row's name, and the row anywhere else, is the way to all of it, the part's own page ("Maybe then
+ * \"All\" should just lead to main page instead of opening a droddown?"; it unfolded the part whole for a day, and
+ * a last item, all, did for a round). The row open turns the page's dark, a part's head, its part under it on the dark,
+ * its own head not shown. The part stays the sheet's own child, so every rule of its own holds, and is set over the
+ * room the row keeps under itself (--kept, --at). The library's row and the editor's unfold nothing: their ways lead
+ * on. Where no script runs the parts stand under the menu, each under its own head, and a row leads to its page */
+/* (the row open: the dark from the sheet's left edge to its right, its inks the dark's; under it the room its part
+ * stands in, which grows as it opens and goes as it shuts) */
+#over .shelf[data-open] { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: var(--dark-rule); --tint: oklch(100% 0 0 / .12); isolation: isolate; margin-bottom: var(--kept, 0px); border-top-color: var(--color-transparent); }
+/* (and none between what it unfolds and the next row: the two grounds part them. The owner, 1 Dec: "For the opened
+ * item we should not display the transparent divider to the next item"; the row kept in the page and not laid, the
+ * plugins', may stand between the two) */
+#over .shelf[data-open] + .shelf, #over .shelf[data-open] + .shelf[data-kept] + .shelf { border-top-color: var(--color-transparent); }
+/* (its dark under the room too, as far as the room has come: --grown, the row's margin as it runs, home/accordion.js;
+ * --cut the length its part is cut by meanwhile. Both lengths, registered, so they run) */
+@property --grown { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --cut { syntax: '<length>'; inherits: false; initial-value: 0px; }
+#over .shelf[data-open] { --grown: var(--kept, 0px); }
+#over .shelf[data-open]::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--frame-r)) calc(-1 * var(--grown)) calc(-1 * var(--frame)); background: var(--dark); }
+/* (the menu's first row open, the library's: its dark up through the menu's own room over it to the opening's foot,
+ * so no band of the blue is left between the two darks; a hairline of the dark's own along that foot, the content's
+ * width, the one edge left. The owner, 30 Nov: "library should leave no top blue line - must be only light separator
+ * left") */
+#over .shelf:first-child[data-open]::before { top: calc(-1 * var(--ends)); }
+#over .shelf:first-child[data-open]::after { content: ''; position: absolute; inset: calc(-1 * var(--ends)) 0 auto; height: 1px; background: var(--dark-rule); pointer-events: none; }
+/* (a part a row unfolds: not shown till its row is open, where a script runs; open, set over the room under its row,
+ * the sheet's width, on the page's dark, its own head and its own keys not shown. The home's sheet alone, .night: a
+ * part's own page, scripts/section-pages.mjs, shows it whole and says no row) */
+@media (scripting: enabled) { .sheet.night > .part[data-door]:not([data-open]) { display: none; } }
+/* (and by the menu's own word, where a browser knows no such query: the sheet says it folds, home/accordion.js) */
+.sheet.night.folds > .part[data-door]:not([data-open]) { display: none; }
+/* (what it holds from its top, whatever room it is given: while one view takes another's place the part keeps the
+ * taller's height, home/accordion.js, and a grid shares what is over among its rows, so the library's cases and the
+ * editor's ways, a row of their own over an empty one, stood half the difference lower till the room had come, then
+ * back. The owner, 1 Dec: "I don't like that when we switch tabs in editor or library the text content shifts down
+ * and then up": 33 px from the terminal's lines to the script, 3 px from the browser to the app) */
+.sheet.night > .part[data-door][data-open] { position: absolute; z-index: 1; inset: var(--at, 0px) 0 auto 0; margin: 0; padding-bottom: var(--space-2xl); background: var(--dark); align-content: start; }
+/* A rule over what a row unfolds, between the row and its part, by the part's own columns (the owner, 1 Dec: "can we
+ * try displaying dividers in uncollapsed parts? All of the uncollapsed rows can have dividers above them, I think it
+ * can help with better content legibility"; then, of one rule the content's width over every part, "I meant
+ * APPROPRIATE per columns, like packages would naturally have 4 dividers of sections, research would have 2 articles
+ * dividers, tools - possibly we can have divider of the width of the column content?, editor and library - we can
+ * have 2 dividers per column ... To be honest editor right part may not need a divider, since there are images"):
+ * the packages' one over each of their four columns, a section's own; the research's one over each article of its
+ * first row, an entry's own; the tools' one over each shelf, as long as its tools; the library's one over its cases
+ * and one over its code; the editor's one over its words, and one over its view where that is code, none over a
+ * picture or the frame. Each is written with its part, below. The row's own room is over them, 36 px from the row's
+ * last baseline; under them each part's own first room. (None at all for a round, on his "Tools - likely we need to
+ * reduce the divider before the first row ... Otherwise, we need to add divider line for library, editor and
+ * research".) The packages' row of two scrolled sideways, a narrower window's, has one rule, the content's width */
+@media (max-width: 1100px) { .sheet.night > #modules[data-door][data-open]::before { content: ''; position: absolute; z-index: 1; inset: 0 var(--frame-r) auto var(--frame); height: 1px; background: var(--dark-rule); pointer-events: none; } }
+/* (the research's: its first row's entries ruled as the rows under it are) */
+.sheet.night > #lab[data-door] ol > li[data-row="1"]::after { display: block; }
+/* (the tools', where a shelf's words stand over its tools, a narrower window's: the first shelf ruled as the others) */
+.sheet.night > #tools[data-door] .shelf:not(.shelf:not([hidden]) ~ .shelf)::before { display: block; }
+/* (as much room under what a row unfolds as over it, a row's own, 36 px from the row's last baseline to the part's
+ * first thing: the owner, 1 Dec, of the tools, "padding-bottom to the end should be the same as at the top"; the
+ * library's and the editor's the same, and the packages' whole or by a category. The research's is its entries'
+ * own, each as tall as three lines of a name whatever it holds: 38 to 53 px) */
+.sheet.night > #editor[data-door][data-open] { padding-bottom: calc(var(--space-xl) + var(--space-xs)); }
+/* (the library's: its last case's name keeps a small step under itself, the part the rest) */
+.sheet.night > #uses[data-door][data-open] { padding-bottom: var(--space-xl); }
+.sheet.night > #editor[data-door] .ways figcaption { margin-bottom: calc(-1 * var(--rise-text) * var(--text-sm)); }
+.sheet.night > #modules[data-door][data-only] .shelves { padding-block: var(--space-md); }
+/* (the plugins, the row's last category and no category of the packages': a view, the modules that hold a processor,
+ * of whatever category, and under each its packages that hold one, no other; home/accordion.js leaves out the
+ * categories with none. The owner, 2 Dec: "I would add plugins as a category btw") */
+.sheet.night > #modules[data-door][data-only="plugin"] li[data-module]:not([data-plugin]), .sheet.night > #modules[data-door][data-only="plugin"] .kin li:not(:has(> a[data-plugin])) { display: none; }
+/* (what a row unfolds begins right under the row, whose own room under its words is the room between the two, and has
+ * twice that under it, so it reads as the row's and not as what follows: the owner, 30 Nov, of the packages, "the gap
+ * from header to the content is too big, can we reduce it - and make bottom padding for packages more? ... Same for
+ * plugins, tools"; a step of room over each part's content and a smaller one under it till then, 68 px from the row's
+ * last line to the content and 48 under it) */
+.sheet.night > .part[data-door][data-open] > .wrap > .head, .sheet.night > .part[data-door][data-open] > .pick { display: none; }
+/* The research unfolded: a slider (the owner, 30 Nov: "Same for research - instead of pagination better make horiz
+ * scroll (snappable via css so it becomes a slider)"; by pages, a press each, till then). Every article in one list
+ * scrolled sideways, three rows of them, two columns in sight, six at a time, read across and then down ("Make
+ * research display 6 articles at a time"; four, two rows, till then). An entry as the articles are set: its name
+ * and under it its day and how long, beside it the line on it, at its right its picture; a rule over an entry of
+ * the second row and the third, none over the first's, which stands right under the row. On the page's columns
+ * ("Also articles must fit the layout divisions. Now description is nowhere"; then, of cards set for it, a picture
+ * over its words, three across, "keep the layout as it was, it was good, just remove outline from images I think
+ * and align by grid as I asked"): an entry two of the page's four, its name in the first, the line on it from the
+ * second's left edge, where a row of the menu has its line, its picture at that column's right end; so the lines
+ * stand on the page's second column and its fourth, the names on its first and its third. The picture bare on the
+ * dark, no outline, no corner, no cast (its ground is the page's own), some two fifths of a column wide; the line
+ * four lines at the most. It stops on every second column, a page of six, and at its end (an entry's row and its
+ * stop said by the articles' script, data-row and data-stop); no scrollbar. Narrower than the page's four columns
+ * stand, an entry a column, three at a time.
+ * The list's box the sheet's whole width, the content's edges its rest and its stops: scrolled on, an entry passes
+ * the content's left edge whole and is gone at the sheet's, the window's start, faded over the margin alone, as the
+ * next column's edge shows faded in the margin at the right while there is more (.more, .less: home/index.js). The
+ * owner, 30 Nov: "research articles when scroll past to the left - should hide at the start of the screen, not fade
+ * within content container" (three cells of fade inside the content's left edge till then) */
+.sheet.night > #lab[data-door] .lab { --per-row: 1; }
+.sheet.night > #lab[data-door] ol { --rows: 6; grid-template-columns: none; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; grid-auto-columns: calc((var(--content) - (var(--per-row) - 1) * var(--gap)) / var(--per-row)); margin-inline: calc(-1 * var(--frame)) calc(-1 * var(--frame-r)); padding-inline: var(--frame) var(--frame-r); scroll-padding-left: var(--frame); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sheet.night > #lab[data-door] ol::-webkit-scrollbar { display: none; }
+/* (it stops on every column, an entry's left edge on the content's: the owner, 4 Dec, "Research - we can make
+ * scroll-snap by columns, no need to full-page snap"; on a page's first column alone, data-stop, till then) */
+.sheet.night > #lab[data-door] ol > li[data-row="1"] { scroll-snap-align: start; }
+.sheet.night > #lab[data-door] .pic { border-radius: 0; outline: 0; background: none; box-shadow: none; }
+/* (a cover is a picture on a dark ground of its own, which stood as a dark block in the shade under the hand: it is
+ * screened onto what is under it, its ground taken to black by a step of contrast first, so the shade shows through
+ * it; the owner, 3 Dec, "The research hover ignores the image - maybe we should use image with screen blend mode
+ * and make sure it has dark bg?") */
+.sheet.night > #lab[data-door] .pic { filter: contrast(1.3); mix-blend-mode: screen; }
+/* (no block of an entry padded to whole cells there: the dark has no dots, and a name of two lines, padded, stood
+ * a cell taller than the two lines every entry keeps room for) */
+.sheet.night > #lab[data-door] :is(h3, .when, .deck) { padding-bottom: var(--foot, 0px); }
+/* (an entry a row across the page's four columns: its name and its day in the first, the line on it over the second
+ * and the third, on a reading measure, its picture on the fourth's left edge; the owner, 30 Nov, of two entries
+ * across, a name a column and its line and its picture the next: "I think in articles we should make description
+ * take 2 cols and title just 1 col, isn't it?") */
+@media (min-width: 1101px) {
+  .sheet.night > #lab[data-door] li { --pic: calc(10 * var(--dot)); --pic-h: calc(var(--pic) * 3 / 8); padding-block: var(--space-ms); }
+  .sheet.night > #lab[data-door] li a { column-gap: 0; min-height: calc(2 * var(--name) + var(--space-xs) + var(--text-sm) * var(--leading-text)); }
+  .sheet.night > #lab[data-door] :is(h3, .when) { max-width: var(--column); }
+  .sheet.night > #lab[data-door] .deck { --lines: 2; max-width: min(62ch, 2 * var(--column) + var(--gap)); font: var(--type-body); }
+}
+/* (two across from a 1280 px window, three rows of them, six at a time still: the owner, 30 Nov, "For research we
+ * need to split into 2 cols in wider screens for sure", then, of two across from 1728 px, "articles should be 2-col
+ * earlier on smaller screens". An entry half the content, on the columns a row of the menu has its categories on,
+ * two to a column of the page, so four to an entry, the page's gap between: its name and its day in the first, the
+ * line on it over the second and the third, its picture the fourth, as wide as it. So, under the row, a name stands
+ * on the page's first column and its third, where the row's name and its first categories stand, a line on its
+ * second category column, a picture on its last. The owner, 30 Nov, of a name, a line and a picture each as wide as
+ * its words asked, on no column: "Research articles content is not aligned with anything as it seems. The description
+ * can start at the second column to be aligned, and the image - at the last column"; before, "description take 2
+ * cols and title just 1 col". A name in so narrow a column runs to three lines, in the menu's own size; a label's
+ * from 1728 px, where two hold it; the line small, four lines at the most, the body's from 1728: the pair every
+ * thing with a name and a line has in what a row unfolds, --type-item and --type-item-line, below) */
+@media (min-width: 1280px) {
+  .sheet.night > #lab[data-door] .lab { --per-row: 2; }
+  .sheet.night > #lab[data-door] ol { --rows: 3; }
+  .sheet.night > #lab[data-door] li { --pic: 100%; --pic-h: auto; }
+  .sheet.night > #lab[data-door] li a { --name: calc(var(--text-md) * var(--leading-snug)); column-gap: var(--gap); min-height: calc(3 * var(--name) + var(--space-xs) + var(--text-sm) * var(--leading-text)); }
+  .sheet.night > #lab[data-door] h3 { --lines: 3; font: var(--type-item); letter-spacing: var(--track-head); text-wrap: pretty; }
+  .sheet.night > #lab[data-door] :is(h3, .when) { max-width: none; }
+  /* (its day and its minutes on one line, a small step between: wrapped in so narrow a column, an entry of ten
+   * minutes stood a line taller than one of six) */
+  .sheet.night > #lab[data-door] .when { flex-wrap: nowrap; gap: var(--space-sm); white-space: nowrap; }
+  .sheet.night > #lab[data-door] .deck { --lines: 4; max-width: none; font: var(--type-item-line); }
+  .sheet.night > #lab[data-door] .pic { aspect-ratio: 8 / 3; }
+}
+@media (min-width: 1728px) {
+  /* (as tall as four lines of the line on it, the body's there, where that is more than three of the name and its day: every row one height whatever its entries hold) */
+  .sheet.night > #lab[data-door] li a { --name: calc(var(--text-lg) * var(--leading-snug)); min-height: max(3 * var(--name) + var(--space-xs) + var(--text-sm) * var(--leading-text), 4 * var(--text-md) * var(--leading-text)); }
+  .sheet.night > #lab[data-door] .deck { --lines: 4; }
+}
+@media (max-width: 1100px) { .sheet.night > #lab[data-door] ol { --rows: 3; } }
+/* (an entry its picture first, then its name, then the line on it: the owner, 2 Dec, "I feel possibly in articles we
+ * can do image first, then title then description"; its name, its line, its picture till then. Two across, the
+ * picture the entry's first quarter, the name its second, the line its other half, which under the menu's row is
+ * the page's second column and its fourth, where a row has its line; one across, a column each and the line the
+ * page's other half; on a phone the picture and the name) */
+.sheet.night > #lab[data-door] .pic { grid-column: 1; }
+.sheet.night > #lab[data-door] :is(h3, .when) { grid-column: 2; }
+.sheet.night > #lab[data-door] .deck { grid-column: 3; }
+.sheet.night > #lab[data-door] li a { grid-template-columns: var(--pic) round(down, (100% - var(--pic) - 2 * var(--gap)) * 4 / 9 + .1px, var(--dot)) minmax(0, 1fr); }
+@media (max-width: 720px) { .sheet.night > #lab[data-door] li a { grid-template-columns: var(--pic) minmax(0, 1fr); } }
+@media (min-width: 1101px) { .sheet.night > #lab[data-door] li a { grid-template-columns: calc(var(--column) + var(--gap)) calc(var(--column) + var(--gap)) minmax(0, 1fr); } }
+@media (min-width: 1280px) {
+  .sheet.night > #lab[data-door] li a { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sheet.night > #lab[data-door] .deck { grid-column: 3 / span 2; }
+}
+/* (a step and a half under the list, the last entry's own room with it: "padding bottom after all tools categories
+ * is too much (applied to research as well)") */
+.sheet.night > #lab[data-door][data-open] { padding-bottom: var(--space-md); }
+/* (a scrolled list's ends, where it holds more than is in sight: faded into the dark over the sheet's margins, at
+ * its right while there is more, at its left while it is scrolled on) */
+.sheet.night > :is(#lab, #modules)[data-door] :is(ol, .shelves) { --from: #000; --to: #000; overflow-anchor: none; }
+.sheet.night > #lab[data-door] ol { -webkit-mask-image: linear-gradient(90deg, var(--from), #000 var(--frame), #000 calc(100% - var(--frame-r)), var(--to)); mask-image: linear-gradient(90deg, var(--from), #000 var(--frame), #000 calc(100% - var(--frame-r)), var(--to)); }
+.sheet.night > :is(#lab, #modules)[data-door] :is(ol, .shelves).less { --from: transparent; }
+.sheet.night > :is(#lab, #modules)[data-door] :is(ol, .shelves).more { --to: transparent; }
+/* The packages unfolded: every module in sight, one list in the page's four columns from the content's left edge,
+ * under the row's name, filled a column after another, the four as tall as each other (the owner, 30 Nov: "packages
+ * content should start from the left, under the title, and let's try without horiz scroll"; one list scrolled
+ * sideways, two rows of it, from the page's second column, a round before: "let's make each 2-rows but align by the
+ * grid of content"; a row a category, eleven rows, before that; two lists down the page before all, 2500 px whole).
+ * No category stands over them ("Maybe we just remove package categories to save space instead? They are already
+ * displayed anyways in the cols for filtering purpose"): the row's own are the filter, and a category pressed there
+ * shows its modules alone, in the same columns. A module its icon and beside it its name over what it does, small,
+ * one line, the whole its way; where a category is the one shown, what it does whole and under it its packages by
+ * name. The categories' boxes, their lists and their columns lay no box of their own there
+ * (display: contents): the modules are the one list's own */
+/* (by category, a section each inside the page's four columns: a rule a column wide, then its modules one under
+ * another; a section whole in its column, the columns filled one after another and about as tall as each other; no
+ * name on a section, the row's categories say them and show each alone. The owner, 30 Nov: "In packages - I think we
+ * could group them by category, say, sections, just horiz line with the label?", then "I meant have them INSIDE of
+ * multiple columns, not full-width separators"; the name upright at the section's left, a line down the section, the
+ * name on its rule's line, each for a round, then no name: below. A category alone: its modules in the same four
+ * columns, no rule) */
+@media (min-width: 1101px) {
+  .sheet.night > #modules[data-door] .shelves { columns: 4; column-gap: var(--gap); }
+  .sheet.night > #modules[data-door] .shelf { display: block; break-inside: avoid; padding: var(--space-md) 0 var(--space-sm); }
+  /* (the columns as they are filled with every umbrella shut, kept: each column's sections in a box of their own,
+   * four side by side (.stack, home/index.js, read off where the sections stand), so an umbrella opened lengthens
+   * its own column and no section moves to another) */
+  .sheet.night > #modules[data-door] .shelves:has(> .stack) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; columns: auto; }
+  /* A category unnamed there, the packages' sections and the tools' shelves: its name is its row's, where a press
+   * shows it alone (the owner, 1 Dec: "about the divider labels by the right - I don't like it ... as if we don't
+   * need these labels, since they are already in the header and we can filter them easily ... dividers for more
+   * apparency but not labeled"; the name on its rule's line, at its left and then at its right, for two hours
+   * before, and upright at the section's left before that). A rule between two; over the first, of the tools the
+   * first shelf and of the packages the first section of each column, the part's own, along its top, as every
+   * part's (above; none there for a round: "Tools - likely we need to reduce the divider before the first row.
+   * Same for packages - likely we need instead of dividers use just gap. Otherwise, we need to add divider line
+   * for library, editor and research", then "can we try displaying dividers in uncollapsed parts?"). As
+   * much room over a rule as under it ("Packages sections dividers should also have equal gaps before and after"):
+   * a step, from the last module's box and to the next's */
+  .sheet.night > :is(#tools, #modules)[data-door] .shelf > .words { display: none; }
+  .sheet.night > #modules[data-door] :is(.cols, .list) { display: block; margin: 0; }
+  .sheet.night > #modules[data-door] li[data-module] { break-inside: avoid; margin-bottom: var(--space-sm); }
+  /* (no ground laid under a block of words there: the dark has no dots to clear, and a module's reached half a cell
+   * past its column) */
+  .sheet.night > #modules[data-door] :is(.shelf > .words, li[data-module])::after { display: none; }
+  .sheet.night > #modules[data-door]:not([data-only]) .shelf:not(.shelf:not([hidden]) ~ .shelf)::before { display: block; }
+  .sheet.night > #modules[data-door][data-only] .shelf { break-inside: auto; padding-block: 0; }
+  .sheet.night > #modules[data-door][data-only] .shelf::before { display: none; }
+  /* (a category alone: its modules run through the four columns with no section to rule, so the rules are the list's
+   * own ground, a column wide each, the page's gap between two) */
+  .sheet.night > #modules[data-door][data-only] .shelves { background: repeating-linear-gradient(90deg, var(--leaf-rule) 0 var(--column), var(--color-transparent) var(--column) calc(var(--column) + var(--gap))) top / 100% 1px no-repeat; }
+}
+/* A module there, one line: its icon, its name, beside the name, where it holds a processor, its plugin pill (the
+ * owner, 1 Dec: "just put a pill \"plugin\" next to the title"), and at the row's right end, of an umbrella, how
+ * many packages stand under it and its chevron, one control ("The number un umbrella - let' place it near the chevron
+ * this way making chevron wider"). What it does is its floater's, by the pointer, not a second line under the name
+ * ("maybe we don't need description second line, since we already display it in the floater? This would create
+ * less noise"; one line under the name till then). Its icon bare on the dark, no outline round it */
+.sheet.night > #modules[data-door] li[data-module] { grid-template-columns: var(--pic) auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; column-gap: var(--pic-gap); padding: 0; }
+.sheet.night > #modules[data-door] li[data-module]::before { display: none; }
+.sheet.night > #modules[data-door] li[data-module] > a { grid-area: 1 / 1 / 2 / -1; grid-template-columns: subgrid; align-items: center; }
+.sheet.night > #modules[data-door] li[data-module] > a .pic { outline: 0; background: none; }
+/* (and under the hand, where its row is shaded, what a drawing cuts with its ground is cut with the shade's colour,
+ * the white at 16 % over the dark, mixed as a browser lays one over the other: "Same for packages icons - maybe they
+ * should have transparent background") */
+.sheet.night > #modules[data-door] li[data-module] > a:is(:hover, :focus-visible) .pic { --ground: var(--shaded-dark); }
+/* (only a module's name leads to its page; a press anywhere else on its row opens its packages and shuts them, where
+ * it is an umbrella: home/index.js. The owner, 2 Dec: "we need to make only package title clickable, the whole row
+ * by default uncollapses, not leads to the new page". So the hand's sign and the name's colour under it are the
+ * name's, and the row's where a press on it does something) */
+.sheet.folds > #modules[data-door] li[data-module] > a { cursor: default; }
+.sheet.folds > #modules[data-door] li[data-module] > a .name { cursor: pointer; }
+.sheet.folds > #modules[data-door] li[data-module]:has(> .fold) > a { cursor: pointer; }
+.sheet.folds > #modules[data-door] li[data-module] > a:hover:not(:has(.name:hover)):not(:focus-visible) .name { color: inherit; }
+.sheet.night > #modules[data-door] li[data-module] > .what { display: none; }
+/* (the plugin pill beside the name, on its line, a shade of the dark's ink) */
+.sheet.night > #modules[data-door] li[data-module] > .plug { grid-area: 1 / 3; margin: 0; }
+.sheet.night > #modules[data-door] li[data-module] > .plug { display: flex; align-items: center; }
+/* (the sign the word on a pill, a shade of the dark's ink, one, by the module that holds a processor: the owner, 1
+ * Dec, "plugin next to all of the subpackages is too much, I think enough to have just one pill"; a drawing in its
+ * place for two rounds, audio's own mark, then a plug, each after a package's name too: "maybe instead of keyword
+ * pill we would use an icon? ... Same could work for subpackages", then "i don't like the logo as pligin. Maybe
+ * there is a better icon for plugin? Otherwise a pill was fine". The plug, the key's other form till 4 Dec, is the
+ * workshop's: .work/home/overview/sign-plug.css) */
+.sheet.night > #modules[data-door] .plug .is { background: oklch(100% 0 0 / .14); color: var(--on-leaf); transition: background-color var(--dur-micro); }
+.sheet.night > #modules[data-door] .plug:hover .is { background: oklch(100% 0 0 / .22); }
+.sheet.night > #modules[data-door] .fold::details-content { grid-area: 2 / 2 / auto / -1; }
+/* (a step of room over an umbrella's packages while they are in sight: kept while it is shut, every umbrella's row
+ * stood that step taller than a package's that stands alone) */
+.sheet.night > #modules[data-door] .fold[open]::details-content { padding-top: var(--space-xs); }
+/* (an umbrella's count and its chevron at its row's right end: pressed, its packages under it, home/index.js. The
+ * count is the summary's own attribute, drawn before the chevron: its words, for a screen reader, say it already.
+ * One component whatever the part shows, whole or a category of it alone, where its umbrellas are open as it comes:
+ * the owner, 4 Dec, "when a category is selected they display opened tabs differently - these should be same
+ * components, with number on the right, bolder"; the count by the name there and no chevron, till then. The figure in
+ * the heavier weight) */
+.sheet.night > #modules[data-door] .fold > summary { grid-area: 1 / 4; display: flex; align-items: center; justify-content: end; gap: var(--space-xs); width: auto; height: calc(var(--text-md) * var(--leading-snug)); }
+.sheet.night > #modules[data-door] .fold > summary[data-n]::before { content: attr(data-n); font: var(--type-tiny); font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+/* (an umbrella's packages each on a row of its own, where it is open: its name, and at the row's end, of one that
+ * holds a processor, the word, plugin; the others, helpers and parts with no processor of their own, say nothing.
+ * The owner, 1 Dec: "let's try uncollapsed display plugins each on its own row"; then, of streaming or offline at
+ * the row's end, "Why some plugins are streaming, some offline and the others none?": how each runs is the
+ * family's table's. Run on in lines, a comma between two, before, as on the packages' own page) */
+/* (set as a tree, soft: a hairline down from under the umbrella's icon, a branch of it to each package, its last
+ * turned with a round corner: "unfolded plugins I would suggest displaying as soft tree indicator". A package says
+ * nothing of a processor it holds: its umbrella's one pill does, and the table by it) */
+/* (two trees side by side under an umbrella of four packages or more, where the two halves' names stand beside one
+ * another in its room: the list a grid filled a column after another, as many rows as half of them, a trunk's room
+ * between the two, each tree half the room, or as wide as its longest name where that is more; the second trunk
+ * from the list's top, its last branch turned as the first's is. Which lists, how many rows and where
+ * the first tree ends are home/index.js's, read off the names' widths: data-two, --rows, data-end, data-top. The
+ * owner, 1 Dec: "any change we can display multiple tree trunks under the opened package? I think there's enough
+ * space for two columns/trees") */
+.sheet.night > #modules[data-door] .kin { --trunk: calc(var(--pic) / 2 + var(--pic-gap)); }
+.sheet.night > #modules[data-door] .kin[data-two] { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); grid-template-columns: repeat(2, minmax(max-content, 1fr)); column-gap: var(--trunk); }
+.sheet.night > #modules[data-door] .kin li { position: relative; display: block; }
+.sheet.night > #modules[data-door] .kin li::before { content: ''; position: absolute; top: 0; left: calc(-1 * var(--trunk)); width: calc(var(--trunk) - var(--space-sm)); height: 50%; border: solid var(--leaf-rule); border-width: 0 0 1px 1px; pointer-events: none; }
+.sheet.night > #modules[data-door] .kin li:is(:first-child, [data-top])::before { top: calc(-1 * var(--space-xs)); height: calc(50% + var(--space-xs)); }
+.sheet.night > #modules[data-door] .kin li:is(:last-child, [data-end])::before { border-bottom-left-radius: var(--radius-sm); }
+.sheet.night > #modules[data-door] .kin li::after { content: none; }
+.sheet.night > #modules[data-door] .kin li:not(:last-child, [data-end])::after { content: ''; position: absolute; top: 50%; bottom: 0; left: calc(-1 * var(--trunk)); border-left: 1px solid var(--leaf-rule); pointer-events: none; }
+.sheet.night > #modules[data-door] .kin li a { display: flex; align-items: center; gap: var(--space-sm); padding-block: 2px; }
+/* (narrower than the page's four columns stand beside one another's words, and on a phone, where every module in
+ * sight is some three thousand pixels: the list scrolled sideways still, two rows of it, a tile thirteen cells, its
+ * box the sheet's width, the content's left edge its rest and its stops, its ends faded over the margins) */
+@media (max-width: 1100px) {
+  .sheet.night > #modules[data-door] .shelf, .sheet.night > #modules[data-door] :is(.cols, .list) { display: contents; }
+  .sheet.night > #modules[data-door] .shelf::before, .sheet.night > #modules[data-door] .shelf > .words { display: none; }
+  .sheet.night > #modules[data-door] .shelves { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc(13 * var(--dot)); gap: var(--space-lg) calc(2 * var(--dot)); align-items: start; margin-inline: calc(-1 * var(--frame)) calc(-1 * var(--frame-r)); padding: var(--space-md) var(--frame-r) var(--space-lg) var(--frame); scroll-padding-left: var(--frame); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, var(--from), #000 var(--frame), #000 calc(100% - var(--frame-r)), var(--to)); mask-image: linear-gradient(90deg, var(--from), #000 var(--frame), #000 calc(100% - var(--frame-r)), var(--to)); }
+  .sheet.night > #modules[data-door] .shelves::-webkit-scrollbar { display: none; }
+  .sheet.night > #modules[data-door] li[data-module] { scroll-snap-align: start; }
+  /* (no umbrella opened in a row of two scrolled sideways, where its packages a row each would make a tile many
+   * times the next: no chevron there, the count by the name as where a category is alone) */
+  .sheet.night > #modules[data-door]:not([data-only]) .fold, .sheet.night > #modules[data-door][data-only] .fold > summary { display: none; }
+  .sheet.night > #modules[data-door] li[data-module] > a .name[data-n]::after { content: attr(data-n); margin-left: var(--space-sm); font: var(--type-tiny); letter-spacing: 0; color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+}
+/* (a category's name over it in what a row unfolds: the tools' shelves always ("The tools may have categories names"),
+ * the packages' categories where they stand together, the part whole; a category of the packages alone has none,
+ * its row says it, lit: "Category name makes no much sense in the submenu") */
+.sheet.night > .part[data-door][data-open][data-only] .eco .shelf > .words > h3 { display: none; }
+/* (a category not the one shown is not laid) */
+
+/* The tools unfolded: a shelf's tools one row scrolled sideways, the home's own form of them (the owner, 30 Nov: "I
+ * wanted to make categories of tools in unfolded blocks scrollable by x rather than as content - takes too much
+ * space now"; a grid that wrapped for a round, as their own page has them still); each device bare on the dark ("The tools style should not hav outlines - same as you have for utils now in doors menu,
+ * just in dark background"): no panel, no outline, no cast, its drawing to its tile's edges, nine cells by four and a
+ * half, the medium size, its name under it on the drawing's left edge. Its inks the dark's own, what it lights the
+ * cyan (in the menu, on the blue, the white stood for it) */
+/* (a tools' shelf's name and under it its searches, the words it is asked for by, as on the tools' own page: the
+ * owner, 30 Nov, "I also feel like descriptions are missing from the tools categories - maybe would worth having
+ * keywords"; not shown for a round, on "The categories descriptions are a bit too much noise in menu") */
+/* (a small step between a shelf's name and its searches there, two cells of the dots on their own page: the owner,
+ * 30 Nov, "The distance from category name to the description is a bit long") */
+.sheet.night > #tools[data-door] .words { row-gap: var(--space-sm); }
+/* (a shelf's rooms there by the menu's rows' measure, as they are seen: its name's lowercase tops as far under its
+ * rule as a row's name under its own, a row's room and what a line of the menu's keeps under its baseline, and a
+ * tool's name's baseline as far over the next rule; so a row's name is no nearer its rule than a shelf's is ("tools
+ * title cannot be closer to the edge than the distance from category label ... to category row edges"). The name
+ * stood 2 px lower, nudged by hand, and a tool's name 6 px higher, padded to whole cells of dots the dark has not) */
+/* (a shelf's rooms no more than a row's own, over its devices and under its tools' names: the owner, 30 Nov, "please
+ * mind the padding-y within categories rows - they should not be bigger than the row padding itself"; a step and a
+ * half under a shelf for a round, on a misreading of "categories rows are a bit too close to each other", which was
+ * of the categories in the menu's rows) */
+/* (a step less over a shelf's devices and under its tools' names, 24 px where a row's room is 36: the owner, 1 Dec,
+ * "tools - we still have quite big padding above and under the tools inside of categories, let's try reducing it a
+ * bit"; a row's own room till then) */
+.sheet.night > #tools[data-door] .shelf { --rise: calc(var(--rise-snug) * var(--text-md)); padding-top: var(--space-lg); padding-bottom: calc(var(--space-lg) + var(--rise) - var(--rise-text) * var(--text-sm)); }
+.sheet.night > #tools[data-door] .tiles .t-name { padding-bottom: 0; }
+/* (a tile's width and a device's, the shelves' own, so a shelf's words can be set by them too) */
+.sheet.night > #tools[data-door] :is(.shelves, .tiles) { --tile: calc(9 * var(--dot)); }
+.sheet.night > #tools[data-door] .shelves { --wide: min(var(--tile), 9 * var(--dot)); }
+/* (a shelf's name by its devices' top: its capitals' tops on the top of a device's field, three units of the cut
+ * under the device's own top edge, so its lowercase tops stand where a wave's time lines begin. The owner, 30 Nov:
+ * "category name should be aligned by the top of the image"; on the devices' middle line for a round, after
+ * "category stands a bit too high OR the images have padding-y inside", and on the devices' own top edge, two
+ * pixels higher, before that. No count by it: the row's own category has it ("no need to write number next to the
+ * category name twice"). Under the name the line on the shelf, not its asks, which said the tools' names again
+ * beside them: "I don't like that description repeats the thumb itself") */
+.sheet.night > #tools[data-door] .words h3 > * { top: 0; }
+.sheet.night > #tools[data-door] .words h3 small { display: none; }
+.sheet.night > #tools[data-door] .asks { display: none; }
+.sheet.night > #tools[data-door] .say { display: block; }
+@media (min-width: 1101px) { .sheet.night > #tools[data-door] .words { margin-top: calc(3 * var(--wide) / 192 - var(--rise-snug) * var(--text-xl)); } }
+/* (a shelf's tools from the content's left edge, the row's whole width, eight in sight; no name and no line on the
+ * shelf there, its row says it: the owner, 1 Dec, "I am not sure about the categories of tools, they take up so much
+ * space and are a bit useless", then, of the name on the rule's line, "as if we don't need these labels"; its name
+ * and a line on it in the page's first column, its tools in the other three, till then. The first shelf's devices
+ * as far under the part's own rule as every shelf's under its own (right under the row, no rule before them, for a
+ * round); a rule between two shelves, a tool's name's baseline as far over it as the next shelf's devices under it,
+ * a step and a half ("padding from divider to prev label and to the next image should be the same - now it's
+ * asymmetric, to the image is a bit more - I would increase padding bottom from the bottom title": 20 px over the
+ * rule and 24 under); and under the last shelf a row's own room, as over the first ("Opened
+ * tools padding-bottom to the end should be the same as at the top (a bit bigger)": 27 px till then) */
+@media (min-width: 1101px) {
+  .sheet.night > #tools[data-door] .shelf { display: block; padding-top: 0; padding-bottom: calc(var(--space-lg) - var(--rise-text) * var(--text-sm)); }
+  /* (one rule over a shelf, the shelf's own, the content's whole width however few its tools: the owner, 3 Dec, "make
+   * tools divider at least full width"; as long as its tools for two rounds, laid tile by tile, on "it should be of
+   * the all tools length"; a rule over each tool before that. A shelf's tools pass under it where they are scrolled) */
+  .sheet.night > #tools[data-door] .tiles li { position: relative; padding-top: var(--space-lg); }
+  /* (a shelf not the one shown is not laid, whatever lays the others) */
+  .sheet.night > #tools[data-door] .shelf[hidden] { display: none; }
+  .sheet.night > #tools[data-door] .tray { --in: var(--frame); }
+}
+.sheet.night > #tools[data-door][data-open] { padding-bottom: var(--space-ms); }
+/* (the packages': a section keeps a step under its last module, the part the rest of a row's room: as much under
+ * the last module as over the first) */
+.sheet.night > #modules[data-door][data-open] { padding-bottom: calc(var(--space-xl) - var(--space-ms)); }
+/* (a device's figure on its name's left edge: drawn back by the two units the cut keeps before the field, and by
+ * what the drawing keeps before its figure for an axis' figures not shown there (--lead, units, the drawing's own:
+ * home/pictures/panel.js, written on the picture by scripts/util-previews.mjs). The owner, 30 Nov: "Tuner,
+ * spectrogram, prosody editor and recorder have some padding-left in images - should not") */
+.sheet.night > #tools[data-door] .tiles .pic { width: var(--wide); height: calc(var(--wide) / 2); padding: 0; border-radius: 0; outline: 0; background: none; box-shadow: none; translate: calc((var(--lead, 0) + 2) * var(--wide) / -192) 0; }
+/* (two tools to a column of the page, two cells between, where a shelf's words stand beside its tools: every second
+ * tool on a column's left edge, the third on the edge the row's categories stand on, six in sight: the owner, 30 Nov,
+ * "we could make the images smaller a bit to align with the grid better - the 3rd tool to start with the content
+ * categories"; nine cells each, the third 16 px past that edge, till then). A device as wide as its tile, nine
+ * cells at the most: in a wider window the tiles keep the page's columns and the room between two grows ("tools
+ * images are a bit too big on the large screens", of 168 px at 1728 and 192 at 1920) */
+@media (min-width: 1101px) { .sheet.night > #tools[data-door] :is(.shelves, .tiles) { --tile: max(7.5 * var(--dot), (var(--column) + var(--gap)) / 2 - 2 * var(--dot)); } }
+/* (a tool's name one line, on into the room after its tile where it is the longer: the longest, Speech prosody
+ * editor, 141 px, under a device of 136; seven cells and a half a tile at the least, so no name reaches the next) */
+.sheet.night > #tools[data-door] .tiles .t-name { white-space: nowrap; }
+
+.sheet.folds > [data-door] .lang { display: none; }
+
+/* What a row unfolds, under the hand or the keys: a thing is shaded, a rect of white over the dark behind it, as a
+ * category of the menu is, its ink the full one; nothing turns blue (the owner, 2 Dec: "Hover style within library,
+ * editor, tools, research or packages should not be just blue - it can be like what we have with categories - the
+ * filled rect"). A name of a list, a case's or an element's, by its column's width; a tool by its name's line; an
+ * article by its whole entry; a module by its row's head, a package under it by its name; an option by its word; a
+ * way on that is filled at rest, the editor's, the other way round, its outline alone */
+.sheet.night > [data-door] { --shade: oklch(100% 0 0 / .16); --shaded: var(--space-xs) 0 0 var(--shade), calc(-1 * var(--space-xs)) 0 0 var(--shade);
+  /* (the shade as one colour, the white at 16 % over the dark, mixed as a browser lays one over the other: for what must be opaque under the hand, a ground a picture is screened onto, what an icon cuts with) */
+  --shaded-dark: color-mix(in srgb, oklch(100% 0 0) 16%, var(--dark)); }
+.sheet.night > [data-door] .cases label { justify-self: stretch; }
+.sheet.night > [data-door] :is(.cases, .custom) label:hover { background: var(--shade); box-shadow: var(--shaded); color: var(--on-leaf); }
+/* (a tool's name: its line alone, the room over it, the name's own padding, cut off the rect) */
+.sheet.night > #tools[data-door] .tiles a:is(:hover, :focus-visible) .t-name { background: var(--shade); box-shadow: var(--shaded); clip-path: inset(var(--space-sm) calc(-1 * var(--space-xs)) 0); color: var(--on-leaf); }
+/* (an entry has a ground of its own, the page's dark, and the shade's colour under the hand, opaque both: its cover is
+ * screened onto it, and the list, masked at its ends, is a group of its own with nothing behind its entries) */
+.sheet.night > #lab[data-door] li a { background: var(--dark); }
+.sheet.night > #lab[data-door] li a:is(:hover, :focus-visible) { background: var(--shaded-dark); box-shadow: var(--space-xs) 0 0 var(--shaded-dark), calc(-1 * var(--space-xs)) 0 0 var(--shaded-dark); }
+.sheet.night > #lab[data-door] li a:is(:hover, :focus-visible) h3 { color: var(--on-leaf); }
+.sheet.night > #modules[data-door] li[data-module] > a:is(:hover, :focus-visible) { background: var(--shade); }
+.sheet.night > #modules[data-door] li[data-module] > a:is(:hover, :focus-visible) .name, .sheet.night > #modules[data-door] .fold > summary:is(:hover, :focus-visible) { color: var(--on-leaf); }
+.sheet.night > #modules[data-door] .kin li a:is(:hover, :focus-visible) { background: var(--shade); box-shadow: var(--shaded); color: var(--on-leaf); }
+.sheet.night > [data-door] .open.main:is(:hover, :focus-visible) { border-color: var(--lit); background: var(--shade); color: var(--lit); }
+.sheet.night > [data-door] .builds + .open:is(:hover, :focus-visible) { background: var(--shade); box-shadow: var(--shaded); color: var(--on-leaf); }
+.sheet.night > [data-door] .scene > .open:is(:hover, :focus-visible) { background: var(--shade); box-shadow: var(--shaded); color: var(--on-leaf); }
+.sheet.night > [data-door] figcaption a:hover { color: var(--on-leaf); }
+
+.sheet.night > #lab[data-door] .deck .long { display: inline; }

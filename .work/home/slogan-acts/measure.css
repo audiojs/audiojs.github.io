@@ -1,0 +1,75 @@
+/* ── The sound measured (home/measure.js; the owner, 27 Nov: "it would be meaningful to show exhaustive info, no? Like
+ * table etc."): a sheet over the page, a dialog, in the site's own make: its head a band of the dark, the sound's name
+ * and what it is on one baseline ("speech (kind) must be aligned"); under it the sheet's light, a table in parts, two
+ * columns of them, a part's name a rule's label. A row: what is measured, a bar where it is read on its part's scale,
+ * its figure; the bars of a part in one column on one scale, named over them, the one read first in the sheet's cyan,
+ * a hairline across each bar at a point the scale is read against. The spectrum its bands as bars over lines of
+ * level, the band under the pointer lit and read out; the pauses a strip the sheet's whole width, as long as the
+ * sound, a pause a gap, the time under the pointer read out, pressed the editor's time. The library's verdict against
+ * each delivery spec its mark, the chart's, a check or a cross, what fails in a red deep enough to read on the sheet.
+ * A phone: one column */
+.measure { --m-size: var(--space-ms); box-sizing: border-box; width: min(calc(54 * var(--dot)), calc(100vw - var(--space-xl))); max-height: calc(100dvh - var(--space-xl)); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: var(--radius-sm); background: var(--leaf); color: var(--on-leaf); color-scheme: light; font: var(--type-small); }
+.measure::backdrop { background: oklch(0% 0 0 / .6); }
+.measure > header { position: sticky; top: 0; z-index: 3; display: flex; align-items: baseline; gap: var(--space-sm); padding: var(--space-ms) var(--space-ms) var(--space-ms) var(--space-lg); background: var(--dark); color: var(--on-dark); }
+.measure h2 { min-width: 0; margin: 0; overflow: hidden; font: var(--type-label); letter-spacing: var(--track-head); white-space: nowrap; text-overflow: ellipsis; }
+.measure .kind { flex: none; padding: 3px var(--space-xs); border-radius: var(--radius-sm); background: var(--on-dark); color: var(--dark); font: var(--type-tiny); }
+.measure form { align-self: center; margin-left: auto; }
+.measure button { display: block; width: var(--space-xl); height: var(--space-xl); padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--on-dark-2); font: var(--type-group); line-height: var(--leading-flat); cursor: pointer; transition: color var(--dur-micro), background var(--dur-micro); }
+.measure button:hover { background: oklch(100% 0 0 / .12); color: var(--lit); }
+.measure button:focus-visible { outline: 1.5px solid var(--on-dark); outline-offset: -1.5px; }
+.measure :is(.about, .wait) { margin: 0; padding: var(--space-ms) var(--space-lg) 0; color: var(--on-leaf-2); }
+.measure .wait { padding-bottom: var(--space-xl); }
+.measure .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-xl); padding: 0 var(--space-lg) var(--space-lg); }
+.measure section { padding-top: var(--space-lg); }
+.measure section.wide { grid-column: 1 / -1; }
+.measure h3 { margin: 0; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--on-leaf); font: var(--type-tiny); letter-spacing: var(--track-caps); text-transform: uppercase; }
+/* (a part's rows share their three columns: the names, the bars, the figures) */
+.measure dl { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: var(--space-ms); margin: 0; }
+.measure .row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding-block: var(--space-xs); border-bottom: 1px solid var(--leaf-rule); }
+.measure dt { color: var(--on-leaf-2); cursor: help; }
+.measure dd { margin: 0; }
+.measure .val { color: var(--on-leaf-2); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.measure .val b { font-weight: 600; color: var(--on-leaf); }
+.measure .fails .val, .measure .fails .val b { color: var(--leaf-warn); }
+.measure .val .m { margin-left: var(--space-sm); vertical-align: -1px; }
+.measure .bar { position: relative; height: var(--space-sm); }
+.measure .bar.on { background: var(--tint); }
+.measure .fill { position: absolute; inset: 0 auto 0 0; background: var(--on-leaf); }
+.measure .fill.hot { background: var(--leaf-hot); }
+/* (a hairline across a bar where its scale is read against a point: the sheet's ground at its sides, so it shows on
+ * the bar's ink as on its track) */
+.measure .bar .target { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--on-leaf); outline: 1px solid var(--leaf); }
+/* (the scale over a part's bars: its ends, and a figure over each point it is read against) */
+.measure .scale { padding-block: var(--space-sm) 0; border-bottom: 0; }
+.measure .scale .bar, .measure .ends { display: flex; justify-content: space-between; height: 1lh; font: var(--type-tiny); font-weight: 400; color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+.measure .ends { position: relative; margin-top: var(--space-xs); }
+.measure :is(.scale .bar, .ends) .at { position: absolute; translate: -50% 0; }
+.measure :is(.scale .bar, .ends) .at.before { translate: calc(-100% - 2px) 0; }
+.measure :is(.scale .bar, .ends) .at.after { translate: 2px 0; }
+.measure .key { margin: var(--space-xs) 0 0; font: var(--type-tiny); font-weight: 400; color: var(--on-leaf-3); }
+/* (the spectrum: a gutter of levels, the plot with a line at each, its bars, the frequencies under it; what the
+ * pointer reads, said over the plot) */
+.measure .bands { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-xs); margin: var(--space-ms) 0 var(--space-sm); }
+.measure .levels { position: relative; min-width: 2ch; font: var(--type-tiny); font-weight: 400; color: var(--on-leaf-3); font-variant-numeric: tabular-nums; }
+.measure .levels span { position: absolute; right: 0; translate: 0 -50%; }
+.measure .levels span:first-child { translate: 0 0; }
+.measure .plot { position: relative; height: calc(6 * var(--dot)); border-bottom: 1px solid var(--on-leaf); background: linear-gradient(var(--leaf-rule) 1px, var(--color-transparent) 0) 0 0 / 100% calc(100% / 3); cursor: crosshair; }
+.measure .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: end; column-gap: 1px; height: 100%; padding-inline: calc(50% / (var(--n) + 1)); }
+.measure .bars i { min-height: 1px; background: var(--on-leaf); }
+.measure .bars i.on { background: var(--leaf-hot); }
+.measure .plot .mark { position: absolute; top: 0; bottom: -3px; width: 2px; margin-left: -1px; background: var(--on-leaf-3); pointer-events: none; }
+.measure .plot .mark.hot { background: var(--leaf-hot); }
+.measure .bands .ends { grid-column: 2; }
+.measure .said { position: absolute; z-index: 2; top: 0; translate: -50% -100%; padding: 1px var(--space-xs); border-radius: var(--radius-sm); background: var(--dark); color: var(--on-dark); font: var(--type-tiny); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.measure .said:empty { display: none; }
+/* (the pauses: a strip as long as the sound, the sheet's whole width; its two figures a half each) */
+.measure .time { margin-top: var(--space-ms); }
+.measure .strip { position: relative; height: var(--space-md); background: var(--on-leaf); cursor: crosshair; }
+.measure .strip i { position: absolute; top: 0; bottom: 0; min-width: 1px; background: var(--leaf); }
+.measure .wide dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); }
+.measure .wide .row { grid-column: auto; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: var(--space-ms); }
+.measure footer { padding: var(--space-ms) var(--space-lg) var(--space-md); border-top: 1px solid var(--leaf-rule); color: var(--on-leaf-2); }
+.measure footer a { font-weight: 600; color: var(--on-leaf); }
+.measure footer a:hover { color: var(--leaf-hot); }
+@media (max-width: 720px) { .measure .parts, .measure .wide dl { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .measure button { transition: none; } }

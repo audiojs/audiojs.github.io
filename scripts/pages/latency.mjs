@@ -134,7 +134,7 @@ export function recorder() {
 
 export default {
   slug: 'latency', order: 115,
-  name: 'Audio latency test', short: 'Round-trip delay from speaker to microphone, and the Bluetooth delay you hear',
+  name: 'Latency test', short: 'Round-trip delay from speaker to microphone, and the Bluetooth delay you hear',
   title: 'Audio latency test: measure your speaker-to-mic and Bluetooth delay in the browser',
   description: 'Measure round-trip audio latency from your speakers to your microphone, and the delay of Bluetooth headphones with a tap test, next to what the browser reports. Runs in your browser; nothing is uploaded.',
   lead: 'Measure the delay from your speakers to your microphone, and the delay you hear through Bluetooth headphones, beside what the browser reports.',

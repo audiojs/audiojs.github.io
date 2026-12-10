@@ -21,6 +21,6 @@ test('between: what stands between a page\'s markers written anew, the markers o
 // An old address is kept by a page that only forwards it (Pages cannot redirect); the generators leave such a page
 // out of the chrome, the lab's frame and the sitemap. The logo's lab is at /logo/, its address of a while forwards
 test('forwards: a page that only forwards an old address, not the page it forwards to', () => {
-  for (const f of ['lab/logo/index.html', 'modules/index.html', 'playground.html']) assert.ok(forwards(f), f)
+  for (const f of ['lab/logo/index.html', 'modules/index.html']) assert.ok(forwards(f), f)
   for (const f of ['logo/index.html', 'lab/index.html', 'index.html']) assert.ok(!forwards(f), f)
 })

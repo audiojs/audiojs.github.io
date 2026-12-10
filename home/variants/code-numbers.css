@@ -1,9 +1,0 @@
-/* Usage's code with its lines numbered (#code; written plain, home/index.css): a trial, the owner, 18 Nov, "Code
- * section - would worth adding line numbers maybe?". A file's code of two lines or more, a script or the page that
- * embeds the editor (data-lines, its numbers one to a line, written by home/index.js), a gutter of them at its left,
- * in the third ink, right-aligned, a step of room before the code; a terminal's panel none, its lines being said, not
- * a file's. The code stays one text the highlight paints, nothing wrapped round a line: the numbers are a column the
- * panel generates beside it (::before), on the code's own lines (its face, its size, its leading), not a word of it,
- * so a selection never takes them; with no script, none */
-#code[data-variant="numbers"] pre[data-lines] { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-md); }
-#code[data-variant="numbers"] pre[data-lines]::before { content: attr(data-lines); color: var(--code-quiet); text-align: right; font-variant-numeric: tabular-nums; user-select: none; }

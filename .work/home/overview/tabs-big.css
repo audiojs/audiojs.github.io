@@ -1,0 +1,58 @@
+/* The library's and the editor's tabs in the home's menu as they stood from 27 Nov to 1 Dec 2026: a tab nine cells
+ * wide, its name over its word, turned over whole under the hand and while chosen, the row's chevron in the fourth
+ * tab's ground. Gone on the owner's "The tabs in library are too big tbh, maybe indeed we just needed to have them
+ * like categories in other menu items" (1 Dec): they are a row's categories now (.over .cols). The rules as
+ * home/index.css had them; the markup they styled: <ul class="run tabs"><li><a href><b><span class="name"><span
+ * class="slash">/</span>api</span></b><small>JavaScript</small></a></li>…</ul> (scripts/home-menu.mjs wrote the
+ * library's). Narrower windows' rules for them (.over .tabs under the max-width queries) are with them here too */
+/* (a row of tiles that ends in a small line, a tab's word: drawn up by what that line keeps under its baseline
+ * beyond a line of the menu's own, so every row ends as far over its rule) */
+.over .tabs { margin-bottom: calc(var(--rise) - var(--rise-text) * var(--text-sm) - var(--space-md)); }
+
+/* (a tab's way its whole box, a step past its words on every side) */
+.over .tabs li { display: grid; }
+.over .tabs a { margin: calc(-1 * var(--pad)); padding: var(--pad); }
+
+/* A tab or a category under the hand or the keys is turned over at once, the lit white its ground and the row's
+ * ground its ink: a tab whole, a category by its name's rect (the owner, 30 Nov: "it seems I was wrong about rect
+ * hover style - just immediate full-hover rect is fine, that animation is out of place"; the rect come as the site's
+ * pulses, on from the left and off to the right, its words' ink turned with them, for two rounds before:
+ * .work/home/overview/rect-pulses.css) */
+.over .tabs a:is(:hover, :focus-visible) { background: var(--lit); color: var(--leaf); }
+
+/* The library's tabs, its page's own (/lib/: /api, /cli, /plugins, /mcp, /sdk), each the way to that tab: the owner,
+ * 27 Nov, "the library sections should be more like tabs rather than links grid that you have in the library page";
+ * 28 Nov, "should not try to fit to nav width - they can take full needed width and be scrollable like the other nav
+ * items". A tab its name, a path, its slash half as strong, and under it its line, small, a word (29 Nov:
+ * "Descriptions of tabs can be shorter, 2-3 words", then "Tabs titles - reduce to one word (except web-somponents)
+ * and keep tabs same-width, not varied"); no marks ("Icons got stuck to the title - not good. Overall icons are a
+ * bit useless tbh, maybe just remove them?": the library's page keeps them on its own tabs); every tab nine cells,
+ * the room the longest line asks with a step each side, as tall as its two lines and the row's room ("too tall,
+ * like too much space under", of tabs six cells tall); nothing ruled between two (30 Nov: "Maybe library tabs should
+ * not have dividers"; a hairline till then). Under the hand the tab whole: its words' room, half a column of the
+ * page less half the gap, and a step past it at each side, every tab as wide, the gap's rest between two; the last
+ * ends a step past the content's right edge, as the first begins a step before its own left */
+.over .tabs { --pad: var(--space-md); }
+.over .tabs li, .over .tabs li:last-child { width: var(--tile); padding-inline: var(--pad) calc(var(--gap) - var(--pad)); }
+.over .tabs li:first-child { width: calc(var(--tile) - var(--pad)); padding-left: 0; }
+.over .tabs li:last-child { width: calc(var(--tile) - var(--gap) + 2 * var(--pad)); margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+/* (a tab's word on the baseline of the row's line's second line, its name by the first: the room between the two
+ * what that asks, 5 px; so the tabs end where the row's line ends and the row keeps one room under both, where the
+ * tabs stood 3 px short of it: "the library tabs bottom padding is not the same as utils padding y") */
+.over .tabs a { row-gap: calc((1.5 * var(--leading-text) - .5 * var(--leading-snug) - var(--rise-text)) * var(--text-md) - (var(--leading-text) - var(--rise-text)) * var(--text-sm)); white-space: nowrap; }
+.over .tabs a { position: relative; }
+.over .tabs .slash { opacity: .5; }
+/* (where the tabs choose how the library's cases are said, home/accordion.js: the one chosen, while its part is
+ * open, turned over whole as one under the hand is, the lit white its ground and the row's ground its ink. The
+ * owner, 30 Nov: "Active tab must be full like hover, not just title"; its name's rect alone, as a category's, till
+ * then. No chevron of a tab's own ("the dropdown chevron - in the row - make it at the end of the row, not after
+ * each tab"; one beside the tab under the hand for two rounds): the row's, at its end, as every row's that unfolds) */
+.over .tabs a[aria-expanded="true"] { background: var(--lit); color: var(--leaf); }
+
+/* (the library's row unfolds too, its chevron at its end as theirs. Its last tab's ground, under the hand or
+ * chosen, reaches under where the chevron stands: there the chevron is that ground's, the row's ground its ink) */
+.over .shelf:has(.tabs li:nth-child(4) a:is(:hover, :focus-visible, [aria-expanded="true"])) > .chev { background: var(--lit); box-shadow: 0 0 0 var(--space-sm) var(--lit); }
+.over .shelf:has(.tabs li:nth-child(4) a:is(:hover, :focus-visible, [aria-expanded="true"])) > .chev::before { border-color: var(--leaf); }
+.over .run b { font-weight: 600; text-wrap: balance; }
+.over .run a > small { display: block; font: var(--type-small); }
+  .over .tabs a { margin-top: 0; padding-top: 0; }

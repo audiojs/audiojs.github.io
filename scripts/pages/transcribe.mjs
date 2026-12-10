@@ -3,7 +3,7 @@ import { drop, src } from '../page-helpers.mjs'
 
 export default {
   order: 47,
-  slug: 'transcribe', name: 'Transcribe audio to text and subtitles', short: 'Whisper speech-to-text; TXT, SRT, VTT; sentence or word timestamps',
+  slug: 'transcribe', name: 'Transcriber', short: 'Whisper speech-to-text; TXT, SRT, VTT; sentence or word timestamps',
   title: 'Transcribe audio to text and subtitles: free speech-to-text in your browser',
   description: 'Transcribe audio or video to text, SRT and VTT in your browser with Whisper. The model downloads once from huggingface.co, then runs offline. No upload.',
   lead: 'Drop an audio or video file. Get a transcript plus SRT and VTT subtitle files.',

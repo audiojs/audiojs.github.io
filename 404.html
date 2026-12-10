@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · audiojs</title>
+    <meta name="description" content="No page at this address of audio.js.org.">
+    <meta name="theme-color" content="#0d1014">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- The page GitHub Pages serves for an address the site has not (any depth: every address in it from the root).
+         Its look is the old audiojs.dev home's, the tape box (archive/2026/index.html, frozen; the owner, 30 Nov:
+         "make sure 404 page look is based on archive 2026 index - we can update content, write 404 instead of
+         20-20k, the rest keep the style identical to the iconic package (no utils needed, one-screen height)"):
+         that page's cover alone, its rules as they are there, its faces (Orbitron, Manrope, Wavefont, from Google
+         Fonts as there), its three rows of stripes, drawn in Wavefont and run the same; one screen tall, the
+         box's unit by the window's height too; 404 where the box says 20-20k, the three lines under the stripes
+         the ways on, the line under the seal the address asked for. No chrome of the site's, no list of tools. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Orbitron:wght@400;700&family=Wavefont:ROND,wght@0..100,100..900&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* colors */
+        --c-ink:    #0d1014;
+        --c-paper:  #edebe4;
+        --c-bg:     #f1efe9;
+        --c-accent: #00a4b8;
+
+        /* fonts */
+        --f-body: 'Manrope', system-ui, sans-serif;
+        --f-logo: 'Orbitron', sans-serif;
+        --f-wave: 'Wavefont', monospace;
+
+        /* font sizes */
+        --fs-xs:   clamp(10px, 1.5vw, 15px);
+        --fs-sm:   clamp(12px, 1.7vw, 17px);
+        --fs-md:   clamp(14px, 2vw, 20px);
+        --fs-lg: clamp(20px, 3vw, 30px);
+        --fs-xl:   clamp(54px, 8.1vw, 81px);
+        --fs-2xl:  clamp(72px, 10.8vw, 108px);
+
+        /* layout — rh scales with viewport; sw follows proportionally */
+        --rh: clamp(72px, 10.8vw, 108px);
+        --sw: calc(var(--rh) * 4);
+        --dot-cell: calc(var(--rh)/4);
+
+        /* aliases for legacy refs */
+        --ink:   var(--c-ink);
+        --paper: var(--c-paper);
+        --teal:  var(--c-accent);
+        --grot:  var(--f-body);
+        --logo:  var(--f-logo);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--grot);
+        background-color: #f1efe9;
+        min-height: 100vh;
+        color: var(--ink);
+      }
+      h1 { margin: 0; font-weight: inherit; }
+
+      /* ─── COVER ─── */
+      .cover {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* top dark half · canvas */
+      .top {
+        background: var(--ink);
+        color: var(--paper);
+        position: relative;
+        padding: 0;
+        min-height: calc(4 * var(--rh));
+      }
+      /* .top::before {
+        content: '';
+        position: absolute; inset: 0;
+        background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: var(--dot-cell) var(--dot-cell);
+        background-position: center;
+        pointer-events: none;
+      } */
+
+      /* bottom half · transparent — shows root bg */
+      .bot {
+        position: relative;
+        padding: 0;
+        min-height: calc(var(--rh) * 5);
+      }
+      .bot::after { display: none; }
+
+      /* content wrapper inside each half */
+      .inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 56px 6.75rem;
+        height: 100%;
+        position: relative;
+      }
+      .bot .inner {
+        padding: 0 56px 32px;
+        height: auto;
+      }
+
+      .pro {
+        text-align: center;
+        padding-top: 0;
+        font-style: normal;
+        font-weight: 500;
+        font-size: var(--fs-xs);
+        color: var(--paper);
+      }
+
+      .wordmark {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 48px;
+      }
+      .wordmark .name {
+        font-family: var(--logo);
+        font-weight: 600;
+        font-size: var(--fs-2xl);
+        line-height: 0.72;
+        letter-spacing: -0.027em;
+        color: var(--paper);
+      }
+      .wordmark .js {
+        border: 0.036em solid var(--paper);
+        padding: 8px;
+        font-weight: 600;
+        font-size: clamp(42px, 6.4vw, 64px);
+        line-height: 0.81;
+        letter-spacing: -0.02em;
+        color: transparent;
+        -webkit-text-stroke: .054em var(--paper);
+      }
+      .subtitle {
+        font-weight: 500;
+        font-size: var(--fs-lg);
+        line-height: 1;
+        color: var(--paper);
+        margin-top: 2rem;
+        text-align: center;
+      }
+      .freq {
+        font-weight: 700;
+        font-size: var(--fs-xl);
+        line-height: 1;
+        letter-spacing: -0.035em;
+        color: var(--teal);
+        margin-top: 4px;
+        text-align: center;
+      }
+
+      /* wavefont stripe block */
+      .stripe-block {
+        width: var(--sw);
+        max-width: 100%;
+        opacity: 0;
+        transition: opacity 0.2s;
+        margin: calc(var(--rh) * -1) auto 0;
+        display: grid;
+        grid-template-rows: repeat(3, 1fr);
+        position: relative;
+        z-index: 2;
+        pointer-events: none;
+        user-select: none;
+        touch-action: none;
+        cursor: ew-resize;
+      }
+      .stripe-row {
+        pointer-events: auto;
+        overflow: hidden;
+        font-family: var(--f-wave);
+        font-size: var(--rh);
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .stripe-row span {
+        display: inline-block;
+        width: calc(var(--sw) / var(--sn));
+        will-change: font-variation-settings;
+        transform: translateZ(0);
+        -webkit-font-smoothing: antialiased;
+      }
+      .r-0 { background-color: #f1efe9; }
+      .r-0, .r-1, .r-2 { color: var(--ink); }
+      .stripe-row:nth-child(even) { text-align: right; }
+
+      .feats {
+        margin-top: 20px;
+        text-align: center;
+        position: relative;
+        z-index: 3;
+      }
+      .feats div {
+        font-weight: 700;
+        font-size: var(--fs-lg);
+        letter-spacing: -0.012em;
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .stats {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 56px;
+        position: relative;
+        z-index: 3;
+        text-align: center;
+      }
+      .stats a {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        color: var(--ink);
+        text-decoration: none;
+        transition: opacity 0.15s;
+      }
+      .stats a:hover { opacity: 0.7; }
+      .stats .n {
+        font-weight: 800;
+        font-size: var(--fs-lg);
+        letter-spacing: -0.012em;
+        line-height: 1;
+      }
+      .stats .l {
+        font-weight: 500;
+        font-size: var(--fs-xs);
+      }
+      .bullets {
+        margin-top: 20px;
+        text-align: center;
+        font-weight: 500;
+        font-size: var(--fs-xs);
+        color: var(--ink);
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 1em;
+      }
+      .bullets div {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+      }
+      .bullets div::before {
+        content: '◼';
+        font-size: 0.75em;
+        flex-shrink: 0;
+      }
+      .seal {
+        margin: 22px auto 0;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        position: relative;
+        z-index: 3;
+        color: var(--ink);
+        text-decoration: none;
+        transition: opacity 0.15s;
+      }
+      .seal:hover { opacity: 0.7; }
+      .seal svg { width: 54px; height: 54px; display: block; }
+      .caption {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: 500;
+        font-size: var(--fs-xs);
+        color: var(--ink);
+        position: relative;
+        z-index: 3;
+      }
+
+      /* one screen: the box's unit no more than the window's height leaves for its six rows over what stands under the
+         stripes, and the name's and the figure's sizes by that unit, as they are by the window's width there; the
+         cover the window's height, its lower half taking what the upper leaves */
+      :root { --rh: min(clamp(72px, 10.8vw, 108px), max(44px, (100vh - 23.5rem) / 6)); --rh: min(clamp(72px, 10.8vw, 108px), max(44px, (100svh - 23.5rem) / 6)); --fs-2xl: var(--rh); --fs-xl: calc(.75 * var(--rh)); }
+      .cover { min-height: 100vh; min-height: 100svh; }
+      .top { flex: none; }
+      .bot { flex: 1; min-height: 0; }
+      .inner { padding-bottom: calc(var(--rh) + .75rem); }
+      .wordmark { margin-top: clamp(12px, 3vh, 48px); }
+      .wordmark .js { font-size: calc(.5926 * var(--rh)); }
+      .subtitle { margin-top: clamp(.75rem, 2.5vh, 2rem); }
+      .wordmark a { display: flex; align-items: flex-end; gap: 18px; color: inherit; text-decoration: none; }
+      .feats a, .bullets a { color: inherit; text-decoration: none; transition: opacity 0.15s; }
+      .feats a:hover, .bullets a:hover { opacity: 0.7; }
+      :is(.wordmark a, .feats a, .bullets a, .seal):focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+    </style>
+</head>
+<body>
+  <main>
+    <article class="cover" aria-label="404: no page at this address">
+      <div class="top">
+        <div class="inner">
+          <div class="pro">For Professional Use</div>
+          <h1 class="wordmark"><a href="/" aria-label="audiojs home">
+            <span class="name">audio</span>
+            <span class="js">JS</span>
+          </a></h1>
+          <div class="subtitle">Page Not Found</div>
+          <div class="freq">404</div>
+        </div>
+      </div>
+      <div class="bot">
+        <div class="stripe-block" id="stripeBlock" style="--sn:40" aria-hidden="true">
+          <div class="stripe-row r-0"></div>
+          <div class="stripe-row r-1"></div>
+          <div class="stripe-row r-2"></div>
+        </div>
+        <div class="inner">
+        <nav class="feats" aria-label="The site">
+          <div><a href="/">Home</a></div>
+          <div><a href="/audio/app/">Editor</a></div>
+          <div><a href="/util/">Tools</a></div>
+        </nav>
+        <div class="bullets">
+          <div><a href="/lib/">Library</a></div><div><a href="/package/">Packages</a></div><div><a href="/lab/">Research</a></div><div><a href="https://github.com/audiojs">GitHub</a></div>
+        </div>
+        <a class="seal" href="/" title="Back to audio.js.org" aria-label="Back to audio.js.org">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="24" fill="black"/>
+            <circle cx="24" cy="24" r="20.5" fill="black" stroke="white"/>
+            <path d="M3.72998 24.4174C9.11908 24.4174 9.98873 24.2988 12.735 18.2706C16.279 10.4913 18.92 9.67227 22.8177 24.4174C26.715 39.1609 29.8613 37.131 32.6572 28.3694C36.73 15.6062 37.803 24.4174 42.5662 24.4174C44.2699 24.4174 44.2699 24.4174 44.2699 24.4174" stroke="white"/>
+            <line x1="3.35498" y1="24.3584" x2="44.6444" y2="24.3584" stroke="white"/>
+            </svg>
+        </a>
+        <div class="caption" id="asked">No page at this address</div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script>
+    // the address asked for, under the seal
+    document.getElementById('asked').textContent = `No page at ${location.pathname.length > 48 ? location.pathname.slice(0, 47) + '…' : location.pathname}`
+    // the box's three rows of stripes, forty to a row, as the archive's cover draws them: a letter of Wavefont each, its
+    // weight a sine along the row, the middle row the others' inverse; running slowly, held under the pointer, dragged
+    // along; still where motion is reduced
+    const el = document.getElementById('stripeBlock'), N = 40, P = Math.PI, wmax = 380
+    const spans = [P * 1.5, P * 0.5, P * 1.5].flatMap((off, k) => Array.from({ length: N }, (_, i) => { const s = el.children[k].appendChild(document.createElement('span')); s.textContent = 'Z'; return { s, ph: off + i / (N - 1) * P } }))
+    let t = 0, last = null, dragging = false, dragX = 0, visible = true
+    const draw = () => { for (const { s, ph } of spans) s.style.fontVariationSettings = `'ROND' 0,'YELA' 0,'wght' ${Math.max(1, wmax / 2 * (1 + Math.sin(ph + t))) | 0}` }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const tick = now => { const dt = last ? (now - last) / 1000 : 0; last = now
+      if (visible && !dragging) t += dt * P * 0.5, draw()
+      requestAnimationFrame(tick) }
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = null })
+    el.addEventListener('pointerenter', () => { visible = false })
+    el.addEventListener('pointerleave', () => { if (!dragging) visible = true, last = null })
+    el.addEventListener('pointerdown', e => { dragging = true; dragX = e.clientX; el.setPointerCapture(e.pointerId) })
+    el.addEventListener('pointermove', e => { if (!dragging) return; t -= (e.clientX - dragX) / el.getBoundingClientRect().width * P * 2; dragX = e.clientX; draw() })
+    el.addEventListener('pointerup', () => { dragging = false; last = null })
+    document.fonts.ready.then(() => el.style.opacity = 1)
+    draw(); if (!still) requestAnimationFrame(tick)
+  </script>
+</body>
+</html>

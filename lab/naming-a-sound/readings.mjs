@@ -1,5 +1,5 @@
 // The readings behind "Naming a sound"'s figures: what each sound is called, and what each listener said of it, as the
-// playground hears it (audiojs/audio repl/worker.js kind: the whole sound up to 60 s in parts of 10 s at most, else six
+// playground hears it (audiojs/audio app/worker.js kind: the whole sound up to 60 s in parts of 10 s at most, else six
 // stretches of 10 s spread over it, channels averaged), through the same rule (kind.js) and the packages as they stand
 // in their checkout.
 // Written to readings.json, never typed in. Run: node lab/naming-a-sound/readings.mjs

@@ -15,6 +15,7 @@ import katex from 'katex'
 import { ROOT, esc, between } from './page-helpers.mjs'
 import { write as section, sprite, foot } from './section-pages.mjs'
 import { write as menu } from './home-menu.mjs'
+import { write as plugs, targets as plugTargets, states as plugStates } from './home-plugins.mjs'
 import { bar, chrome } from './bar.mjs'
 import { AUDIO } from './serve.mjs'
 import { number, counted, writeDownloads, days, years, starred } from './trust.mjs'
@@ -69,7 +70,10 @@ for (const repo of readdirSync(FAMILIES).sort()) {
   // don't see that in packages neither in plugins")
   if (!existsSync(head) || !json(head).name || json(head).private && !Object.values(CATEGORIES).flat().includes(json(head).name.replace(/^@audio\//, ''))) continue
   const atoms = existsSync(join(dir, 'packages')) ? readdirSync(join(dir, 'packages')).sort().map(a => join(dir, 'packages', a))
-    .filter(a => existsSync(join(a, 'package.json')) && (p => p.name && !p.private && !(p.os && p.cpu))(json(join(a, 'package.json')))) : []
+    .filter(a => existsSync(join(a, 'package.json')) && (p => p.name && !p.private)(json(join(a, 'package.json')))) : []
+  // (a package built for one platform alone is a package of its family as any is: mic's five and speaker's five, the
+  // native addons each installs the one of. The owner, 30 Nov, of speaker with one package under it and mic with none:
+  // "These are umbrellas!"; left out till then, by their os and cpu)
   // (a family by its own package's name, not by its checkout's folder: @audio/plugin's is still .../@audio/compile)
   const id = json(head).name.replace(/^@audio\//, '')
   families.set(id, [packageOf(dir, id, true), ...atoms.map(a => packageOf(a, id, false))])
@@ -302,18 +306,18 @@ const breakdown = p => {
         </section>`
 }
 
-// What a dossier lets the reader hear, its part Listen: the editor in the page (<audio-repl>, audiojs/audio's
-// repl/embed.js) on a recording of the site's catalogue (samples/index.json), the package's processor applied to it as
+// What a dossier lets the reader hear, its part Listen: the editor in the page (<audio-app>, audiojs/audio's
+// app/embed.js) on a recording of the site's catalogue (samples/index.json), the package's processor applied to it as
 // one edit at its defaults, in the editor's chain: its settings moved there, a press bypasses it or takes it away; a
 // generator (no input bus) on silence, the sound its own. A processor is what the package's manifest (its ./audio)
 // exports as a factory with params of its own (core.js isOp) that the editor runs by its name: its id (batch.js idOf)
 // is in the library's registry (audio.plugins) and a script calls it after a dot (the chain reads a.name() calls,
-// repl/code.js walk, so a['transient-shaper']() stands outside it). Of a package with several, the first in the
+// app/code.js walk, so a['transient-shaper']() stands outside it). Of a package with several, the first in the
 // registry's order. A family's own dossier, where its own package has none, hears its head: of its packages, in the
 // order its index.js lists them, the first that has one. None where the processor needs what the chain cannot give, a
 // second sound (a key) or notes; none for a manifest's stats and codecs yet
 const library = (await import(pathToFileURL(join(AUDIO, 'audio.js')).href)).default, { idOf, sideBuses } = await import(pathToFileURL(join(AUDIO, 'batch.js')).href)
-const { labelOf } = await import(pathToFileURL(join(AUDIO, 'repl/ops.js')).href)
+const { labelOf } = await import(pathToFileURL(join(AUDIO, 'app/ops.js')).href)
 const registry = Object.keys(library.plugins)
 // a package's manifest as the library hosts it: each processor { id, gen: no input bus, key: a further one, notes:
 // played by notes }, with what a host reads off it for its dossier's plugin part (its parameters as declared, whether
@@ -346,10 +350,10 @@ const HEARD = [
 ]
 const catalogue = JSON.parse(readFileSync(`${ROOT}samples/index.json`, 'utf8'))
 const recording = (id, category) => { const [file] = HEARD.find(([, ...k]) => k.includes(id)) ?? HEARD.find(([, ...k]) => k.includes(category)) ?? HEARD.at(-1); return catalogue.find(r => r.file === file) ?? (() => { throw Error(`modules: ${file}, heard on a dossier, is not in samples/index.json`) })() }
-// a generator's length, s: as the editor's Generate menu makes it (repl/editor/config.js generators), a drum as its
+// a generator's length, s: as the editor's Generate menu makes it (app/editor/config.js generators), a drum as its
 // kick; else 2
 const LONG = { noise: 3, chirp: 5, pluck: 2, modal: 3, kick: .6, snare: .6, cymbal: .6, sfx: .6, rhythm: 4 }
-// a recording's credit, as the editor writes it over the statement that opens one (repl/library.js credit), so the two
+// a recording's credit, as the editor writes it over the statement that opens one (app/library.js credit), so the two
 // agree; its licence asks for it
 const credit = r => `// "${r.name.replace(/\n/g, ' ')}"${r.by ? ` by ${r.by}` : ''}${r.license ? `, ${r.license}` : ''}${r.page ? `, ${r.page.replace(/^https?:\/\//, '')}` : ''}`
 // the processors that do nothing useful without a second sound; a key bus elsewhere is optional (the processor keys
@@ -392,9 +396,9 @@ const listen = p => {
         <section class="listen" id="listen" aria-label="Listen">
           <h2>Listen</h2>
           <div class="player" tabindex="-1">
-            <audio-repl panel="none" display="wave" controls="sound play clock loop history save link loudness view" background="page" ui='${quoted(JSON.stringify({ ...PLAYER, ...r && { kind: r.kind, about: r.about } }))}' height="320" title="audio editor: ${esc(what)}, to play and edit">
+            <audio-app panel="none" display="wave" controls="sound play clock loop history save link loudness view" background="page" ui='${quoted(JSON.stringify({ ...PLAYER, ...r && { kind: r.kind, about: r.about } }))}' height="320" title="audio editor: ${esc(what)}, to play and edit">
 <pre><code>${esc(script)}</code></pre>
-            </audio-repl>
+            </audio-app>
             <button class="still" type="button" aria-label="Load the editor: ${esc(what)}"><span class="row"><span>${esc(r ? r.file.split('/').pop() : 'generated')}</span><span>${esc(label)}</span></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>Load the editor</span></button>
           </div>${r ? `
           <p class="credit">${esc(page ? said.slice(0, -page.length) : said)}${page ? `<a href="${esc(r.page)}">${esc(page)}</a>` : ''}</p>` : ''}
@@ -526,8 +530,8 @@ ${FOOT}
   writeFileSync(`${ROOT}package/${p.short}/index.html`, page)
 }
 // The old addresses, /modules/ and /modules/<name>/ (till 20 Nov; indexed, linked from the packages' own pages, and
-// Pages cannot redirect): each a page that forwards to the new one, its ?query and #part kept, as playground.html
-// forwards the editor's; made afresh, so a package gone leaves none
+// Pages cannot redirect): each a page that forwards to the new one, its ?query and #part kept, as lab/logo/
+// forwards the logo's; made afresh, so a package gone leaves none
 const moved = to => `<!doctype html>
 <meta charset="utf-8">
 <title>audiojs packages</title>
@@ -615,12 +619,31 @@ const drawing = id => `<svg class="pic" viewBox="${drawn.pictures[id].viewBox}" 
   // /package/?plugins, home/index.js; an umbrella is one where a package of its own or under it is, data-own where
   // its own is)
   const plays = q => q.plugin
+  // (a processor as the plugins' words take it, scripts/home-plugins.mjs: its id, what it is, and whether it streams)
+  const tagged2 = o => ({ id: o.id, tags: [kind(o), o.whole ? 'whole signal' : 'streaming'] })
   const kin = q => `<li><a href="/package/${q.short}/" data-what="${esc(gist(q))}"${plays(q) ? ' data-plugin' : ''}>${esc(q.label)}</a></li>`
   // (the chevron, in the site's line hand: the arrow's head of #i-go turned down, home/index.css .i)
   const chevron = '<svg class="i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg>'
+  // (a module that holds a processor says so: one pill, plugin, by its name. The owner, 30 Nov: "plugins are just
+  // kind of packages. We could just add a pill to packages that some of them are audio plugins, VST/clap/au/wam,
+  // offline/streaming"; 1 Dec, of a pill with their count, the flow and a word a target: "It makes no sense to write
+  // \"26\" and then 25 plugins ... one signal of plugins and streaming is enough"; then, of the pill with a word
+  // after it, streaming or offline, and a tooltip of two lines: "no need for displaying `streaming` tag next to the
+  // plugin. The plugin tooltip is too unstructured - instead it would better be a table with statuses of each
+  // plugin". So the pill alone, and by the pointer over it a table (.floater, home/index.js floats): a row a
+  // processor, by its id, whether it streams, and each target's state for it, scripts/home-plugins.mjs states():
+  // it runs, experimental, planned, or none; the key to the marks under the table)
+  // (a family's processors are its packages', as its dossier lists them: its own package's manifest holds them all
+  // again, and counted with theirs each was counted twice; its own where no package under it holds one)
+  const MARKS = { on: 'runs', exp: 'experimental, macOS', soon: 'planned', no: 'none' }
+  const plugged = u => { const under = u.kin.filter(q => q.ops?.length), ops = (under.length ? under : [u.head]).flatMap(q => (q.ops ?? []).map(tagged2))
+    if (!ops.length) return ''
+    const row = o => { const st = plugStates(o); return `<tr><th scope="row">${esc(o.id)}</th><td>${st.streams ? 'streaming' : 'offline'}</td>${st.to.map(t => `<td><i class="${t}"><span class="vh">${MARKS[t]}</span></i></td>`).join('')}</tr>` }
+    return `
+            <div class="plug" data-n="${ops.length}"><b class="is">plugin</b><div class="floater" hidden><table><caption>${ops.length} ${ops.length === 1 ? 'processor' : 'processors'}</caption><thead><tr><th scope="col">id</th><th scope="col">runs</th>${plugTargets.map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${ops.map(row).join('')}</tbody></table><p class="key"><i class="on"></i>runs <i class="exp"></i>experimental, macOS <i class="soon"></i>planned</p></div></div>` }
   const item = u => { const p = u.head, n = u.kin.length, use = usage(p), called = `${esc(p.short)}: ${many(n)}`; return `
           <li data-module="${u.id}" data-category="${slug(u.category)}"${members(u).some(plays) ? ' data-plugin' : ''}${plays(p) ? ' data-own' : ''}><a href="/package/${p.short}/" aria-describedby="mod-${u.id}-about">${drawing(u.id)}<span class="name">${esc(p.short)}</span></a>
-            <p class="what">${esc(LINES[u.id] ?? brief(p))}</p>${n ? `
+            <p class="what">${esc(LINES[u.id] ?? brief(p))}</p>${plugged(u)}${n ? `
             <details class="fold"><summary>${chevron}<span class="vh">${called}</span></summary><ul class="kin" aria-label="${called}">${u.kin.map(kin).join(' ')}</ul></details>` : ''}
             <div class="floater" id="mod-${u.id}" hidden><p class="of">${p.private ? many(n) : `${esc(p.version)}${n ? `, ${many(n)}` : ''}`}</p><p id="mod-${u.id}-about">${does(p)}</p><p class="get">${p.private ? `Each on npm by its own name: <code>npm i ${u.kin[0]?.name ?? p.name}</code>` : `<code>npm i ${p.name}</code>`}</p>${use ? `<pre class="use"><code>${use.map(said).join('\n')}</code></pre>` : ''}</div></li>` }
   // (a category's modules in two columns, a list each, in CATEGORIES' order (the owner, 17 Nov: "2 cols"), cut where
@@ -658,7 +681,9 @@ writeFileSync(`${ROOT}package/catalog.json`, JSON.stringify({
   categories: Object.keys(CATEGORIES).map(c => ({ tag: slug(c), name: c, n: tagged(c) })),
   units: units.map(u => ({ id: u.id, href: `/package/${u.head.short}/`, tag: slug(u.category ?? ''), npm: u.head.name, ver: u.head.version, description: u.head.description, kin: u.kin.map(q => ({ href: `/package/${q.short}/`, name: q.label, description: q.description })) })),
 }, null, 1) + '\n')
-// (the home's menu names the plugins and the categories: its lists written again, scripts/home-menu.mjs)
+// (the home's plugins part is made of the dossiers just written, scripts/home-plugins.mjs; and its menu names the
+// plugins and the categories: its lists written again, scripts/home-menu.mjs)
+plugs()
 menu()
 section('package')
 console.log(`modules: ${count} packages in ${units.length} units, ${Object.keys(CATEGORIES).length} categories`)

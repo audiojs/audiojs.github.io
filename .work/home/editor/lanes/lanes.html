@@ -1,0 +1,20 @@
+<!-- The editor's /web way as three still pictures of its views, a lane each on one time axis (1 Dec 2026, a round):
+     in index.html #editor .scene[data-way="web"], in the place of the recording. The pictures beside this file,
+     taken by scripts/editor-shots.mjs as it was then (the embedded editor's picture alone, ?embed with
+     ui = { panel: 'none', controls: [], axis: false, grid: 'none', background: '#1d1d1d', display }, 832 px at two
+     to one, the waveform { fill: 'rms', lanes: 'one' }, the notes' lane 22 px taller for its times).
+     The owner, 1 Dec: "Web editor - we need better demo... maybe idk... an animation or something. Actual UI". -->
+          <figure class="views">
+            <div class="lane"><span>Waveform</span><img src="/home/editor/wave.webp" width="1664" height="288" alt="The recording's waveform: its peaks, and inside them a lighter core as loud as its RMS" loading="lazy" decoding="async"></div>
+            <div class="lane"><span>Spectrogram</span><img src="/home/editor/spec.webp" width="1664" height="288" alt="Its spectrogram: the cello's and the piano's harmonics as thin lines over time, a lane a channel" loading="lazy" decoding="async"></div>
+            <div class="lane"><span>Notes</span><img src="/home/editor/notes.webp" width="1664" height="332" alt="Its notes on a piano's rows, a bar a note, and under them the times, 0:00 to 0:16" loading="lazy" decoding="async"></div>
+            <figcaption>One recording in three of the editor's views. Chopin, Cello Sonata in G minor, Largo: Christopher Harding and Yeonjin Kim, <a href="https://archive.org/details/musopen-chopin">Musopen</a>, CC0, an excerpt</figcaption>
+          </figure>
+
+<style>
+/* home/index.css, as it was */
+.ways .views { display: grid; row-gap: 1px; }
+.ways .lane { position: relative; }
+.ways .lane img { display: block; width: 100%; height: auto; }
+.ways .lane span { position: absolute; top: 0; left: 0; padding: 2px var(--space-sm) 2px 0; background: var(--dark); font: var(--type-tiny); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--on-leaf-3); }
+</style>

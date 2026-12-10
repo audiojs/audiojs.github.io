@@ -1,0 +1,11 @@
+/* (the workshop's since 4 Dec 2026: home/variants/over-plug.css till then, the menu's key's second form, ?over=plug; the
+ * key was given to the rules in what the rows unfold, dividers or none: "Can we replace pill/plug/plugins selector with
+ * dividers/no dividers selector?". To have it back: this file as home/variants/over-plug.css and `plug` among #over's
+ * data-variants, without data-inline) */
+/* The menu's key, plug (index.html #over data-variants; home/variants.js): a module that holds a processor says so
+ * by a small drawing, a plug, the site's own (home/ways/plug.svg, a mask on the word's box, the word a screen
+ * reader's still), where the form written into the page has the word on a pill (the owner, 1 Dec: "Maybe there is a
+ * better icon for plugin? Otherwise a pill was fine", then "enough to have just one pill"). One, by the module, as
+ * the pill is. */
+.sheet.night > #over[data-variant="plug"] ~ #modules[data-door] .plug .is { display: block; width: var(--space-ms); aspect-ratio: 1; padding: 0; border-radius: 0; overflow: hidden; background: var(--on-leaf-3); color: var(--color-transparent); text-indent: 200%; white-space: nowrap; -webkit-mask: url("/home/ways/plug.svg") center / contain no-repeat; mask: url("/home/ways/plug.svg") center / contain no-repeat; }
+.sheet.night > #over[data-variant="plug"] ~ #modules[data-door] .plug:hover .is { background: var(--on-leaf); }

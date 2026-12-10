@@ -8,6 +8,7 @@ import { write as menu } from './home-menu.mjs'
 import { bar, chrome } from './bar.mjs'
 import { icon } from './util-icons.mjs'
 import { preview, draw, SET, DRAWN } from './util-previews.mjs'
+import { small } from '../home/pictures/small.js'
 
 const SITE = 'https://audio.js.org'
 // util/libs.js — the shell's package URLs: a vendored bundle while a package is unpublished, esm.sh once it is (see page-helpers src)
@@ -24,7 +25,7 @@ const NO_UPLOAD = 'Nothing is uploaded. Everything runs in this tab with '
 
 export const pages = [
   {
-    slug: 'extract-audio', name: 'Extract audio from video', short: 'Video → MP3, WAV, FLAC, M4A, ALAC, OGG, Opus, AAC',
+    slug: 'extract-audio', name: 'Audio extractor', short: 'Video → MP3, WAV, FLAC, M4A, ALAC, OGG, Opus, AAC',
     title: 'Extract audio from video: free, in your browser',
     description: 'Extract the audio track from a video (MP4, MOV, MKV, WebM, AVI) or convert an audio file to MP3, WAV, FLAC, OGG, Opus or AAC. Runs in your browser: no upload, no signup, no watermark, no size limit.',
     lead: 'Drop a video or audio file. Save its sound as MP3, WAV, FLAC, OGG, Opus or AAC.',
@@ -63,7 +64,7 @@ export default async function process(a) { return { audio: a } }
       </ul>`,
   },
   {
-    slug: 'convert-audio', name: 'Audio converter', short: 'MP3, WAV, FLAC, M4A, ALAC, WavPack, OGG, Opus, AAC, AIFF, CAF, WebM, QOA; reads APE, TTA, Musepack, DSD, tracker modules too',
+    slug: 'convert-audio', name: 'Format converter', short: 'MP3, WAV, FLAC, M4A, ALAC, WavPack, OGG, Opus, AAC, AIFF, CAF, WebM, QOA; reads APE, TTA, Musepack, DSD, tracker modules too',
     title: 'Audio converter: MP3, WAV, FLAC, M4A, ALAC, OGG, Opus, AAC, WavPack, free in your browser',
     description: 'Convert audio between MP3, WAV, FLAC, M4A (AAC, ALAC), WavPack, OGG Vorbis, Opus, AAC, AIFF, CAF, WebM and QOA in your browser. Reads APE, TTA, Musepack, DSD, E-AC-3 and MOD/XM/S3M/IT too. Tags carry over. No upload, no size limit.',
     lead: 'Drop an audio file. Pick the format, sample rate, channels and quality. Tags carry over.',
@@ -151,7 +152,7 @@ export default async function process(a, o, ui) {
       <p>MP4, MOV, MKV, WebM and AVI files are accepted too: their audio track is extracted and converted. See <a href="/util/extract-audio/">extract audio from video</a> for the details.</p>`,
   },
   {
-    slug: 'loudness', name: 'Loudness meter and normalizer', short: 'LUFS, true peak, loudness range; normalize for Spotify, YouTube, podcasts',
+    slug: 'loudness', name: 'Loudness normalizer', short: 'LUFS, true peak, loudness range; normalize for Spotify, YouTube, podcasts',
     title: 'LUFS meter: measure loudness and normalize for Spotify, YouTube, podcasts',
     description: 'Measure integrated loudness (LUFS), true peak (dBTP) and loudness range per ITU-R BS.1770-4 / EBU R128 in your browser, and see whether a file passes Apple Podcasts, Spotify and EBU R 128. Normalize to -14, -16 or -23 LUFS with a true-peak limiter and save the file. No upload.',
     lead: 'Drop a track. Get LUFS, true peak and loudness range, see whether it passes Apple Podcasts, Spotify and EBU R 128, then normalize to a platform target.',
@@ -323,7 +324,7 @@ audio: { channelData, sampleRate: fs }, suffix: '-' + method
   },
   {
     // (its address keeps the tempo it once found, key-bpm: the page is indexed, and Pages cannot redirect)
-    slug: 'key-bpm', name: 'Key finder', short: 'Musical key, Camelot code, chords',
+    slug: 'key-bpm', name: 'Key and chord finder', short: 'Musical key, Camelot code, chords',
     title: 'Key finder: detect the key, Camelot code and chords of any song',
     description: 'Find the musical key, Camelot code and chord progression of a song in your browser. Drop an MP3, WAV, FLAC or video; nothing is uploaded.',
     lead: 'Drop a song. Get its key, Camelot code and chords in seconds.',
@@ -486,7 +487,7 @@ export default async function process(a, o, ui) {
       </ul>`,
   },
   {
-    slug: 'pitch-tempo', name: 'Pitch and tempo changer', short: 'Transpose semitones, change speed without changing pitch',
+    slug: 'pitch-tempo', name: 'Pitch/tempo change', short: 'Transpose semitones, change speed without changing pitch',
     title: 'Change pitch or tempo of a song: transpose, slow down or speed up without artifacts',
     description: 'Transpose a song by semitones or change its tempo without changing pitch, in your browser. Slow down music to practice, speed up lectures, pitch a backing track to your voice. No upload.',
     lead: 'Drop a track. Transpose it, slow it down or speed it up, keep the rest intact.',
@@ -597,7 +598,7 @@ report: [{ k: 'Pitch', v: (semis > 0 ? '+' : '') + semis + '<small>semitones</sm
       <p>Most music uses A4 = 440 Hz. Orchestras often tune to 442 or 443, baroque ensembles to 415, and some players prefer 432. Set the field and every reading follows.</p>`,
   },
   {
-    slug: 'recorder', name: 'Audio recorder', short: 'Record from the microphone, save as MP3, WAV, FLAC, Opus',
+    slug: 'recorder', name: 'Recorder', short: 'Record from the microphone, save as MP3, WAV, FLAC, Opus',
     title: 'Online voice recorder: record audio and save as MP3, WAV, FLAC or Opus',
     description: 'Record audio from your microphone in the browser and save it as MP3, WAV, FLAC, OGG, Opus or AAC. No account, no upload, no time limit; the recording stays on your device.',
     lead: 'Record from your microphone. Save as MP3, WAV, FLAC, OGG, Opus or AAC.',
@@ -742,7 +743,7 @@ for (let y = 0; y < H; y++) {
       <p>Strongest frequency across the file, the highest frequency with meaningful content (useful to judge a transcode), and the spectral centroid, the balance point of the energy that tracks perceived brightness.</p>`,
   },
   {
-    slug: 'measure', name: 'Room and speaker measurement', short: 'Frequency response, reverb time (RT60), latency, via a sine sweep',
+    slug: 'measure', name: 'Room/speaker test', short: 'Frequency response, reverb time (RT60), latency, via a sine sweep',
     title: 'Measure your speakers and room: frequency response and RT60 in the browser',
     description: 'Play a sine sweep through your speakers, record it with your microphone, and get the frequency response, reverberation time (RT60) and system latency. Runs in the browser with no software to install.',
     lead: 'A sine sweep plays through your speakers and is recorded by your microphone. You get the frequency response, RT60 and latency.',
@@ -906,6 +907,12 @@ const SHELVES = [
   ['Make', ['metronome', 'recorder', 'tone-generator'], [['online metronome', 'metronome'], ['voice recorder', 'recorder'], ['tone generator', 'tone-generator']]]
 ]
 for (const [name, slugs, asks] of SHELVES) for (const [ask, slug] of asks) if (!slugs.includes(slug)) throw Error(`shelves: "${ask}" asks for ${slug}, which is not on ${name}`)
+// A line on each shelf, what its tools are for, in words that are not its tools' names: on the home, where a shelf's
+// tools stand by their names beside it and its asks said them a second time (the owner, 30 Nov: "I don't like that
+// description repeats the thumb itself"). On the tools' own page the asks stand, for who comes from a search. Drafts,
+// the owner's to rewrite
+const SAYS = { Convert: 'From one format to another, out of a video, between notes and sound.', Analyze: 'What a recording holds, measured and named.', Edit: 'A recording cleaned, split, slowed or retuned.', Make: 'Sound made here, to play to or to test with.' }
+for (const [name] of SHELVES) if (!SAYS[name]) throw Error(`shelves: no line on ${name} (SAYS)`)
 const shelves = () => {
   const placed = new Set(SHELVES.flatMap(([, s]) => s)), more = pages.filter(p => !placed.has(p.slug))
   return [...SHELVES.map(([name, slugs, asks]) => [name, slugs.map(s => pages.find(p => p.slug === s)).filter(Boolean), asks]), ...more.length ? [['More', more, []]] : []].filter(([, ps]) => ps.length)
@@ -967,6 +974,7 @@ ${existsSync(`${ROOT}comparison/index.html`) ? `
   <url><loc>${SITE}/comparison/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>` : ''}
   <url><loc>${SITE}/about/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>${SITE}/lib/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>${SITE}/editor/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>${SITE}/package/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${modules.map(m => `
   <url><loc>${SITE}/package/${m}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('')}
   <url><loc>${SITE}/util/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>${pages.map(p => `
@@ -1000,9 +1008,14 @@ for (const p of pages) { mkdirSync(`${ROOT}util/${p.slug}`, { recursive: true })
   const shelved = shelves(), lost = DRAWN.filter(slug => !shelved.some(([, ps]) => ps.some(p => p.slug === slug))), bare = shelved.flatMap(([, ps]) => ps).filter(p => !preview(p.slug))
   if (lost.length) throw Error(`home/pictures: drawn, but no utility on a shelf: ${lost.join(', ')}`)
   if (bare.length) throw Error(`home/pictures/${SET}.js: no picture for ${bare.map(p => p.slug).join(', ')}: every tool on a shelf stands as a device`)
-  // (the caret devices' motion comes in two forms while it is chosen, a variant each (home/variants.js): stream, as
-  // written, and swipe, home/variants/tools-swipe.css)
-  const part = `<section class="part" id="tools" aria-labelledby="tools-title" data-variants="stream swipe" data-block="utils" hidden>
+  // (the caret devices swipe, every one, written so in home/pictures/panel.js since 2 Dec; the key of the two motions,
+  // stream and swipe, is gone with the stream: .work/home/tools/tools-swipe.css)
+  // (on the home kept and not shown: the menu's tools row leads to the tools' own page, /util/, since 5 Dec; the part
+  // that row unfolded, on the dark, from 30 Nov till then: .work/home/accordion/2026-12-05/. Its devices the medium size,
+  // chosen that day off a key of three, "Tools - definitely medium size is good": each the small cut
+  // (home/pictures/small.js: the field alone, every second bar of a wave), ten cells with the panel's room,
+  // home/index.css; the drawing whole, thirteen cells and more with its head line, till then)
+  const part = `<section class="part" id="tools" aria-labelledby="tools-title" data-block="utils" hidden>
       <div class="utils wrap" data-pics="${SET}">
       <!-- written by scripts/util-pages.mjs, whole. On the sheet. Its head, as every part's: its name and how many
            there are, a line on what the tools are (the owner's words: no count in it, the number changes), the way to
@@ -1021,10 +1034,11 @@ for (const p of pages) { mkdirSync(`${ROOT}util/${p.slug}`, { recursive: true })
         <div class="shelf" data-shelf="${shelfId(name)}">
           <div class="words">
             <h3><a href="/util/#${shelfId(name)}">${name}</a><small>${ps.length}<span class="vh"> tools</span></small></h3>
+            ${SAYS[name] ? `<p class="say">${esc(SAYS[name])}</p>` : ''}
             ${asked(asks)}
           </div>
           <div class="tray"><ol class="tiles">${ps.map(p => `
-            <li data-shelf="${shelfId(name)}"><a href="/util/${p.slug}/">${preview(p.slug)}<span class="t-name">${esc(p.name)}</span></a></li>`).join('')}
+            <li data-shelf="${shelfId(name)}"><a href="/util/${p.slug}/">${small(preview(p.slug))}<span class="t-name">${esc(p.name)}</span><span class="t-say"><span>${esc(p.short)}</span></span></a></li>`).join('')}
           </ol></div>
         </div>`).join('')}
       </div>

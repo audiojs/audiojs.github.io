@@ -55,7 +55,7 @@
  *   stream   .flow: the caret devices that work as the sound runs (panel.js, THE PASS), as written: the caret still at
  *            the middle, what runs moving on to the right at one pace, smoothly, 24 units a second, a period (--P) in
  *            --T, without end or seam: a wave's outline over its still bars, a film, notes; a noise's specks by whole
- *            dots (.flow.by, --n steps a period). On the tools' key they swipe (home/variants/tools-swipe.css)
+ *            dots (.flow.by, --n steps a period). No device streams since 2 Dec: every pass swipes (panel.js)
  *   swipe    .swept: the caret devices that take the whole sound before they give, in both forms: all still, the caret
  *            at the field's left edge at once, passing to its right edge, the result written behind it (.res, its
  *            ground three fields wide: the field's edges at its thirds), held, and cut back (--loop)
@@ -73,11 +73,12 @@
  *            strengths (--o0…--o3), the bars settling to its likelihoods, its row lit at once (--k its turn)
  *   edit     .rise, .tight, .piece, .close path: a change made again from the start, held, and moved back: the tune's
  *            pitch, then its tempo, alone, back together; the pauses closed to what is kept of them and opened
- *   take     .take: the recording running on under the head, smoothly, a phrase a period (--P, 56 units: 4 s at 14
- *            units a second); the record key blinking
+ *   take     the recorder's, a swipe too (.taped): at rest its take at the head's left, not its right; the record key
+ *            blinking
  *   light    .beat path, .beats path: the beats lit as they sound, at the metronome's 120 (each in the cyan to the next,
  *            one always lit) and the BPM finder's 128 (--k a beat's place) */
 [data-pics="panel"] .pic .res { clip-path: inset(0 0 0 50%); }
+[data-pics="panel"] .pic .taped .res { clip-path: inset(0 50% 0 0); }
 [data-pics="panel"] .pic :is(.says > :not(:first-child), .later, .turn:not(.found)) { opacity: 0; }
 [data-pics="panel"] .pic .scan { visibility: hidden; }
 [data-pics="panel"] .pic :is(.tight, .try, .glide, .close path) { transform-box: fill-box; transform-origin: left; }
@@ -106,7 +107,6 @@
   [data-pics="panel"] a:is(:hover, :focus-visible) .pic .tight { animation: panel-tight var(--T) var(--ease-out) infinite; }
   [data-pics="panel"] a:is(:hover, :focus-visible) .pic .piece { animation: panel-gather var(--loop) var(--ease-out) infinite; }
   [data-pics="panel"] a:is(:hover, :focus-visible) .pic .close path { animation: panel-shorten var(--loop) var(--ease-out) infinite; }
-  [data-pics="panel"] a:is(:hover, :focus-visible) .pic .take { animation: panel-take var(--T) linear infinite; }
   [data-pics="panel"] a:is(:hover, :focus-visible) .pic .chrome > .rec { animation: panel-blink 1s linear infinite; }
   [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path { animation: panel-light var(--T) step-end infinite; }
   [data-pics="panel"] a:is(:hover, :focus-visible) .pic .beat path:nth-child(2) { animation-delay: calc(var(--T) / 4); }
@@ -175,7 +175,6 @@
 /* (the pauses closed over the loop's first quarter, held, opened again to their whole length (60 to 85 %), held) */
 @keyframes panel-gather { 0% { transform: none; } 25%, 60% { transform: translateX(var(--dx)); } 85%, 100% { transform: none; } }
 @keyframes panel-shorten { 0% { transform: none; } 25%, 60% { transform: translateX(var(--dx)) scaleX(var(--to)); } 85%, 100% { transform: none; } }
-@keyframes panel-take { to { transform: translateX(calc(var(--P) * -1)); } }
 @keyframes panel-blink { 0%, 4% { opacity: 1; } 10%, 50% { opacity: .3; } 56%, 100% { opacity: 1; } }
 /* (a beat sounding: in the cyan from its beat to the next, a quarter of the bar) */
 @keyframes panel-light { 0% { stroke: var(--hot); } 25%, 100% { stroke: var(--on-dark); } }

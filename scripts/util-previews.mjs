@@ -10,8 +10,9 @@ import hidden from '../home/pictures/app.js'
 export const SET = shown.name
 // the tools drawn
 export const DRAWN = Object.keys(shown.pictures)
-// A tool's picture; none for a tool with none drawn
-export const preview = slug => shown.pictures[slug] && `<svg class="pic" viewBox="${shown.pictures[slug].viewBox}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${shown.pictures[slug].svg}</svg>`
+// A tool's picture; none for a tool with none drawn. Where its figure begins past the field's left edge, how far, in
+// the drawing's units (--lead: where a device is shown with its figure on an edge, home/index.css takes it back)
+export const preview = slug => shown.pictures[slug] && `<svg class="pic" viewBox="${shown.pictures[slug].viewBox}" preserveAspectRatio="xMidYMax slice"${shown.pictures[slug].lead ? ` style="--lead: ${shown.pictures[slug].lead}"` : ''} aria-hidden="true">${shown.pictures[slug].svg}</svg>`
 
 // The sets a block names (data-pics), each its pictures by key: a key is a set's own, so the same key in two sets is
 // two pictures (denoise: a tool's, a plugin's)

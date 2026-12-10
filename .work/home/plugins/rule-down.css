@@ -1,0 +1,12 @@
+/* The plugins' part, a rule down it between the categories' names and their cards, nothing ruled between two shelves
+ * (home/index.css .plugs, 30 Nov, on the owner's "in plugins - what if we make separator vertical, not horizontal?";
+ * 1 Dec: "vertical lines I meant in packages, not in plugins - for sections. In plugins that must be horizontal
+ * only"). In the place of the rule across over each shelf */
+.plugs .shelf { padding-block: var(--space-lg); }
+.plugs .shelves::before { content: ''; position: absolute; inset: 0 auto 0 calc(var(--column) + var(--gap) / 2); width: 1px; background: var(--leaf-rule); pointer-events: none; }
+@media (max-width: 1100px) {
+  .plugs .shelves::before { display: none; }
+  .plugs .shelf { padding-block: var(--space-xl); }
+  .plugs .shelf::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--leaf-rule); pointer-events: none; }
+  .plugs .shelf:not(.shelf:not([hidden]) ~ .shelf)::before { display: none; }
+}

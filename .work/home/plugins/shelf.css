@@ -1,0 +1,6 @@
+/* The rules of the plugins' shelf of 14 Nov 2026 (shelf-2026-11-14.html) that were its own. The rest it shared with
+ * the applications' panels, home/index.css `:is(.apps, .plugs)`, which are `.apps` alone now. */
+.plugs h3 { margin-top: var(--space-sm); }
+.plugs .had { align-self: end; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-ms); margin: var(--space-md) var(--space-md) 0; font: var(--type-tiny); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.plugs .had > :first-child { margin-right: auto; font-weight: 400; color: var(--ink-3); }
+.plugs .had .next { color: var(--ink-3); opacity: .75; }
