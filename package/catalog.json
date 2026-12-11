@@ -62,7 +62,7 @@
    "href": "/package/audio/",
    "tag": "",
    "npm": "audio",
-   "ver": "2.19.2",
+   "ver": "2.20.0",
    "description": "High-level audio manipulations: loading, playback, analysis and editing. 140+ plugins: denoise, dynamics, EQ, filters, effects, reverb, time and pitch, spatial, synthesis, music analysis.",
    "kin": []
   },
@@ -720,7 +720,7 @@
    "href": "/package/encode/",
    "tag": "codecs",
    "npm": "@audio/encode",
-   "ver": "1.12.0",
+   "ver": "1.13.0",
    "description": "Encode audio data in node or browser",
    "kin": [
     {
@@ -731,7 +731,7 @@
     {
      "href": "/package/encode-aac-fdk/",
      "name": "aac-fdk",
-     "description": "Encode PCM audio samples to AAC and HE-AAC (ADTS): WebCodecs, else the Fraunhofer FDK encoder (WASM). Opt-in alternative to @audio/encode-aac"
+     "description": "Encode PCM audio samples to AAC and HE-AAC (ADTS): WebCodecs, else the Fraunhofer FDK encoder (WASM). What @audio/encode-aac loads for HE-AAC, or in its place"
     },
     {
      "href": "/package/encode-aiff/",

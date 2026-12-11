@@ -48,7 +48,7 @@
     <section class="part" aria-labelledby="pkg-title">
       <div class="pkg wrap" data-family="encode">
       <header class="head">
-        <h1 id="pkg-title"><span class="ns">@audio/<wbr></span>encode-<wbr>aac<small><a href="https://www.npmjs.com/package/@audio/encode-aac" title="@audio/encode-aac 1.2.1 on npm">1.2.1</a></small></h1>
+        <h1 id="pkg-title"><span class="ns">@audio/<wbr></span>encode-<wbr>aac<small><a href="https://www.npmjs.com/package/@audio/encode-aac" title="@audio/encode-aac 1.3.0 on npm">1.3.0</a></small></h1>
         <p>Encode PCM audio samples to AAC</p>
         <button class="install" type="button" aria-label="Copy npm i @audio/encode-aac"><span class="prompt" aria-hidden="true">$</span> npm i @audio/encode-aac</button>
       </header>
@@ -63,7 +63,7 @@
         <article class="dossier">
         <p class="whole">Encode PCM audio samples to AAC (ADTS): WebCodecs, else FFmpeg's native AAC encoder (WASM)</p>
         <section class="facts" id="facts" aria-label="Facts">
-          <dl><div><dt>Status</dt><dd><span title="Version 1 or later: its interface kept, as semver keeps it">calibrated</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-21">2026-11-21</time></dd></div><div><dt>Family</dt><dd><a href="/package/encode/">encode</a>, 15 packages under it</dd></div><div><dt>Category</dt><dd><a href="/package/?tag=codecs">codecs</a></dd></div><div><dt>Standards</dt><dd>ISO/IEC 14496-3</dd></div><div><dt>Licence</dt><dd>MIT AND <span class="spdx">LGPL-2.1-or-later</span></dd></div><div><dt>Bundles</dt><dd><a href="https://cdn.jsdelivr.net/gh/audiojs/encode@cef65496d5d2eaf85e4ad017583f0b0e4d4e7322/packages/encode-aac/LICENSE.ffmpeg">ffmpeg</a></dd></div><div><dt>Dependencies</dt><dd>none</dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/@audio/encode-aac" title="npm, 2026-10-24 to 2026-11-22">5,826</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/test.js.yml runs, counted in the source at 22bf060; CI also runs what the source does not show">at least 34</span> in audiojs/encode's CI, <a href="https://github.com/audiojs/encode/actions/runs/44915760226">passed</a> at 22bf060, <time datetime="2026-11-21">2026-11-21</time></dd></div></dl>
+          <dl><div><dt>Status</dt><dd><span title="Version 1 or later: its interface kept, as semver keeps it">calibrated</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-04">2026-12-04</time></dd></div><div><dt>Family</dt><dd><a href="/package/encode/">encode</a>, 15 packages under it</dd></div><div><dt>Category</dt><dd><a href="/package/?tag=codecs">codecs</a></dd></div><div><dt>Standards</dt><dd>ISO/IEC 14496-3</dd></div><div><dt>Licence</dt><dd>MIT AND <span class="spdx">LGPL-2.1-or-later</span></dd></div><div><dt>Bundles</dt><dd><a href="https://cdn.jsdelivr.net/gh/audiojs/encode@ec691796d760d1f5481d0a7499ff42b75c3e7fc0/packages/encode-aac/LICENSE.ffmpeg">ffmpeg</a></dd></div><div><dt>Dependencies</dt><dd>none</dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/@audio/encode-aac" title="npm, 2026-10-24 to 2026-11-22">5,826</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/test.js.yml runs, counted in the source at 22bf060; CI also runs what the source does not show">at least 34</span> in audiojs/encode's CI, <a href="https://github.com/audiojs/encode/actions/runs/44915760226">passed</a> at 22bf060, <time datetime="2026-11-21">2026-11-21</time></dd></div></dl>
         </section>
         <div class="readme" id="readme">
 <p>Encode PCM audio samples to AAC (ADTS) format, in browsers and Node.<br>
@@ -104,11 +104,11 @@ const c = await encoder.flush();        // → Uint8Array (remaining frames); fr
 <tr>
 <td><code>profile</code></td>
 <td><code>&#39;lc&#39;</code></td>
-<td><code>&#39;lc&#39;</code> AAC-LC; <code>&#39;he&#39;</code> HE-AAC (SBR) and <code>&#39;hev2&#39;</code> HE-AACv2 (SBR + PS, stereo only) where WebCodecs encodes them</td>
+<td><code>&#39;lc&#39;</code> AAC-LC; <code>&#39;he&#39;</code> HE-AAC (SBR) and <code>&#39;hev2&#39;</code> HE-AACv2 (SBR + PS, stereo only): by WebCodecs where it encodes them, else by <a href="/package/encode-aac-fdk/">@audio/encode-aac-fdk</a></td>
 </tr>
 </tbody></table>
-<p>HE-AAC is not in FFmpeg&#39;s encoder. Without WebCodecs, <code>profile: &#39;he&#39;</code> or <code>&#39;hev2&#39;</code> throws an error that names <a href="/package/encode-aac-fdk/">@audio/encode-aac-fdk</a>: the Fraunhofer FDK encoder with this same API, HE-AAC included, under the FDK license. Install it in place of this package to have them.</p>
-<p>The encoder reports <code>priming</code> (its delay in samples: FFmpeg 1024) and <code>frameLength</code> (1024), which a container needs for gapless playback. <code>@audio/encode-mp4</code> uses them.</p>
+<p>HE-AAC is not in FFmpeg&#39;s encoder. Without WebCodecs, <code>profile: &#39;he&#39;</code> or <code>&#39;hev2&#39;</code> is encoded by <a href="/package/encode-aac-fdk/">@audio/encode-aac-fdk</a>: the Fraunhofer FDK encoder with this same API, a package of its own under the FDK license. It is an optional dependency of this one, so npm installs it with it and HE-AAC encodes everywhere. Left out (<code>npm install --omit=optional</code>), nothing of the FDK code is installed, and those profiles throw an error that names it.</p>
+<p>The encoder reports <code>priming</code> (its delay in samples: FFmpeg 1024) and <code>frameLength</code> (1024; HE-AAC by the FDK encoder 2048), which a container needs for gapless playback. <code>@audio/encode-mp4</code> uses them.</p>
 <p>Output is raw ADTS-framed AAC: each chunk is a sequence of whole ADTS frames, playable as <code>.aac</code>.</p>
 <h3 id="quality">Quality</h3>
 <p>SNR of the output, decoded by <code>ffmpeg</code>, against the input at the encoder&#39;s delay; the bitrate is the output&#39;s, ADTS headers included. test.js asserts the 128 kbps rows above 30 dB.</p>
@@ -187,14 +187,13 @@ const c = await encoder.flush();        // → Uint8Array (remaining frames); fr
            installs audio, npm i, the mark and the word, pressed to copy as every such line is; who it is by, the
            licence and the sign at the left, under the mark -->
       <div class="cards">
-      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span></a>
       <nav class="map" aria-label="More of the site">
         <ul><li><a class="ticked" href="/about/">about</a></li><li><a class="ticked" href="/comparison/">comparison</a></li><li><a class="ticked" href="/logo/">the logo</a></li><li><a class="ticked" href="/archive/2026/">archive</a></li></ul>
         <ul><li><a class="ticked" href="https://github.com/audiojs">GitHub</a></li><li><a class="ticked" href="https://www.npmjs.com/org/audio">npm</a></li><li><a class="ticked" href="https://x.com/audio_js">X</a></li><li><a class="ticked" href="https://www.audio-ui.dev">audio/ui</a></li></ul>
         <ul><li><a class="ticked" href="https://github.com/sponsors/audiojs">sponsor</a></li><li><a class="ticked" href="https://github.com/audiojs">contribute</a></li><li><a class="ticked" href="/funding.json">funding.json</a></li></ul>
       </nav>
       <p class="rights"><span>by <a class="ticked" href="https://github.com/dy">dy</a></span><a class="ticked" href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om ticked" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
-      <div class="tape"><button class="install" type="button" aria-label="Copy npm i audio"><span class="cmd">npm i</span> <svg class="logo" viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><use href="#mark"/></svg><span class="word">audio</span></button></div>
+      <div class="tape"><button class="install" type="button" aria-label="Copy npm i audio"><span class="cmd">npm i</span> <span class="mark"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor"><use href="#mark"/></svg><canvas hidden></canvas></span></span><span class="word">audio</span></button></div>
       </div>
     </div>
   </footer>

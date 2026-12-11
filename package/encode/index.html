@@ -48,7 +48,7 @@
     <section class="part" aria-labelledby="pkg-title">
       <div class="pkg wrap" data-family="encode">
       <header class="head">
-        <h1 id="pkg-title"><span class="ns">@audio/<wbr></span>encode<small><a href="https://www.npmjs.com/package/@audio/encode" title="@audio/encode 1.12.0 on npm">1.12.0</a></small></h1>
+        <h1 id="pkg-title"><span class="ns">@audio/<wbr></span>encode<small><a href="https://www.npmjs.com/package/@audio/encode" title="@audio/encode 1.13.0 on npm">1.13.0</a></small></h1>
         <p>Encode audio data in node or browser</p>
         <button class="install" type="button" aria-label="Copy npm i @audio/encode"><span class="prompt" aria-hidden="true">$</span> npm i @audio/encode</button>
       </header>
@@ -64,7 +64,7 @@
         </nav>
         <article class="dossier">
         <section class="facts" id="facts" aria-label="Facts">
-          <dl><div><dt>Status</dt><dd><span title="Version 1 or later: its interface kept, as semver keeps it">calibrated</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div><div><dt>Family</dt><dd>15 packages under it: <a href="/package/encode-aac/">aac</a>, <a href="/package/encode-aac-fdk/">aac-fdk</a>, <a href="/package/encode-aiff/">aiff</a>, <a href="/package/encode-alac/">alac</a>, <a href="/package/encode-caf/">caf</a>, <a href="/package/encode-flac/">flac</a>, <a href="/package/encode-gsm/">gsm</a>, <a href="/package/encode-mp3/">mp3</a>, <a href="/package/encode-mp4/">mp4</a>, <a href="/package/encode-ogg/">ogg</a>, <a href="/package/encode-opus/">opus</a>, <a href="/package/encode-qoa/">qoa</a>, <a href="/package/encode-wav/">wav</a>, <a href="/package/encode-wavpack/">wavpack</a>, <a href="/package/encode-webm/">webm</a></dd></div><div><dt>Category</dt><dd><a href="/package/?tag=codecs">codecs</a></dd></div><div><dt>Licence</dt><dd>MIT</dd></div><div><dt>Dependencies</dt><dd>18 packages; 2 not permissive:<br><a href="/package/encode-aac/" title="@audio/encode-aac 1.2.1">@audio/encode-aac</a> MIT AND <span class="spdx">LGPL-2.1-or-later</span><br><a href="/package/encode-mp3/" title="@audio/encode-mp3 2.0.1">@audio/encode-mp3</a> MIT AND <span class="spdx">LGPL-2.0-or-later</span> AND <span class="spdx">Apache-2.0</span></dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/@audio/encode" title="npm, 2026-10-24 to 2026-11-22">4,141</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/test.js.yml runs, counted in the source at 22bf060; CI also runs what the source does not show">at least 34</span> in audiojs/encode's CI, <a href="https://github.com/audiojs/encode/actions/runs/44915760226">passed</a> at 22bf060, <time datetime="2026-11-21">2026-11-21</time></dd></div></dl>
+          <dl><div><dt>Status</dt><dd><span title="Version 1 or later: its interface kept, as semver keeps it">calibrated</span></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-04">2026-12-04</time></dd></div><div><dt>Family</dt><dd>15 packages under it: <a href="/package/encode-aac/">aac</a>, <a href="/package/encode-aac-fdk/">aac-fdk</a>, <a href="/package/encode-aiff/">aiff</a>, <a href="/package/encode-alac/">alac</a>, <a href="/package/encode-caf/">caf</a>, <a href="/package/encode-flac/">flac</a>, <a href="/package/encode-gsm/">gsm</a>, <a href="/package/encode-mp3/">mp3</a>, <a href="/package/encode-mp4/">mp4</a>, <a href="/package/encode-ogg/">ogg</a>, <a href="/package/encode-opus/">opus</a>, <a href="/package/encode-qoa/">qoa</a>, <a href="/package/encode-wav/">wav</a>, <a href="/package/encode-wavpack/">wavpack</a>, <a href="/package/encode-webm/">webm</a></dd></div><div><dt>Category</dt><dd><a href="/package/?tag=codecs">codecs</a></dd></div><div><dt>Licence</dt><dd>MIT</dd></div><div><dt>Dependencies</dt><dd>18 packages; 2 not permissive:<br><a href="/package/encode-aac/" title="@audio/encode-aac 1.2.1">@audio/encode-aac</a> MIT AND <span class="spdx">LGPL-2.1-or-later</span><br><a href="/package/encode-mp3/" title="@audio/encode-mp3 2.0.1">@audio/encode-mp3</a> MIT AND <span class="spdx">LGPL-2.0-or-later</span> AND <span class="spdx">Apache-2.0</span></dd></div><div><dt>Downloads</dt><dd><a href="https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/@audio/encode" title="npm, 2026-10-24 to 2026-11-22">4,141</a> last month</dd></div><div><dt>Tests</dt><dd><span title="The test calls in the files .github/workflows/test.js.yml runs, counted in the source at 22bf060; CI also runs what the source does not show">at least 34</span> in audiojs/encode's CI, <a href="https://github.com/audiojs/encode/actions/runs/44915760226">passed</a> at 22bf060, <time datetime="2026-11-21">2026-11-21</time></dd></div></dl>
         </section>
         <section class="licences" id="licences" aria-label="Licences of its install">
           <h2>Licences</h2>
@@ -135,7 +135,7 @@ const buf = await encode.wav(channelData, { sampleRate: 44100 });
 <tr>
 <td>AAC</td>
 <td><a href="https://npmjs.com/package/@audio/encode-aac">@audio/encode-aac</a></td>
-<td>WebCodecs*, else WASM (FFmpeg&#39;s AAC encoder, LGPL): LC; HE and HEv2 by WebCodecs or <a href="/package/encode-aac-fdk/">@audio/encode-aac-fdk</a></td>
+<td>WebCodecs*, else WASM (FFmpeg&#39;s AAC encoder, LGPL): LC; HE and HEv2 by WebCodecs, else <a href="/package/encode-aac-fdk/">@audio/encode-aac-fdk</a></td>
 </tr>
 <tr>
 <td>AIFF</td>
@@ -173,7 +173,7 @@ const buf = await encode.wav(channelData, { sampleRate: 44100 });
 <td>JS — Apple Lossless, port of Apple&#39;s reference encoder (Apache-2.0), bit-exact</td>
 </tr>
 </tbody></table>
-<p><sub>* AAC uses the native <a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioEncoder">WebCodecs</a> <code>AudioEncoder</code> where the browser supports the configuration (Chromium, Safari), else FFmpeg&#39;s native AAC encoder (AAC-LC) compiled to WebAssembly (Node, Firefox), loaded on first use. HE-AAC there is the <a href="https://github.com/mstorsjo/fdk-aac">Fraunhofer FDK</a> encoder&#39;s, in the opt-in <a href="/package/encode-aac-fdk/">@audio/encode-aac-fdk</a>: the same API, under the FDK license. To have <code>encode.aac</code> and <code>encode.m4a</code> use it, map the default to it in your project&#39;s <code>package.json</code> and reinstall: <code>&quot;overrides&quot;: { &quot;@audio/encode-aac&quot;: &quot;npm:@audio/encode-aac-fdk@^1.0.0&quot; }</code>.</sub></p>
+<p><sub>* AAC uses the native <a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioEncoder">WebCodecs</a> <code>AudioEncoder</code> where the browser supports the configuration (Chromium, Safari), else FFmpeg&#39;s native AAC encoder (AAC-LC) compiled to WebAssembly (Node, Firefox), loaded on first use. HE-AAC there is the <a href="https://github.com/mstorsjo/fdk-aac">Fraunhofer FDK</a> encoder&#39;s, <a href="/package/encode-aac-fdk/">@audio/encode-aac-fdk</a>: the same API, under the FDK license, an optional dependency of @audio/encode-aac, so installed with it (<code>npm install --omit=optional</code> leaves it out, and HE-AAC then throws, naming it). To have <code>encode.aac</code> and <code>encode.m4a</code> use it for AAC-LC too, map the default to it in your project&#39;s <code>package.json</code> and reinstall: <code>&quot;overrides&quot;: { &quot;@audio/encode-aac&quot;: &quot;npm:@audio/encode-aac-fdk@^1.0.0&quot; }</code>.</sub></p>
 <h3 id="whole-file-encode">Whole-file encode</h3>
 <p>Specify the format as method name. Input is <em>Float32Array[]</em> (one per channel), a single <em>Float32Array</em> (mono), or an <a href="https://npmjs.com/package/audio-buffer">AudioBuffer</a>.</p>
 <pre><code class="language-js">import encode from &#39;@audio/encode&#39;;
@@ -363,14 +363,13 @@ let tagged = writeMeta(mp3Bytes, { meta: { title: &#39;foo&#39; } })
            installs audio, npm i, the mark and the word, pressed to copy as every such line is; who it is by, the
            licence and the sign at the left, under the mark -->
       <div class="cards">
-      <a class="site-brand" href="/" aria-label="audiojs home" draggable="false"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5"><use href="#mark"/></svg><canvas hidden></canvas></span></a>
       <nav class="map" aria-label="More of the site">
         <ul><li><a class="ticked" href="/about/">about</a></li><li><a class="ticked" href="/comparison/">comparison</a></li><li><a class="ticked" href="/logo/">the logo</a></li><li><a class="ticked" href="/archive/2026/">archive</a></li></ul>
         <ul><li><a class="ticked" href="https://github.com/audiojs">GitHub</a></li><li><a class="ticked" href="https://www.npmjs.com/org/audio">npm</a></li><li><a class="ticked" href="https://x.com/audio_js">X</a></li><li><a class="ticked" href="https://www.audio-ui.dev">audio/ui</a></li></ul>
         <ul><li><a class="ticked" href="https://github.com/sponsors/audiojs">sponsor</a></li><li><a class="ticked" href="https://github.com/audiojs">contribute</a></li><li><a class="ticked" href="/funding.json">funding.json</a></li></ul>
       </nav>
       <p class="rights"><span>by <a class="ticked" href="https://github.com/dy">dy</a></span><a class="ticked" href="https://github.com/audiojs/audio/blob/HEAD/license.md">MIT</a><a class="om ticked" href="https://github.com/krishnized/license" lang="sa" aria-label="Kṛṣṇized" title="Kṛṣṇized: all results of work belong to the Supreme">ॐ</a></p>
-      <div class="tape"><button class="install" type="button" aria-label="Copy npm i audio"><span class="cmd">npm i</span> <svg class="logo" viewBox="0 0 96 101" fill="currentColor" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><use href="#mark"/></svg><span class="word">audio</span></button></div>
+      <div class="tape"><button class="install" type="button" aria-label="Copy npm i audio"><span class="cmd">npm i</span> <span class="mark"><span class="logo" aria-hidden="true"><svg viewBox="0 0 96 101" fill="currentColor"><use href="#mark"/></svg><canvas hidden></canvas></span></span><span class="word">audio</span></button></div>
       </div>
     </div>
   </footer>
