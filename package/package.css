@@ -119,7 +119,7 @@
 .listen .credit { margin: var(--space-sm) 0 0; font: var(--type-small); color: var(--on-leaf-3); overflow-wrap: anywhere; }
 
 /* its README, read: a reading measure, the scale's sizes, code on the page's dark as usage's is */
-.pkg .readme { margin-top: var(--space-2xl); }
+.pkg .readme { margin-top: var(--space-2xl); overflow-wrap: break-word; }
 .pkg .readme > * { max-width: 72ch; }
 .pkg .readme > :first-child { margin-top: 0; }
 .pkg .readme :is(h3, h4, h5, h6) { scroll-margin-top: var(--space-lg); }
@@ -137,6 +137,10 @@
 .pkg .readme td code { white-space: nowrap; }
 .pkg .readme blockquote { margin: var(--space-md) 0; padding: 0 0 0 var(--space-md); border-left: 2px solid var(--on-leaf); color: var(--on-leaf-2); }
 .pkg .readme img { max-width: 100%; height: auto; }
+/* (a formula does not wrap: a line holding one wider than its column, marked by package/package.js, scrolls in its own
+ * room, not the page; window-function's ran 570 px in a phone's 320. Its glyphs reach up to 6 px past the line's box,
+ * which the scroller would cut: a step of room over and under it. A line that fits is left as it is) */
+.pkg .readme .wide { overflow: auto hidden; padding-block: var(--space-sm); scrollbar-width: thin; }
 .pkg .readme hr { margin: var(--space-xl) 0; border: 0; border-top: 1px solid var(--leaf-rule); }
 .pkg .readme sub { font-size: var(--text-xs); color: var(--on-leaf-2); }
 .pkg .readme details { margin: 0 0 var(--space-md); }

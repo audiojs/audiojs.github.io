@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/bar.css?v=33c5fcd5">
   <script type="module" src="/bar.js?v=d20d4485"></script>
   <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/home/index.css?v=317bf66a">
+  <link rel="stylesheet" href="/home/index.css?v=295f1e12">
   <link rel="stylesheet" href="/home/pictures/panel.css?v=a16ded40">
   <link rel="stylesheet" href="/home/pictures/modules.css?v=782edd16">
   <script type="module" src="/home/index.js?v=81d58e01"></script>
@@ -115,39 +115,39 @@
             <div class="el say" data-el="app"><p>The whole editor in a frame. It answers as a sound too: the parts can name it.</p><a class="open" href="https://github.com/audiojs/audio/tree/HEAD/elements#an-embedded-editor-as-the-sound" target="_blank" rel="noopener">Reference<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
             <pre class="load" data-says="html"><code>&lt;script type="module"
   src="https://audio.js.org/audio/elements/index.js"&gt;&lt;/script&gt;</code></pre>
-            <pre class="el" data-el="clip" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="clip" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="code" data-says="html"><code>&lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/sacred/song-celestial-12.mp3')
+            <pre class="el" data-el="code" data-says="html"><code>&lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/music/classical/nocturne-in-e-flat.mp3')
   .trim()
-  .normalize('podcast')&lt;/code&gt;&lt;/pre&gt;&lt;/audio-code&gt;</code></pre>
-            <pre class="el" data-el="wave" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+  .normalize('streaming')&lt;/code&gt;&lt;/pre&gt;&lt;/audio-code&gt;</code></pre>
+            <pre class="el" data-el="wave" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-wave&gt;&lt;/audio-wave&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="spectrogram" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="spectrogram" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-spectrogram scale="mel"&gt;&lt;/audio-spectrogram&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="play" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="play" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="seek" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="seek" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-seek&gt;&lt;/audio-seek&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="time" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="time" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
   &lt;audio-time remaining&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
             <pre class="el" data-el="status" data-says="html"><code>&lt;audio-clip
-  script="audio('/samples/sacred/song-celestial-12.mp3').enhance()"&gt;
+  script="audio('/samples/music/classical/nocturne-in-e-flat.mp3').stretch(1.25)"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-status&gt;&lt;/audio-status&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="open" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="open" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-open&gt;&lt;/audio-open&gt; &lt;audio-play&gt;&lt;/audio-play&gt;
 &lt;/audio-clip&gt;</code></pre>
             <pre class="el" data-el="save" data-says="html"><code>&lt;audio-clip&gt;
-  &lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/sacred/song-celestial-12.mp3')
+  &lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/music/classical/nocturne-in-e-flat.mp3')
   .trim()
   .save('trimmed.mp3')&lt;/code&gt;&lt;/pre&gt;&lt;/audio-code&gt;
   &lt;audio-save&gt;&lt;/audio-save&gt;
@@ -156,11 +156,11 @@
   src="https://audio.js.org/audio/app/embed.js"&gt;&lt;/script&gt;
 
 &lt;audio-app id="take" panel="none" height="240"&gt;
-&lt;pre&gt;&lt;code&gt;audio('/samples/sacred/song-celestial-12.mp3')
+&lt;pre&gt;&lt;code&gt;audio('/samples/music/classical/nocturne-in-e-flat.mp3')
   .trim()&lt;/code&gt;&lt;/pre&gt;
 &lt;/audio-app&gt;
 &lt;audio-play for="take"&gt;&lt;/audio-play&gt; &lt;audio-time for="take"&gt;&lt;/audio-time&gt;</code></pre>
-            <figure class="live" hidden><div class="stage"></div><figcaption>These lines, run here. The Song Celestial, chapter 12, read by Jothi Tharavant, <a href="https://librivox.org/the-bhagavad-gita/">LibriVox</a>. Public domain, an excerpt</figcaption></figure>
+            <figure class="live" hidden><div class="stage"></div><figcaption>These lines, run here. Chopin, Nocturne in E-flat major, Op. 9 No. 2, played by Frank Levy, <a href="https://archive.org/details/musopen-chopin">Musopen</a>. CC0, an excerpt</figcaption></figure>
           </div>
         </div>
       </div>

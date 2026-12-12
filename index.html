@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>audiojs: open audio stack for JavaScript</title>
-    <meta name="description" content="Open audio stack for JavaScript. Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,575,067 npm downloads of audio-type, 24 Oct – 22 Nov 2026. W3C Web Audio, WPT 100%." data-downloads>
+    <meta name="description" content="Open audio stack for JavaScript. Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,571,443 npm downloads of audio-type, 12 Nov – 11 Dec 2026. W3C Web Audio, WPT 100%." data-downloads>
     <meta name="theme-color" content="#1d1d1d">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://audio.js.org/">
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://audio.js.org/">
     <meta property="og:title" content="audiojs: open audio stack for JavaScript">
-    <meta property="og:description" content="Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,575,067 npm downloads of audio-type, 24 Oct – 22 Nov 2026. W3C Web Audio, WPT 100%." data-downloads>
+    <meta property="og:description" content="Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,571,443 npm downloads of audio-type, 12 Nov – 11 Dec 2026. W3C Web Audio, WPT 100%." data-downloads>
     <meta property="og:site_name" content="audiojs">
     <meta property="og:image" content="https://audio.js.org/icon-512.png">
     <meta property="og:image:width" content="512">
@@ -30,7 +30,7 @@
     <meta name="twitter:image" content="https://audio.js.org/icon-512.png">
     <meta name="twitter:site" content="@audio_js">
     <meta name="twitter:title" content="audiojs: open audio stack for JavaScript">
-    <meta name="twitter:description" content="Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,575,067 npm downloads of audio-type, 24 Oct – 22 Nov 2026. W3C Web Audio, WPT 100%." data-downloads>
+    <meta name="twitter:description" content="Decode, process, synthesize and play — same code on Browser, Node, Deno and Bun. 300+ modular packages, 1,571,443 npm downloads of audio-type, 12 Nov – 11 Dec 2026. W3C Web Audio, WPT 100%." data-downloads>
 
     <script type="application/ld+json">
     {
@@ -132,7 +132,7 @@
         <div class="wrap" id="slogan">
           <span class="title-mark" aria-hidden="true"><span class="logo"><svg viewBox="0 0 96 101" fill="currentColor"><use href="#mark"/></svg><canvas hidden></canvas></span></span>
           <h1 id="title"><span class="t logo">audio</span></h1>
-          <p class="lead"><span class="w"><button type="button" interestfor="does-decoding" data-act="open">Decode</button>,</span> <span class="w"><button type="button" interestfor="does-analysis" data-act="measure">analyze</button>,</span> <span class="w"><button type="button" interestfor="does-editing">edit</button>,</span> <span class="w"><button type="button" interestfor="does-playback" data-act="play">play</button>,</span> <span class="w"><button type="button" interestfor="does-processing">process</button>,</span> <span class="w"><button type="button" interestfor="does-mastering" data-apply="master(await audio('/samples/speech/gettysburg-address.mp3'))">master</button>,</span> <span class="w"><button type="button" interestfor="does-enhance" data-apply="enhance()">enhance</button>,</span> <button type="button" interestfor="does-deslop" data-apply="deslop()">deslop</button> and <span class="w"><button type="button" interestfor="does-more" data-act="more">more</button>.</span></p>
+          <p class="lead"><span class="w"><button type="button" interestfor="does-decoding" data-act="open">Decode</button>,</span> <span class="w"><button type="button" interestfor="does-analysis" data-act="measure">analyze</button>,</span> <span class="w"><button type="button" interestfor="does-editing">edit</button>,</span> <span class="w"><button type="button" interestfor="does-playback" data-act="play">play</button>,</span> <span class="w"><button type="button" interestfor="does-processing">process</button>,</span> <span class="w"><button type="button" interestfor="does-mastering" data-apply="master(await audio('/samples/music/classical/goldberg-aria.mp3'))">master</button>,</span> <span class="w"><button type="button" interestfor="does-enhance" data-apply="enhance()">enhance</button>,</span> <button type="button" interestfor="does-deslop" data-apply="deslop()">deslop</button> and <span class="w"><button type="button" interestfor="does-more" data-act="more">more</button>.</span></p>
           <p class="more">Open audio layer for JavaScript.<br>Fast, portable, modular DSP.<br>No Web Audio, no FFmpeg.</p>
           <div class="does" id="does-decoding" popover="auto" role="tooltip" data-place="top center"><p>Wav, ogg, flac, mp3 and 20 more.</p><p>Streaming, playback during decode.</p></div>
           <div class="does" id="does-analysis" popover="auto" role="tooltip" data-place="top center"><p>Loudness, spectrum, pitch, beats, key.</p></div>
@@ -145,13 +145,13 @@
           <div class="does" id="does-more" popover="auto" role="tooltip" data-place="top center"><p>Every edit the editor has, by kind or by search.</p><p><a href="/package/?tag=synthesis">Synthesis</a>, <a href="/package/?tag=render">renderers</a>, <a href="/package/?tag=dsp">FFT, filter design</a>, <a href="/package/?tag=build">plugin tooling</a>.</p></div>
         </div>
         <figure class="scope">
-          <audio-app id="sound" panel="none" display="wave" controls="sound play clock loop before history save code link loudness rate channels view" ops="trim(-40) normalize(-1) fade(1, 1) stretch(1.25) pitch(-2) reverse" background="page" ui='{"zoom":{"out":1},"overshoot":0,"scroll":"hover","grid":"paper","axis":"inside","edits":"chain","font":"sans","wave":{"fill":"rms"},"foot":"var(--opening-foot)","inset":["calc(var(--edge, 0px) + var(--lattice-left))","calc(var(--edge, 0px) - var(--bar, 0px) + var(--lattice-right))"]}' height="320" title="audio editor: a reading prepared as a podcast take, to play and edit">
+          <audio-app id="sound" panel="none" display="wave" controls="sound play clock loop before history save code link loudness rate channels view" ops="trim(-40) normalize(-1) fade(1, 1) stretch(1.25) pitch(-2) reverse" background="page" ui='{"zoom":{"out":1},"overshoot":0,"scroll":"hover","grid":"paper","axis":"inside","edits":"chain","font":"sans","wave":{"fill":"rms"},"foot":"var(--opening-foot)","inset":["calc(var(--edge, 0px) + var(--lattice-left))","calc(var(--edge, 0px) - var(--bar, 0px) + var(--lattice-right))"]}' height="320" title="audio editor: a Chopin nocturne made ready for streaming, to play and edit">
 <pre><code>import audio from 'audio'
 
-await audio('/samples/sacred/song-celestial-12.mp3')
+await audio('/samples/music/classical/nocturne-in-e-flat.mp3')
   .trim()
-  .normalize('podcast')
-  .save('episode.mp3')</code></pre>
+  .normalize('streaming')
+  .save('nocturne.mp3')</code></pre>
           </audio-app>
           <!-- The editor's frame takes its insets in its address (audio's app/embed.js: ?ui=, the page's var()s
                given their values), and these two are the lattice's own formula, worked out by the frame in its own
@@ -368,39 +368,39 @@ await audio('/samples/sacred/song-celestial-12.mp3')
             <div class="el say" data-el="app"><p>The whole editor in a frame. It answers as a sound too: the parts can name it.</p><a class="open" href="https://github.com/audiojs/audio/tree/HEAD/elements#an-embedded-editor-as-the-sound" target="_blank" rel="noopener">Reference<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
             <pre class="load" data-says="html"><code>&lt;script type="module"
   src="https://audio.js.org/audio/elements/index.js"&gt;&lt;/script&gt;</code></pre>
-            <pre class="el" data-el="clip" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="clip" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="code" data-says="html"><code>&lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/sacred/song-celestial-12.mp3')
+            <pre class="el" data-el="code" data-says="html"><code>&lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/music/classical/nocturne-in-e-flat.mp3')
   .trim()
-  .normalize('podcast')&lt;/code&gt;&lt;/pre&gt;&lt;/audio-code&gt;</code></pre>
-            <pre class="el" data-el="wave" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+  .normalize('streaming')&lt;/code&gt;&lt;/pre&gt;&lt;/audio-code&gt;</code></pre>
+            <pre class="el" data-el="wave" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-wave&gt;&lt;/audio-wave&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="spectrogram" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="spectrogram" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-spectrogram scale="mel"&gt;&lt;/audio-spectrogram&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="play" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="play" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="seek" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="seek" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-seek&gt;&lt;/audio-seek&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="time" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="time" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-time&gt;&lt;/audio-time&gt;
   &lt;audio-time remaining&gt;&lt;/audio-time&gt;
 &lt;/audio-clip&gt;</code></pre>
             <pre class="el" data-el="status" data-says="html"><code>&lt;audio-clip
-  script="audio('/samples/sacred/song-celestial-12.mp3').enhance()"&gt;
+  script="audio('/samples/music/classical/nocturne-in-e-flat.mp3').stretch(1.25)"&gt;
   &lt;audio-play&gt;&lt;/audio-play&gt; &lt;audio-status&gt;&lt;/audio-status&gt;
 &lt;/audio-clip&gt;</code></pre>
-            <pre class="el" data-el="open" data-says="html"><code>&lt;audio-clip src="/samples/sacred/song-celestial-12.mp3"&gt;
+            <pre class="el" data-el="open" data-says="html"><code>&lt;audio-clip src="/samples/music/classical/nocturne-in-e-flat.mp3"&gt;
   &lt;audio-open&gt;&lt;/audio-open&gt; &lt;audio-play&gt;&lt;/audio-play&gt;
 &lt;/audio-clip&gt;</code></pre>
             <pre class="el" data-el="save" data-says="html"><code>&lt;audio-clip&gt;
-  &lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/sacred/song-celestial-12.mp3')
+  &lt;audio-code&gt;&lt;pre&gt;&lt;code&gt;audio('/samples/music/classical/nocturne-in-e-flat.mp3')
   .trim()
   .save('trimmed.mp3')&lt;/code&gt;&lt;/pre&gt;&lt;/audio-code&gt;
   &lt;audio-save&gt;&lt;/audio-save&gt;
@@ -409,11 +409,11 @@ await audio('/samples/sacred/song-celestial-12.mp3')
   src="https://audio.js.org/audio/app/embed.js"&gt;&lt;/script&gt;
 
 &lt;audio-app id="take" panel="none" height="240"&gt;
-&lt;pre&gt;&lt;code&gt;audio('/samples/sacred/song-celestial-12.mp3')
+&lt;pre&gt;&lt;code&gt;audio('/samples/music/classical/nocturne-in-e-flat.mp3')
   .trim()&lt;/code&gt;&lt;/pre&gt;
 &lt;/audio-app&gt;
 &lt;audio-play for="take"&gt;&lt;/audio-play&gt; &lt;audio-time for="take"&gt;&lt;/audio-time&gt;</code></pre>
-            <figure class="live" hidden><div class="stage"></div><figcaption>These lines, run here. The Song Celestial, chapter 12, read by Jothi Tharavant, <a href="https://librivox.org/the-bhagavad-gita/">LibriVox</a>. Public domain, an excerpt</figcaption></figure>
+            <figure class="live" hidden><div class="stage"></div><figcaption>These lines, run here. Chopin, Nocturne in E-flat major, Op. 9 No. 2, played by Frank Levy, <a href="https://archive.org/details/musopen-chopin">Musopen</a>. CC0, an excerpt</figcaption></figure>
           </div>
         </div>
       </div>
@@ -1034,8 +1034,8 @@ gain.params = {
       <div class="numbers wrap">
       <h2 class="vh" id="numbers-title">In numbers</h2>
       <ul>
-        <li><a href="https://www.npmjs.com/org/audio" data-downloaded title="audio-type 1.6M, audio-buffer 0.9M, @audio/decode-aac 0.8M&#10;342 more packages 15.7M, 24 Oct – 22 Nov 2026"><b>19.0M</b><span>npm downloads a month, <span class="whole">345 packages</span></span></a></li>
-        <li><a href="https://github.com/orgs/audiojs/repositories?type=source&amp;sort=stargazers" data-stars title="2,529 stars over 72 repositories&#10;23 Nov 2026"><b>2.5k</b><span>GitHub stars, <span class="whole">72 repositories</span></span></a></li>
+        <li><a href="https://www.npmjs.com/org/audio" data-downloaded title="audio-type 1.6M, @audio/decode-aac 1.0M, @audio/decode-opus 0.9M&#10;365 more packages 18.8M, 12 Nov – 11 Dec 2026"><b>22.2M</b><span>npm downloads a month, <span class="whole">368 packages</span></span></a></li>
+        <li><a href="https://github.com/orgs/audiojs/repositories?type=source&amp;sort=stargazers" data-stars title="2,553 stars over 72 repositories&#10;12 Dec 2026"><b>2.6k</b><span>GitHub stars, <span class="whole">72 repositories</span></span></a></li>
         <li><a href="https://github.com/audiojs" data-since="2016-05-28" title="audiojs on GitHub since 28 May 2016"><b>10</b><span>years in the open, <span class="whole">since 2016</span></span></a></li>
         <li><a href="https://github.com/audiojs/web-audio-api/actions/workflows/wpt.yml" title="web-audio-api passes every checked-in W3C Web Platform Test: the CI run"><b>100%</b><span>W3C web platform tests, <span class="whole">web-audio-api</span></span></a></li>
       </ul>
@@ -1062,7 +1062,7 @@ gain.params = {
         <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path class="dots" d="M7 9h34M7 15h34M7 21h34M7 27h34M7 33h34M7 39h34"/></svg><div><h3 class="t-name">Modular</h3><p><a href="/package/">300+ packages</a>, one job each, composable: use one alone, or all of them through <a href="/package/audio/">audio</a>.</p></div></li>
         <li id="runtimes"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/><circle class="dot" cx="24" cy="24" r="1.6"/></svg><div><h3 class="t-name">Cross-runtime</h3><p>Browsers, Node, Deno and Bun, <a href="https://github.com/audiojs/audio/actions/workflows/test.yml">tested in CI</a>. Nothing to compile.</p><p class="marks"><img src="/home/runtimes/browser.svg" alt="Browsers" title="Browsers" width="18" height="18"><img src="/home/runtimes/node.png" alt="Node" title="Node" width="18" height="18"><img src="/home/runtimes/deno.svg" alt="Deno" title="Deno" width="18" height="18"><img src="/home/runtimes/bun.svg" alt="Bun" title="Bun" width="18" height="18"><a class="part-of" href="/web-audio-api/" aria-label="In part: LLRT, workerd, Porffor, JZ"><img src="/home/runtimes/llrt.png" alt="LLRT" title="LLRT: web-audio-api renders offline" width="18" height="18"><img src="/home/runtimes/workerd.png" alt="workerd" title="workerd: web-audio-api renders offline" width="18" height="18"><img src="/home/runtimes/porffor.svg" alt="Porffor" title="Porffor: compiles and runs, unverified" width="18" height="18"><img src="/home/runtimes/jz.svg" alt="JZ" title="JZ: compiles and runs, unverified" width="18" height="18"></a></p></div></li>
         <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v32H8zM8 18.7h32M8 29.3h32M18.7 8v32M29.3 8v32"/></svg><div><h3 class="t-name">Tested &amp; verified</h3><p>web-audio-api passes <a href="https://github.com/audiojs/web-audio-api/actions/workflows/wpt.yml">100% of its W3C tests</a>; audio is checked <a href="/test/">against 14 other tools</a>, feature by feature.</p></div></li>
-        <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="14.5"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="5.5"/><circle class="dot" cx="24" cy="24" r="2.2"/></svg><div><h3 class="t-name">Open &amp; trusted</h3><p>MIT licensed. <a href="https://github.com/audiojs">Source, tests and timings are public</a>; <a href="https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/audio-type" data-downloads>1,575,067 npm downloads of audio-type, 24 Oct – 22 Nov 2026</a>.</p></div></li>
+        <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="14.5"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="5.5"/><circle class="dot" cx="24" cy="24" r="2.2"/></svg><div><h3 class="t-name">Open &amp; trusted</h3><p>MIT licensed. <a href="https://github.com/audiojs">Source, tests and timings are public</a>; <a href="https://api.npmjs.org/downloads/point/2026-11-12:2026-12-11/audio-type" data-downloads>1,571,443 npm downloads of audio-type, 12 Nov – 11 Dec 2026</a>.</p></div></li>
         <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17V8h9M31 8h9v9M40 31v9h-9M17 40H8v-9"/></svg><div><h3 class="t-name">Designed for builders</h3><p>One chain from file to file, the same in a script, the <a href="/package/audio/#cli">CLI</a>, the <a href="/audio/app/">editor</a> and <a href="https://github.com/audiojs/audio#mcp">MCP</a>.</p></div></li>
         <li><svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M11.3 11.3l25.4 25.4"/></svg><div><h3 class="t-name">No Web Audio, no FFmpeg</h3><p>Codecs and processing are its own, in JavaScript and WebAssembly. <a href="#faq-web-audio">None of it needs Web Audio</a>, <a href="#faq-ffmpeg">none of it FFmpeg</a>.</p></div></li>
       </ol>

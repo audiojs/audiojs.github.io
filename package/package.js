@@ -9,6 +9,12 @@ for (const still of document.querySelectorAll('.listen .still')) still.onclick =
   player.focus({ preventScroll: true })
 }
 
+// A line of the README holding a formula wider than its column (a formula does not wrap) marked, to scroll in its own
+// room (package/package.css .wide), again as the column's width changes; one that fits, not
+const formulas = [...document.querySelectorAll('.pkg .readme :is(p, li):has(> .katex)')]
+// (marked in the frame after the observer's: a line marked takes its room, which the observer would see in its own turn)
+if (formulas.length) new ResizeObserver(() => requestAnimationFrame(() => { for (const l of formulas) l.classList.toggle('wide', l.scrollWidth > l.clientWidth + 1) })).observe(document.querySelector('.pkg .readme'))
+
 const ways = [...document.querySelectorAll('.pkg .contents a[href^="#"]')].map(a => [a, document.getElementById(a.hash.slice(1))]).filter(([, part]) => part)
 if (ways.length) {
   const mark = () => {

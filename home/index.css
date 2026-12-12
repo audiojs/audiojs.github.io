@@ -235,6 +235,9 @@ body:has(#title > .t.logo) .site-top .site-brand { visibility: hidden; }
 .hero { --air: clamp(var(--space-lg), 4vh, var(--space-2xl)); }
 #slogan { margin-top: calc(var(--air) - var(--space-lg)); }
 .hero .scope audio-app { position: absolute; inset: 0; height: auto; margin: 0; }
+/* (its script as written, in sight where the editor's own script never came: scrolled in its room, not past the
+ * window, its longest line 60 letters, 595 px of a phone's 375) */
+.hero .scope audio-app > pre { overflow-x: auto; }
 /* (the room under the playground's picture (its ui's foot, index.html; the playground's app/embed.js): the bar's own
  * 60 px and two steps more (--space-xl), down to the opening's foot, the window's: no room of the opening's own under
  * the frame, so the playground, which sets its time midway between the grid's last line and its frame's foot, sets it

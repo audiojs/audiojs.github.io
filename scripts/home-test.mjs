@@ -574,9 +574,9 @@ try {
       const parts = await plain.evaluate(() => [...document.querySelectorAll('dialog.measure h3, dialog.measure caption, dialog.measure th[scope="rowgroup"], dialog.measure .part > :first-child')].map(e => e.textContent.trim()).filter(Boolean).slice(0, 12).join())
       await plain.keyboard.press('Escape'); await till(() => !document.querySelector('dialog.measure')?.open, 5000)
       await plain.evaluate(was => { document.querySelector('#sound').code = was }, was)
-      check(/\.normalize\('podcast'\)/.test(was) && laid.words === 'Decode,analyze,edit,play,process,master,enhance,deslop,more' && !laid.links && laid.acts === 'open,measure,pick,play,pick,apply master,apply enhance,apply deslop,more'
+      check(/\.normalize\('streaming'\)/.test(was) && laid.words === 'Decode,analyze,edit,play,process,master,enhance,deslop,more' && !laid.links && laid.acts === 'open,measure,pick,play,pick,apply master,apply enhance,apply deslop,more'
         && laid.picks[0] === 'group trim(-40) fade(1, 1) shrink(0.15) reverse normalize(-1) pad(0.5)' && laid.picks[1] === 'group highpass(80) lowpass(2000) compressor freeverb delay stretch(1.25) pitch(-2)'
-        && /\.normalize\('podcast'\)\s*\.enhance\(\)\s*\.save\(/.test(enhanced) && carded && picked && /\.reverse\(\)\s*\.save\(/.test(reversed) && played && stopped && !!chooser && listed && sheet && asked.length === 1 && new URL(plain.url()).pathname === '/' && !errs.length,
+        && /\.normalize\('streaming'\)\s*\.enhance\(\)\s*\.save\(/.test(enhanced) && carded && picked && /\.reverse\(\)\s*\.save\(/.test(reversed) && played && stopped && !!chooser && listed && sheet && asked.length === 1 && new URL(plain.url()).pathname === '/' && !errs.length,
         `the sentence's words (${laid.words}) act on the opening's editor, no link among them (${laid.acts}): enhance, its call written into the editor's script before where it saves; edit, a selector, its card's list the main edits (${laid.picks[0].split(' ').slice(1).join(' ')}), reverse pressed there and made on the sound; process the same (${laid.picks[1].split(' ').slice(1).join(' ')}); play plays and stops; decode asks for a file; more opens the editor's own list of every edit; analyze measures the sound on a sheet over the page, its script asked for at the press (${asked.length}); the page not left`) }
     // The library's ways (#uses; the owner, 9 Dec: "The library tabs are bad ... I feel like single-page would work
     // better - something like we had for dropdowns for library, editor - we essentially need to make content of these
@@ -624,7 +624,7 @@ try {
         const hero = document.getElementById('sound'), codes = [...u.querySelectorAll('.scene[data-way="api"] audio-code')]
         await Promise.all(['audio-app', 'audio-code'].map(n => customElements.whenDefined(n)))
         // (the editor's sound in: its length said to the page)
-        for (const end = performance.now() + 60000; !(hero.duration && !hero.working && hero.saves.join() === 'episode.mp3') && performance.now() < end;) await new Promise(r => setTimeout(r, 100))
+        for (const end = performance.now() + 60000; !(hero.duration && !hero.working && hero.saves.join() === 'nocturne.mp3') && performance.now() < end;) await new Promise(r => setTimeout(r, 100))
         // (a script's lines numbered on its panel, the element's own gutter, a number a line, from the panel's inner edge; a terminal's none)
         const gutter = [...pane.querySelectorAll('audio-code .cm-gutterElement:not(.spacer)')], lines = [...pane.querySelectorAll('audio-code .cm-line')]
         return { panel: [getComputedStyle(panel).backgroundColor === ink('var(--dark)'), getComputedStyle(term).backgroundColor === ink('var(--dark)'), getComputedStyle(panel).boxShadow, getComputedStyle(panel).outlineStyle].join(),
@@ -642,7 +642,7 @@ try {
       // its code names no sound and nothing plays under it: the page runs no engine of its own. A case chosen, or its
       // code changed, leaves the editor as it was. Under a script's panel, at its right, the way to the editor with
       // the case in sight as it stands, in a tab of its own
-      check(made.scripts.length === 16 && made.hero.code === made.hero.written && !made.scripts.includes(made.hero.code) && /\.trim\(\)\s*\.normalize\('podcast'\)\s*\.save\('episode\.mp3'\)$/.test(made.hero.code) && made.hero.opens === '/samples/sacred/song-celestial-12.mp3' && made.hero.saves === 'episode.mp3' && made.hero.duration > 15 && made.hero.duration < 20 && !made.hero.error, `the opening's editor opens on a script of its own, no case's, a cheap one (the owner, 22 Nov: "maybe we can start with some other cheaper example? Like trim, normalize"): ${made.hero.opens}, ${made.hero.duration?.toFixed(1)} s, to save as ${made.hero.saves}`)
+      check(made.scripts.length === 16 && made.hero.code === made.hero.written && !made.scripts.includes(made.hero.code) && /\.trim\(\)\s*\.normalize\('streaming'\)\s*\.save\('nocturne\.mp3'\)$/.test(made.hero.code) && made.hero.opens === '/samples/music/classical/nocturne-in-e-flat.mp3' && made.hero.saves === 'nocturne.mp3' && made.hero.duration > 15 && made.hero.duration < 20 && !made.hero.error, `the opening's editor opens on a script of its own, no case's, a cheap one (the owner, 22 Nov: "maybe we can start with some other cheaper example? Like trim, normalize"): ${made.hero.opens}, ${made.hero.duration?.toFixed(1)} s, to save as ${made.hero.saves}`)
       check(made.opened.every(files => files.every(f => listed.includes(f))) && made.opened.filter(files => files.length).length === 13 && made.named && made.asked === 0, `each script opens a recording of samples/ by its address (${made.opened.map(f => f.map(x => x.split('/').pop()).join(' + ')).join('; ')}); its code names no sound, and nothing plays under it; the page asks for no engine and no recording of its own`)
       const hero = plain.locator('#sound'), heard = () => hero.evaluate(e => ({ code: e.code, duration: e.duration, working: e.working, playing: e.playing, time: e.time, saves: e.saves.join(), error: e.error }))
       const till = async (ok, ms = 60000) => { for (const end = Date.now() + ms; ;) { const now = await heard(); if (ok(now) || Date.now() > end) return now; await plain.waitForTimeout(100) } }
@@ -2810,10 +2810,10 @@ try {
       // and the bar's words at one size, 16 px, the page's menu's; the picture's times and values smaller, 11 px
       const line = await inside(d => ['.clock .length', '.readout', '.bar-kind', '.facts'].map(k => { const r = d.querySelector('.panes ' + k).getBoundingClientRect(); return Math.round(r.top + r.height / 2) }))
       const sizes = await inside(d => [...['.embed-sound-name', '.chain-add', '.readout', '.bar-kind', '.facts'].map(k => getComputedStyle(d.querySelector('.panes ' + k)).fontSize), getComputedStyle(d.querySelector('.plot')).getPropertyValue('--font-size-label').trim()])
-      await frame.locator('.bar-kind', { hasText: 'speech' }).waitFor({ timeout: 15000 }).catch(() => {})
-      check(Math.max(...line) - Math.min(...line) <= 6 && await frame.locator('.bar-kind').textContent() === 'speech', `the bar's parts on one line, the length's (${line.join(', ')}), the sound's kind by its level`)
+      await frame.locator('.bar-kind', { hasText: 'music' }).waitFor({ timeout: 15000 }).catch(() => {})
+      check(Math.max(...line) - Math.min(...line) <= 6 && await frame.locator('.bar-kind').textContent() === 'music', `the bar's parts on one line, the length's (${line.join(', ')}), the sound's kind by its level`)
       check(new Set(sizes.slice(0, -1)).size === 1 && sizes[0] === '16px' && sizes.at(-1) === '11px', `its words at one size, the picture's times and values smaller: the name, the edits, the bar's; the labels (${sizes.join(', ')})`)
-      check(await frame.locator('.embed-sound-name').textContent() === 'song-celestial-12.mp3', 'the sound named by its file: song-celestial-12.mp3')
+      check(await frame.locator('.embed-sound-name').textContent() === 'nocturne-in-e-flat.mp3', 'the sound named by its file: nocturne-in-e-flat.mp3')
       check(/LUFS/.test(await frame.locator('.readout').textContent()), `the level as loudness: ${(await frame.locator('.readout').textContent()).replace(/\s+/g, ' ')}`)
       // (what the sound is and its level at the bar's right end, before the rate and the channels; the time at its left)
       const barred = await inside(d => { const x = s => d.querySelector(s)?.getBoundingClientRect(), mid = d.documentElement.clientWidth / 2, k = x('.bar-kind'), l = x('.readout'), t = x('.clock'), facts = [...d.querySelectorAll('.bar .fact, .bar .sound-fact, .bar-facts > *')].map(e => e.getBoundingClientRect()).filter(r => r.width); return { right: k.left > mid && l.left >= k.right - 1, left: t.right < mid, rate: !facts.length || facts.every(r => r.left >= l.left) } })
@@ -2854,7 +2854,7 @@ try {
       // for how long, Bypass and Remove at their foot (Remove alone red); no × beside an edit; Escape closes them
       const after = await inside(d => { const e = d.querySelector('.chain-step > .chain-edit'), ink = n => +getComputedStyle(n).color.match(/[\d.]+/)[0]; return { list: !!d.querySelector('#edits-found')?.matches(':popover-open'), settings: !!d.querySelector('#step-settings')?.matches(':popover-open'), keys: d.activeElement?.className, soft: ink(e.querySelector('.edit-name')) > ink(e.querySelector('.edit-values')) } })
       const first = (await made()).filter(e => !/^Stretch/.test(e)).join()
-      check((await made()).join() === 'Trim,Normalize podcast,Stretch 1.25×,Save' && !after.list && !after.settings && after.keys === 'chain-add' && after.soft, `made, it stands in the chain after the name, its value in the softer ink; the list shut, the keys on the button again, its settings not opened (${JSON.stringify(after)})`)
+      check((await made()).join() === 'Trim,Normalize streaming,Stretch 1.25×,Save' && !after.list && !after.settings && after.keys === 'chain-add' && after.soft, `made, it stands in the chain after the name, its value in the softer ink; the list shut, the keys on the button again, its settings not opened (${JSON.stringify(after)})`)
       await frame.locator('.chain-edit', { hasText: 'Stretch' }).click()
       await frame.locator('#step-settings input[type="range"]').first().waitFor({ timeout: 5000 }).catch(() => {})
       const alone = await inside(d => [d.querySelector('#step-settings')?.matches(':popover-open'), !!d.querySelector('#edits-found')?.matches(':popover-open')].join())
@@ -2866,7 +2866,7 @@ try {
       check(alone === 'true,false' && settings[0] && settings[1] === 'Stretch' && settings[2] >= 1 && foot.join() === 'true,false,false' && shut && (await recipes()).length === rows.length - 1, `the edit pressed, its settings dropping from it, the list shut (${alone}): a slider each, Bypass and Remove at their foot, no × in the chain, Escape closing them (${settings}; ${foot})`)
       await frame.locator('.head-end .undo').click()
       await length('0:19.721')
-      check((await made()).join() === first && first === 'Trim,Normalize podcast,Save' && (await recipes()).length === rows.length, 'and undo, at the row\'s right end, takes it back: the edits it opened with')
+      check((await made()).join() === first && first === 'Trim,Normalize streaming,Save' && (await recipes()).length === rows.length, 'and undo, at the row\'s right end, takes it back: the edits it opened with')
       // a stretch selected in the picture: no fork at its end (takes are the playground's own, not the page's figure's);
       // then the caret back at the start, nothing selected
       const plot = await frame.locator('.plot').boundingBox()

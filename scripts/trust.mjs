@@ -323,9 +323,11 @@ const run = async () => {
   const json = f => JSON.parse(readFileSync(f, 'utf8'))
   const git = (dir, ...args) => { try { return execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }) } catch { return null } } // (git's exit is the answer: null)
   // The catalogue's packages as scripts/modules-page.mjs lists them: audio; each @audio family's own and its packages,
-  // none private, none built for one platform alone; each library, a checkout of its own beside this repo. The families
-  // and libraries are the modules the home draws, one picture each (modules-page.mjs holds those to its categories)
-  const listed = p => p.name && !p.private && !(p.os && p.cpu)
+  // none private; each library, a checkout of its own beside this repo. The families and libraries are the modules the
+  // home draws, one picture each (modules-page.mjs holds those to its categories). A package built for one platform
+  // alone is one of them, as modules-page.mjs has it since 30 Nov (mic's five and speaker's five); left out here till
+  // 12 Dec, and their dossiers with no row of their own
+  const listed = p => p.name && !p.private
   const checkouts = [{ dir: AUDIO, top: AUDIO, listed: true }]
   // (a family by its own package's name, as modules-page.mjs names it, not by its checkout's folder: @audio/plugin's
   // is still .../@audio/compile)
@@ -401,6 +403,12 @@ const run = async () => {
   // (a repository as a package.json or a remote names it: owner/name)
   const nameOf = s => String(s ?? '').match(/github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/)?.[1] ?? String(s ?? '').match(/^(?:github:)?([\w.-]+\/[\w.-]+)$/)?.[1]
   const repos = {}
+  // (what the file had, read on an earlier day: where GitHub does not answer now, its requests spent, CI's verdict on a
+  // commit is the one read then for that same commit, a run's verdict being the commit's, whichever name the
+  // repository went by; an unauthenticated run has 60 requests an hour, about one a repository, and on 12 Dec ran out
+  // four short, which left four dossiers without the verdict they had)
+  const before = existsSync(join(ROOT, 'package/trust.json')) ? JSON.parse(readFileSync(join(ROOT, 'package/trust.json'), 'utf8')) : {}
+  const earlier = sha => Object.values(before.repos ?? {}).find(x => x.commit === sha && x.ci)
   for (const top of [...new Set(packages.map(p => p.top))]) {
     // (asked as its package.json names it, then as the checkout's remote does; kept by the name GitHub gives its runs)
     const url = git(top, 'remote', 'get-url', 'origin')?.trim(), head = node(top, top)?.json
@@ -432,6 +440,8 @@ const run = async () => {
       if (got) { runs = got.workflow_runs; repo = runs[0]?.html_url.match(/github\.com\/([\w.-]+\/[\w.-]+)\//)?.[1] ?? name; break }
     }
     file()
+    const then = !runs && (!held || flow) && earlier(sha)
+    if (then) { r.workflow ??= then.workflow; r.ci = then.ci; continue }
     // (the commit not in the checkout: its test workflow told by its runs, by path or name)
     const ran = (runs ?? []).filter(x => x.path?.replace(/@.*$/, '') === (flow?.path ?? testWorkflow(runs.map(x => ({ path: x.path?.replace(/@.*$/, ''), name: x.name })))?.path))
     if (!ran.length) continue
@@ -441,7 +451,7 @@ const run = async () => {
   }
 
   // (the organisation's record as GitHub answers now; where it does not, the one the file had)
-  const was = existsSync(join(ROOT, 'package/trust.json')) ? JSON.parse(readFileSync(join(ROOT, 'package/trust.json'), 'utf8')).org : undefined, org = await organisation(github) ?? was
+  const org = await organisation(github) ?? before.org
   const out = { date: new Date().toISOString().slice(0, 10), permissive: [...PERMISSIVE], corrections: CORRECTIONS, ...org && { org },
     packages: Object.fromEntries(Object.entries(records).sort(([a], [b]) => a.localeCompare(b))), licences: Object.fromEntries(Object.entries(licences).sort(([a], [b]) => a.localeCompare(b))),
     repos: Object.fromEntries(Object.entries(repos).sort(([a], [b]) => a.localeCompare(b))) }

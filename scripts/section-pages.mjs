@@ -10,7 +10,7 @@
 // source, the home's, written there by its generator (scripts/util-pages.mjs, scripts/modules-page.mjs,
 // scripts/compare-page.mjs) or by hand (the articles, about, the roadmap, in the wild), and each of those calls this
 // once the home is written; node scripts/section-pages.mjs writes them all (npm run build runs it).
-import { readFileSync, writeFileSync, mkdirSync } from 'fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'fs'
 import { preview } from './util-previews.mjs'
 import { thinned } from '../home/pictures/small.js'
 import { fileURLToPath } from 'url'
@@ -171,4 +171,20 @@ export function write(name, home) {
   if (html !== was) writeFileSync(f, html), console.log('section', `${name}/index.html`)
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) for (const name of Object.keys(PAGES)) write(name)
+// Every package's dossier carries the home's sprite and foot as npm run modules found them (scripts/modules-page.mjs):
+// the build gives them the home's as they are now, as it gives them the header (scripts/bar.mjs). The dossiers' foot
+// stood as it was on 1 Dec till 11 Dec, the modules' script not run after the foot changed. (A heading of a README is
+// kept from the ids these hold as the modules' script writes it: one the foot gains later waits for that script.)
+export const dossiers = () => readdirSync(`${ROOT}package`, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(`${ROOT}package/${d.name}/index.html`)).map(d => `package/${d.name}/index.html`)
+const SPRITE = /  <svg class="site-sprite" aria-hidden="true"><symbol[\s\S]*?<\/svg>\n/, FOOT = /  <footer class="foot">[\s\S]*?<\/footer>/
+export function refresh(home = readFileSync(`${ROOT}index.html`, 'utf8')) {
+  const [s, f] = [sprite(home), foot(home)]
+  for (const p of dossiers()) {
+    const html = readFileSync(ROOT + p, 'utf8')
+    if (!FOOT.test(html) || !SPRITE.test(html)) continue
+    const next = html.replace(SPRITE, () => s).replace(FOOT, () => f)
+    if (next !== html) writeFileSync(ROOT + p, next), console.log('foot', p)
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) { for (const name of Object.keys(PAGES)) write(name); refresh() }

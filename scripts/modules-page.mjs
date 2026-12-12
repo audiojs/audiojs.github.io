@@ -167,6 +167,9 @@ const body = p => (ids = reserved(), reading = p, md).parse(p.readme.replace(/^#
   .replace(/<img\b[^>]*>/g, img => { const src = img.match(/\ssrc="([^"]+)"/)?.[1], to = src && picture(p.dir, src.replace(/&amp;/g, '&')); return to ? img.replace(/\ssrc="[^"]+"/, ` src="${esc(to)}"`).replace(/^<img\b(?![^>]*\sloading=)/, '<img loading="lazy"') : '' })
   .replace(/<p>((?:\s*<img\b[^>]*>)+)\s*<\/p>/g, (all, imgs) => imgs.match(/<img\b[^>]*>/g).map(figure).join('\n'))
   .replace(/^<img\b[^>]*>$/gm, figure)
+  // (a run of no-break spaces parting the links of a README's own contents line, as GitHub sets them, an em space that
+  // breaks: held together, audio's ran 540 px wide in a phone's 320, and the page scrolled sideways)
+  .replace(/(?:&nbsp;| ){2,}/g, '&emsp;')
 // Its standing: deprecated; calibrated, a version 1 or later, its interface kept as semver keeps it; pending calibration,
 // a version 0, its interface free to change. Each with what it means, for the reader who asks
 const standing = p => p.private ? ['not published as one', 'An umbrella that is not on npm as a package: each of its packages is, on its own'] : p.deprecated ? ['deprecated', `Deprecated: ${p.deprecated}`] : +p.version.split('.')[0] >= 1 ? ['calibrated', 'Version 1 or later: its interface kept, as semver keeps it'] : ['pending calibration', 'Version 0: its interface may still change']
@@ -222,7 +225,8 @@ ${SPRITE}  ${bar(path)}`
 // its licences and its install's, its downloads, its repository's tests in CI. A package the file holds nothing on is
 // named as the page is made, its rows left out
 const TRUST = `${ROOT}package/trust.json`, trust = existsSync(TRUST) ? JSON.parse(readFileSync(TRUST, 'utf8')) : null
-const untrusted = trust ? all.filter(p => !trust.packages[p.name]) : all
+// (a private umbrella, @audio/neural, is no package of npm's: the trust file has no row for it, by its rule)
+const untrusted = trust ? all.filter(p => !p.private && !trust.packages[p.name]) : all
 if (untrusted.length) console.warn(`modules: ${trust ? `${untrusted.length} packages not in package/trust.json (${untrusted.slice(0, 5).map(p => p.name).join(', ')}${untrusted.length > 5 ? ', …' : ''})` : 'no package/trust.json'}: npm run trust`)
 // (a licence as stated, each SPDX id in it whole: none broken at its hyphens, LGPL-3.0-or-later on one line)
 const spdx = l => esc(l).replace(/[^\s()]+-[^\s()]+/g, '<span class="spdx">$&</span>')

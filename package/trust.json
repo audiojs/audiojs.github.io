@@ -1,5 +1,5 @@
 {
- "date": "2026-11-23",
+ "date": "2026-12-12",
  "permissive": [
   "MIT",
   "ISC",
@@ -33,8 +33,8 @@
   "name": "audiojs",
   "since": "2016-05-28",
   "repos": 72,
-  "stars": 2529,
-  "date": "2026-11-23"
+  "stars": 2553,
+  "date": "2026-12-12"
  },
  "packages": {
   "@audio/amp": {
@@ -49,9 +49,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2065,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2931,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/amp"
   },
@@ -63,9 +63,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2382,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3383,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/amp"
   },
@@ -77,9 +77,9 @@
     "@audio/saturate-tube@1.1.0"
    ],
    "downloads": {
-    "count": 2223,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3167,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/amp"
   },
@@ -87,9 +87,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 131,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 813,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/assert"
   },
@@ -104,9 +104,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 31,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 48,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/auditory"
   },
@@ -116,9 +116,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 52,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 49,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/auditory"
   },
@@ -126,9 +126,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 48,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 50,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/auditory"
   },
@@ -136,9 +136,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 33,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 40,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/auditory"
   },
@@ -146,9 +146,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 39,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 49,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/auditory"
   },
@@ -158,9 +158,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 38,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 46,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/auditory"
   },
@@ -176,9 +176,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 12150,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 13659,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/beat"
   },
@@ -191,9 +191,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 15301,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 17919,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/beat"
   },
@@ -205,9 +205,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 12280,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 14447,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/beat"
   },
@@ -219,9 +219,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 15775,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 18182,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/beat"
   },
@@ -234,9 +234,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 12026,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 13343,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/beat"
   },
@@ -244,9 +244,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 28269,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 24724,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -289,9 +289,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2383,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3449,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/chain"
   },
@@ -347,9 +347,9 @@
     "codec-parser@2.5.0": "LGPL-3.0-or-later"
    },
    "downloads": {
-    "count": 624248,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 712766,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -361,9 +361,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 827944,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 956096,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -374,9 +374,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 593386,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 718693,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -387,9 +387,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 677707,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 784328,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -400,9 +400,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 735111,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 859478,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -413,9 +413,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 2850,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 10369,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -434,9 +434,9 @@
     "@audio/decode-mp3@1.3.1": "MIT AND LGPL-2.1-only AND Zlib"
    },
    "downloads": {
-    "count": 553379,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 660183,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -444,9 +444,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 687139,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 783038,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -459,9 +459,9 @@
     "@audio/decode-mp3@1.3.1": "MIT AND LGPL-2.1-only AND Zlib"
    },
    "downloads": {
-    "count": 553320,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 660346,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -472,9 +472,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 593418,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 719453,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -485,9 +485,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 594425,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 721772,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -502,9 +502,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 737242,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 854780,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -515,9 +515,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 5399,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 12762,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -528,9 +528,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 553613,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 660769,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -543,9 +543,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 737353,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 851783,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -574,9 +574,9 @@
     "codec-parser@2.5.0": "LGPL-3.0-or-later"
    },
    "downloads": {
-    "count": 566903,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 665687,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -587,9 +587,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 553317,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 660115,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -602,9 +602,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 768577,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 890246,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -619,9 +619,9 @@
     "qoa-format@1.0.1"
    ],
    "downloads": {
-    "count": 684036,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 772464,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -633,9 +633,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 554902,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 662309,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -650,9 +650,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 723704,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 830412,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -660,9 +660,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 734868,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 850305,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -673,9 +673,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 555014,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 662380,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -713,9 +713,9 @@
     "codec-parser@2.5.0": "LGPL-3.0-or-later"
    },
    "downloads": {
-    "count": 715704,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 838233,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -726,9 +726,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 684412,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 780568,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/decode"
   },
@@ -742,9 +742,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2376,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3331,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/defeedback"
   },
@@ -754,9 +754,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2196,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2955,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/defeedback"
   },
@@ -766,9 +766,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2305,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3083,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/defeedback"
   },
@@ -776,9 +776,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2216,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2956,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/defeedback"
   },
@@ -820,9 +820,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3493,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5058,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -832,9 +832,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2925,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4051,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -849,9 +849,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3282,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4474,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -861,9 +861,9 @@
     "@audio/lpc@1.2.0"
    ],
    "downloads": {
-    "count": 3456,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4475,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -874,9 +874,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3656,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5108,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -886,9 +886,9 @@
     "@audio/lpc@1.2.0"
    ],
    "downloads": {
-    "count": 3148,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4222,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -898,9 +898,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 459,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 749,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -910,9 +910,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 5706,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 7384,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -922,9 +922,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 3490,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4985,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -936,9 +936,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3469,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4624,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -952,9 +952,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2790,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3757,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -970,9 +970,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3097,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4765,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -996,9 +996,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3630,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5099,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -1010,9 +1010,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3440,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5091,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -1027,9 +1027,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2972,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4047,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -1042,9 +1042,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3575,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5217,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -1059,9 +1059,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3065,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3942,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -1074,9 +1074,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3273,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4842,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -1089,9 +1089,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3655,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5236,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -1124,9 +1124,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2278,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3197,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1136,9 +1136,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 3366,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4589,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1146,9 +1146,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 20225,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 25147,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1160,9 +1160,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 4949,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 7113,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1173,9 +1173,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 3139,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4273,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1183,9 +1183,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3819,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4712,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1195,9 +1195,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 4237,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6713,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1208,9 +1208,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 3373,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4570,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1220,9 +1220,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 4394,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6569,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1230,9 +1230,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2424,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3364,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1240,9 +1240,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3541,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4790,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1257,9 +1257,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2325,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3280,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1270,9 +1270,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 3379,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4589,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1282,9 +1282,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 2311,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3203,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1292,9 +1292,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3131,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4207,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1305,9 +1305,9 @@
     "@audio/dynamics-expander@0.2.2"
    ],
    "downloads": {
-    "count": 3348,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4562,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1318,9 +1318,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 3356,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4566,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1331,9 +1331,9 @@
     "@audio/dynamics-envelope@0.1.4"
    ],
    "downloads": {
-    "count": 3384,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4631,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/dynamics"
   },
@@ -1372,9 +1372,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2106,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3027,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1382,9 +1382,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3118,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4255,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1392,9 +1392,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3152,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4273,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1402,9 +1402,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3112,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4237,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1412,9 +1412,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2235,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3186,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1422,9 +1422,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3376,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4577,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1432,9 +1432,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3119,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4295,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1442,9 +1442,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2213,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3117,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1452,9 +1452,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3134,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4287,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1462,29 +1462,29 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1945,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3010,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
   "@audio/effect-graindelay": {
    "licence": "MIT",
    "installs": [],
+   "repo": "audiojs/effect",
    "downloads": {
-    "count": 3185,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
-   },
-   "repo": "audiojs/effect"
+    "count": 4238,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   }
   },
   "@audio/effect-lofi": {
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3203,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4283,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1492,9 +1492,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1733,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2499,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1502,9 +1502,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3124,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4254,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1512,9 +1512,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3128,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4311,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1522,9 +1522,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3147,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4260,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1532,9 +1532,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3121,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4198,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1542,9 +1542,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3133,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4244,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1557,9 +1557,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3156,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4308,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1567,9 +1567,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2252,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3226,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1577,9 +1577,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2234,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3183,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1587,9 +1587,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3129,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4263,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1597,9 +1597,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3110,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4242,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1607,9 +1607,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2220,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3155,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1617,9 +1617,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2268,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3216,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1627,9 +1627,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2336,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3190,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
@@ -1637,27 +1637,28 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3117,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4249,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/effect"
   },
   "@audio/encode": {
    "licence": "MIT",
    "installs": [
-    "@audio/encode-aac@1.2.1",
+    "@audio/encode-aac-fdk@1.0.0",
+    "@audio/encode-aac@1.3.0",
     "@audio/encode-aiff@1.4.2",
     "@audio/encode-alac@1.0.2",
     "@audio/encode-caf@1.3.2",
-    "@audio/encode-flac@1.4.3",
-    "@audio/encode-gsm@0.1.0",
-    "@audio/encode-mp3@2.0.1",
-    "@audio/encode-mp4@1.2.1",
-    "@audio/encode-ogg@1.3.1",
-    "@audio/encode-opus@1.3.2",
+    "@audio/encode-flac@1.4.4",
+    "@audio/encode-gsm@0.1.1",
+    "@audio/encode-mp3@2.0.2",
+    "@audio/encode-mp4@1.2.2",
+    "@audio/encode-ogg@1.3.2",
+    "@audio/encode-opus@1.3.3",
     "@audio/encode-qoa@1.3.1",
-    "@audio/encode-wav@1.5.3",
+    "@audio/encode-wav@1.5.4",
     "@audio/encode-wavpack@1.0.2",
     "@audio/encode-webm@1.3.1",
     "@audio/resample-polyphase@1.1.1",
@@ -1665,14 +1666,18 @@
     "@thi.ng/errors@2.6.16",
     "qoa-format@1.0.1"
    ],
+   "optional": [
+    "@audio/encode-aac-fdk@1.0.0"
+   ],
    "nonPermissive": {
-    "@audio/encode-aac@1.2.1": "MIT AND LGPL-2.1-or-later",
-    "@audio/encode-mp3@2.0.1": "MIT AND LGPL-2.0-or-later AND Apache-2.0"
+    "@audio/encode-aac-fdk@1.0.0": "MIT AND FDK-AAC",
+    "@audio/encode-aac@1.3.0": "MIT AND LGPL-2.1-or-later",
+    "@audio/encode-mp3@2.0.2": "MIT AND LGPL-2.0-or-later AND Apache-2.0"
    },
    "downloads": {
-    "count": 4141,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6889,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1681,11 +1686,19 @@
    "bundles": [
     "ffmpeg"
    ],
-   "installs": [],
+   "installs": [
+    "@audio/encode-aac-fdk@1.0.0"
+   ],
+   "optional": [
+    "@audio/encode-aac-fdk@1.0.0"
+   ],
+   "nonPermissive": {
+    "@audio/encode-aac-fdk@1.0.0": "MIT AND FDK-AAC"
+   },
    "downloads": {
-    "count": 5826,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 9901,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1695,15 +1708,20 @@
     "fdk-aac"
    ],
    "installs": [],
+   "downloads": {
+    "count": 1322,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
    "repo": "audiojs/encode"
   },
   "@audio/encode-aiff": {
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 4081,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6376,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1713,21 +1731,26 @@
     "alac"
    ],
    "installs": [
-    "@audio/encode-aac@1.2.1",
-    "@audio/encode-flac@1.4.3",
-    "@audio/encode-mp3@2.0.1",
-    "@audio/encode-mp4@1.2.1",
-    "@audio/encode-opus@1.3.2",
+    "@audio/encode-aac-fdk@1.0.0",
+    "@audio/encode-aac@1.3.0",
+    "@audio/encode-flac@1.4.4",
+    "@audio/encode-mp3@2.0.2",
+    "@audio/encode-mp4@1.2.2",
+    "@audio/encode-opus@1.3.3",
     "@audio/resample-polyphase@1.1.1"
    ],
+   "optional": [
+    "@audio/encode-aac-fdk@1.0.0"
+   ],
    "nonPermissive": {
-    "@audio/encode-aac@1.2.1": "MIT AND LGPL-2.1-or-later",
-    "@audio/encode-mp3@2.0.1": "MIT AND LGPL-2.0-or-later AND Apache-2.0"
+    "@audio/encode-aac-fdk@1.0.0": "MIT AND FDK-AAC",
+    "@audio/encode-aac@1.3.0": "MIT AND LGPL-2.1-or-later",
+    "@audio/encode-mp3@2.0.2": "MIT AND LGPL-2.0-or-later AND Apache-2.0"
    },
    "downloads": {
-    "count": 3797,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6433,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1735,9 +1758,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3909,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6446,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1748,9 +1771,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 9534,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 20370,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1761,9 +1784,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 3758,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6529,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1776,29 +1799,34 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 14691,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 42572,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
   "@audio/encode-mp4": {
    "licence": "MIT",
    "installs": [
-    "@audio/encode-aac@1.2.1",
-    "@audio/encode-flac@1.4.3",
-    "@audio/encode-mp3@2.0.1",
-    "@audio/encode-opus@1.3.2",
+    "@audio/encode-aac-fdk@1.0.0",
+    "@audio/encode-aac@1.3.0",
+    "@audio/encode-flac@1.4.4",
+    "@audio/encode-mp3@2.0.2",
+    "@audio/encode-opus@1.3.3",
     "@audio/resample-polyphase@1.1.1"
    ],
+   "optional": [
+    "@audio/encode-aac-fdk@1.0.0"
+   ],
    "nonPermissive": {
-    "@audio/encode-aac@1.2.1": "MIT AND LGPL-2.1-or-later",
-    "@audio/encode-mp3@2.0.1": "MIT AND LGPL-2.0-or-later AND Apache-2.0"
+    "@audio/encode-aac-fdk@1.0.0": "MIT AND FDK-AAC",
+    "@audio/encode-aac@1.3.0": "MIT AND LGPL-2.1-or-later",
+    "@audio/encode-mp3@2.0.2": "MIT AND LGPL-2.0-or-later AND Apache-2.0"
    },
    "downloads": {
-    "count": 4610,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 8092,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1812,9 +1840,9 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 9408,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 21902,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1827,9 +1855,9 @@
     "@audio/resample-polyphase@1.1.1"
    ],
    "downloads": {
-    "count": 81733,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 128232,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1841,9 +1869,9 @@
     "qoa-format@1.0.1"
    ],
    "downloads": {
-    "count": 3871,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6421,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1851,9 +1879,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 8025,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 31869,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1864,22 +1892,22 @@
    ],
    "installs": [],
    "downloads": {
-    "count": 3755,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6330,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
   "@audio/encode-webm": {
    "licence": "MIT",
    "installs": [
-    "@audio/encode-opus@1.3.2",
+    "@audio/encode-opus@1.3.3",
     "@audio/resample-polyphase@1.1.1"
    ],
    "downloads": {
-    "count": 4264,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6921,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/encode"
   },
@@ -1902,9 +1930,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2527,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3260,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1914,9 +1942,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2359,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3296,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1927,9 +1955,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3302,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4300,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1939,9 +1967,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2643,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3285,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1951,9 +1979,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2248,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2907,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1963,9 +1991,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2153,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2830,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1975,9 +2003,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 3207,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4332,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1987,9 +2015,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2113,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2777,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -1999,9 +2027,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2133,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2785,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -2011,9 +2039,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2214,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2861,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -2023,9 +2051,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 3215,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4266,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/eq"
   },
@@ -2047,9 +2075,9 @@
     "@audio/filter-variable@1.3.0"
    ],
    "downloads": {
-    "count": 2588,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3334,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2059,9 +2087,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2438,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3369,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2069,9 +2097,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2335,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3216,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2079,9 +2107,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2306,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3258,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2089,9 +2117,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2318,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3242,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2099,9 +2127,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3512,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4643,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2109,9 +2137,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3442,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4677,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2119,9 +2147,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3497,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4670,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2129,9 +2157,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3474,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4674,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2139,9 +2167,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2334,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3272,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2149,9 +2177,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2340,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3297,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2159,9 +2187,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2360,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3391,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2171,9 +2199,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2373,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3340,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -2191,9 +2219,9 @@
     "@audio/weighting-k@1.3.0"
    ],
    "downloads": {
-    "count": 2144,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3031,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2201,9 +2229,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2150,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2849,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2211,9 +2239,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2178,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2859,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2224,9 +2252,9 @@
     "@audio/weighting-k@1.3.0"
    ],
    "downloads": {
-    "count": 2215,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2929,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2237,9 +2265,9 @@
     "@audio/weighting-k@1.3.0"
    ],
    "downloads": {
-    "count": 26463,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 22208,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2251,9 +2279,9 @@
     "@audio/weighting-k@1.3.0"
    ],
    "downloads": {
-    "count": 2453,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3877,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2261,9 +2289,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2162,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2831,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2271,9 +2299,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 7243,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 15869,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/loudness"
   },
@@ -2281,9 +2309,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3480,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4274,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -2291,7 +2319,7 @@
    "licence": "MIT",
    "installs": [
     "@audio/biquad@1.3.0",
-    "@audio/encode-wav@1.5.3",
+    "@audio/encode-wav@1.5.4",
     "@audio/eq-fir@1.0.2",
     "@audio/eq-fit@0.1.1",
     "@audio/eq-parametric@1.1.2",
@@ -2310,9 +2338,9 @@
     "@audio/eq-fit@0.1.1"
    ],
    "downloads": {
-    "count": 349,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 467,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2323,9 +2351,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 77,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 94,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2333,7 +2361,7 @@
    "licence": "MIT",
    "installs": [
     "@audio/biquad@1.3.0",
-    "@audio/encode-wav@1.5.3",
+    "@audio/encode-wav@1.5.4",
     "@audio/eq-fir@1.0.2",
     "@audio/eq-fit@0.1.1",
     "@audio/eq-parametric@1.1.2",
@@ -2345,9 +2373,9 @@
     "@audio/eq-fit@0.1.1"
    ],
    "downloads": {
-    "count": 78,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 101,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2357,9 +2385,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1124,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 1700,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2370,9 +2398,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1127,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 1708,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2383,9 +2411,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 199,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 111,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2395,9 +2423,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1133,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 1731,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2418,9 +2446,59 @@
     "@audio/mic-win32-x64@1.5.1"
    ],
    "downloads": {
-    "count": 2851,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2866,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/mic"
+  },
+  "@audio/mic-darwin-arm64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 166,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/mic"
+  },
+  "@audio/mic-darwin-x64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 121,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/mic"
+  },
+  "@audio/mic-linux-arm64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 193,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/mic"
+  },
+  "@audio/mic-linux-x64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 2615,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/mic"
+  },
+  "@audio/mic-win32-x64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 206,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mic"
   },
@@ -2446,9 +2524,9 @@
     "@audio/musicxml@^0.1.0"
    ],
    "downloads": {
-    "count": 52,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 81,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/midi"
   },
@@ -2456,9 +2534,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1171,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 1717,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/midi"
   },
@@ -2478,9 +2556,9 @@
     "@audio/synth-voice@1.3.0"
    ],
    "downloads": {
-    "count": 42,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 132,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/midi"
   },
@@ -2488,9 +2566,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1168,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 1644,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/midi"
   },
@@ -2519,9 +2597,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2113,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2917,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2529,9 +2607,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1885,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2637,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2539,9 +2617,9 @@
    "licence": "GPL-2.0-or-later",
    "installs": [],
    "downloads": {
-    "count": 1535,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2022,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2551,9 +2629,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3489,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4504,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2564,9 +2642,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2130,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2778,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2577,9 +2655,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2138,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2821,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2591,9 +2669,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2125,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2769,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2603,9 +2681,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2145,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2785,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2613,9 +2691,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3563,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4466,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2625,9 +2703,9 @@
     "@audio/pitch-yin@1.1.0"
    ],
    "downloads": {
-    "count": 2102,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2755,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2637,9 +2715,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2209,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2832,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2649,9 +2727,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1579,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2101,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2663,9 +2741,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2114,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2768,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2676,9 +2754,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2148,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2784,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2690,9 +2768,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2132,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2783,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2703,9 +2781,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2109,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2764,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2717,9 +2795,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2221,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2863,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/mir"
   },
@@ -2727,11 +2805,136 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1353,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 1873,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/midi"
+  },
+  "@audio/neural-denoise": {
+   "licence": "BSD-3-Clause AND MIT",
+   "installs": [
+    "@audio/neural-runtime@0.2.1",
+    "@audio/resample-sinc@1.4.0"
+   ],
+   "downloads": {
+    "count": 3938,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-pitch": {
+   "licence": "MIT",
+   "installs": [
+    "fourier-transform@2.8.0"
+   ],
+   "downloads": {
+    "count": 1859,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-quality": {
+   "licence": "MIT",
+   "installs": [
+    "@audio/neural-runtime@0.2.1"
+   ],
+   "downloads": {
+    "count": 1127,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-restore": {
+   "licence": "MIT",
+   "installs": [
+    "@audio/neural-runtime@0.2.1",
+    "@audio/resample-sinc@1.4.0",
+    "fourier-transform@2.8.0"
+   ],
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-runtime": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 12353,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-separate": {
+   "licence": "MIT",
+   "installs": [
+    "@audio/neural-runtime@0.2.1",
+    "@audio/resample-sinc@1.4.0",
+    "fourier-transform@2.8.0"
+   ],
+   "downloads": {
+    "count": 11833,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-tag": {
+   "licence": "Apache-2.0",
+   "installs": [
+    "@audio/neural-runtime@0.2.1",
+    "@audio/resample-sinc@1.4.0",
+    "fourier-transform@2.8.0"
+   ],
+   "downloads": {
+    "count": 2477,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-timbre": {
+   "licence": "MIT",
+   "installs": [
+    "@audio/neural-runtime@0.2.1",
+    "@audio/resample-sinc@1.4.0",
+    "fourier-transform@2.8.0"
+   ],
+   "downloads": {
+    "count": 63,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-transcribe": {
+   "licence": "Apache-2.0",
+   "installs": [
+    "@audio/neural-runtime@0.2.1",
+    "@audio/resample-sinc@1.4.0"
+   ],
+   "downloads": {
+    "count": 2161,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
+  },
+  "@audio/neural-vocode": {
+   "licence": "MIT",
+   "installs": [
+    "@audio/neural-runtime@0.2.1",
+    "@audio/resample-sinc@1.4.0",
+    "fourier-transform@2.8.0"
+   ],
+   "downloads": {
+    "count": 1840,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/neural"
   },
   "@audio/noise-estimate": {
    "licence": "MIT",
@@ -2741,9 +2944,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3883,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5315,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -2751,9 +2954,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 6331,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 6219,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/note"
   },
@@ -2764,9 +2967,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 15573,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 17947,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/beat"
   },
@@ -2784,9 +2987,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2931,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4088,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2794,9 +2997,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2422,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3535,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2804,9 +3007,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2431,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3534,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2816,9 +3019,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2438,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3530,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2828,9 +3031,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2430,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3538,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2838,9 +3041,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3791,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4560,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2850,9 +3053,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 7479,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 8553,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2862,9 +3065,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2470,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3561,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
@@ -2872,28 +3075,43 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 5453,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 7638,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pitch"
   },
   "@audio/plugin": {
    "licence": "MIT",
    "installs": [
-    "@audio/plugin-vst@0.0.1",
+    "@audio/plugin-vst@0.0.2",
     "@audio/plugin-wam@0.1.2"
    ],
+   "downloads": {
+    "count": 488,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
    "repo": "audiojs/plugin"
   },
   "@audio/plugin-vst": {
    "licence": "MIT",
    "installs": [],
+   "downloads": {
+    "count": 549,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
    "repo": "audiojs/plugin"
   },
   "@audio/plugin-wam": {
    "licence": "MIT",
    "installs": [],
+   "downloads": {
+    "count": 369,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
    "repo": "audiojs/plugin"
   },
   "@audio/quality": {
@@ -2902,9 +3120,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3259,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4369,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/measure"
   },
@@ -2916,9 +3134,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 306,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 351,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/resample"
   },
@@ -2926,9 +3144,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 125,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 133,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/resample"
   },
@@ -2936,9 +3154,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 31879,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 72646,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/resample"
   },
@@ -2946,9 +3164,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 9416,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 15601,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/resample"
   },
@@ -2965,9 +3183,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2083,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2949,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -2977,9 +3195,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2300,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3259,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -2987,9 +3205,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3329,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4522,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -2997,9 +3215,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3335,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4571,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -3007,9 +3225,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3401,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4609,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -3017,9 +3235,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3308,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4558,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -3027,9 +3245,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2213,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3151,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -3037,9 +3255,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3328,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4542,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/reverb"
   },
@@ -3058,9 +3276,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2116,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2971,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/saturate"
   },
@@ -3075,9 +3293,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2222,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3169,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/saturate"
   },
@@ -3087,9 +3305,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 2224,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3183,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/saturate"
   },
@@ -3099,9 +3317,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 2238,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3178,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/saturate"
   },
@@ -3111,9 +3329,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 2317,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3309,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/saturate"
   },
@@ -3123,9 +3341,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 2226,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3156,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/saturate"
   },
@@ -3133,9 +3351,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 44,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 323,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    }
   },
   "@audio/shift": {
@@ -3164,9 +3382,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3458,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4900,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3176,9 +3394,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 3193,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4874,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3189,9 +3407,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3321,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4897,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3201,9 +3419,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 3167,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4842,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3214,9 +3432,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3172,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4838,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3231,9 +3449,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3180,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4828,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3244,9 +3462,9 @@
     "@audio/shift-delay@1.2.0"
    ],
    "downloads": {
-    "count": 3184,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4961,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3257,9 +3475,9 @@
     "@audio/stretch-wsola@1.2.0"
    ],
    "downloads": {
-    "count": 3190,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4897,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3270,9 +3488,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3221,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4859,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3284,9 +3502,9 @@
     "@audio/stretch-wsola@2.0.0"
    ],
    "downloads": {
-    "count": 3282,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4980,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3297,9 +3515,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3160,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4852,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3310,9 +3528,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2999,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3970,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3322,9 +3540,9 @@
     "@audio/resample-sinc@1.4.0"
    ],
    "downloads": {
-    "count": 3195,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4856,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3335,9 +3553,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3195,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4874,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3348,9 +3566,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3243,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4888,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3361,9 +3579,9 @@
     "@audio/stretch-wsola@1.2.0"
    ],
    "downloads": {
-    "count": 3193,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4888,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/shift"
   },
@@ -3378,9 +3596,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 45,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 53,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/sinusoidal"
   },
@@ -3393,9 +3611,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 35,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 54,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/sinusoidal"
   },
@@ -3403,9 +3621,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 36,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 42,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/sinusoidal"
   },
@@ -3417,9 +3635,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3047,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3922,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/sinusoidal"
   },
@@ -3444,9 +3662,9 @@
     "@audio/spatial-binaural@^0.1.1"
    ],
    "downloads": {
-    "count": 2135,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2997,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3457,9 +3675,9 @@
     "@audio/spatial-binaural@^0.1.1"
    ],
    "downloads": {
-    "count": 1919,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2955,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3467,9 +3685,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2198,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3178,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3477,9 +3695,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3720,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5758,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3487,9 +3705,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1697,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2475,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3499,9 +3717,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 1701,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2490,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3509,9 +3727,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1705,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2482,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3519,9 +3737,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2213,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3177,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3529,9 +3747,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3086,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4237,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3539,9 +3757,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2490,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3391,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3549,9 +3767,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2194,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3157,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3559,9 +3777,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2231,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3190,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3569,9 +3787,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2201,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3157,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spatial"
   },
@@ -3592,9 +3810,59 @@
     "@audio/speaker-win32-x64@2.3.3"
    ],
    "downloads": {
-    "count": 20265,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 32370,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/speaker"
+  },
+  "@audio/speaker-darwin-arm64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 7636,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/speaker"
+  },
+  "@audio/speaker-darwin-x64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 7174,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/speaker"
+  },
+  "@audio/speaker-linux-arm64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 7687,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/speaker"
+  },
+  "@audio/speaker-linux-x64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 31207,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
+   },
+   "repo": "audiojs/speaker"
+  },
+  "@audio/speaker-win32-x64": {
+   "licence": "MIT",
+   "installs": [],
+   "downloads": {
+    "count": 7411,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/speaker"
   },
@@ -3621,9 +3889,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2137,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3052,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3631,9 +3899,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1713,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2510,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3643,9 +3911,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2008,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2719,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3653,9 +3921,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1725,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2509,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3663,9 +3931,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1714,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2494,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3675,9 +3943,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1992,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2679,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3685,9 +3953,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1716,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2502,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3697,9 +3965,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2021,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2709,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3709,9 +3977,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1750,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2499,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3721,9 +3989,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1718,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2494,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3733,9 +4001,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2319,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2924,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3745,9 +4013,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2186,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2814,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3755,9 +4023,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 4218,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5772,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3767,9 +4035,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2074,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2816,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3779,9 +4047,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2017,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2736,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3791,9 +4059,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2017,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2732,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3801,9 +4069,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2138,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2830,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3811,9 +4079,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2007,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2679,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/spectral"
   },
@@ -3823,9 +4091,9 @@
     "@audio/filter-resonator@1.3.0"
    ],
    "downloads": {
-    "count": 31,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 43,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -3835,9 +4103,9 @@
     "@audio/lpc@1.2.0"
    ],
    "downloads": {
-    "count": 37,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 52,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -3847,9 +4115,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 38,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 49,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/filter"
   },
@@ -3860,9 +4128,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 4132,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5625,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stft"
   },
@@ -3883,9 +4151,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 4037,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5585,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3898,9 +4166,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3041,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4269,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3910,9 +4178,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3300,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4976,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3922,9 +4190,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3185,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4488,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3934,9 +4202,9 @@
     "@audio/stretch-wsola@2.0.0"
    ],
    "downloads": {
-    "count": 3508,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5229,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3946,9 +4214,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3032,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4309,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3959,9 +4227,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3447,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5171,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3972,9 +4240,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2984,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4200,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3984,9 +4252,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3011,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4240,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -3997,9 +4265,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3141,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4313,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -4007,9 +4275,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 10404,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 97209,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/stretch"
   },
@@ -4017,9 +4285,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 44,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 58,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/midi"
   },
@@ -4050,9 +4318,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 2321,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3198,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4060,9 +4328,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2104,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3047,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4070,9 +4338,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2312,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3353,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4080,9 +4348,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1709,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2498,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4090,9 +4358,9 @@
    "licence": "Apache-2.0",
    "installs": [],
    "downloads": {
-    "count": 2713,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3673,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4100,9 +4368,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2085,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3141,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4110,9 +4378,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2058,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3054,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4120,9 +4388,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1718,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2497,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4130,9 +4398,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2285,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3273,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4142,9 +4410,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1737,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2504,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4152,9 +4420,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 3350,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4748,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4162,9 +4430,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2318,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3397,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4172,9 +4440,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2351,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3336,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4187,9 +4455,9 @@
     "@audio/synth-voice@1.3.0"
    ],
    "downloads": {
-    "count": 2262,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3352,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4197,9 +4465,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2208,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3170,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4207,9 +4475,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2005,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2927,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4219,9 +4487,9 @@
     "@audio/synth-osc@1.2.0"
    ],
    "downloads": {
-    "count": 2129,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3033,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4229,9 +4497,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1939,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2999,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4242,9 +4510,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1907,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2749,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4256,9 +4524,9 @@
     "@audio/synth-osc@1.2.0"
    ],
    "downloads": {
-    "count": 2281,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3416,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4266,9 +4534,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1936,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2775,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/synth"
   },
@@ -4276,9 +4544,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 47,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 40,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/test"
   },
@@ -4298,9 +4566,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 1856,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2710,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/tune"
   },
@@ -4311,9 +4579,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3547,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2960,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/tune"
   },
@@ -4328,9 +4596,9 @@
     "@audio/stretch-wsola@2.0.0"
    ],
    "downloads": {
-    "count": 1716,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2512,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/tune"
   },
@@ -4343,9 +4611,9 @@
     "fourier-transform@2.8.0"
    ],
    "downloads": {
-    "count": 3598,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3381,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/tune"
   },
@@ -4358,9 +4626,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3345,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4185,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/denoise"
   },
@@ -4370,9 +4638,9 @@
     "@audio/spatial-midside@1.2.0"
    ],
    "downloads": {
-    "count": 2155,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 2789,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/vocals"
   },
@@ -4384,9 +4652,9 @@
     "@audio/voice-voder@1.0.2"
    ],
    "downloads": {
-    "count": 58,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 67,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/voice"
   },
@@ -4394,9 +4662,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 28,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 48,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/voice"
   },
@@ -4404,9 +4672,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 45,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 59,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/voice"
   },
@@ -4414,9 +4682,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 37,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 74,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/voice"
   },
@@ -4435,9 +4703,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2515,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3259,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4449,9 +4717,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2342,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3308,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4463,9 +4731,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2342,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3271,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4477,9 +4745,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2330,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3285,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4491,9 +4759,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2300,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3231,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4505,9 +4773,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 2390,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3324,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4517,9 +4785,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 26824,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 23300,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4529,9 +4797,9 @@
     "@audio/biquad@1.3.0"
    ],
    "downloads": {
-    "count": 2541,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3268,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/weighting"
   },
@@ -4541,9 +4809,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 3344,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 4116,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/window"
   },
@@ -4551,9 +4819,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 331,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 278,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/a-weighting"
   },
@@ -4667,21 +4935,22 @@
     "@audio/effect-vibrato@2.1.0",
     "@audio/effect-wah@1.2.0",
     "@audio/effect@2.4.0",
-    "@audio/encode-aac@1.2.1",
+    "@audio/encode-aac-fdk@1.0.0",
+    "@audio/encode-aac@1.3.0",
     "@audio/encode-aiff@1.4.2",
     "@audio/encode-alac@1.0.2",
     "@audio/encode-caf@1.3.2",
-    "@audio/encode-flac@1.4.3",
-    "@audio/encode-gsm@0.1.0",
-    "@audio/encode-mp3@2.0.1",
-    "@audio/encode-mp4@1.2.1",
-    "@audio/encode-ogg@1.3.1",
-    "@audio/encode-opus@1.3.2",
+    "@audio/encode-flac@1.4.4",
+    "@audio/encode-gsm@0.1.1",
+    "@audio/encode-mp3@2.0.2",
+    "@audio/encode-mp4@1.2.2",
+    "@audio/encode-ogg@1.3.2",
+    "@audio/encode-opus@1.3.3",
     "@audio/encode-qoa@1.3.1",
-    "@audio/encode-wav@1.5.3",
+    "@audio/encode-wav@1.5.4",
     "@audio/encode-wavpack@1.0.2",
     "@audio/encode-webm@1.3.1",
-    "@audio/encode@1.12.0",
+    "@audio/encode@1.13.0",
     "@audio/eq-baxandall@1.3.0",
     "@audio/eq-crossover@1.0.2",
     "@audio/eq-dynamic@1.3.0",
@@ -4967,6 +5236,7 @@
     "@audio/effect-vibrato@2.1.0",
     "@audio/effect-wah@1.2.0",
     "@audio/effect@2.4.0",
+    "@audio/encode-aac-fdk@1.0.0",
     "@audio/loudness-contrast@1.0.4",
     "@audio/loudness-dr@1.1.4",
     "@audio/loudness-lra@1.3.0",
@@ -5114,17 +5384,18 @@
     "@audio/decode-vorbis@1.3.4": "MIT AND BSD-3-Clause AND LGPL-3.0-or-later AND Zlib",
     "@audio/decode-webm@1.6.1": "MIT AND BSD-3-Clause AND LGPL-3.0-or-later AND Zlib",
     "@audio/decode-wma@1.4.0": "LGPL-2.1-or-later",
-    "@audio/encode-aac@1.2.1": "MIT AND LGPL-2.1-or-later",
-    "@audio/encode-mp3@2.0.1": "MIT AND LGPL-2.0-or-later AND Apache-2.0",
+    "@audio/encode-aac-fdk@1.0.0": "MIT AND FDK-AAC",
+    "@audio/encode-aac@1.3.0": "MIT AND LGPL-2.1-or-later",
+    "@audio/encode-mp3@2.0.2": "MIT AND LGPL-2.0-or-later AND Apache-2.0",
     "codec-parser@2.5.0": "LGPL-3.0-or-later"
    },
    "unread": [
     "@audio/spatial-binaural@^0.1.1"
    ],
    "downloads": {
-    "count": 3882,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 5001,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/audio"
   },
@@ -5132,9 +5403,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 858676,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 790164,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/audio-buffer"
   },
@@ -5156,9 +5427,9 @@
     "@audio/speaker-win32-x64@2.3.3"
    ],
    "downloads": {
-    "count": 15252,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 10178,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/speaker"
   },
@@ -5166,9 +5437,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 1575067,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 1571443,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/audio-type"
   },
@@ -5178,9 +5449,9 @@
     "window-function@3.0.3"
    ],
    "downloads": {
-    "count": 25363,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 36544,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "scijs/digital-filter"
   },
@@ -5188,9 +5459,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 133842,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 172352,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "scijs/fourier-transform"
   },
@@ -5198,9 +5469,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2318,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3199,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "dy/gl-spectrogram"
   },
@@ -5208,9 +5479,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 2492,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 3428,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "dy/gl-waveform"
   },
@@ -5218,9 +5489,9 @@
    "licence": "(MIT AND OFL-1.1)",
    "installs": [],
    "downloads": {
-    "count": 81,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 104,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "dy/linefont"
   },
@@ -5230,9 +5501,9 @@
     "@audio/resample-polyphase@1.1.1"
    ],
    "downloads": {
-    "count": 132885,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 125771,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/pcm-convert"
   },
@@ -5240,9 +5511,9 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 21685,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 32003,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/periodic-function"
   },
@@ -5357,21 +5628,22 @@
     "@audio/effect-vibrato@2.1.0",
     "@audio/effect-wah@1.2.0",
     "@audio/effect@2.4.0",
-    "@audio/encode-aac@1.2.1",
+    "@audio/encode-aac-fdk@1.0.0",
+    "@audio/encode-aac@1.3.0",
     "@audio/encode-aiff@1.4.2",
     "@audio/encode-alac@1.0.2",
     "@audio/encode-caf@1.3.2",
-    "@audio/encode-flac@1.4.3",
-    "@audio/encode-gsm@0.1.0",
-    "@audio/encode-mp3@2.0.1",
-    "@audio/encode-mp4@1.2.1",
-    "@audio/encode-ogg@1.3.1",
-    "@audio/encode-opus@1.3.2",
+    "@audio/encode-flac@1.4.4",
+    "@audio/encode-gsm@0.1.1",
+    "@audio/encode-mp3@2.0.2",
+    "@audio/encode-mp4@1.2.2",
+    "@audio/encode-ogg@1.3.2",
+    "@audio/encode-opus@1.3.3",
     "@audio/encode-qoa@1.3.1",
-    "@audio/encode-wav@1.5.3",
+    "@audio/encode-wav@1.5.4",
     "@audio/encode-wavpack@1.0.2",
     "@audio/encode-webm@1.3.1",
-    "@audio/encode@1.12.0",
+    "@audio/encode@1.13.0",
     "@audio/eq-baxandall@1.3.0",
     "@audio/eq-crossover@1.0.2",
     "@audio/eq-dynamic@1.3.0",
@@ -5566,7 +5838,7 @@
     "@wasm-audio-decoders/flac@0.2.10",
     "@webaudiomodules/sdk@0.0.12",
     "audio-type@2.8.0",
-    "audio@2.19.2",
+    "audio@2.20.0",
     "codec-parser@2.5.0",
     "digital-filter@2.4.3",
     "fourier-transform@2.8.0",
@@ -5660,6 +5932,7 @@
     "@audio/effect-vibrato@2.1.0",
     "@audio/effect-wah@1.2.0",
     "@audio/effect@2.4.0",
+    "@audio/encode-aac-fdk@1.0.0",
     "@audio/loudness-contrast@1.0.4",
     "@audio/loudness-dr@1.1.4",
     "@audio/loudness-lra@1.3.0",
@@ -5808,8 +6081,9 @@
     "@audio/decode-vorbis@1.3.4": "MIT AND BSD-3-Clause AND LGPL-3.0-or-later AND Zlib",
     "@audio/decode-webm@1.6.1": "MIT AND BSD-3-Clause AND LGPL-3.0-or-later AND Zlib",
     "@audio/decode-wma@1.4.0": "LGPL-2.1-or-later",
-    "@audio/encode-aac@1.2.1": "MIT AND LGPL-2.1-or-later",
-    "@audio/encode-mp3@2.0.1": "MIT AND LGPL-2.0-or-later AND Apache-2.0",
+    "@audio/encode-aac-fdk@1.0.0": "MIT AND FDK-AAC",
+    "@audio/encode-aac@1.3.0": "MIT AND LGPL-2.1-or-later",
+    "@audio/encode-mp3@2.0.2": "MIT AND LGPL-2.0-or-later AND Apache-2.0",
     "codec-parser@2.5.0": "LGPL-3.0-or-later",
     "wavefont@3.8.2": "(MIT AND OFL-1.1)"
    },
@@ -5817,9 +6091,9 @@
     "@audio/spatial-binaural@^0.1.1"
    ],
    "downloads": {
-    "count": 26,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 39,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audio-lab/wavearea"
   },
@@ -5827,9 +6101,9 @@
    "licence": "(MIT AND OFL-1.1)",
    "installs": [],
    "downloads": {
-    "count": 368,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 232,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "dy/wavefont"
   },
@@ -5907,9 +6181,9 @@
     "codec-parser@2.5.0": "LGPL-3.0-or-later"
    },
    "downloads": {
-    "count": 44849,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 43513,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
    "repo": "audiojs/web-audio-api"
   },
@@ -5917,11 +6191,11 @@
    "licence": "MIT",
    "installs": [],
    "downloads": {
-    "count": 49226,
-    "start": "2026-10-24",
-    "end": "2026-11-22"
+    "count": 65758,
+    "start": "2026-11-12",
+    "end": "2026-12-11"
    },
-   "repo": "scijs/window-function"
+   "repo": "audiojs/window-function"
   }
  },
  "licences": {
@@ -6054,21 +6328,21 @@
   "@audio/effect-wah@1.2.0": "MIT",
   "@audio/effect@2.4.0": "MIT",
   "@audio/encode-aac-fdk@1.0.0": "MIT AND FDK-AAC",
-  "@audio/encode-aac@1.2.1": "MIT AND LGPL-2.1-or-later",
+  "@audio/encode-aac@1.3.0": "MIT AND LGPL-2.1-or-later",
   "@audio/encode-aiff@1.4.2": "MIT",
   "@audio/encode-alac@1.0.2": "Apache-2.0",
   "@audio/encode-caf@1.3.2": "MIT",
-  "@audio/encode-flac@1.4.3": "MIT AND BSD-3-Clause",
-  "@audio/encode-gsm@0.1.0": "MIT AND TU-Berlin-2.0",
-  "@audio/encode-mp3@2.0.1": "MIT AND LGPL-2.0-or-later AND Apache-2.0",
-  "@audio/encode-mp4@1.2.1": "MIT",
-  "@audio/encode-ogg@1.3.1": "MIT AND BSD-3-Clause AND Apache-2.0",
-  "@audio/encode-opus@1.3.2": "MIT AND BSD-3-Clause",
+  "@audio/encode-flac@1.4.4": "MIT AND BSD-3-Clause",
+  "@audio/encode-gsm@0.1.1": "MIT AND TU-Berlin-2.0",
+  "@audio/encode-mp3@2.0.2": "MIT AND LGPL-2.0-or-later AND Apache-2.0",
+  "@audio/encode-mp4@1.2.2": "MIT",
+  "@audio/encode-ogg@1.3.2": "MIT AND BSD-3-Clause AND Apache-2.0",
+  "@audio/encode-opus@1.3.3": "MIT AND BSD-3-Clause",
   "@audio/encode-qoa@1.3.1": "MIT",
-  "@audio/encode-wav@1.5.3": "MIT",
+  "@audio/encode-wav@1.5.4": "MIT",
   "@audio/encode-wavpack@1.0.2": "BSD-3-Clause",
   "@audio/encode-webm@1.3.1": "MIT",
-  "@audio/encode@1.12.0": "MIT",
+  "@audio/encode@1.13.0": "MIT",
   "@audio/eq-baxandall@1.3.0": "MIT",
   "@audio/eq-crossover@1.0.2": "MIT",
   "@audio/eq-dynamic@1.3.0": "MIT",
@@ -6139,6 +6413,16 @@
   "@audio/mir@1.2.0": "MIT",
   "@audio/mir@1.3.0": "MIT",
   "@audio/musicxml@0.2.0": "MIT",
+  "@audio/neural-denoise@0.8.2": "BSD-3-Clause AND MIT",
+  "@audio/neural-pitch@0.1.1": "MIT",
+  "@audio/neural-quality@0.1.0": "MIT",
+  "@audio/neural-restore@0.1.0": "MIT",
+  "@audio/neural-runtime@0.2.1": "MIT",
+  "@audio/neural-separate@0.7.1": "MIT",
+  "@audio/neural-tag@0.1.0": "Apache-2.0",
+  "@audio/neural-timbre@0.1.1": "MIT",
+  "@audio/neural-transcribe@0.1.2": "Apache-2.0",
+  "@audio/neural-vocode@0.1.0": "MIT",
   "@audio/noise-estimate@2.4.0": "MIT",
   "@audio/note@1.1.0": "MIT",
   "@audio/onset@1.0.3": "MIT",
@@ -6153,9 +6437,9 @@
   "@audio/pitch-yin@1.1.0": "MIT",
   "@audio/pitch@2.3.0": "MIT",
   "@audio/pitch@2.4.0": "MIT",
-  "@audio/plugin-vst@0.0.1": "MIT",
+  "@audio/plugin-vst@0.0.2": "MIT",
   "@audio/plugin-wam@0.1.2": "MIT",
-  "@audio/plugin@0.1.4": "MIT",
+  "@audio/plugin@0.1.5": "MIT",
   "@audio/quality@1.0.1": "MIT",
   "@audio/resample-linear@1.0.3": "MIT",
   "@audio/resample-polyphase@1.1.1": "MIT",
@@ -6314,7 +6598,7 @@
   "audio-effect@1.0.0": "ISC",
   "audio-speaker@2.3.2": "MIT",
   "audio-type@2.8.0": "MIT",
-  "audio@2.19.2": "MIT",
+  "audio@2.20.0": "MIT",
   "automation-events@7.1.19": "MIT",
   "codec-parser@2.5.0": "LGPL-3.0-or-later",
   "digital-filter@2.4.3": "MIT",
@@ -6349,20 +6633,20 @@
    }
   },
   "audiojs/amp": {
-   "commit": "3be9dcf373928a426173dea8729dfd7f4e61781e",
+   "commit": "e33e9523abe6d762578834582839c23113d79e5f",
    "workflow": ".github/workflows/test.yml",
    "tests": 17,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/amp/actions/runs/44918952889",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/amp/actions/runs/45236791031",
+    "date": "2026-11-23"
    }
   },
   "audiojs/assert": {
    "commit": "d425f569ec181cf1e23ea3b5871bd526a96d3832"
   },
   "audiojs/audio": {
-   "commit": "f7f8b1c41e430ba0c805bcd491823722ed49c17e",
+   "commit": "abc3e9d6c23b79bbf67778fc53df692c88013980",
    "workflow": ".github/workflows/test.yml",
    "tests": 34,
    "open": [
@@ -6370,15 +6654,15 @@
     "core.js loads a module by a path built as it runs",
     "fn/deepfilter.js loads a module by a path built as it runs",
     "fn/dereverb.js loads a module by a path built as it runs",
-    "fn/auto.js loads a module by a path built as it runs",
+    "fn/enhance.js loads a module by a path built as it runs",
     "fn/parts.js loads a module by a path built as it runs",
     "parallel.js loads a module by a path built as it runs",
     "fn/wam.js loads a module by a path built as it runs"
    ],
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/audio/actions/runs/45229043845",
-    "date": "2026-11-23"
+    "run": "https://github.com/audiojs/audio/actions/runs/48755832216",
+    "date": "2026-12-11"
    }
   },
   "audiojs/audio-buffer": {
@@ -6422,13 +6706,13 @@
    }
   },
   "audiojs/chain": {
-   "commit": "ef7d00593dacde3ddca015363dfd1f2f11c93afe",
+   "commit": "35a62a30f9d78e742dc9a8597cc08c1835bff2e3",
    "workflow": ".github/workflows/test.yml",
    "tests": 27,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/chain/actions/runs/44477067558",
-    "date": "2026-11-19"
+    "run": "https://github.com/audiojs/chain/actions/runs/45243130072",
+    "date": "2026-11-23"
    }
   },
   "audiojs/decode": {
@@ -6445,7 +6729,7 @@
    }
   },
   "audiojs/defeedback": {
-   "commit": "d7bb02a482a4253dfda7a348633b26f69d6bedea",
+   "commit": "a78ae9e409e382e5649eab3f1f7f322acc372af0",
    "workflow": ".github/workflows/test.yml",
    "tests": 10,
    "open": [
@@ -6453,65 +6737,62 @@
    ],
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/defeedback/actions/runs/44922947152",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/defeedback/actions/runs/45243134355",
+    "date": "2026-11-23"
    }
   },
   "audiojs/denoise": {
-   "commit": "792da32b55115a35144e5edc80cceb423768dd75",
+   "commit": "ad46031b24e4f4ab7c626076e6ace4bf198be935",
    "workflow": ".github/workflows/test.yml",
    "tests": 268,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/denoise/actions/runs/44918942651",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/denoise/actions/runs/45250239931",
+    "date": "2026-11-23"
    }
   },
   "audiojs/dynamics": {
-   "commit": "2ee3ad97609bce4c76cb142b4ea50d7a8e4b701d",
+   "commit": "5d9a3a3354a5f286de79bd27a381ba4dc641333a",
    "workflow": ".github/workflows/test.yml",
    "tests": 92,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/dynamics/actions/runs/44918946454",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/dynamics/actions/runs/45250255854",
+    "date": "2026-11-23"
    }
   },
   "audiojs/effect": {
-   "commit": "5ff5a84c6a05693697915f91c6456b781718ea31",
+   "commit": "bc9a8e26247fdad31e2b1a5ef611eef3c584c33c",
    "workflow": ".github/workflows/test.yml",
    "tests": 138,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/effect/actions/runs/44922950779",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/effect/actions/runs/45250274202",
+    "date": "2026-11-23"
    }
   },
   "audiojs/encode": {
-   "commit": "22bf060faa4f95c4976141f397bf10f5153ffe53",
-   "workflow": ".github/workflows/test.js.yml",
-   "tests": 34,
-   "open": [
-    "test.js loads a module by a path built as it runs"
-   ],
+   "commit": "ec691796d760d1f5481d0a7499ff42b75c3e7fc0",
+   "workflow": ".github/workflows/test.yml",
+   "tests": 158,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/encode/actions/runs/44915760226",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/encode/actions/runs/47386718860",
+    "date": "2026-12-04"
    }
   },
   "audiojs/eq": {
-   "commit": "149f1d9992ee2ac594d7508ca8da11c2769e9c85",
+   "commit": "2bfaa447faca2d1380b974a9f689a13819038e81",
    "workflow": ".github/workflows/test.yml",
    "tests": 51,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/eq/actions/runs/44922957798",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/eq/actions/runs/45243093633",
+    "date": "2026-11-23"
    }
   },
   "audiojs/filter": {
-   "commit": "878f6187b8584e44591a59ec1d1c2119571f4bd8",
+   "commit": "7f6a7c197b362a4c5c85cf59e263e4cc68effaab",
    "workflow": ".github/workflows/test.yml",
    "tests": 129,
    "open": [
@@ -6521,8 +6802,8 @@
    ],
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/filter/actions/runs/44922961350",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/filter/actions/runs/45250192789",
+    "date": "2026-11-23"
    }
   },
   "audiojs/loudness": {
@@ -6581,6 +6862,16 @@
     "date": "2026-11-21"
    }
   },
+  "audiojs/neural": {
+   "commit": "9df52c7e71f3ddcd5e627a6fff8a12641c282863",
+   "workflow": ".github/workflows/test.yml",
+   "tests": 205,
+   "ci": {
+    "verdict": "success",
+    "run": "https://github.com/audiojs/neural/actions/runs/45243127342",
+    "date": "2026-11-23"
+   }
+  },
   "audiojs/note": {
    "commit": "a38e3e8d45603a1015801c68a4d6429221d9a81e",
    "workflow": ".github/workflows/test.yml",
@@ -6598,19 +6889,19 @@
    "commit": "cf8529343a67396e67490bb34561efc3060691ea"
   },
   "audiojs/pitch": {
-   "commit": "0f3d1164a8208b543cf2ac6e5e2c417f4a8f4645",
+   "commit": "e2b8f848e21936f1e7e9761b8d3ce3cd73821c8b",
    "workflow": ".github/workflows/test.yml",
    "tests": 67,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/pitch/actions/runs/44922972508",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/pitch/actions/runs/45243081655",
+    "date": "2026-11-23"
    }
   },
   "audiojs/plugin": {
-   "commit": "6f0ae9261ee90a11256562386012b0211b217b0c",
+   "commit": "684677f0ac3bb9c77f5119cddab691ff6e6a08f4",
    "workflow": ".github/workflows/test.yml",
-   "tests": 152,
+   "tests": 153,
    "open": [
     "packages/plugin-vst/test/build.test.js loads a module by a path built as it runs",
     "packages/plugin-vst/test/clap.test.js loads a module by a path built as it runs",
@@ -6638,33 +6929,33 @@
    }
   },
   "audiojs/reverb": {
-   "commit": "1821c40938f7c1b7ace04ff5820f22b96958ef05",
+   "commit": "006378f3332b424f65053994200af72fc1fba433",
    "workflow": ".github/workflows/test.yml",
    "tests": 39,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/reverb/actions/runs/44922976213",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/reverb/actions/runs/45243122440",
+    "date": "2026-11-23"
    }
   },
   "audiojs/saturate": {
-   "commit": "027ffbc02c244d3b6f215e2a0ea4bc1ca1963445",
+   "commit": "e108134aaec8cfee11fc6b1ce0c6f052a5ac2200",
    "workflow": ".github/workflows/test.yml",
    "tests": 15,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/saturate/actions/runs/44922979851",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/saturate/actions/runs/45243103762",
+    "date": "2026-11-23"
    }
   },
   "audiojs/shift": {
-   "commit": "befb75404e096f45e85463c5d25329687fb43bd5",
+   "commit": "5348bc3de29bd15547fb817f468e2d8498c7f6ff",
    "workflow": ".github/workflows/test.yml",
    "tests": 69,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/shift/actions/runs/44922983489",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/shift/actions/runs/45250206706",
+    "date": "2026-11-23"
    }
   },
   "audiojs/sinusoidal": {
@@ -6678,13 +6969,13 @@
    }
   },
   "audiojs/spatial": {
-   "commit": "656b55c20c2d241726e4eca4eff1cffee9a31aa4",
+   "commit": "058b8e07d3ebbe5c4416405393e93892671538a9",
    "workflow": ".github/workflows/test.yml",
    "tests": 66,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/spatial/actions/runs/44922986651",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/spatial/actions/runs/45250164987",
+    "date": "2026-11-23"
    }
   },
   "audiojs/speaker": {
@@ -6718,36 +7009,36 @@
    }
   },
   "audiojs/stretch": {
-   "commit": "b844b076ba770e9ac7484c91e8fcd5d2e400899d",
+   "commit": "1a8e5cc4ea89cef1638965008b3ea3c379ab5f49",
    "workflow": ".github/workflows/test.yml",
    "tests": 47,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/stretch/actions/runs/45218488144",
+    "run": "https://github.com/audiojs/stretch/actions/runs/45250176298",
     "date": "2026-11-23"
    }
   },
   "audiojs/synth": {
-   "commit": "f613513f067b83f591075580a3142b16bbbd8757",
+   "commit": "de89b0cb343f311b35bfdfe0fd9a3473f8654f3c",
    "workflow": ".github/workflows/test.yml",
    "tests": 94,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/synth/actions/runs/44926305597",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/synth/actions/runs/45250224213",
+    "date": "2026-11-23"
    }
   },
   "audiojs/test": {
    "commit": "4f8f20fffa4fa7ccf8ca4d90100d28f7701a754f"
   },
   "audiojs/tune": {
-   "commit": "9cf9bfc1bab2965da7a0c97875f504174ebe5a99",
+   "commit": "b43ce709e35a338f90643be633d6415c7467595c",
    "workflow": ".github/workflows/test.yml",
    "tests": 25,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/tune/actions/runs/44918949757",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/tune/actions/runs/45243086594",
+    "date": "2026-11-23"
    }
   },
   "audiojs/vocals": {
@@ -6781,13 +7072,13 @@
    }
   },
   "audiojs/weighting": {
-   "commit": "5af7b6f14e4481689398374dbdc19f44af52bbdb",
+   "commit": "4ea19706f227707b0d84b5426320f03586fc4d70",
    "workflow": ".github/workflows/test.yml",
    "tests": 45,
    "ci": {
     "verdict": "success",
-    "run": "https://github.com/audiojs/weighting/actions/runs/44926309621",
-    "date": "2026-11-21"
+    "run": "https://github.com/audiojs/weighting/actions/runs/45243113191",
+    "date": "2026-11-23"
    }
   },
   "audiojs/window": {
@@ -6798,6 +7089,16 @@
     "verdict": "success",
     "run": "https://github.com/audiojs/window/actions/runs/34859880654",
     "date": "2026-09-14"
+   }
+  },
+  "audiojs/window-function": {
+   "commit": "af49187a593f214a527fe32312f1da1268e3d08b",
+   "workflow": ".github/workflows/test.yml",
+   "tests": 40,
+   "ci": {
+    "verdict": "success",
+    "run": "https://github.com/scijs/window-function/actions/runs/36097879564",
+    "date": "2026-09-25"
    }
   },
   "dy/gl-spectrogram": {
@@ -6844,16 +7145,6 @@
     "verdict": "success",
     "run": "https://github.com/scijs/fourier-transform/actions/runs/44308991532",
     "date": "2026-11-18"
-   }
-  },
-  "scijs/window-function": {
-   "commit": "af49187a593f214a527fe32312f1da1268e3d08b",
-   "workflow": ".github/workflows/test.yml",
-   "tests": 40,
-   "ci": {
-    "verdict": "success",
-    "run": "https://github.com/scijs/window-function/actions/runs/36097879564",
-    "date": "2026-09-25"
    }
   }
  }

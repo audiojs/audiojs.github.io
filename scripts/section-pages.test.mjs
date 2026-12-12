@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'fs'
 import { ROOT } from './page-helpers.mjs'
-import { section } from './section-pages.mjs'
+import { section, sprite, foot, dossiers } from './section-pages.mjs'
 
 const PAGES = { lib: ['uses'], util: ['tools'], package: ['modules'], lab: ['lab'], editor: ['editor'], about: ['about', 'numbers', 'road', 'wild'], comparison: ['compare'] }
 const home = readFileSync(`${ROOT}index.html`, 'utf8')
@@ -13,6 +13,15 @@ const home = readFileSync(`${ROOT}index.html`, 'utf8')
 // show the block as it was, under old stamps
 test('each is the home\'s blocks as the home has them now', () => {
   for (const name of Object.keys(PAGES)) assert.equal(readFileSync(`${ROOT}${name}/index.html`, 'utf8'), section(name, home), `${name}/index.html: run npm run build`)
+})
+
+// and every package's dossier carries the home's sprite and foot as they are now: written by npm run modules alone, the
+// dossiers' foot stood as it was on 1 Dec, pushed so on 9 Dec, till 11 Dec; the build refreshes them now
+test('every dossier carries the home\'s sprite and foot as the home has them now', () => {
+  const [s, f] = [sprite(home), foot(home)], pages = dossiers()
+  const stale = pages.filter(p => { const html = readFileSync(ROOT + p, 'utf8'); return !html.includes(s) || !html.includes(f) })
+  assert.ok(pages.length > 300, `${pages.length} dossiers`)
+  assert.deepEqual(stale, [], 'run npm run build')
 })
 
 // (the tools' and the packages' pages have no questions: the owner, 28 Nov, "I don't think utils/packages need faq";
