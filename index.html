@@ -60,7 +60,7 @@
   <script>(root => { const theme = new URLSearchParams(location.search).get('theme'); if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; const box = root.appendChild(document.createElement('div')); box.style.cssText = 'position:absolute;visibility:hidden;width:99px;height:99px;overflow:auto;scrollbar-gutter:stable'; root.style.setProperty('--bar', box.offsetWidth - box.clientWidth + 'px'); box.remove(); root.style.setProperty('--W', innerWidth + 'px') })(document.documentElement)</script>
   <link rel="preload" href="/audio/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/audio/assets/tokens.css">
-  <link rel="stylesheet" href="/bar.css?v=33c5fcd5">
+  <link rel="stylesheet" href="/bar.css?v=1e071737">
   <script type="module" src="/bar.js?v=d20d4485"></script>
   <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/home/index.css">
@@ -173,9 +173,11 @@ await audio('/samples/music/classical/nocturne-in-e-flat.mp3')
             // (its squared paper a third quieter than the editor's own, on this page: the owner, 1 Dec, "The grid
             // instensity - we need to reduce it a bit, it takes too much attention and conflicts with onsets". The
             // skin's own ink for the grid, set on the frame's root as it loads, the frame being this origin's: white
-            // at .082 where the skin has .122, so a labelled line of the paper is .164 and a finer one .082)
+            // at half the page's rule on the dark, .082 where the skin has .122, so a labelled line of the paper is
+            // the rule's own, .164, and a finer one half of it: bar.css --dark-rule, the one place it is set)
+            const grid = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dark-rule').split('/')[1]) / 2
             new MutationObserver((_, seen) => { const frame = el.querySelector('iframe'); if (!frame) return
-              seen.disconnect(); frame.addEventListener('load', () => frame.contentDocument?.documentElement.style.setProperty('--color-screen-grid', 'rgb(255 255 255 / 0.082)')) }).observe(el, { childList: true }) }</script>
+              seen.disconnect(); frame.addEventListener('load', () => frame.contentDocument?.documentElement.style.setProperty('--color-screen-grid', `rgb(255 255 255 / ${grid})`)) }).observe(el, { childList: true }) }</script>
         </figure>
       </section>
     </div>

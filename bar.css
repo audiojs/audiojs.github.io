@@ -19,7 +19,10 @@
    * flat tone wherever it shows. What is printed on it: a name, what is read, what is small; what lights */
   --dark: #1d1d1d;
   --on-dark: oklch(92% 0 0); --on-dark-2: oklch(79% 0 0); --on-dark-3: oklch(71% 0 0); --lit: oklch(98% 0 0);
-  --dark-rule: oklch(100% 0 0 / .17);
+  /* (its rule as strong as the home's editor's labelled grid lines: index.html gives the editor's squared paper half
+   * of it, which the paper doubles on a labelled line; the owner, 13 Dec, of the menu's rows: "the dividers between
+   * menu items must be less intense (the whole token), like primary grid") */
+  --dark-rule: oklch(100% 0 0 / .164);
   /* the sheet, light, one even tone under its dots and its content alike; what is printed on it: a name, what is
    * read, what is small; a rule */
   --leaf: oklch(90% 0 0); --on-leaf: oklch(17% 0 0); --on-leaf-2: oklch(33% 0 0); --on-leaf-3: oklch(43% 0 0);

@@ -1672,7 +1672,9 @@ body.under .lab li[hidden] { display: none; }
  * step deeper, from 27 Nov till then: "definitely blue it is"; on the dark before, from 19 Nov: "The black menu
  * intro is what we need 100%"), whichever ground the page is on. Its inks the dark's: a part's name in the full one,
  * the line on it a step quieter. A hairline over each row, the first's the opening's own rule, as strong as the
- * editor's labelled grid lines over it (white at .24). A row a part of audiojs, on the page's four columns: its name
+ * editor's labelled grid lines over it: the dark's rule (bar.css --dark-rule, white at .164; .24 till 13 Dec, when
+ * the grid had been made fainter and the rules not: "the dividers between menu items must be less intense (the
+ * whole token), like primary grid"). A row a part of audiojs, on the page's four columns: its name
  * and figure in the first, a line on it in the second, beside the name ("it can be next to it in wider screens,
  * under it can be only in smaller screens ... title description can start with the same left alignment as
  * categories in tools": the second column's edge), and in the page's second half what it leads to ("links columns
@@ -1680,7 +1682,7 @@ body.under .lab li[hidden] { display: none; }
  * what it holds each the way to its place there. The row under the hand or the keys: under its name the stripe every
  * link of the site has, the menu's, 4 px ("keep hover style like we have for links - under the main titles"; bar.js
  * lays it in the name's .ticked as the row is reached: [data-ticks]) */
-#over { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: oklch(100% 0 0 / .24); --leaf-hot: var(--lit); --tint: oklch(100% 0 0 / .12);
+#over { --leaf: var(--dark); --on-leaf: var(--on-dark); --on-leaf-2: var(--on-dark-2); --on-leaf-3: var(--on-dark-3); --leaf-rule: var(--dark-rule); --leaf-hot: var(--lit); --tint: oklch(100% 0 0 / .12);
   margin-bottom: calc(-1 * var(--part)); background: var(--leaf); color: var(--on-leaf); color-scheme: dark; }
 #over .line code { font: var(--type-code); }
 /* (a row's line and its tiles stand by the name's middle, the first line of each on it, as a part's head sets its
@@ -2000,7 +2002,7 @@ body.under .lab li[hidden] { display: none; }
  * a line of the dark's own along the sheet's top, the content's width, as strong as the editor's labelled grid lines
  * over it; the sheet's first part two steps under it. The overview, where it is the first part in sight, has no rule
  * of its own over its first row: this is it */
-:is(:root:not([data-theme="light"]) .sheet.night)::after { content: ''; position: absolute; inset: 0 var(--frame-r) auto var(--frame); height: 1px; background: oklch(100% 0 0 / .24); }
+:is(:root:not([data-theme="light"]) .sheet.night)::after { content: ''; position: absolute; inset: 0 var(--frame-r) auto var(--frame); height: 1px; background: var(--dark-rule); }
 /* (and none of its own room under its last part, the questions: a cell of the dark there read as room of the
  * foot's over its figure, which fills the foot from its top) */
 :root:not([data-theme="light"]) .sheet.night { padding-top: var(--space-2xl); padding-bottom: 0; }
