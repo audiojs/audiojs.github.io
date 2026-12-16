@@ -2,6 +2,7 @@
 import { fmtTime } from '/util/util.js'
 const load = u => import(u).catch(() => new Promise(r => setTimeout(r, 300)).then(() => import(u)))
 const mirLib = load('https://esm.sh/@audio/mir@1.1.3')
+const pyinLib = load('https://esm.sh/@audio/pitch-pyin@2.1.0')
 const beatLib = load('https://esm.sh/@audio/beat@2.1.3')
 const midiLib = load('https://esm.sh/@audio/midi@1.0.2')
 const musicxmlLib = import('/util/vendor/musicxml.js?v=042c2889')
@@ -87,6 +88,20 @@ async function polyNotes(mono, fs, minMs, ui) {
   return { notes, backend: out.backend, secs: out.secs }
 }
 
+// one line at a time: pYIN's pitch track cut into notes by Tony's note model. A note's velocity is its level against
+// the loudest note's, raised to 2/3: @audio/midi-render plays velocity v at amplitude v^1.5, so the take keeps its dynamics
+async function melodyNotes(mono, fs, minMs) {
+  const { notes } = await pyinLib
+  const found = notes(mono, { fs, minDuration: minMs / 1000 })
+  const rms = found.map(n => {
+    const a = Math.floor(n.time * fs), b = Math.min(mono.length, Math.ceil((n.time + n.duration) * fs))
+    let s = 0; for (let i = a; i < b; i++) s += mono[i] * mono[i]
+    return Math.sqrt(s / Math.max(1, b - a))
+  })
+  const top = Math.max(...rms, 1e-9)
+  return found.map((n, i) => ({ time: n.time, duration: n.duration, midi: n.midi, velocity: (rms[i] / top) ** (2 / 3) }))
+}
+
 // most notes sounding at once
 function polyphony(notes) {
   const ev = notes.flatMap(n => [[n.time, 1], [n.time + n.duration, -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
@@ -130,11 +145,11 @@ const b = detect(mono.subarray(0, Math.min(n, fs * 90)), { fs })
 bpm = Math.round(b.bpm); tempoConfidence = b.confidence
   }
 
-  const { transcribe, chroma, key } = await mirLib
+  const { chroma, key } = await mirLib
   const minMs = +o.minNote || (poly ? 128 : 80)
   let notes, engine = null
   if (poly) ({ notes, ...engine } = await polyNotes(mono, fs, minMs, ui))
-  else { ui.status('Listening for notes…'); await tick(); notes = transcribe(mono, { fs, minDuration: minMs / 1000 }) }
+  else { ui.status('Following the melody…'); await tick(); notes = await melodyNotes(mono, fs, minMs) }
   if (!notes.length) throw Error('No notes detected. Try a shorter minimum note length' + (poly ? '.' : ', or Polyphonic mode.'))
 
   let keyStr, keyAuto = !o.key || o.key === 'auto', keyConfidence = null

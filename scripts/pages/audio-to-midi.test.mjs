@@ -8,7 +8,8 @@
 //    chord per onset and fills every measure exactly, the piano roll draws, and the page's faster note decoding
 //    returns exactly what Basic Pitch's own outputToNotesPoly returns on the same activations.
 // 2. Melody mode: an 8-note ascending scale (C4..C5, quarter notes at 120 BPM): report numbers, the .mid, the
-//    .musicxml and the rendered "hear it" MP3; then the manual-tempo path.
+//    .musicxml and the rendered "hear it" MP3; then the manual-tempo path; then a sung bass line in noise, its
+//    overtones louder than its fundamental: its six notes, one at a time, none an overtone.
 // Usage: node scripts/pages/audio-to-midi.test.mjs
 import { createServer } from 'http'
 import { site } from '../serve.mjs'
@@ -65,6 +66,30 @@ const STUB = `
     ;[[60, 64, 67], [65, 69, 72]].forEach((chord, k) => { for (const m of chord) { const x = window.__note(hz(m), 1, fs, 0.1); for (let i = 0; i < fs; i++) data[k * fs + i] += x[i] } })
     return { data, fs }
   }
+  // a sung bass line, B♭2 B♭2 F3 E♭3 C3 E♭3 (midi 46 46 53 51 48 51), 0.45 s a note and 50 ms between: each note 8
+  // partials whose fundamental is weaker than the 2nd to 4th (a low voice's formants lie above it), ±20 cents of
+  // 5 Hz vibrato, under seeded noise 10 dB below the line's RMS: a multiple-F0 tracker writes overtones as notes there
+  window.__bassline = () => {
+    const fs = 44100, line = [46, 46, 53, 51, 48, 51], dur = 0.45, gap = 0.05, amp = [0.35, 1, 0.9, 0.7, 0.45, 0.3, 0.2, 0.12]
+    const x = new Float32Array(Math.round(line.length * (dur + gap) * fs))
+    line.forEach((m, k) => {
+      const f0 = hz(m), o = Math.round(k * (dur + gap) * fs), N = Math.round(dur * fs)
+      let ph = 0
+      for (let i = 0; i < N; i++) {
+        const t = i / fs, f = f0 * Math.pow(2, 20 / 1200 * Math.sin(2 * Math.PI * 5 * t)), env = Math.min(1, t / 0.03, (dur - t) / 0.05)
+        ph += 2 * Math.PI * f / fs
+        let s = 0; for (let h = 0; h < amp.length; h++) s += amp[h] * Math.sin((h + 1) * ph)
+        x[o + i] = 0.08 * env * s
+      }
+    })
+    let seed = 1, y = 0, rms = 0, nr = 0
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296 - 0.5, n = new Float32Array(x.length)
+    for (let i = 0; i < n.length; i++) n[i] = y = 0.9 * y + rnd()
+    for (let i = 0; i < x.length; i++) { rms += x[i] * x[i]; nr += n[i] * n[i] }
+    const g = Math.sqrt(rms / nr) * Math.pow(10, -10 / 20)
+    for (let i = 0; i < x.length; i++) x[i] += g * n[i]
+    return { data: x, fs, line, step: dur + gap }
+  }
   window.__wavFromChannels = (channels, fs, name = 'test.wav') => {
     const N = channels[0].length, nc = channels.length
     const buf = new ArrayBuffer(44 + N * nc * 2), dv = new DataView(buf), str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)) }
@@ -76,7 +101,7 @@ const STUB = `
   window.__files = () => [...document.querySelectorAll('.panel .files a')].map(a => ({ name: a.download, href: a.href }))
   window.__parseMid = async href => {
     const { default: parse } = await import('https://esm.sh/@audio/midi-parse@1.0.2')
-    return parse(new Uint8Array(await (await fetch(href)).arrayBuffer())).notes.map(n => ({ time: n.time, midi: n.midi }))
+    return parse(new Uint8Array(await (await fetch(href)).arrayBuffer())).notes.map(n => ({ time: n.time, duration: n.duration, midi: n.midi }))
   }
 `
 
@@ -225,6 +250,15 @@ await page.evaluate(() => {
 const r2 = await page.evaluate(() => window.__done(90000))
 ok(!r2.err, 'audio-to-midi: manual tempo 120' + (r2.err ? ': ' + r2.err : ''))
 ok(/^120/.test(r2.report?.['Tempo used'] || ''), `manual tempo used: ${r2.report?.['Tempo used']}`)
+
+// a sung bass line in noise: one note at a time, its six notes in order, each onset within ±50 ms, no overtone written
+const bl = await page.evaluate(() => { const b = window.__bassline(); window.__drop(window.__wavFromChannels([b.data], b.fs, 'bassline.wav')); return { line: b.line, step: b.step } })
+const r3 = await page.evaluate(() => window.__done(90000))
+ok(!r3.err, 'melody mode: sung bass line in noise transcribed' + (r3.err ? ': ' + r3.err : ''))
+const bass = (await page.evaluate(href => window.__parseMid(href), (await page.evaluate(() => window.__files())).find(f => /\.mid$/.test(f.name)).href)).sort((a, b) => a.time - b.time)
+const bassFound = bass.map(n => n.midi + '@' + n.time.toFixed(3)).join(' ')
+ok(bass.length === 6 && bass.every((n, i) => n.midi === bl.line[i] && Math.abs(n.time - i * bl.step) <= 0.05), `melody mode: the bass line's six notes, B♭2 B♭2 F3 E♭3 C3 E♭3, onsets within ±50 ms: ${bassFound}`)
+ok(bass.every((n, i) => i === 0 || n.time >= bass[i - 1].time + bass[i - 1].duration - 1e-3), `melody mode: one note at a time: ${bass.map(n => n.time.toFixed(3) + "–" + (n.time + n.duration).toFixed(3)).join(" ")}`)
 
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 ok(overflow <= 0, `no horizontal overflow at 390px (${overflow})`)

@@ -1,11 +1,12 @@
 // Audio to MIDI: polyphonic transcription with Spotify's Basic Pitch (Bittner et al., ICASSP 2022; npm
-// @spotify/basic-pitch, Apache-2.0) on TensorFlow.js, or the monophonic melody tracker of @audio/mir-transcribe
-// (Klapuri 2006 multi-F0 frames). @audio/beat finds the tempo, @audio/mir-key reads the key from chroma the way the
+// @spotify/basic-pitch, Apache-2.0) on TensorFlow.js, or one line at a time with pYIN and Tony's note model
+// (@audio/pitch-pyin: Mauch & Dixon 2014, Mauch et al. 2015). @audio/beat finds the tempo, @audio/mir-key reads the key from chroma the way the
 // Key finder does. Notes are written as a Standard MIDI File (@audio/midi), MusicXML 4.0 and ABC
 // (@audio/musicxml), drawn as a piano roll, and rendered back to audio with @audio/midi-render.
 import { drop, src } from '../page-helpers.mjs'
 
 const MIR = src('@audio/mir', '1.1.3')
+const PYIN = src('@audio/pitch-pyin', '2.1.0')
 const BEAT = src('@audio/beat', '2.1.3')
 const MIDI = src('@audio/midi', '1.0.2')
 const MUSICXML = src('@audio/musicxml', '0.1.0')
@@ -23,7 +24,7 @@ export default {
   title: 'Audio to MIDI converter: song, piano, guitar or voice to MIDI, free in your browser',
   description: 'Convert a song, piano, guitar or voice to MIDI in your browser with Spotify’s Basic Pitch: chords, not just melodies. Tempo, key and sheet music too. No upload.',
   lead: 'Drop a song, a piano or guitar recording, or a sung melody. Get MIDI, MusicXML and ABC files, see the notes, and hear what was recognized.',
-  powered: ['@spotify/basic-pitch', '@audio/mir', '@audio/beat', '@audio/midi', '@audio/musicxml', '@audio/midi-render'], repo: 'https://github.com/audiojs/mir',
+  powered: ['@spotify/basic-pitch', '@audio/pitch', '@audio/mir', '@audio/beat', '@audio/midi', '@audio/musicxml', '@audio/midi-render'], repo: 'https://github.com/audiojs/mir',
   body: drop('Drop a song or a recording here') + `
     <style>.seo ol.refs { margin-top: 12px; padding-left: 1.4em; font-size: var(--fs-xs); color: var(--c-mute); } .seo sup { line-height: 0; } .seo sup a { text-decoration: none; color: var(--c-accent); font-weight: 600; }</style>
     <form class="opts" id="opts">
@@ -76,6 +77,7 @@ export default {
     </form>`,
   worker: `
 const mirLib = import('${MIR}')
+const pyinLib = import('${PYIN}')
 const beatLib = import('${BEAT}')
 const midiLib = import('${MIDI}')
 const musicxmlLib = import('${MUSICXML}')
@@ -161,6 +163,20 @@ async function polyNotes(mono, fs, minMs, ui) {
   return { notes, backend: out.backend, secs: out.secs }
 }
 
+// one line at a time: pYIN's pitch track cut into notes by Tony's note model. A note's velocity is its level against
+// the loudest note's, raised to 2/3: @audio/midi-render plays velocity v at amplitude v^1.5, so the take keeps its dynamics
+async function melodyNotes(mono, fs, minMs) {
+  const { notes } = await pyinLib
+  const found = notes(mono, { fs, minDuration: minMs / 1000 })
+  const rms = found.map(n => {
+    const a = Math.floor(n.time * fs), b = Math.min(mono.length, Math.ceil((n.time + n.duration) * fs))
+    let s = 0; for (let i = a; i < b; i++) s += mono[i] * mono[i]
+    return Math.sqrt(s / Math.max(1, b - a))
+  })
+  const top = Math.max(...rms, 1e-9)
+  return found.map((n, i) => ({ time: n.time, duration: n.duration, midi: n.midi, velocity: (rms[i] / top) ** (2 / 3) }))
+}
+
 // most notes sounding at once
 function polyphony(notes) {
   const ev = notes.flatMap(n => [[n.time, 1], [n.time + n.duration, -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
@@ -204,11 +220,11 @@ const b = detect(mono.subarray(0, Math.min(n, fs * 90)), { fs })
 bpm = Math.round(b.bpm); tempoConfidence = b.confidence
   }
 
-  const { transcribe, chroma, key } = await mirLib
+  const { chroma, key } = await mirLib
   const minMs = +o.minNote || (poly ? 128 : 80)
   let notes, engine = null
   if (poly) ({ notes, ...engine } = await polyNotes(mono, fs, minMs, ui))
-  else { ui.status('Listening for notes…'); await tick(); notes = transcribe(mono, { fs, minDuration: minMs / 1000 }) }
+  else { ui.status('Following the melody…'); await tick(); notes = await melodyNotes(mono, fs, minMs) }
   if (!notes.length) throw Error('No notes detected. Try a shorter minimum note length' + (poly ? '.' : ', or Polyphonic mode.'))
 
   let keyStr, keyAuto = !o.key || o.key === 'auto', keyConfidence = null
@@ -279,8 +295,8 @@ files: [
     tool({ process: PROCESS, ...TOOL })`,
   faq: [
     ['Can it convert a whole song to MIDI?', 'Yes, in Polyphonic mode. Basic Pitch writes every pitched note it hears, voice included, into one MIDI track. It does not split the instruments apart and has no drum output, and its authors note it works best on one instrument at a time: a solo piano or guitar comes out cleaner than a dense mix. For only the tune of a song, isolate the vocal with the vocal remover on this site, then use Melody mode.'],
-    ['Polyphonic or Melody mode?', 'Polyphonic, the default, runs Basic Pitch, a small neural network that hears several notes at once: chords, piano, guitar, a band. Melody mode follows one pitch at a time with a multiple-F0 estimator (Klapuri 2006) and suits a whistled or sung tune, a solo line or a bassline when you want exactly one note at each moment.'],
-    ['Can I convert my voice to MIDI?', 'Yes. Record yourself singing, humming or whistling and drop the file here. Basic Pitch was trained with vocal recordings among its data; Melody mode keeps strictly one note at a time. Vibrato and slides land on the nearest semitone: the MIDI file has no pitch bends.'],
+    ['Polyphonic or Melody mode?', 'Polyphonic, the default, runs Basic Pitch, a small neural network that hears several notes at once: chords, piano, guitar, a band. Melody mode follows one pitch at a time with pYIN and cuts it into notes with Tony’s note model: for a sung, hummed or whistled tune, a solo line or a bassline, exactly one note at each moment, no overtones written as notes.'],
+    ['Can I convert my voice to MIDI?', 'Yes. Record yourself singing, humming or whistling and drop the file here. For one voice, use Melody mode: on Vocadito, 40 solo singing clips annotated by two musicians, it scores an F-measure of 0.77 on sung notes, a note right where its pitch is within 50 cents and its onset within 50 ms; Basic Pitch scores 0.50.<sup><a href="#r3">3</a></sup> Vibrato and slides land on the nearest semitone: the MIDI file has no pitch bends.'],
     ['What do I do with the MIDI, MusicXML and ABC files?', 'Import the .mid into any DAW or notation program: it holds every note with its own start, length and velocity, at the detected tempo. Open the .musicxml in MuseScore, Finale or Sibelius for engraved sheet music. The .abc file is plain text: paste it into any ABC renderer (abcjs, EasyABC). In Polyphonic mode both scores keep every note, notes that overlap written as voices on one staff; to split a piano part into two hands, import the .mid into MuseScore, whose MIDI import does that.'],
     ['Why is the tempo wrong?', 'Tempo comes from the @audio/beat onset and beat tracker, which can lock onto half or double the real tempo, or drift on rubato playing. Type a tempo in manually if the note grid looks off.'],
     ['Why is the key wrong?', 'Key comes from matching chroma (pitch-class) energy against major and minor key profiles over the first two minutes. Modal or ambiguous music can report the relative major or minor, which shares every note. Pick a key manually to force the spelling.'],
@@ -294,7 +310,7 @@ files: [
     <p>One MIDI track with every pitched note Basic Pitch heard, voice included, from A0 to C8. It does not tell instruments apart and has no drum output. Its authors note it works best on one instrument at a time:<sup><a href="#r2">2</a></sup> a solo piano, guitar or voice comes out cleaner than a full mix, which gives a draft to edit. To transcribe only the tune of a song, isolate the vocal with the <a href="/util/vocal-remover/">vocal remover</a> first.</p>
     <p>Even a clean recording yields some extra notes. On this page’s test chords, C major then F major, one second each, it finds all six notes within 25 ms of their onsets, plus seven more: four overtones written as quieter notes an octave or more above, and A4, C5 and the F5 overtone struck again at 1.65 s. Spotify’s Python release writes the same thirteen notes from the same file.</p>
     <h3>Melody mode</h3>
-    <p>The second mode is a classical tracker: <code>@audio/mir-transcribe</code> follows pitch continuity across <code>@audio/mir-multif0</code> frames (Klapuri’s 2006 multiple-F0 estimation<sup><a href="#r3">3</a></sup>) and keeps one note at a time. Use it for a whistled or sung tune, a solo line or a bassline when chords are not wanted.</p>
+    <p>The second mode follows one line. <code>@audio/pitch-pyin</code> estimates the fundamental every 5.8 ms with pYIN, YIN’s period search weighted over a hundred thresholds, so an overtone louder than the fundamental is not taken for the note, and a hidden Markov model keeps the track from leaping an octave between frames. Tony’s note model then cuts the track into notes: a scoop into a note and a vibrato stay inside it, the same pitch sung again starts a new note where the level rises, and the note’s pitch is the median of its frames.<sup><a href="#r3">3</a></sup> On Vocadito, 40 solo singing clips annotated by two musicians, it scores an F-measure of 0.77 for notes with their pitch within 50 cents and onset within 50 ms; Basic Pitch scores 0.50 there, and the multiple-F0 tracker this mode ran before 0.20. Use it for a sung, hummed or whistled tune, a solo line or a bassline. A note sung between two semitones lands on the nearer one: the file has no pitch bends.</p>
     <h3>MIDI and sheet music</h3>
     <p>The MIDI file keeps every note as heard: its own start and length, unquantized, at the detected tempo, with Basic Pitch’s note activation as velocity, as its own MIDI export does. Pitch bends are not written. The MusicXML and ABC scores are quantized to the grid you pick and spelled in the key. For polyphony they keep every note: notes that start and end together form a chord, and a note held under a moving line goes to a voice of its own on the same staff, each voice filling every bar.<sup><a href="#r5">5</a></sup> Notation programs show up to four voices on a staff; a dense transcription can have more. To split a piano part into two hands, import the MIDI file into MuseScore, whose MIDI import does that.<sup><a href="#r4">4</a></sup></p>
     <h3>Reading the report</h3>
@@ -303,7 +319,7 @@ files: [
     <ol class="refs">
       <li id="r1">R. M. Bittner, J. J. Bosch, D. Rubinstein, G. Meseguer-Brocal, S. Ewert, “<a href="https://arxiv.org/abs/2203.09893" target="_blank" rel="noopener">A Lightweight Instrument-Agnostic Model for Polyphonic Note Transcription and Multipitch Estimation</a>,” <i>Proc. IEEE ICASSP</i> 2022: 16,782 parameters; CQT with 3 bins per semitone, ≈11 ms hop, 7 harmonics and 1 sub-harmonic stacked; onset and note outputs per semitone; training data in Table 1 (GuitarSet, MAESTRO, Slakh, iKala, MedleyDB).</li>
       <li id="r2">Spotify, <a href="https://github.com/spotify/basic-pitch-ts" target="_blank" rel="noopener">basic-pitch-ts</a> (<a href="https://www.npmjs.com/package/@spotify/basic-pitch" target="_blank" rel="noopener">@spotify/basic-pitch</a> 1.0.1, Apache License 2.0): “Basic pitch works best on one instrument at a time.” Defaults used here, from <a href="https://github.com/spotify/basic-pitch/blob/main/basic_pitch/constants.py" target="_blank" rel="noopener">basic_pitch/constants.py</a>: onset threshold 0.5, frame threshold 0.3, minimum note 127.7 ms, 22,050 Hz input, 256-sample hop (11.6 ms), 88 keys from 27.5 Hz.</li>
-      <li id="r3">A. Klapuri, “Multiple fundamental frequency estimation by summing harmonic amplitudes,” <i>Proc. ISMIR</i> 2006.</li>
+      <li id="r3">M. Mauch, S. Dixon, “<a href="https://doi.org/10.1109/ICASSP.2014.6853678" target="_blank" rel="noopener">pYIN: a fundamental frequency estimator using probabilistic threshold distributions</a>,” <i>Proc. IEEE ICASSP</i> 2014; M. Mauch, C. Cannam, R. Bittner et al., “<a href="https://www.tenor-conference.org/proceedings/2015/04-Mauch-Tony.pdf" target="_blank" rel="noopener">Computer-aided melody note transcription using the Tony software</a>,” <i>Proc. TENOR</i> 2015. Scores: <code>mir_eval.transcription</code>, mean over the 40 clips and both annotators of <a href="https://zenodo.org/records/5578807" target="_blank" rel="noopener">vocadito</a> (Bittner et al. 2021, CC BY 4.0), measured for <a href="/package/pitch-pyin/">@audio/pitch-pyin</a> and <a href="/package/neural-transcribe/">@audio/neural-transcribe</a>.</li>
       <li id="r4">MuseScore Handbook 3, “<a href="https://musescore.org/en/handbook/3/midi-import" target="_blank" rel="noopener">MIDI import</a>”: Max. voices, Split staff.</li>
       <li id="r5">W3C Music Notation Community Group, <a href="https://www.w3.org/2021/06/musicxml40/" target="_blank" rel="noopener">MusicXML 4.0</a>.</li>
       <li id="r6"><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">The abc music standard 2.1</a>.</li>
